@@ -69,3 +69,27 @@ export const rooms: readonly Room[] = [
     photos: [],
   },
 ];
+
+// Zdjęcia ilustracyjne Batumi do slidera w nagłówku (nie przedstawiają apartamentu). Pliki w public/batumi/.
+// Wszystkie z Wikimedia Commons na wolnych licencjach – autor, link do strony pliku i licencja są wymagane (atrybucja widoczna na stronie).
+export type HeroPhoto = {
+  file: string;
+  width: number;
+  height: number;
+  alt: string;
+  author: string;
+  source: string;
+  license: string;
+  licenseUrl: string;
+};
+
+const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0/";
+const CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
+
+export const heroPhotos: readonly HeroPhoto[] = [
+  { file: "bulwar-z-lotu-ptaka.webp", width: 1920, height: 1440, alt: "Widok z góry na bulwar w Batumi: aleje z palmami, ścieżka rowerowa, budynek z kolumnami i plaża nad Morzem Czarnym", author: "polinakoshkadelik", source: "https://commons.wikimedia.org/wiki/File:Batumi_littoral_boulevard_aerial_view.jpg", license: "CC BY 2.0", licenseUrl: CC_BY_2 },
+  { file: "zachod-wieza-alfabetu.webp", width: 1920, height: 1280, alt: "Wieżowce Batumi i Wieża Alfabetu na tle kolorowego nieba o zachodzie słońca", author: "Dmitry A. Mottl", source: "https://commons.wikimedia.org/wiki/File:Batumi_sunset.jpg", license: "CC BY-SA 4.0", licenseUrl: CC_BY_SA_4 },
+  { file: "kolumnada-bulwar.webp", width: 1920, height: 1079, alt: "Biała kolumnada w parku nadmorskim w Batumi widziana z góry, w tle morze", author: "Sosotedrd", source: "https://commons.wikimedia.org/wiki/File:Batumi_Boulevard_Colonnades.jpg", license: "CC BY-SA 4.0", licenseUrl: CC_BY_SA_4 },
+  { file: "morze-plaza-panorama.webp", width: 1920, height: 1277, alt: "Kamienista plaża i Morze Czarne o zachodzie słońca, na horyzoncie sylwetka Batumi", author: "Lex Kravetski", source: "https://commons.wikimedia.org/wiki/File:Batumi_skyline_as_seen_from_Mtsvane_Kontskhi_cape.jpg", license: "CC BY 2.0", licenseUrl: CC_BY_2 },
+  { file: "latarnia-diabelski-mlyn-noc.webp", width: 1920, height: 1280, alt: "Nocna iluminacja w Batumi: podświetlona latarnia morska i diabelski młyn na bulwarze", author: "Zysko serhii", source: "https://commons.wikimedia.org/wiki/File:Lighthouse_and_Ferris_wheel.jpg", license: "CC BY-SA 4.0", licenseUrl: CC_BY_SA_4 },
+];
