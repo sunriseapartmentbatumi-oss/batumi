@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { content } from "@/lib/site";
+import { Gallery } from "./gallery";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -59,7 +60,7 @@ export default function HomePage() {
       </Section>
 
       <Section id="galeria" title={c.gallery.title}>
-        <div className="placeholder" role="note">{c.gallery.text}</div>
+        <Gallery />
       </Section>
 
       <Section id="zasady" title={c.rules.title} alt>
