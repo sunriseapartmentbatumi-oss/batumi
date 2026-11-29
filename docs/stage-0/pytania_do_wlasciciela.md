@@ -56,6 +56,8 @@ Uwagi: porównuj cenę odnowienia, nie pierwszego roku. Wybór domeny wpływa na
 27. Podać adres profilu strony na Instagramie (po podaniu wpisać w `contact.instagram` w `src/lib/site.ts` – link pojawi się na stronie /kontakt). [DO POTWIERDZENIA]
 28. Potwierdzić, czy e-mail sunriseapartmentbatumi@gmail.com i profil na Facebooku mają być publiczne na stronie (/kontakt). [DO POTWIERDZENIA]
 29. Potwierdzić, że numer WhatsApp +48 531 321 921 ma być publiczny na stronie (/kontakt) i czy to numer Roberta. Pozostałych numerów (SMS/alerty) i danych bankowych nie publikujemy. [DO POTWIERDZENIA]
+30. Smart TV 46" – nowy szczegół z opisu oferty, nie ma go w dotychczasowych ustaleniach; potwierdzić. [DO POTWIERDZENIA]
+31. Kontakt do kierowcy (Nadar): zostajemy przy przekazaniu po potwierdzonej i opłaconej rezerwacji (rekomendacja), czy publiczna oferta ma zawierać numer? Numer nie jest w repo.
 
 ## Zamknięte
 - ~~Potwierdzenie stacku Next.js/Vercel/Supabase~~ – potwierdził Konrad, 2026-11-24 (D027).
