@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { galleryPhotos } from "@/lib/gallery";
+import { heroPhotos } from "@/lib/gallery";
 
-const slides = galleryPhotos.filter((p) => p.hero);
+const slides = heroPhotos;
 const INTERVAL_MS = 6000;
 
 export function HeroSlider({ children }: { children: ReactNode }) {
@@ -50,13 +51,13 @@ export function HeroSlider({ children }: { children: ReactNode }) {
       }}
       role="region"
       aria-roledescription="karuzela"
-      aria-label="Zdjęcia apartamentu"
+      aria-label="Zdjęcia Batumi"
     >
       <div className="hero-slides" aria-live={paused || reduced ? "polite" : "off"}>
         {slides.map((p, idx) => (
           <Image
             key={p.file}
-            src={`/galeria/${p.file}`}
+            src={`/batumi/${p.file}`}
             alt={idx === i ? p.alt : ""}
             aria-hidden={idx !== i}
             width={p.width}
@@ -69,6 +70,12 @@ export function HeroSlider({ children }: { children: ReactNode }) {
         ))}
       </div>
       {children}
+      <p className="hero-credit">
+        Zdjęcie ilustracyjne: {slides[i].author},{" "}
+        <a href={slides[i].source} target="_blank" rel="noopener noreferrer">{slides[i].license}</a>
+        {" · "}
+        <Link href="/zdjecia">atrybucja</Link>
+      </p>
       <div className="hero-controls">
         <button type="button" className="hero-arrow" aria-label="Poprzednie zdjęcie" onClick={() => go(-1)}>‹</button>
         <div className="hero-dots">

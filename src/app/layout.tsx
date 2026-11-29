@@ -24,6 +24,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/rezerwacja">Rezerwacja</Link>
         </nav>
         {children}
+        <footer className="site-footer">
+          <Link href="/zdjecia">Źródła i licencje zdjęć</Link>
+        </footer>
       </body>
     </html>
   );

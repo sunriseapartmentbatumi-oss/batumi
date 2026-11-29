@@ -111,3 +111,8 @@ nav { flex-wrap: wrap; }
 .hero-dot[aria-current="true"]::before { background: #fff; }
 .hero-slider button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+.hero-credit { position: absolute; z-index: 2; right: 1rem; bottom: 3.9rem; margin: 0; font-size: 0.8rem; color: #fff; text-align: right; max-width: calc(100% - 2rem); }
+.hero-credit a { color: #fff; text-decoration: underline; }
+.site-footer { padding: 1rem; text-align: center; font-size: 0.9rem; background: var(--green-100); color: var(--text, #14221a); }
+.site-footer a { color: var(--green-900); }
+.credits li { margin-bottom: 0.75rem; }

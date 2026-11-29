@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { galleryPhotos, rooms } from "@/lib/gallery";
+import { galleryPhotos, heroPhotos, rooms } from "@/lib/gallery";
 
 describe("manifest galerii", () => {
   it("każdy wpis ma istniejący plik, alt i wymiary", () => {
@@ -24,7 +24,12 @@ describe("manifest galerii", () => {
     }
   });
 
-  it("slider nagłówka ma 5 zdjęć", () => {
-    expect(galleryPhotos.filter((p) => p.hero)).toHaveLength(5);
+  it("slider nagłówka: 5 zdjęć z plikami i pełną atrybucją", () => {
+    expect(heroPhotos).toHaveLength(5);
+    for (const p of heroPhotos) {
+      expect(existsSync(join(process.cwd(), "public/batumi", p.file)), p.file).toBe(true);
+      expect(p.author && p.license && p.licenseUrl.startsWith("https://")).toBeTruthy();
+      expect(p.source.startsWith("https://commons.wikimedia.org/wiki/File:")).toBe(true);
+    }
   });
 });
