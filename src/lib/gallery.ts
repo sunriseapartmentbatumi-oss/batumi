@@ -17,3 +17,55 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   { file: "aneks-blat.jpg", width: 1226, height: 763, alt: "Aneks kuchenny: płyta grzewcza, zlew, bateria, okap i czajnik na ciemnym blacie" },
   { file: "prysznic.jpg", width: 902, height: 1600, alt: "Prysznic z deszczownicą, baterią podtynkową, słuchawką prysznicową i narożną półką, ściany z jasnych płytek" },
 ];
+
+// Pokoje do „spaceru”. photos = nazwy plików z galleryPhotos (bez duplikowania plików).
+// video: opcjonalny klip w public/galeria/ (np. "sypialnia.mp4") – bez wpisu nic się nie renderuje.
+// panorama: opcjonalny adres https osadzanej panoramy 360° – bez wpisu nic się nie renderuje.
+// Opisy tylko z potwierdzonych treści (42 m², balkon ok. 6 m², łóżko 200 × 220 cm, kanapa, lamelowa ścianka).
+export type Room = {
+  id: string;
+  name: string;
+  description: string;
+  photos: readonly string[];
+  video?: string;
+  panorama?: string;
+};
+
+export const rooms: readonly Room[] = [
+  {
+    id: "przedpokoj",
+    name: "Przedpokój",
+    description: "Wejście do apartamentu: wieszak i ławka. Po jednej stronie drzwi do łazienki, dalej część sypialniana z oknem.",
+    photos: ["przedpokoj.jpg"],
+  },
+  {
+    id: "dzienna",
+    name: "Część dzienna",
+    description: "Kanapa (rozkładana – pomieści jednego dorosłego lub maksymalnie dwoje dzieci), fotel, stolik i duże lustro. Od sypialni oddziela ją ruchoma ścianka z pionowych lameli.",
+    photos: ["apartament-widok-ogolny.jpg", "strefa-dzienna.jpg", "strefa-dzienna-kanapa.jpg"],
+  },
+  {
+    id: "sypialnia",
+    name: "Sypialnia",
+    description: "Duże łóżko 200 × 220 cm z tapicerowanym zagłówkiem, telewizor i przeszklone drzwi na balkon.",
+    photos: ["sypialnia-okno.jpg", "sypialnia-lozko.jpg", "sypialnia-lamele.jpg", "sypialnia-wezglowie.jpg", "sypialnia-telewizor.jpg"],
+  },
+  {
+    id: "aneks",
+    name: "Aneks kuchenny",
+    description: "Zabudowa z płytą grzewczą, okapem, zlewem i czajnikiem. W aneksie nie ma piekarnika, mikrofalówki ani ekspresu do kawy.",
+    photos: ["aneks-kanapa.jpg", "aneks-kuchenny.jpg", "aneks-blat.jpg"],
+  },
+  {
+    id: "lazienka",
+    name: "Łazienka",
+    description: "Prysznic z deszczownicą; w wyposażeniu także suszarka do włosów.",
+    photos: ["prysznic.jpg"],
+  },
+  {
+    id: "balkon",
+    name: "Balkon i widok",
+    description: "Balkon o powierzchni około 6 m² z widokiem na góry Kaukazu. Zdjęcia balkonu dodamy wkrótce.",
+    photos: [],
+  },
+];

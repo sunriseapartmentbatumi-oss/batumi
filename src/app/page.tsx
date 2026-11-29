@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { content } from "@/lib/site";
 import { Gallery } from "./gallery";
+import { RoomTour } from "./room-tour";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -55,11 +56,15 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section id="3d" title={c.tour.title} alt>
+      <Section id="pokoje" title="Spacer po pokojach" alt>
+        <RoomTour />
+      </Section>
+
+      <Section id="3d" title={c.tour.title}>
         <div className="placeholder" role="note">{c.tour.text}</div>
       </Section>
 
-      <Section id="galeria" title={c.gallery.title}>
+      <Section id="galeria" title={c.gallery.title} alt>
         <Gallery />
       </Section>
 

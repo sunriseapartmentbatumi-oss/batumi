@@ -68,3 +68,29 @@ nav { flex-wrap: wrap; }
 .lightbox .lb-btn:focus-visible { outline-color: #fff; }
 @media (min-width: 760px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .gallery-item img { transition: none; } }
+
+/* Spacer po pokojach */
+.tour { display: grid; gap: 1.5rem; }
+.tour-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tour-tab { background: #fff; color: var(--green-900); border: 2px solid var(--green-700); border-radius: 999px; padding: 0.5rem 1rem; font-weight: 600; }
+.tour-tab:hover { background: var(--green-100); }
+.tour-tab[aria-selected="true"] { background: var(--green-700); color: #fff; }
+.tour-tab[aria-selected="true"]:hover { background: var(--green-900); }
+.tour-plan { width: 100%; max-width: 320px; margin-top: 1rem; display: block; }
+.plan-room { cursor: pointer; }
+.plan-room rect { fill: #fff; stroke: var(--green-700); stroke-width: 2; }
+.plan-room text { fill: var(--green-900); font-size: 11px; font-weight: 700; pointer-events: none; }
+.plan-room:hover rect { fill: var(--green-100); }
+.plan-active rect { fill: var(--green-700); }
+.plan-active text { fill: #fff; }
+.plan-active:hover rect { fill: var(--green-900); }
+.plan-room:focus-visible { outline: 3px solid var(--green-900); outline-offset: 2px; }
+.tour-note { font-size: 0.9rem; }
+.tour-panel h3 { margin-top: 0; color: var(--green-900); }
+.tour-stage { position: relative; background: var(--green-900); border-radius: 12px; overflow: hidden; line-height: 0; }
+.tour-img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; animation: tour-fade 0.35s ease; }
+.tour-count { position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%); margin: 0; background: #fff; color: var(--green-900); padding: 0.1rem 0.75rem; border-radius: 999px; font-size: 0.9rem; line-height: 1.5; }
+.tour-video, .tour-pano { display: block; width: 100%; margin-top: 1rem; border-radius: 12px; border: 0; aspect-ratio: 16 / 9; background: #000; }
+@keyframes tour-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 900px) { .tour { grid-template-columns: 320px 1fr; align-items: start; } }
+@media (prefers-reduced-motion: reduce) { .tour-img { animation: none; } }
