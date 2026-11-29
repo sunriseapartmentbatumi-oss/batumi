@@ -122,7 +122,6 @@ export const content = {
   },
   gallery: {
     title: "Galeria zdjęć",
-    text: "Zdjęcia apartamentu dodamy wkrótce.",
   },
   cta: {
     title: "Zapytaj o termin",

@@ -31,5 +31,9 @@ Przypomnienia o zameldowaniu: dzienny cron dla potwierdzonych rezerwacji (SETUP 
 
 Nowa rezerwacja wysyła mail do właściciela przez Resend (konfiguracja: `docs/SETUP.md` §6e). Na razie dochodzi tylko na adres konta Resend; maile do gości wymagają własnej domeny (pytanie 23). Jeśli maila nie ma: spam, zakładka Emails w Resend, `/admin/diagnostyka`.
 
+## 6a. Zdjęcia w galerii
+
+Galeria na stronie głównej czyta listę z `src/lib/gallery.ts`. Dodanie/podmiana zdjęcia: (1) wrzuć plik JPG do `public/galeria/` (czytelna nazwa, np. `balkon-widok.jpg`, najlepiej do ok. 1600 px szerokości); (2) dopisz wpis `{ file, width, height, alt }` w tym pliku – kolejność wpisów = kolejność na stronie; (3) `alt` po polsku opisuje tylko to, co widać na zdjęciu (bez twierdzeń o cenach, odległościach itd.); (4) przed dodaniem sprawdź, że na zdjęciu nie ma twarzy, dokumentów ani danych osobowych (uwaga na odbicia w lustrach); (5) test `npm run test` sprawdza, czy pliki z manifestu istnieją. Obecne zdjęcia pochodzą z Facebooka (niska rozdzielczość) – docelowo do podmiany; brak jeszcze zdjęcia balkonu/widoku.
+
 ## 7. Gdy coś nie działa
 Zaloguj się do `/admin/diagnostyka` na danym środowisku; błędy szczegółowe: Vercel → Logs, szukaj `[db-error]`. Tam jest też przycisk „Wyślij testowy e-mail”, metryki rezerwacji i ostatnie błędy (wymaga opcjonalnej migracji `app_events`, patrz SETUP §6c). Konfiguracja środowisk i admina: `docs/SETUP.md`.
