@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { content } from "@/lib/site";
+import { HeroSlider } from "./hero-slider";
 import { Gallery } from "./gallery";
 import { RoomTour } from "./room-tour";
 
@@ -19,7 +20,7 @@ export default function HomePage() {
   const c = content;
   return (
     <main>
-      <header className="hero">
+      <HeroSlider>
         <div className="wrap">
           <h1>{c.hero.title}</h1>
           <p className="lead">{c.hero.text}</p>
@@ -36,7 +37,7 @@ export default function HomePage() {
             ))}
           </dl>
         </div>
-      </header>
+      </HeroSlider>
 
       <Section id="apartament" title="Apartament">
         <div className="grid2">

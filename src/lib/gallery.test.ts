@@ -23,4 +23,8 @@ describe("manifest galerii", () => {
       if (r.panorama) expect(r.panorama.startsWith("https://")).toBe(true);
     }
   });
+
+  it("slider nagłówka ma 5 zdjęć", () => {
+    expect(galleryPhotos.filter((p) => p.hero)).toHaveLength(5);
+  });
 });
