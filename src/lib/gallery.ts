@@ -1,3 +1,6 @@
+import { heroAltEn, photoAltEn, roomEn } from "@/lib/gallery-en";
+import type { Locale } from "@/lib/i18n";
+
 // Manifest galerii. Aby dodać/podmienić zdjęcie: wrzuć plik do public/galeria/ i dopisz wpis (kolejność = kolejność na stronie).
 // width/height to wymiary pliku w pikselach; alt opisuje wyłącznie to, co widać na zdjęciu.
 export type GalleryPhoto = { file: string; width: number; height: number; alt: string };
@@ -93,3 +96,16 @@ export const heroPhotos: readonly HeroPhoto[] = [
   { file: "morze-plaza-panorama.webp", width: 1920, height: 1277, alt: "Kamienista plaża i Morze Czarne o zachodzie słońca, na horyzoncie sylwetka Batumi", author: "Lex Kravetski", source: "https://commons.wikimedia.org/wiki/File:Batumi_skyline_as_seen_from_Mtsvane_Kontskhi_cape.jpg", license: "CC BY 2.0", licenseUrl: CC_BY_2 },
   { file: "latarnia-diabelski-mlyn-noc.webp", width: 1920, height: 1280, alt: "Nocna iluminacja w Batumi: podświetlona latarnia morska i diabelski młyn na bulwarze", author: "Zysko serhii", source: "https://commons.wikimedia.org/wiki/File:Lighthouse_and_Ferris_wheel.jpg", license: "CC BY-SA 4.0", licenseUrl: CC_BY_SA_4 },
 ];
+
+// Wersje zlokalizowane (PL = manifest, EN = nadpisanie opisów z gallery-en.ts).
+export function getGalleryPhotos(locale: Locale): readonly GalleryPhoto[] {
+  return locale === "en" ? galleryPhotos.map((p) => ({ ...p, alt: photoAltEn[p.file] ?? p.alt })) : galleryPhotos;
+}
+
+export function getRooms(locale: Locale): readonly Room[] {
+  return locale === "en" ? rooms.map((r) => ({ ...r, ...(roomEn[r.id] ?? {}) })) : rooms;
+}
+
+export function getHeroPhotos(locale: Locale): readonly HeroPhoto[] {
+  return locale === "en" ? heroPhotos.map((p) => ({ ...p, alt: heroAltEn[p.file] ?? p.alt })) : heroPhotos;
+}

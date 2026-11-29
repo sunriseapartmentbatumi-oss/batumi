@@ -9,6 +9,7 @@ import { createRateLimiter } from "@/lib/booking/status";
 import { recordEvent } from "@/lib/events";
 import { buildGuestEmail, guestEmailEnabled } from "@/lib/booking/guest-email";
 import { formatHold } from "@/lib/booking/status";
+import { localeFromForm, routePath, translateServerMessage } from "@/lib/i18n";
 
 export type BookingState = {
   ok?: boolean;
@@ -75,6 +76,7 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
   }
 
   const v = parsed.data;
+  const locale = localeFromForm(formData);
   const reference = makeReference();
   const holdExpiresAt = new Date(Date.now() + HOLD_MINUTES * 60_000).toISOString();
   const { error } = await db.rpc("create_pending_reservation", {
@@ -108,7 +110,7 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
       const base = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "");
       const guestMail = buildGuestEmail({
         reference, firstName: v.first_name, checkIn: v.check_in, checkOut: v.check_out, adults: v.adults, children: v.children,
-        holdExpiresAtLabel: formatHold(holdExpiresAt), statusUrl: base ? `${base}/rezerwacja/status` : null,
+        holdExpiresAtLabel: formatHold(holdExpiresAt, locale), statusUrl: base ? `${base}${routePath("status", locale)}` : null, locale,
       });
       const sent = await sendGuestEmail(v.email, guestMail);
       if (!sent.sent) await recordEvent("email_error", "sendGuestEmail", { reason: sent.reason });
@@ -119,12 +121,21 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
   return { ok: true, reference, summary: { check_in: v.check_in, check_out: v.check_out, adults: v.adults, children: v.children, holdExpiresAt } };
 }
 
+function localize(state: BookingState, formData: FormData): BookingState {
+  const locale = localeFromForm(formData);
+  if (locale === "pl") return state;
+  const fieldErrors = state.fieldErrors
+    ? Object.fromEntries(Object.entries(state.fieldErrors).map(([k, m]) => [k, translateServerMessage(m, locale) ?? m]))
+    : undefined;
+  return { ...state, error: translateServerMessage(state.error, locale), fieldErrors };
+}
+
 export async function submitBooking(prev: BookingState, formData: FormData): Promise<BookingState> {
   try {
-    return await handle(prev, formData);
+    return localize(await handle(prev, formData), formData);
   } catch (e) {
     console.error("[action-error]", JSON.stringify({ operation: "submitBooking", message: e instanceof Error ? e.message : String(e) }));
     await recordEvent("booking_db_error", "submitBooking", { kind: "exception" });
-    return { error: GENERIC_ERROR, values: echoValues(formData) };
+    return localize({ error: GENERIC_ERROR, values: echoValues(formData) }, formData);
   }
 }

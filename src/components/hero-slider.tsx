@@ -3,12 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { heroPhotos } from "@/lib/gallery";
+import { getHeroPhotos } from "@/lib/gallery";
+import { getUi, routePath, type Locale } from "@/lib/i18n";
 
-const slides = heroPhotos;
 const INTERVAL_MS = 6000;
 
-export function HeroSlider({ children }: { children: ReactNode }) {
+export function HeroSlider({ children, locale }: { children: ReactNode; locale: Locale }) {
+  const slides = getHeroPhotos(locale);
+  const ui = getUi(locale).hero;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(true);
@@ -50,8 +52,8 @@ export function HeroSlider({ children }: { children: ReactNode }) {
         setTouchX(null);
       }}
       role="region"
-      aria-roledescription="karuzela"
-      aria-label="Zdjęcia Batumi"
+      aria-roledescription={ui.roleDescription}
+      aria-label={ui.label}
     >
       <div className="hero-slides" aria-live={paused || reduced ? "polite" : "off"}>
         {slides.map((p, idx) => (
@@ -71,26 +73,26 @@ export function HeroSlider({ children }: { children: ReactNode }) {
       </div>
       {children}
       <p className="hero-credit">
-        Zdjęcie ilustracyjne: {slides[i].author},{" "}
+        {ui.credit} {slides[i].author},{" "}
         <a href={slides[i].source} target="_blank" rel="noopener noreferrer">{slides[i].license}</a>
         {" · "}
-        <Link href="/zdjecia">atrybucja</Link>
+        <Link href={routePath("photos", locale)}>{ui.attribution}</Link>
       </p>
       <div className="hero-controls">
-        <button type="button" className="hero-arrow" aria-label="Poprzednie zdjęcie" onClick={() => go(-1)}>‹</button>
+        <button type="button" className="hero-arrow" aria-label={ui.prev} onClick={() => go(-1)}>‹</button>
         <div className="hero-dots">
           {slides.map((p, idx) => (
             <button
               key={p.file}
               type="button"
               className="hero-dot"
-              aria-label={`Zdjęcie ${idx + 1} z ${n}`}
+              aria-label={ui.dot(idx + 1, n)}
               aria-current={idx === i ? "true" : undefined}
               onClick={() => setI(idx)}
             />
           ))}
         </div>
-        <button type="button" className="hero-arrow" aria-label="Następne zdjęcie" onClick={() => go(1)}>›</button>
+        <button type="button" className="hero-arrow" aria-label={ui.next} onClick={() => go(1)}>›</button>
       </div>
     </header>
   );

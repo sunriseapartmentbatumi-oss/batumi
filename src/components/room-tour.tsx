@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { galleryPhotos, rooms } from "@/lib/gallery";
-
-const byFile = new Map(galleryPhotos.map((p) => [p.file, p]));
+import { getGalleryPhotos, getRooms } from "@/lib/gallery";
+import { getUi, type Locale } from "@/lib/i18n";
 
 // Schemat poglądowy, bez skali; układ uproszczony [DO POTWIERDZENIA].
 const plan: Record<string, { x: number; y: number; w: number; h: number }> = {
@@ -16,7 +15,10 @@ const plan: Record<string, { x: number; y: number; w: number; h: number }> = {
   balkon: { x: 140, y: 160, w: 50, h: 60 },
 };
 
-export function RoomTour() {
+export function RoomTour({ locale }: { locale: Locale }) {
+  const rooms = getRooms(locale);
+  const byFile = new Map(getGalleryPhotos(locale).map((p) => [p.file, p]));
+  const ui = getUi(locale).tour;
   const [roomId, setRoomId] = useState(rooms[0].id);
   const [idx, setIdx] = useState(0);
   const touchX = useRef<number | null>(null);
@@ -45,7 +47,7 @@ export function RoomTour() {
   return (
     <div className="tour">
       <div className="tour-nav">
-        <div role="tablist" aria-label="Pomieszczenia" className="tour-tabs">
+        <div role="tablist" aria-label={ui.rooms} className="tour-tabs">
           {rooms.map((r, i) => (
             <button
               key={r.id}
@@ -66,19 +68,19 @@ export function RoomTour() {
             </button>
           ))}
         </div>
-        <svg viewBox="0 0 200 230" className="tour-plan" role="group" aria-label="Schemat poglądowy apartamentu, bez skali">
+        <svg viewBox="0 0 200 230" className="tour-plan" role="group" aria-label={ui.planLabel}>
           {rooms.map((r) => {
             const p = plan[r.id];
             const active = r.id === room.id;
             return (
-              <g key={r.id} tabIndex={0} role="button" aria-label={`Pokaż: ${r.name}`} aria-pressed={active} className={active ? "plan-room plan-active" : "plan-room"} onClick={() => select(r.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), select(r.id))}>
+              <g key={r.id} tabIndex={0} role="button" aria-label={ui.show(r.name)} aria-pressed={active} className={active ? "plan-room plan-active" : "plan-room"} onClick={() => select(r.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), select(r.id))}>
                 <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="6" />
                 <text x={p.x + p.w / 2} y={p.y + p.h / 2} textAnchor="middle" dominantBaseline="middle">{r.name.split(" ")[0]}</text>
               </g>
             );
           })}
         </svg>
-        <p className="tour-note">Schemat poglądowy, bez skali; układ uproszczony. Powierzchnia: 42 m² + balkon ok. 6 m².</p>
+        <p className="tour-note">{ui.note}</p>
       </div>
 
       <div id="tour-panel" role="tabpanel" aria-labelledby={`tab-${room.id}`} className="tour-panel" tabIndex={-1}>
@@ -102,20 +104,20 @@ export function RoomTour() {
             <Image key={photo.file} className="tour-img" src={`/galeria/${photo.file}`} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 900px) 60vw, 100vw" />
             {n > 1 && (
               <>
-                <button type="button" className="lb-btn lb-prev" onClick={() => step(-1)} aria-label="Poprzednie zdjęcie">‹</button>
-                <button type="button" className="lb-btn lb-next" onClick={() => step(1)} aria-label="Następne zdjęcie">›</button>
+                <button type="button" className="lb-btn lb-prev" onClick={() => step(-1)} aria-label={ui.prev}>‹</button>
+                <button type="button" className="lb-btn lb-next" onClick={() => step(1)} aria-label={ui.next}>›</button>
                 <p className="tour-count" aria-live="polite">{Math.min(idx, n - 1) + 1} / {n}</p>
               </>
             )}
           </div>
         ) : (
-          <div className="placeholder" role="note">Zdjęcia tego pomieszczenia dodamy wkrótce.</div>
+          <div className="placeholder" role="note">{ui.noPhotos}</div>
         )}
         {room.video && (
-          <video className="tour-video" controls preload="none" playsInline src={`/galeria/${room.video}`} aria-label={`Klip wideo: ${room.name}`} />
+          <video className="tour-video" controls preload="none" playsInline src={`/galeria/${room.video}`} aria-label={ui.video(room.name)} />
         )}
         {room.panorama && (
-          <iframe className="tour-pano" title={`Panorama 360°: ${room.name}`} src={room.panorama} loading="lazy" referrerPolicy="no-referrer" allowFullScreen />
+          <iframe className="tour-pano" title={ui.pano(room.name)} src={room.panorama} loading="lazy" referrerPolicy="no-referrer" allowFullScreen />
         )}
       </div>
     </div>

@@ -3,13 +3,14 @@ import { headers } from "next/headers";
 import { serverClient } from "@/lib/booking/server";
 import { createRateLimiter, normalizeReference, REFERENCE_PATTERN, toView, type ReservationRow, type StatusView } from "@/lib/booking/status";
 import { logDbError } from "@/lib/diagnostics";
+import { localeFromForm, translateServerMessage } from "@/lib/i18n";
 
 export type StatusState = { view?: StatusView; error?: string; values?: { reference: string; email: string } };
 
 const NOT_FOUND = "Nie znaleziono rezerwacji dla podanego numeru i adresu e-mail.";
 const allow = createRateLimiter(10, 10 * 60_000);
 
-export async function checkStatus(_prev: StatusState, formData: FormData): Promise<StatusState> {
+async function run(formData: FormData): Promise<StatusState> {
   const reference = normalizeReference(String(formData.get("reference") ?? ""));
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const values = { reference, email };
@@ -36,4 +37,9 @@ export async function checkStatus(_prev: StatusState, formData: FormData): Promi
     console.error("[action-error]", JSON.stringify({ operation: "checkStatus", message: e instanceof Error ? e.message : String(e) }));
     return { error: "Nie udało się sprawdzić statusu. Spróbuj ponownie później.", values };
   }
+}
+
+export async function checkStatus(_prev: StatusState, formData: FormData): Promise<StatusState> {
+  const result = await run(formData);
+  return { ...result, error: translateServerMessage(result.error, localeFromForm(formData)) };
 }

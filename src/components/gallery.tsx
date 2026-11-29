@@ -2,9 +2,12 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { galleryPhotos as photos } from "@/lib/gallery";
+import { getGalleryPhotos } from "@/lib/gallery";
+import { getUi, type Locale } from "@/lib/i18n";
 
-export function Gallery() {
+export function Gallery({ locale }: { locale: Locale }) {
+  const photos = getGalleryPhotos(locale);
+  const ui = getUi(locale).gallery;
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const touchX = useRef<number | null>(null);
@@ -41,7 +44,7 @@ export function Gallery() {
             <button
               type="button"
               className="gallery-item"
-              aria-label={`Powiększ zdjęcie ${i + 1} z ${n}: ${p.alt}`}
+              aria-label={ui.zoom(i + 1, n, p.alt)}
               onClick={(e) => {
                 opener.current = e.currentTarget;
                 setOpen(i);
@@ -57,7 +60,7 @@ export function Gallery() {
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`Galeria, zdjęcie ${open + 1} z ${n}`}
+          aria-label={ui.dialog(open + 1, n)}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
             if (touchX.current === null) return;
@@ -66,13 +69,13 @@ export function Gallery() {
             if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
           }}
         >
-          <button type="button" className="lb-btn lb-close" onClick={close} aria-label="Zamknij galerię" autoFocus>×</button>
-          <button type="button" className="lb-btn lb-prev" onClick={() => go(-1)} aria-label="Poprzednie zdjęcie">‹</button>
+          <button type="button" className="lb-btn lb-close" onClick={close} aria-label={ui.close} autoFocus>×</button>
+          <button type="button" className="lb-btn lb-prev" onClick={() => go(-1)} aria-label={ui.prev}>‹</button>
           <figure>
             <Image src={`/galeria/${current.file}`} alt={current.alt} width={current.width} height={current.height} sizes="100vw" priority />
             <figcaption>{open + 1} / {n}</figcaption>
           </figure>
-          <button type="button" className="lb-btn lb-next" onClick={() => go(1)} aria-label="Następne zdjęcie">›</button>
+          <button type="button" className="lb-btn lb-next" onClick={() => go(1)} aria-label={ui.next}>›</button>
         </div>
       )}
     </>

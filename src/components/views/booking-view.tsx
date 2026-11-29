@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { serverClient } from "@/lib/booking/server";
-import { BookingForm } from "./form";
 import type { DateRange } from "@/lib/booking/availability";
-
-export const metadata: Metadata = { title: "Rezerwacja", description: "Zarezerwuj termin w apartamencie w Batumi." };
-export const dynamic = "force-dynamic";
+import { BookingForm } from "@/app/(pl)/rezerwacja/form";
+import { getUi, routePath, type Locale } from "@/lib/i18n";
 
 async function unavailable(): Promise<DateRange[]> {
   const db = serverClient();
@@ -14,15 +11,16 @@ async function unavailable(): Promise<DateRange[]> {
   return (data as DateRange[] | null) ?? [];
 }
 
-export default async function BookingPage() {
+export async function BookingView({ locale }: { locale: Locale }) {
+  const ui = getUi(locale).booking;
   const ranges = (await unavailable()).sort((a, b) => a.check_in.localeCompare(b.check_in));
   return (
     <main className="page">
-      <h1>Rezerwacja</h1>
+      <h1>{ui.title}</h1>
       <section>
-        <h2>Zajęte terminy</h2>
+        <h2>{ui.taken}</h2>
         {ranges.length === 0 ? (
-          <p>Brak zajętych terminów w kalendarzu (dostępność wymaga potwierdzenia).</p>
+          <p>{ui.noneTaken}</p>
         ) : (
           <ul>
             {ranges.map((r) => (
@@ -31,10 +29,10 @@ export default async function BookingPage() {
           </ul>
         )}
       </section>
-      <p>Wysłanie zgłoszenia nie oznacza potwierdzonej rezerwacji. Gospodarz potwierdzi warunki i dostępność.</p>
-      <BookingForm />
-      <p><Link href="/rezerwacja/status">Sprawdź status rezerwacji</Link></p>
-      <p><Link href="/">Wróć na stronę główną</Link></p>
+      <p>{ui.notConfirmed}</p>
+      <BookingForm locale={locale} />
+      <p><Link href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
+      <p><Link href={routePath("home", locale)}>{ui.backHome}</Link></p>
     </main>
   );
 }

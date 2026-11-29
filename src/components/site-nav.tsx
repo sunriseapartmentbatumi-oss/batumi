@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { getUi, routePath, sectionPath, switchPath, type Locale } from "@/lib/i18n";
 
-const links = [
-  { href: "/", label: "Strona główna" },
-  { href: "/#apartament", label: "Apartament" },
-  { href: "/przewodnik", label: "Przewodnik" },
-  { href: "/kontakt", label: "Kontakt" },
-];
-
-export function SiteNav() {
+export function SiteNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
+  const ui = getUi(locale);
+  const links = [
+    { href: routePath("home", locale), label: ui.nav.home },
+    { href: sectionPath("apartament", locale), label: ui.nav.apartment },
+    { href: routePath("guide", locale), label: ui.nav.guide },
+    { href: routePath("contact", locale), label: ui.nav.contact },
+  ];
+  const bookingHref = routePath("booking", locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -54,9 +56,9 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <nav ref={rootRef} className={`site-nav${scrolled ? " scrolled" : ""}`} aria-label="Menu główne">
+    <nav ref={rootRef} className={`site-nav${scrolled ? " scrolled" : ""}`} aria-label={ui.nav.aria}>
       <div className="nav-inner">
-        <Link href="/" className="nav-brand">Sunrise Batumi</Link>
+        <Link href={routePath("home", locale)} className="nav-brand">{ui.nav.brand}</Link>
         <button
           ref={toggleRef}
           type="button"
@@ -65,7 +67,7 @@ export function SiteNav() {
           aria-controls="nav-links"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Zamknij" : "Menu"}
+          {open ? ui.nav.close : ui.nav.open}
         </button>
         <ul id="nav-links" className={`nav-links${open ? " open" : ""}`}>
           {links.map((l) => (
@@ -74,7 +76,10 @@ export function SiteNav() {
             </li>
           ))}
           <li>
-            <Link href="/rezerwacja" className="nav-cta" aria-current={pathname === "/rezerwacja" ? "page" : undefined}>Zapytaj o termin</Link>
+            <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined}>{ui.nav.cta}</Link>
+          </li>
+          <li>
+            <Link href={switchPath(pathname, locale === "en" ? "pl" : "en")} className="nav-lang" hrefLang={ui.nav.switchLang} lang={ui.nav.switchLang} aria-label={ui.nav.switchAria}>{ui.nav.switchShort}</Link>
           </li>
         </ul>
       </div>

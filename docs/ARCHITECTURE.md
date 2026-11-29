@@ -74,6 +74,8 @@ Wygasanie hold bez crona (D063); jedyny cron to dzienne przypomnienia o zameldow
 Stan implementacji: `expire_stale_reservations()` jest wywoływana przed utworzeniem rezerwacji i w liście rezerwacji admina; `get_unavailable_ranges()` ignoruje przeterminowane holdy bez zmiany danych. RPC `create_pending_reservation(..., p_hold_minutes)` (15 min) działa w jednej transakcji i polega na constraincie `reservations_no_active_overlap`.
 
 ## 6a. Stan implementacji (2026-11-24)
+
+- i18n (PL bez prefiksu, EN pod `/en`): dwa root layouty (`src/app/(pl)/layout.tsx`, `src/app/en/layout.tsx`) ustawiają `<html lang>`; strony to cienkie opakowania na wspólne widoki `src/components/views/*` z parametrem `locale`; hreflang przez `alternates()`; sitemap zawiera oba języki. Szczegóły: `docs/HANDOVER.md` §6b.
 - Publiczne: `/`, `/rezerwacja` (formularz bez płatności, server action + zod, zapis przez `service_role` tylko serwerowo), `sitemap.xml`, `robots.txt` (indeksacja tylko `VERCEL_ENV=production`), baner STAGING poza produkcją.
 - Admin (D080): pulpit z licznikami statusów i przyjazdami/wyjazdami (14 dni), lista rezerwacji z filtrami (status, zakres dat, szukanie po numerze/nazwisku/e-mailu), szczegóły `/admin/rezerwacje/[id]`, eksport CSV `/admin/rezerwacje/export` (prefiks `'` przed `=`,`+`,`-`,`@`), kalendarz miesięczny `/admin/kalendarz` (rezerwacje + blokady, własny kod). Bez migracji; wszystko przez sesję admina i RLS.
 - Admin: `/admin` (Supabase Auth, `admin_profiles`/`is_admin()`, middleware + `requireAdmin()`), apartament i udogodnienia, rezerwacje (zmiana statusu wg dozwolonych przejść), blokady, `/admin/diagnostyka`. Zapisy admina idą przez sesję użytkownika i RLS, nie przez `service_role`.
