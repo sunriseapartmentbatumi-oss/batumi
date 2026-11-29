@@ -31,6 +31,7 @@ export default async function BookingPage() {
           </ul>
         )}
       </section>
+      <p>Wysłanie zgłoszenia nie oznacza potwierdzonej rezerwacji. Gospodarz potwierdzi warunki i dostępność.</p>
       <BookingForm />
       <p><Link href="/rezerwacja/status">Sprawdź status rezerwacji</Link></p>
       <p><Link href="/">Wróć na stronę główną</Link></p>

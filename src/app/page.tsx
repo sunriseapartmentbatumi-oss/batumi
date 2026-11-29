@@ -1,48 +1,98 @@
 import Link from "next/link";
-import { content, siteConfig } from "@/lib/site";
+import type { ReactNode } from "react";
+import { content } from "@/lib/site";
 
-function Details({ items }: { items: readonly { label: string; value: string }[] }) {
+function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
-    <ul>
-      {items.map((d) => (
-        <li key={d.label}>
-          {d.label}: {d.value}
-        </li>
-      ))}
-    </ul>
+    <section id={id} className={alt ? "band band-alt" : "band"} aria-labelledby={`${id}-h`}>
+      <div className="wrap">
+        <h2 id={`${id}-h`}>{title}</h2>
+        {children}
+      </div>
+    </section>
   );
 }
 
 export default function HomePage() {
-  const { about, location, amenities, contact } = content;
+  const c = content;
   return (
-    <main className="page">
-      <h1>{siteConfig.name}</h1>
-      <section>
-        <h2>{about.title}</h2>
-        <p>{about.text}</p>
-        <Details items={about.details} />
-      </section>
-      <section>
-        <h2>{location.title}</h2>
-        <p>{location.text}</p>
-        <Details items={location.details} />
-      </section>
-      <section>
-        <h2>{amenities.title}</h2>
-        <p>{amenities.text}</p>
-        <ul>
-          {amenities.items.map((i) => (
-            <li key={i}>{i}</li>
+    <main>
+      <header className="hero">
+        <div className="wrap">
+          <h1>{c.hero.title}</h1>
+          <p className="lead">{c.hero.text}</p>
+          <p>{c.hero.text2}</p>
+          <p>
+            <Link className="btn" href="/rezerwacja">{c.hero.cta}</Link>
+          </p>
+          <dl className="facts">
+            {c.hero.facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>
+
+      <Section id="apartament" title="Apartament">
+        <div className="grid2">
+          <div className="card">
+            <h3>{c.space.title}</h3>
+            {c.space.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          <div className="card">
+            <h3>{c.equipment.title}</h3>
+            <ul>{c.equipment.items.map((i) => <li key={i}>{i}</li>)}</ul>
+            <p>{c.equipment.note}</p>
+          </div>
+          <div className="card">
+            <h3>{c.included.title}</h3>
+            {c.included.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="3d" title={c.tour.title} alt>
+        <div className="placeholder" role="note">{c.tour.text}</div>
+      </Section>
+
+      <Section id="galeria" title={c.gallery.title}>
+        <div className="placeholder" role="note">{c.gallery.text}</div>
+      </Section>
+
+      <Section id="zasady" title={c.rules.title} alt>
+        <div className="grid2">
+          {c.rules.sections.map((s) => (
+            <div className="card" key={s.title}>
+              <h3>{s.title}</h3>
+              {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            </div>
           ))}
-        </ul>
-      </section>
-      <section>
-        <h2>{contact.title}</h2>
-        <p>{contact.text}</p>
-        <Details items={contact.details} />
-      </section>
-      <p><Link href="/rezerwacja">Zarezerwuj termin</Link></p>
+        </div>
+      </Section>
+
+      <Section id="dojazd" title={c.directions.title}>
+        <div className="grid2">
+          {c.directions.sections.map((s) => (
+            <div className="card" key={s.title}>
+              <h3>{s.title}</h3>
+              {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="okolica" title={c.area.title} alt>
+        {c.area.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        <p><Link href="/przewodnik">Zobacz przewodnik po Batumi →</Link></p>
+      </Section>
+
+      <Section id="zapytanie" title={c.cta.title}>
+        <p>{c.cta.text}</p>
+        <p><Link className="btn" href="/rezerwacja">{c.hero.cta}</Link></p>
+      </Section>
     </main>
   );
 }
