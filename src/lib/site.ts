@@ -5,6 +5,17 @@ export const siteConfig = {
   locale: "pl",
 } as const;
 
+// Kontakt publiczny. Instagram: pusty = link się nie renderuje [DO POTWIERDZENIA – adres poda Robert].
+export const contact = {
+  email: "sunriseapartmentbatumi@gmail.com",
+  facebook: "https://www.facebook.com/profile.php?id=61596773883466",
+  instagram: "",
+  whatsappDigits: "48531321921",
+  whatsappDisplay: "+48 531 321 921",
+  whatsappText: "Dzień dobry, piszę w sprawie apartamentu Sunrise Apartment Batumi.",
+  mailSubject: "Zapytanie o termin – Sunrise Apartment Batumi",
+} as const;
+
 // Treści strony (źródło: szkic redakcyjny 29.11.2026). Bez cen, regulaminu i obietnic kalendarza.
 export const content = {
   hero: {

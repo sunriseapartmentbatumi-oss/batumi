@@ -53,6 +53,9 @@ Uwagi: porównuj cenę odnowienia, nie pierwszego roku. Wybór domeny wpływa na
 24. Więcej zdjęć apartamentu, najlepiej w wysokiej rozdzielczości (oryginały z telefonu/aparatu, nie z Facebooka; w tym balkon i widok z okna). Następnie Robert i Konrad wspólnie wybiorą najlepsze do galerii (D052; przed wysłaniem sprawdź, że nie widać twarzy, dokumentów ani danych osobowych, także w odbiciach).
 25. Oryginalny plik wideo (mp4), z którego powstała rolka na Facebooku – nie wersja pobrana z Facebooka. Posłuży do klipów w „spacerze po pokojach”.
 26. Metraż: post na Facebooku podaje 41 m², dotychczasowe ustalenia 42 m² – która wartość jest właściwa? [DO POTWIERDZENIA] (strona używa teraz 42 m²; po odpowiedzi zaktualizować `src/lib/site.ts` i `rejestr_faktow.csv`).
+27. Podać adres profilu strony na Instagramie (po podaniu wpisać w `contact.instagram` w `src/lib/site.ts` – link pojawi się na stronie /kontakt). [DO POTWIERDZENIA]
+28. Potwierdzić, czy e-mail sunriseapartmentbatumi@gmail.com i profil na Facebooku mają być publiczne na stronie (/kontakt). [DO POTWIERDZENIA]
+29. Potwierdzić, że numer WhatsApp +48 531 321 921 ma być publiczny na stronie (/kontakt) i czy to numer Roberta. Pozostałych numerów (SMS/alerty) i danych bankowych nie publikujemy. [DO POTWIERDZENIA]
 
 ## Zamknięte
 - ~~Potwierdzenie stacku Next.js/Vercel/Supabase~~ – potwierdził Konrad, 2026-11-24 (D027).
