@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-jakarta" });
 
 const isProd = process.env.VERCEL_ENV === "production";
 
@@ -14,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={siteConfig.locale}>
+    <html lang={siteConfig.locale} className={`${inter.variable} ${jakarta.variable}`}>
       <body>
         {!isProd && <div className="banner">STAGING – wersja testowa</div>}
         <nav>
