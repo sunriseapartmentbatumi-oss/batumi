@@ -1,41 +1,131 @@
 export const TBC = "[DO POTWIERDZENIA]";
 
 export const siteConfig = {
-  name: "Apartament w Batumi",
+  name: "Sunrise Apartment Batumi",
   locale: "pl",
 } as const;
 
-// Treści ogólne. Wszystko konkretne czeka na odpowiedzi Roberta (D028–D032) – podmieniaj tylko tutaj.
+// Treści strony (źródło: szkic redakcyjny 29.11.2026). Bez cen, regulaminu i obietnic kalendarza.
 export const content = {
-  about: {
-    title: "O apartamencie",
-    text: "Apartament do wynajmu krótkoterminowego w Batumi. Szczegóły obiektu zostaną uzupełnione po potwierdzeniu przez właściciela.",
-    details: [
-      { label: "Metraż", value: TBC },
-      { label: "Liczba osób", value: TBC },
-      { label: "Piętro i widok", value: TBC },
+  hero: {
+    title: "Morze blisko. Kaukaz za oknem. Twój apartament w Batumi.",
+    text: "Sunrise Apartment Batumi to prywatny apartament na 13. piętrze budynku La Quinta by Wyndham Batumi, w dzielnicy Nowego Bulwaru. Odpocznij w przestrzeni o powierzchni 42 m², z dodatkowym balkonem około 6 m² i widokiem na góry Kaukazu.",
+    text2:
+      "Duże łóżko, wyposażony aneks kuchenny, Wi-Fi i klimatyzacja z funkcją ogrzewania pozwalają wygodnie urządzić się również na dłużej. Zapraszamy do 3 dorosłych albo 2 dorosłych z 2 dzieci.",
+    cta: "Zapytaj o termin",
+    facts: [
+      { label: "Powierzchnia", value: "42 m² + balkon ok. 6 m²" },
+      { label: "Piętro", value: "13." },
+      { label: "Goście", value: "3 dorosłych lub 2 + 2 dzieci" },
+      { label: "Widok", value: "Góry Kaukazu" },
     ],
   },
-  location: {
-    title: "Lokalizacja",
-    text: "Apartament znajduje się w okolicy bulwaru Lecha i Marii Kaczyńskich w Batumi. Dokładny adres, odległości i czasy dojścia będą podane po weryfikacji.",
-    details: [
-      { label: "Adres", value: TBC },
-      { label: "Odległość od morza i atrakcji", value: TBC },
+  space: {
+    title: "Przestrzeń do odpoczynku",
+    paragraphs: [
+      "42 m² powierzchni wewnętrznej uzupełnia balkon około 6 m². Część sypialnianą z łóżkiem 200 × 220 cm można oddzielić od części dziennej ruchomą ścianką z pionowych lameli. Rozkładana kanapa pomieści jednego dorosłego lub maksymalnie dwoje dzieci.",
+      "Z balkonu widać góry Kaukazu, przy sprzyjającej widoczności także ich ośnieżone szczyty. Widok obejmuje również rozwijającą się zabudowę Batumi; w otoczeniu prowadzone są prace budowlane.",
     ],
   },
-  amenities: {
-    title: "Udogodnienia",
-    text: "Lista wyposażenia pojawi się po potwierdzeniu przez właściciela.",
-    items: [TBC],
-  },
-  contact: {
-    title: "Kontakt",
-    text: "Dane kontaktowe i sposób rezerwacji zostaną podane wkrótce.",
-    details: [
-      { label: "Telefon / WhatsApp", value: TBC },
-      { label: "E-mail", value: TBC },
-      { label: "Ceny i dostępność", value: TBC },
+  equipment: {
+    title: "Wyposażenie",
+    items: [
+      "Wi-Fi, Smart TV i klimatyzacja z funkcją chłodzenia oraz ogrzewania.",
+      "Lodówka, płyta grzewcza, okap, czajnik, garnki, patelnia, naczynia i sztućce.",
+      "Pralka, suszarka do rozwieszania prania, żelazko i deska do prasowania.",
+      "Sejf, prysznic z deszczownicą i suszarka do włosów.",
     ],
+    note: "W aneksie nie ma piekarnika, mikrofalówki ani ekspresu do kawy.",
+  },
+  included: {
+    title: "W cenie pobytu",
+    paragraphs: [
+      "Wi-Fi, prąd, woda i klimatyzacja są wliczone w cenę, również podczas dłuższych pobytów. Zapewniamy pościel, ręczniki i szlafroki dla liczby osób wskazanej w rezerwacji. Przygotowanie apartamentu i sprzątanie po wyjeździe nie wymagają dodatkowych opłat.",
+      "Dodatkowe sprzątanie z dezynfekcją oraz wymianą pościeli, ręczników i szlafroków można zamówić i opłacić w recepcji. Aktualną cenę potwierdza recepcja.",
+    ],
+  },
+  rules: {
+    title: "Zasady pobytu",
+    sections: [
+      {
+        title: "Dzieci, zwierzęta i zasady",
+        paragraphs: [
+          "Łóżeczko turystyczne i krzesełko do karmienia zgłoś podczas rezerwacji. Potwierdzimy dostępność i ewentualną opłatę. Akceptowane są zwierzęta do 10 kg, bez dopłaty, zgodnie z zasadami budynku.",
+          "Palenie jest dozwolone wyłącznie na balkonie z popielniczką. W apartamencie i pozostałych częściach obiektu obowiązuje zakaz palenia; obiekt wyposażono w czujniki dymu.",
+          "Parkingi w okolicy są bezpłatne, lecz znalezienie miejsca może być trudne. Nie gwarantujemy miejsca parkingowego.",
+        ],
+      },
+      {
+        title: "Przyjazd i wyjazd",
+        paragraphs: [
+          "Kartę odbierzesz w całodobowej recepcji po okazaniu oryginału paszportu, również po nocnym przylocie. Przy zmianie gości tego samego dnia może być potrzebne oczekiwanie na sprzątanie. W tym czasie można skorzystać z przechowalni bagażu i lobby baru.",
+          "Godzinę wymeldowania ustalamy indywidualnie. Jeśli kolejni goście przyjeżdżają tego samego lub następnego dnia, wymeldowanie następuje do 11:00 czasu lokalnego. Kartę zwracasz w recepcji.",
+        ],
+      },
+    ],
+  },
+  directions: {
+    title: "Jak dotrzeć",
+    sections: [
+      {
+        title: "Przez Kutaisi",
+        paragraphs: [
+          "Przy planowaniu podróży warto porównać połączenia do Kutaisi. Gospodarz korzysta między innymi z eSky; końcową cenę z bagażem i warunkami biletu warto porównać również u przewoźnika.",
+          "Po potwierdzeniu rezerwacji możemy przekazać prywatny kontakt do sprawdzonego kierowcy. Odbiór należy wcześniej uzgodnić, podając numer lotu i godzinę przylotu. Kierowca śledzi opóźnienia, odbiera także nocą i zawozi pod recepcję. Przejazd zajmuje orientacyjnie około 2 godzin, zależnie od warunków.",
+          `Orientacyjnie, do potwierdzenia: cena przejazdu to 150 GEL dla maksymalnie 4 pasażerów; cenę i dostępność należy potwierdzić. Kierowca mówi po gruzińsku, rosyjsku i angielsku; w innych językach pomaga tłumacz w telefonie.`,
+        ],
+      },
+      {
+        title: "Przez Stambuł do Batumi",
+        paragraphs: [
+          "Alternatywą jest połączenie do Batumi z przesiadką w Stambule. Na dojazd z lotniska Batumi z bagażem gospodarz poleca aplikację Bolt. Cenę kursu sprawdzisz przed zamówieniem.",
+        ],
+      },
+    ],
+  },
+  area: {
+    title: "Okolica",
+    paragraphs: [
+      "W sąsiedztwie znajdziesz restauracje, kawiarnie i sklepy spożywcze. Możesz spróbować lokalnej kuchni na mieście albo kupić produkty do przygotowania w aneksie, także gruzińskie chinkali. Według gospodarza w okolicy są również pizzeria, sushi, winiarnia, owoce i warzywa, sklepy SPAR, drogeria oraz punkty usługowe.",
+    ],
+  },
+  guide: {
+    title: "Co robić – sześć rekomendacji nie tylko dla gości",
+    intro: "Propozycje gospodarza i ogólnodostępnych źródeł. Przed wyjazdem sprawdź aktualne godziny, ceny i warunki u organizatorów.",
+    items: [
+      {
+        title: "Starówka Batumi",
+        text: "Poznawanie miasta rozpocznij od placu Europy z pomnikiem Medei ze złotym runem. Zobacz zegar astronomiczny i przejdź na Piazza, plac inspirowany włoską architekturą. Zatrzymaj się na kawę, zajrzyj w boczne uliczki, a spacer zakończ nad morzem. Kolejność to propozycja, nie pomiar trasy.",
+        source: "https://visitbatumi.com/en/old-batumi",
+      },
+      {
+        title: "Port jachtowy i rejs",
+        text: "Zobacz panoramę Batumi od strony morza. W pobliżu Wieży Alfabetu i rzeźby Ali i Nino znajduje się klub jachtowy. Rejs można połączyć ze spacerem po nadmorskiej części miasta. Trasę, czas i cenę uzgodnij z organizatorem; wypłynięcie zależy od pogody i warunków na morzu.",
+        source: "https://visitbatumi.com/en/yachting-436",
+      },
+      {
+        title: "Delfinarium",
+        text: "Dla osób zainteresowanych pokazem delfinów propozycją jest delfinarium przy Rustaveli 51. Przed wizytą sprawdź aktualny harmonogram i bilety; organizator zaleca wcześniejszy zakup.",
+        source: "https://dolphinarium.ge/en/home/?lang=en",
+      },
+      {
+        title: "Bazar Hopa",
+        text: "Bazar Hopa w Batumi to propozycja dla osób lubiących targowiska i szukanie okazji. Na stoiskach są ubrania, obuwie, tekstylia, artykuły do domu i pamiątki. Gospodarz poleca magnesy i drobne upominki. Porównaj kilka stoisk i wybierz coś dla siebie. To nie jest wycieczka do tureckiego miasta Hopa.",
+        source: "https://bizzz.media/en/places/veshchevoj-rynok-hopa/",
+      },
+    ],
+    more: "Kolejne rekomendacje (wycieczki z kierowcą, wyjazd do Turcji) pojawią się po potwierdzeniu szczegółów.",
+  },
+  tour: {
+    title: "Spacer 3D po apartamencie",
+    text: "Wirtualny spacer po apartamencie jest w przygotowaniu. Pojawi się w tym miejscu.",
+  },
+  gallery: {
+    title: "Galeria zdjęć",
+    text: "Zdjęcia apartamentu dodamy wkrótce.",
+  },
+  cta: {
+    title: "Zapytaj o termin",
+    text: "Wysłanie zgłoszenia nie oznacza potwierdzonej rezerwacji. Gospodarz potwierdzi warunki i dostępność.",
   },
 } as const;
