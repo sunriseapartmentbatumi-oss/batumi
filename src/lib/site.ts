@@ -5,6 +5,17 @@ export const siteConfig = {
   locale: "pl",
 } as const;
 
+// Kontakt publiczny. Instagram: pusty = link się nie renderuje [DO POTWIERDZENIA – adres poda Robert].
+export const contact = {
+  email: "sunriseapartmentbatumi@gmail.com",
+  facebook: "https://www.facebook.com/profile.php?id=61596773883466",
+  instagram: "",
+  whatsappDigits: "48531321921",
+  whatsappDisplay: "+48 531 321 921",
+  whatsappText: "Dzień dobry, piszę w sprawie apartamentu Sunrise Apartment Batumi.",
+  mailSubject: "Zapytanie o termin – Sunrise Apartment Batumi",
+} as const;
+
 // Treści strony (źródło: szkic redakcyjny 29.11.2026). Bez cen, regulaminu i obietnic kalendarza.
 export const content = {
   hero: {
@@ -30,10 +41,11 @@ export const content = {
   equipment: {
     title: "Wyposażenie",
     items: [
-      "Wi-Fi, Smart TV i klimatyzacja z funkcją chłodzenia oraz ogrzewania.",
+      "Wi-Fi, Smart TV 46\" i klimatyzacja z funkcją chłodzenia oraz ogrzewania.",
       "Lodówka, płyta grzewcza, okap, czajnik, garnki, patelnia, naczynia i sztućce.",
       "Pralka, suszarka do rozwieszania prania, żelazko i deska do prasowania.",
       "Sejf, prysznic z deszczownicą i suszarka do włosów.",
+      "Całodobowa ochrona w aparthotelu La Quinta by Wyndham oraz balkon na poranną kawę z widokiem na góry i Batumi (palenie wyłącznie na balkonie).",
     ],
     note: "W aneksie nie ma piekarnika, mikrofalówki ani ekspresu do kawy.",
   },
@@ -71,7 +83,7 @@ export const content = {
         title: "Przez Kutaisi",
         paragraphs: [
           "Przy planowaniu podróży warto porównać połączenia do Kutaisi. Gospodarz korzysta między innymi z eSky; końcową cenę z bagażem i warunkami biletu warto porównać również u przewoźnika.",
-          "Po potwierdzeniu rezerwacji możemy przekazać prywatny kontakt do sprawdzonego kierowcy. Odbiór należy wcześniej uzgodnić, podając numer lotu i godzinę przylotu. Kierowca śledzi opóźnienia, odbiera także nocą i zawozi pod recepcję. Przejazd zajmuje orientacyjnie około 2 godzin, zależnie od warunków.",
+          "Po potwierdzonej i opłaconej rezerwacji gospodarz przekazuje prywatny kontakt do sprawdzonego kierowcy. Odbiór należy wcześniej uzgodnić, podając numer lotu i godzinę przylotu. Kierowca śledzi opóźnienia, odbiera także nocą i zawozi pod recepcję. Przejazd zajmuje orientacyjnie około 2 godzin, zależnie od warunków.",
           `Orientacyjnie, do potwierdzenia: cena przejazdu to 150 GEL dla maksymalnie 4 pasażerów; cenę i dostępność należy potwierdzić. Kierowca mówi po gruzińsku, rosyjsku i angielsku; w innych językach pomaga tłumacz w telefonie.`,
         ],
       },

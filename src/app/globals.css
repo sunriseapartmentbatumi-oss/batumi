@@ -9,10 +9,10 @@
   --line: #cfe0e3;
   --accent: #c2410c;
   --accent-dark: #9a3412;
-  --font-body: var(--font-inter), system-ui, sans-serif;
-  --font-head: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-body-src), system-ui, sans-serif;
+  --font-head: var(--font-head-src), Georgia, serif;
 }
-body { margin: 0; font-family: var(--font-body); line-height: 1.6; background: var(--bg); color: var(--text); }
+body { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.7; background: var(--bg); color: var(--text); }
 .page { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
 .page h1, .page h2 { color: var(--brand-900); }
 .page h1 { border-bottom: 4px solid var(--brand-700); padding-bottom: 0.25rem; }
@@ -20,8 +20,6 @@ body { margin: 0; font-family: var(--font-body); line-height: 1.6; background: v
 a { color: var(--brand-700); }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--brand-900); outline-offset: 2px; }
 .banner { background: #fde68a; color: #422006; padding: 0.5rem 1rem; text-align: center; font-weight: 600; }
-nav { display: flex; gap: 1rem; padding: 0.75rem 1rem; background: var(--brand-700); }
-nav a { color: #fff; font-weight: 600; }
 label { display: grid; gap: 0.25rem; }
 input, textarea, button { font: inherit; padding: 0.4rem; }
 button { background: var(--brand-700); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
@@ -30,8 +28,10 @@ button:hover { background: var(--brand-900); }
 
 /* Strona publiczna */
 html { scroll-behavior: smooth; }
-h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; letter-spacing: -0.01em; }
-nav { flex-wrap: wrap; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+p { max-width: 68ch; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
 .hero { background: var(--brand-900); color: #fff; padding: 3rem 0 2.5rem; }
 .hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 0 0 1rem; max-width: 22ch; }
@@ -124,3 +124,27 @@ nav { flex-wrap: wrap; }
 .site-footer { padding: 1rem; text-align: center; font-size: 0.9rem; background: var(--sand-100); color: var(--text); }
 .site-footer a { color: var(--brand-900); }
 .credits li { margin-bottom: 0.75rem; }
+
+/* Menu */
+.site-nav { position: sticky; top: 0; z-index: 50; background: rgba(10, 61, 71, 0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background 0.2s, box-shadow 0.2s; }
+.site-nav.scrolled { background: var(--brand-900); box-shadow: 0 2px 12px rgba(6, 30, 36, 0.3); }
+.nav-inner { max-width: 1040px; margin: 0 auto; padding: 0.6rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+.nav-brand { color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; text-decoration: none; margin-right: auto; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.nav-links a { color: #fff; text-decoration: none; font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 999px; display: inline-block; }
+.nav-links a:hover { background: rgba(255, 255, 255, 0.16); }
+.nav-links a[aria-current="page"] { background: rgba(255, 255, 255, 0.22); }
+.nav-links a.nav-cta { background: var(--accent); font-weight: 700; margin-left: 0.5rem; }
+.nav-links a.nav-cta:hover { background: var(--accent-dark); }
+.nav-toggle { display: none; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 999px; padding: 0.4rem 1rem; font-weight: 600; }
+.nav-toggle:hover { background: rgba(255, 255, 255, 0.16); }
+.site-nav a:focus-visible, .site-nav button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .nav-toggle { display: inline-block; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--brand-900); padding: 0.75rem 1rem 1rem; box-shadow: 0 12px 24px rgba(6, 30, 36, 0.35); }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 0.8rem 1rem; }
+  .nav-links a.nav-cta { margin: 0.5rem 0 0; text-align: center; }
+}
+.contact-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.contact-list a { font-weight: 600; }

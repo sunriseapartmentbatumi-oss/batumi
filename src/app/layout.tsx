@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site";
+import { SiteNav } from "./site-nav";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-jakarta" });
+const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-body-src" });
+const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-head-src" });
 
 const isProd = process.env.VERCEL_ENV === "production";
 
@@ -18,15 +19,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={siteConfig.locale} className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang={siteConfig.locale} className={`${dmSans.variable} ${fraunces.variable}`}>
       <body>
         {!isProd && <div className="banner">STAGING – wersja testowa</div>}
-        <nav>
-          <Link href="/">Strona główna</Link>
-          <Link href="/#apartament">Apartament</Link>
-          <Link href="/przewodnik">Przewodnik</Link>
-          <Link href="/rezerwacja">Rezerwacja</Link>
-        </nav>
+        <SiteNav />
         {children}
         <footer className="site-footer">
           <Link href="/zdjecia">Źródła i licencje zdjęć</Link>
