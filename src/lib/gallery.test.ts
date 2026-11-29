@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { galleryPhotos } from "@/lib/gallery";
+import { galleryPhotos, rooms } from "@/lib/gallery";
 
 describe("manifest galerii", () => {
   it("każdy wpis ma istniejący plik, alt i wymiary", () => {
@@ -12,5 +12,15 @@ describe("manifest galerii", () => {
       expect(p.height).toBeGreaterThan(0);
     }
     expect(new Set(galleryPhotos.map((p) => p.file)).size).toBe(galleryPhotos.length);
+  });
+
+  it("pokoje odwołują się do istniejących zdjęć z manifestu i plików wideo", () => {
+    const files = new Set(galleryPhotos.map((p) => p.file));
+    expect(new Set(rooms.map((r) => r.id)).size).toBe(rooms.length);
+    for (const r of rooms) {
+      for (const f of r.photos) expect(files.has(f), `${r.id}: ${f}`).toBe(true);
+      if (r.video) expect(existsSync(join(process.cwd(), "public/galeria", r.video)), r.video).toBe(true);
+      if (r.panorama) expect(r.panorama.startsWith("https://")).toBe(true);
+    }
   });
 });
