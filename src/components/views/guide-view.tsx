@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { content } from "@/lib/site";
+import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Przewodnik", description: "Co robić w Batumi – rekomendacje gospodarza." };
-
-export default function GuidePage() {
+export function GuideView({ locale }: { locale: Locale }) {
+  const content = getContent(locale);
+  const ui = getUi(locale).guide;
   const g = content.guide;
   return (
     <main>
@@ -20,13 +19,13 @@ export default function GuidePage() {
             <article className="card" key={i.title}>
               <h2>{n + 1}. {i.title}</h2>
               <p>{i.text}</p>
-              <p><a href={i.source} rel="noopener noreferrer" target="_blank">Źródło (dostęp 29.11.2026)</a></p>
+              <p><a href={i.source} rel="noopener noreferrer" target="_blank">{ui.source}</a></p>
             </article>
           ))}
         </div>
         <div className="wrap">
           <p>{g.more}</p>
-          <p><Link className="btn" href="/rezerwacja">{content.hero.cta}</Link></p>
+          <p><Link className="btn" href={routePath("booking", locale)}>{content.hero.cta}</Link></p>
         </div>
       </section>
     </main>

@@ -9,6 +9,7 @@ export type GuestEmailInput = {
   children: number;
   holdExpiresAtLabel: string;
   statusUrl: string | null;
+  locale?: "pl" | "en";
 };
 
 export function escapeHtml(s: string): string {
@@ -24,7 +25,42 @@ export function guestEmailEnabled(env: Record<string, string | undefined>): bool
   return Boolean(domain) && domain !== "resend.dev" && !domain!.endsWith(".resend.dev");
 }
 
+function buildGuestEmailEn(i: GuestEmailInput): { subject: string; text: string; html: string } {
+  const tbc = "[TO BE CONFIRMED]";
+  const subject = `Booking request ${i.reference} – awaiting confirmation`;
+  const intro =
+    "thank you for your booking request for the apartment in Batumi. Your request is awaiting confirmation by the owner – it is not yet a confirmed booking.";
+  const text = [
+    `Hello ${i.firstName},`,
+    "",
+    intro,
+    "",
+    `Reference number: ${i.reference}`,
+    "Status: awaiting confirmation",
+    `Dates: ${i.checkIn} – ${i.checkOut}`,
+    `Guests: adults ${i.adults}, children ${i.children}`,
+    `The dates are provisionally held until: ${i.holdExpiresAtLabel}`,
+    `Price, fees and house rules: ${tbc}`,
+    ...(i.statusUrl ? ["", `Check your booking status (reference + your email): ${i.statusUrl}`] : []),
+    "",
+    `Contact: ${tbc}`,
+  ].join("\n");
+  const e = escapeHtml;
+  const html =
+    `<p>Hello ${e(i.firstName)},</p><p>${intro}</p>` +
+    `<ul><li>Reference number: <strong>${e(i.reference)}</strong></li>` +
+    "<li>Status: awaiting confirmation</li>" +
+    `<li>Dates: ${e(i.checkIn)} – ${e(i.checkOut)}</li>` +
+    `<li>Guests: adults ${i.adults}, children ${i.children}</li>` +
+    `<li>The dates are provisionally held until: ${e(i.holdExpiresAtLabel)}</li>` +
+    `<li>Price, fees and house rules: ${e(tbc)}</li></ul>` +
+    (i.statusUrl ? `<p><a href="${e(i.statusUrl)}">Check your booking status</a> (reference + your email)</p>` : "") +
+    `<p>Contact: ${e(tbc)}</p>`;
+  return { subject, text, html };
+}
+
 export function buildGuestEmail(i: GuestEmailInput): { subject: string; text: string; html: string } {
+  if (i.locale === "en") return buildGuestEmailEn(i);
   const subject = `Zgłoszenie rezerwacji ${i.reference} – oczekuje na potwierdzenie`;
   const lines = [
     `Dzień dobry ${i.firstName},`,

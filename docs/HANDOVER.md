@@ -39,5 +39,13 @@ Slider w nagłówku używa zdjęć ilustracyjnych Batumi z Wikimedia Commons (`h
 
 „Spacer po pokojach” (`src/app/room-tour.tsx`) bierze pokoje z `rooms` w tym samym pliku: `photos` to nazwy plików z manifestu (bez duplikowania), opcjonalne `video` (plik w `public/galeria/`, np. `sypialnia.mp4`) i `panorama` (adres https panoramy 360°) pojawiają się dopiero po wpisaniu. Opisy pokoi tylko z potwierdzonych faktów.
 
+## 6b. Tłumaczenia (wersja EN)
+
+- PL jest domyślny (bez prefiksu), EN pod `/en/*` z angielskimi segmentami (`/en/guide`, `/en/contact`, `/en/booking`, `/en/photos`). Mapa ścieżek: `routePath` w `src/lib/i18n.ts`.
+- Teksty w jednym miejscu: treści stron – `src/lib/site.ts` (PL) i `src/lib/content-en.ts` (EN, ten sam kształt); napisy interfejsu, formularze, menu, stopka, komunikaty błędów – `src/lib/ui-strings.ts` (`uiPl`, `uiEn`); alt-y i nazwy pokoi EN – `src/lib/gallery-en.ts` (klucz = nazwa pliku).
+- Zmiana tłumaczenia = edycja pliku EN. Nowy tekst: dodaj klucz w PL i EN (typ `uiEn: typeof uiPl` wymusza komplet). Nowy komunikat błędu z serwera: dopisz do `serverMessages` w `uiEn`.
+- Treści niepotwierdzone w PL (`[DO POTWIERDZENIA]`) pozostają takie w EN. Panel `/admin` zostaje po polsku.
+- Mail do gościa wychodzi w języku, w którym złożono zgłoszenie (język z formularza, bez migracji).
+
 ## 7. Gdy coś nie działa
 Zaloguj się do `/admin/diagnostyka` na danym środowisku; błędy szczegółowe: Vercel → Logs, szukaj `[db-error]`. Tam jest też przycisk „Wyślij testowy e-mail”, metryki rezerwacji i ostatnie błędy (wymaga opcjonalnej migracji `app_events`, patrz SETUP §6c). Konfiguracja środowisk i admina: `docs/SETUP.md`.

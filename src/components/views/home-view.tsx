@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { content } from "@/lib/site";
-import { HeroSlider } from "./hero-slider";
-import { Gallery } from "./gallery";
-import { RoomTour } from "./room-tour";
+import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
+import { HeroSlider } from "../hero-slider";
+import { Gallery } from "../gallery";
+import { RoomTour } from "../room-tour";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -16,17 +16,19 @@ function Section({ id, title, children, alt }: { id: string; title: string; chil
   );
 }
 
-export default function HomePage() {
-  const c = content;
+export function HomeView({ locale }: { locale: Locale }) {
+  const c = getContent(locale);
+  const ui = getUi(locale);
+  const booking = routePath("booking", locale);
   return (
     <main>
-      <HeroSlider>
+      <HeroSlider locale={locale}>
         <div className="wrap">
           <h1>{c.hero.title}</h1>
           <p className="lead">{c.hero.text}</p>
           <p>{c.hero.text2}</p>
           <p>
-            <Link className="btn" href="/rezerwacja">{c.hero.cta}</Link>
+            <Link className="btn" href={booking}>{c.hero.cta}</Link>
           </p>
           <dl className="facts">
             {c.hero.facts.map((f) => (
@@ -39,7 +41,7 @@ export default function HomePage() {
         </div>
       </HeroSlider>
 
-      <Section id="apartament" title="Apartament">
+      <Section id="apartament" title={ui.home.apartment}>
         <div className="grid2">
           <div className="card">
             <h3>{c.space.title}</h3>
@@ -57,8 +59,8 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section id="pokoje" title="Spacer po pokojach" alt>
-        <RoomTour />
+      <Section id="pokoje" title={ui.home.tour} alt>
+        <RoomTour locale={locale} />
       </Section>
 
       <Section id="3d" title={c.tour.title}>
@@ -66,7 +68,7 @@ export default function HomePage() {
       </Section>
 
       <Section id="galeria" title={c.gallery.title} alt>
-        <Gallery />
+        <Gallery locale={locale} />
       </Section>
 
       <Section id="zasady" title={c.rules.title} alt>
@@ -93,12 +95,12 @@ export default function HomePage() {
 
       <Section id="okolica" title={c.area.title} alt>
         {c.area.paragraphs.map((p) => <p key={p}>{p}</p>)}
-        <p><Link href="/przewodnik">Zobacz przewodnik po Batumi →</Link></p>
+        <p><Link href={routePath("guide", locale)}>{ui.home.seeGuide}</Link></p>
       </Section>
 
       <Section id="zapytanie" title={c.cta.title}>
         <p>{c.cta.text}</p>
-        <p><Link className="btn" href="/rezerwacja">{c.hero.cta}</Link></p>
+        <p><Link className="btn" href={booking}>{c.hero.cta}</Link></p>
       </Section>
     </main>
   );

@@ -72,6 +72,9 @@ export function createRateLimiter(max: number, windowMs: number) {
   };
 }
 
-export function formatHold(iso: string): string {
-  return new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tbilisi" }).format(new Date(iso)) + " (czas Batumi)";
+export function formatHold(iso: string, locale: "pl" | "en" = "pl"): string {
+  return (
+    new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "pl-PL", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tbilisi" }).format(new Date(iso)) +
+    (locale === "en" ? " (Batumi time)" : " (czas Batumi)")
+  );
 }

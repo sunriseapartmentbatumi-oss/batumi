@@ -12,8 +12,6 @@ export const contact = {
   instagram: "",
   whatsappDigits: "48531321921",
   whatsappDisplay: "+48 531 321 921",
-  whatsappText: "Dzień dobry, piszę w sprawie apartamentu Sunrise Apartment Batumi.",
-  mailSubject: "Zapytanie o termin – Sunrise Apartment Batumi",
 } as const;
 
 // Treści strony (źródło: szkic redakcyjny 29.11.2026). Bez cen, regulaminu i obietnic kalendarza.
