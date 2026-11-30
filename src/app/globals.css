@@ -136,7 +136,7 @@ p { max-width: 68ch; }
 .nav-links a[aria-current="page"] { background: rgba(255, 255, 255, 0.22); }
 .nav-links a.nav-cta { background: var(--accent); font-weight: 700; margin-left: 0.5rem; }
 .nav-links a.nav-cta:hover { background: var(--accent-dark); }
-.nav-links a.nav-lang { border: 1px solid currentColor; border-radius: 999px; padding: 0.3rem 0.7rem; margin-left: 0.5rem; font-weight: 700; letter-spacing: 0.04em; }
+.nav-links a.nav-lang { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(0, 0, 0, 0.28); border: 1px solid currentColor; border-radius: 999px; padding: 0.3rem 0.7rem; margin-left: 0.5rem; font-weight: 700; letter-spacing: 0.04em; }
 .nav-toggle { display: none; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 999px; padding: 0.4rem 1rem; font-weight: 600; }
 .nav-toggle:hover { background: rgba(255, 255, 255, 0.16); }
 .site-nav a:focus-visible, .site-nav button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -149,3 +149,6 @@ p { max-width: 68ch; }
 }
 .contact-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
 .contact-list a { font-weight: 600; }
+
+.nav-lang .flag { border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55); flex: none; }
+.nav-links a.nav-lang:hover, .nav-links a.nav-lang:focus-visible { background: rgba(0, 0, 0, 0.45); }
