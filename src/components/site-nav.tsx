@@ -5,6 +5,27 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { getUi, routePath, sectionPath, switchPath, type Locale } from "@/lib/i18n";
 
+function Flag({ lang }: { lang: string }) {
+  return (
+    <svg className="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true" focusable="false">
+      {lang === "pl" ? (
+        <>
+          <rect width="24" height="8" fill="#fff" />
+          <rect y="8" width="24" height="8" fill="#dc143c" />
+        </>
+      ) : (
+        <>
+          <rect width="24" height="16" fill="#012169" />
+          <path d="M0 0l24 16M24 0L0 16" stroke="#fff" strokeWidth="3" />
+          <path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" strokeWidth="1.2" />
+          <path d="M12 0v16M0 8h24" stroke="#fff" strokeWidth="5" />
+          <path d="M12 0v16M0 8h24" stroke="#c8102e" strokeWidth="3" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function SiteNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const ui = getUi(locale);
@@ -79,7 +100,7 @@ export function SiteNav({ locale }: { locale: Locale }) {
             <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined}>{ui.nav.cta}</Link>
           </li>
           <li>
-            <Link href={switchPath(pathname, locale === "en" ? "pl" : "en")} className="nav-lang" hrefLang={ui.nav.switchLang} lang={ui.nav.switchLang} aria-label={ui.nav.switchAria}>{ui.nav.switchShort}</Link>
+            <Link href={switchPath(pathname, locale === "en" ? "pl" : "en")} className="nav-lang" hrefLang={ui.nav.switchLang} lang={ui.nav.switchLang} aria-label={ui.nav.switchAria}><Flag lang={ui.nav.switchLang} />{ui.nav.switchShort}</Link>
           </li>
         </ul>
       </div>
