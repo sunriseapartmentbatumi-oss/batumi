@@ -20,6 +20,7 @@ export const contentEn: Content = {
     paragraphs: [
       "42 m² of interior space is complemented by a balcony of about 6 m². The sleeping area with a 200 × 220 cm bed can be separated from the living area by a movable partition of vertical wooden slats. The sofa bed sleeps one adult or up to two children.",
       "From the balcony you can see the Caucasus mountains and, when visibility is good, their snow-capped peaks. The view also takes in the developing Batumi skyline; there is construction work in the surrounding area.",
+      "The sea and beach are approximately 200 m from the building in a straight line.",
     ],
   },
   equipment: {

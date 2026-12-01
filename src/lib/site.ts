@@ -34,6 +34,7 @@ export const content = {
     paragraphs: [
       "42 m² powierzchni wewnętrznej uzupełnia balkon około 6 m². Część sypialnianą z łóżkiem 200 × 220 cm można oddzielić od części dziennej ruchomą ścianką z pionowych lameli. Rozkładana kanapa pomieści jednego dorosłego lub maksymalnie dwoje dzieci.",
       "Z balkonu widać góry Kaukazu, przy sprzyjającej widoczności także ich ośnieżone szczyty. Widok obejmuje również rozwijającą się zabudowę Batumi; w otoczeniu prowadzone są prace budowlane.",
+      "Morze i plaża około 200 m w linii prostej od budynku.",
     ],
   },
   equipment: {
