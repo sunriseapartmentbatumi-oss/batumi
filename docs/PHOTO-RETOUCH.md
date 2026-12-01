@@ -9,3 +9,7 @@ Piąty przekazany materiał przedstawia basen. Jego źródło, aktualność i do
 Narzędzie: wbudowany ImageGen, osobna edycja każdego pliku. Polecenia: konserwatywny retusz fotograficzny, neutralne kolory, wyrównanie ekspozycji; bez dodawania wyposażenia, zmiany geometrii obiektu i usuwania budów. Dla gór dodatkowo lokalny kontrast i redukcja zamglenia, z zachowaniem rozpoznawalnej sylwetki; niewielkie powiększenie pasma według osobnej dyspozycji właściciela.
 
 Wdrożenie wyłącznie w podglądzie gałęzi PR #34. Bez merge'a i bez wdrożenia produkcyjnego.
+
+## Uzupełnienie 2026-12-02
+
+Dodano zdjęcie umywalki, lustra i ściennej suszarki do włosów. Retusz ImageGen: wyrównanie światła i kolorów, redukcja prześwietleń, korekta perspektywy oraz usunięcie odbicia fotografującego. Zdjęcie i opis suszarki dodano do łazienki oraz galerii PL/EN. Oryginał zachowany lokalnie u właściciela.

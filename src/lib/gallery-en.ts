@@ -1,5 +1,6 @@
 // Angielskie opisy do manifestu galerii (gallery.ts). Klucz = nazwa pliku / id pokoju; opis ma odpowiadać wersji polskiej.
 export const photoAltEn: Record<string, string> = {
+  "lazienka-suszarka.jpg": "Bathroom with a washbasin, an illuminated mirror and a wall-mounted hair dryer",
   "balkon-1.jpg": "Snowy mountains behind Batumi buildings and cranes — balcony view, AI edit",
   "balkon-2.jpg": "Mountain and neighbourhood panorama with cranes in the foreground — AI edit",
   "balkon-3.jpg": "Wide balcony view of the neighbourhood, construction sites and mountains — AI edit",
@@ -39,7 +40,7 @@ export const roomEn: Record<string, { name: string; description: string }> = {
   },
   lazienka: {
     name: "Bathroom",
-    description: "A shower with a rain shower head; a hair dryer is also provided.",
+    description: "A shower with a rain shower head, a washbasin and an illuminated mirror. A wall-mounted hair dryer beside the washbasin is available for guests.",
   },
   balkon: {
     name: "Balcony and view",

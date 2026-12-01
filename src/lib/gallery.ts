@@ -15,6 +15,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   { file: "sypialnia-lozko.jpg", width: 1672, height: 941, alt: "Duże łóżko z białą pościelą i tapicerowanym zagłówkiem, obok szafka nocna i niebieska ścianka z lameli" },
   { file: "balkon-3.jpg", width: 1448, height: 1086, alt: "Szeroki widok okolicy, budów i gór z balkonu — opracowanie AI" },
   { file: "przedpokoj.jpg", width: 1637, height: 961, alt: "Przedpokój z drewnianą podłogą, wieszakiem i ławką; po lewej łazienka, w głębi sypialnia z oknem" },
+  { file: "lazienka-suszarka.jpg", width: 941, height: 1671, alt: "Łazienka z umywalką, podświetlanym lustrem i suszarką do włosów zamontowaną na ścianie" },
   { file: "aneks-kanapa.jpg", width: 1671, height: 941, alt: "Aneks kuchenny w białej zabudowie, przed nim stolik, niebieski fotel i kanapa" },
   { file: "sypialnia-wezglowie.jpg", width: 1599, height: 984, alt: "Zagłówek łóżka z panelami tapicerowanymi, dwie poduszki, gniazdka przy łóżku i granatowa zasłona" },
   { file: "strefa-dzienna-kanapa.jpg", width: 1671, height: 941, alt: "Rozkładana kanapa, drewniany stolik i niebieski fotel przy ściance z lameli; w tle łóżko" },
@@ -66,8 +67,8 @@ export const rooms: readonly Room[] = [
   {
     id: "lazienka",
     name: "Łazienka",
-    description: "Prysznic z deszczownicą; w wyposażeniu także suszarka do włosów.",
-    photos: ["prysznic.jpg"],
+    description: "Prysznic z deszczownicą, umywalka i podświetlane lustro. Na ścianie przy umywalce znajduje się suszarka do włosów do dyspozycji gości.",
+    photos: ["prysznic.jpg", "lazienka-suszarka.jpg"],
   },
   {
     id: "balkon",
