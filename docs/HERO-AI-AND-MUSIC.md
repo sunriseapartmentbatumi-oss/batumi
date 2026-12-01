@@ -15,3 +15,7 @@ Autorska kompozycja proceduralna: cztery spokojne akordy i łagodnie wybrzmiewaj
 ## Wdrożenie
 
 Podgląd z gałęzi style/sunrise-apartment-hero, PR #34 do staging. Bez merge'a i zmian produkcji. Stała domena testowa otrzyma zmiany dopiero po ręcznym scaleniu. Wyniki kontroli należy odczytać z aktualnego CI; nie traktować samego podglądu jako pełnej walidacji logiki rezerwacji.
+
+## Układ zdjęć — 2026-12-02
+
+Pole tekstowe zajmuje dokładnie dolne 30% wysokości kadru. Dłuższy opis przewija się wewnątrz pola (także klawiaturą po ustawieniu fokusu). Górne 70% pozostaje bez tekstu i rozmycia. Sterowanie slajdami, muzyka i atrybucja znajdują się pod zdjęciem, poza kadrem.

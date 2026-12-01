@@ -36,6 +36,7 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
   const go = (d: number) => setI((v) => (v + d + n) % n);
 
   return (
+    <>
     <header
       className="hero hero-slider"
       onMouseEnter={() => setPaused(true)}
@@ -73,7 +74,9 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
           />
         ))}
       </div>
-      {children}
+      <div className="hero-caption" tabIndex={0} role="region" aria-label={locale === "en" ? "About the apartment — scroll for more" : "O apartamencie — przewiń, aby przeczytać więcej"}>{children}</div>
+    </header>
+    <div className="hero-toolbar">
       <p className="hero-credit">{locale === "en" ? "Artistic AI illustrations inspired by Batumi — not documentary photographs" : "Artystyczne ilustracje AI inspirowane Batumi — nie fotografie dokumentalne"}{" · "}<Link href={routePath("photos", locale)}>{ui.attribution}</Link></p>
       <AmbientMusic locale={locale} />
       <div className="hero-controls">
@@ -93,6 +96,7 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
         </div>
         <button type="button" className="hero-arrow" aria-label={ui.next} onClick={() => go(1)}>›</button>
       </div>
-    </header>
+    </div>
+    </>
   );
 }
