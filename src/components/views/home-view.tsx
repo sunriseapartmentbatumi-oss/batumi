@@ -4,6 +4,7 @@ import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 import { HeroSlider } from "../hero-slider";
 import { Gallery } from "../gallery";
 import { RoomTour } from "../room-tour";
+import { ApartmentTour3D } from "../apartment-tour-3d";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -64,7 +65,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="3d" title={c.tour.title}>
-        <div className="placeholder" role="note">{c.tour.text}</div>
+        <ApartmentTour3D locale={locale} />
       </Section>
 
       <Section id="galeria" title={c.gallery.title} alt>
