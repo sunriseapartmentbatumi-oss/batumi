@@ -18,6 +18,6 @@ Podgląd z gałęzi style/sunrise-apartment-hero, PR #34 do staging. Bez merge'a
 
 ## Układ zdjęć — 2026-12-02
 
-Pole tekstowe zajmuje dokładnie dolne 30% wysokości kadru. Dłuższy opis przewija się wewnątrz pola (także klawiaturą po ustawieniu fokusu). Górne 70% pozostaje bez tekstu i rozmycia. Sterowanie slajdami, muzyka i atrybucja znajdują się pod zdjęciem, poza kadrem.
+Pole tekstowe zajmuje dokładnie dolne 24% wysokości kadru. Dłuższy opis przewija się wewnątrz pola (także klawiaturą po ustawieniu fokusu). Górne 76% pozostaje bez tekstu i rozmycia. Sterowanie slajdami, muzyka i atrybucja znajdują się pod zdjęciem, poza kadrem.
 
 Paleta uzupełniona o morski turkus, ciepły piasek i przygaszone złote akcenty. Nagłówki: Cormorant Garamond; tekst: Manrope, oba z obsługą polskich znaków i font-display swap przez next/font.

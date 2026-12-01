@@ -163,10 +163,10 @@ p { max-width: 68ch; }
 .hero-arrow { width:44px; height:44px; }
 @media(max-width:500px){ .hero-controls{gap:.35rem} .hero-dot{width:24px;height:44px} .hero-dot::before{inset:16px 6px} .hero-slider{padding-bottom:12rem} .hero-credit{bottom:8rem} .ambient-music{bottom:5.2rem} }
 
-/* Photo stays unobstructed above the bottom 30%; all controls sit below it. */
+/* Photo stays unobstructed above the bottom 24%; all controls sit below it. */
 .hero-slider { height: clamp(540px, 82svh, 960px); padding: 0; }
 .hero-slides::after { background: none; }
-.hero-caption { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; height: 30%; box-sizing: border-box; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; background: rgba(6, 30, 36, .65); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #fff; padding: 1rem 1.5rem; }
+.hero-caption { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; height: 24%; box-sizing: border-box; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; background: rgba(6, 30, 36, .65); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #fff; padding: 1rem 1.5rem; }
 .hero-caption > .wrap { max-width: 1100px; margin: 0 auto; padding: 0; }
 .hero-caption h1 { font-size: clamp(1.35rem, 3vw, 2rem); max-width: none; margin-bottom: .6rem; }
 .hero-caption .lead { font-size: 1rem; }
