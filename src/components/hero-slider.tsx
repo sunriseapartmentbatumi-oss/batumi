@@ -3,16 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { getHeroPhotos } from "@/lib/gallery";
+import { getHeroArt } from "@/lib/hero-art";
+import { AmbientMusic } from "./ambient-music";
 import { getUi, routePath, type Locale } from "@/lib/i18n";
 
 const INTERVAL_MS = 6000;
 
 export function HeroSlider({ children, locale }: { children: ReactNode; locale: Locale }) {
-  const slides = getHeroPhotos(locale);
+  const slides = getHeroArt(locale);
   const ui = getUi(locale).hero;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [manualPause, setManualPause] = useState(false);
   const [reduced, setReduced] = useState(true);
   const [touchX, setTouchX] = useState<number | null>(null);
   const n = slides.length;
@@ -26,10 +28,10 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
   }, []);
 
   useEffect(() => {
-    if (paused || reduced || n < 2) return;
+    if (paused || manualPause || reduced || n < 2) return;
     const t = setInterval(() => setI((v) => (v + 1) % n), INTERVAL_MS);
     return () => clearInterval(t);
-  }, [paused, reduced, n]);
+  }, [paused, manualPause, reduced, n]);
 
   const go = (d: number) => setI((v) => (v + d + n) % n);
 
@@ -59,7 +61,7 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
         {slides.map((p, idx) => (
           <Image
             key={p.file}
-            src={`/batumi/${p.file}`}
+            src={`/batumi-ai/${p.file}`}
             alt={idx === i ? p.alt : ""}
             aria-hidden={idx !== i}
             width={p.width}
@@ -72,14 +74,11 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
         ))}
       </div>
       {children}
-      <p className="hero-credit">
-        {ui.credit} {slides[i].author},{" "}
-        <a href={slides[i].source} target="_blank" rel="noopener noreferrer">{slides[i].license}</a>
-        {" · "}
-        <Link href={routePath("photos", locale)}>{ui.attribution}</Link>
-      </p>
+      <p className="hero-credit">{locale === "en" ? "Artistic AI illustrations inspired by Batumi — not documentary photographs" : "Artystyczne ilustracje AI inspirowane Batumi — nie fotografie dokumentalne"}{" · "}<Link href={routePath("photos", locale)}>{ui.attribution}</Link></p>
+      <AmbientMusic locale={locale} />
       <div className="hero-controls">
         <button type="button" className="hero-arrow" aria-label={ui.prev} onClick={() => go(-1)}>‹</button>
+        <button type="button" className="hero-pause" aria-pressed={manualPause} onClick={() => setManualPause((value) => !value)}>{manualPause ? (locale === "en" ? "Play slides" : "Wznów slajdy") : (locale === "en" ? "Pause slides" : "Zatrzymaj slajdy")}</button>
         <div className="hero-dots">
           {slides.map((p, idx) => (
             <button
