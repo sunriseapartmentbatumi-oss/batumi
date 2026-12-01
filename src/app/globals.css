@@ -1,14 +1,14 @@
 :root {
-  /* Paleta: głęboki morski teal + ciepły piasek + koralowy akcent CTA */
-  --brand-900: #0a3d47;
-  --brand-700: #0e6270;
-  --tint-100: #e3f1f3;
-  --sand-100: #f4eee3;
-  --bg: #fbf9f5;
-  --text: #17252a;
-  --line: #cfe0e3;
-  --accent: #0f766e;
-  --accent-dark: #115e59;
+  /* Batumi: morski turkus, ciepły piasek i przygaszone złoto */
+  --brand-900: #103f43;
+  --brand-700: #23676b;
+  --tint-100: #e7efeb;
+  --sand-100: #f1e7d6;
+  --bg: #fcfaf5;
+  --text: #263a3a;
+  --line: #ded8c9;
+  --accent: #24665e;
+  --accent-dark: #194d47;
   --font-body: var(--font-body-src), system-ui, sans-serif;
   --font-head: var(--font-head-src), Georgia, serif;
 }
@@ -176,3 +176,17 @@ p { max-width: 68ch; }
 .hero-toolbar .ambient-music, .hero-toolbar .hero-controls { position: static; padding: 0; }
 .hero-toolbar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-width: 500px) { .hero-caption { padding: .75rem 1rem; } .hero-toolbar { gap: .5rem; } }
+
+/* Coastal elegance: expressive headings, calm readable body text. */
+:root { --gold: #c5a36a; }
+h1, h2, h3 { letter-spacing: -.025em; }
+.band h2 { font-size: clamp(2rem, 3.8vw, 2.8rem); font-weight: 600; }
+.card h3 { font-size: 1.65rem; }
+.nav-brand { font-size: 1.5rem; letter-spacing: .01em; }
+.site-nav { border-bottom: 1px solid rgba(197, 163, 106, .45); }
+.band { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.card { background: #fffefa; border-color: var(--line); box-shadow: 0 8px 26px rgba(16, 63, 67, .045); }
+.band h2::after { content: ""; display: block; width: 3rem; height: 2px; margin-top: .8rem; background: var(--gold); }
+.hero-caption h1 { font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.5rem); }
+.hero-music, .hero-pause { background: var(--brand-900); border-color: var(--gold); }
+.hero-caption .btn { background: var(--sand-100); border-color: var(--gold); }
