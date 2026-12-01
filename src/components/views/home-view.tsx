@@ -68,6 +68,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="galeria" title={c.gallery.title} alt>
+        <p>{locale === "en" ? "Apartment photographs enhanced with AI retouching of light, colour and perspective. Fine details may differ from the originals." : "Zdjęcia apartamentu opracowane z użyciem AI: światło, kolor i perspektywa. Drobne detale mogą odbiegać od oryginałów."}</p>
         <Gallery locale={locale} />
       </Section>
 

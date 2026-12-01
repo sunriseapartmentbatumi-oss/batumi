@@ -1,5 +1,10 @@
 // Angielskie opisy do manifestu galerii (gallery.ts). Klucz = nazwa pliku / id pokoju; opis ma odpowiadać wersji polskiej.
 export const photoAltEn: Record<string, string> = {
+  "balkon-1.jpg": "Snowy mountains behind Batumi buildings and cranes — balcony view, AI edit",
+  "balkon-2.jpg": "Mountain and neighbourhood panorama with cranes in the foreground — AI edit",
+  "balkon-3.jpg": "Wide balcony view of the neighbourhood, construction sites and mountains — AI edit",
+  "balkon-4.jpg": "Mountain range above Batumi buildings — balcony view, AI edit",
+
   "apartament-widok-ogolny.jpg": "Apartment interior: a sofa and an armchair by a wooden slatted partition, with the bed and a large balcony window in the background",
   "przedpokoj.jpg": "Hallway with a wooden floor, a coat rack and a bench; the bathroom on the left, the bedroom with a window at the far end",
   "sypialnia-okno.jpg": "Bedroom with a large bed, an upholstered headboard and navy curtains by the glazed balcony doors",
@@ -38,7 +43,7 @@ export const roomEn: Record<string, { name: string; description: string }> = {
   },
   balkon: {
     name: "Balcony and view",
-    description: "A balcony of about 6 m² with views of the Caucasus mountains. Balcony photos will be added soon.",
+    description: "A balcony of about 6 m² with views of the Caucasus mountains. AI-edited images enhance and slightly enlarge the mountains; the scale is illustrative. Ongoing construction is visible nearby.",
   },
 };
 
