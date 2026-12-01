@@ -1,7 +1,11 @@
-# Spacer 3D — integracja robocza
+# Spacer 3D — stan przekazania 01.12.2026
 
-Odzyskany model proceduralny osadzono w istniejącej sekcji #3d, uruchamiany po kliknięciu. Nie jest skanem ani dokumentacją pomiarową. Nie zmieniono zdjęć ani galerii. Wymiary częściowo szacunkowe; brak potwierdzenia długości. Usunięto basen i przycisk widoku morza od wejścia, aby ograniczyć niepotwierdzone obietnice. Krajobraz pozostaje umowny, komunikaty ujawniają prace budowlane. Nie użyto prywatnych multimediów.
+Gałąź feat/spacer-3d-2026-12-01, integracja w istniejącej sekcji #3d. Przycisk uruchamia iframe z modelem, zamknięcie usuwa iframe i zatrzymuje renderowanie. Nie zmieniano galerii ani zdjęć. Bez merge i produkcji.
 
-Model używa Three.js 0.160.1 z jsDelivr w izolowanym iframe allow-scripts, bez allow-same-origin; pobranie dopiero po kliknięciu. Sterowanie wewnątrz modelu po polsku również na stronie angielskiej, opis zewnętrzny dwujęzyczny. Model można zamknąć, co usuwa iframe i zatrzymuje renderowanie.
+Model proceduralny, nie skan; wymiary częściowo szacunkowe. Usunięto basen i przycisk widoku morza od wejścia; krajobraz umowny, ujawniono prace budowlane. Nie użyto prywatnych multimediów. Three.js 0.160.1 pobierany z jsDelivr po kliknięciu, iframe sandbox allow-scripts bez allow-same-origin. Wewnętrzne sterowanie PL również w wersji EN.
 
-Weryfikacja: składnia wewnętrznego JavaScript sprawdzona przez new Function w Node. Nie wykonano testów wizualnych, WebGL ani pełnych npm lint/typecheck/test/build. Przed PR wymagane wszystkie kontrole CLAUDE.md, test desktop/mobile, błędu CDN/WebGL, klawiatury, kolizji i powrotu do strony. Gałąź robocza, nie produkcja. Wdrożenie wymaga przeglądu i ręcznego merge'a.
+Poprawki: inicjalizacja widoku z góry ukrywa ściany, skorygowano kierunek obrotu i przeciągania, obsługę wielkich liter WASD, anulowania gestów i utraty widoczności. Kontrolki minimum 44px.
+
+Wykonano sprawdzenie składni JavaScript przez new Function w Node. To nie jest test zachowania. Nie wykonano testów wizualnych/WebGL ani npm lint/typecheck/test/build. Próba serwera podglądu zakończyła się listen EPERM, a przeglądarka blokuje protokół file. Nie obchodzono ograniczeń.
+
+Do zamknięcia etapu przez Konrada: checkout tej gałęzi w środowisku z npm, pełne kontrole CLAUDE.md, uruchomienie preview i testy desktop/mobile; widoki, przejście między strefami, kolizje, kierunki klawiszy, dotyk, zamknięcie, brak WebGL i niedostępny CDN. Zweryfikować model z właścicielem; pozostałe wymiary nie są pomiarem. Pełny spacer fotorealistyczny wymaga osobnego materiału i nie został wykonany. Po zielonych kontrolach PR do staging, ręczny merge przez człowieka. Etap pozostaje weryfikacyjnie otwarty.
