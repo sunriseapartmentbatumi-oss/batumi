@@ -4,6 +4,7 @@ import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 import { HeroSlider } from "../hero-slider";
 import { Gallery } from "../gallery";
 import { RoomTour } from "../room-tour";
+import { BatumiNow } from "../batumi-now";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -40,6 +41,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </dl>
         </div>
       </HeroSlider>
+      <BatumiNow locale={locale} />
 
       <Section id="apartament" title={ui.home.apartment}>
         <div className="grid2">
