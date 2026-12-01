@@ -3,8 +3,8 @@ import type { Content } from "@/lib/i18n";
 // Angielska wersja treści – wierne tłumaczenie site.ts. Nie dodawaj tu twierdzeń, których nie ma w wersji polskiej.
 export const contentEn: Content = {
   hero: {
-    title: "The sea nearby. The Caucasus outside your window. Your apartment in Batumi.",
-    text: "Sunrise Apartment Batumi is a private apartment on the 13th floor of the La Quinta by Wyndham Batumi building, in the New Boulevard district. Relax in 42 m² of living space, plus a balcony of about 6 m² with views of the Caucasus mountains.",
+    title: "Discover Georgia. Feel Batumi. Stay at Sunrise Apartment.",
+    text: "Sunrise Apartment is a private apartment on the 13th floor of the La Quinta by Wyndham Batumi building, in the New Boulevard district. Relax in 42 m² of living space, plus a balcony of about 6 m² with views of the Caucasus mountains.",
     text2:
       "A large bed, an equipped kitchenette, Wi-Fi and air conditioning with a heating function make it easy to settle in, even for a longer stay. We welcome up to 3 adults, or 2 adults with 2 children.",
     cta: "Ask about availability",
