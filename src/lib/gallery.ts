@@ -56,7 +56,7 @@ export const rooms: readonly Room[] = [
     id: "sypialnia",
     name: "Sypialnia",
     description: "Duże łóżko 200 × 220 cm z tapicerowanym zagłówkiem, telewizor i przeszklone drzwi na balkon.",
-    photos: ["sypialnia-okno.jpg", "sypialnia-lozko.jpg", "sypialnia-lamele.jpg", "sypialnia-wezglowie.jpg", "sypialnia-telewizor.jpg"],
+    photos: ["sypialnia-okno.jpg", "sypialnia-lozko.jpg", "sypialnia-wezglowie.jpg", "sypialnia-lamele.jpg", "sypialnia-telewizor.jpg"],
   },
   {
     id: "aneks",
