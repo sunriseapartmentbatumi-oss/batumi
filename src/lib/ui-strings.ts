@@ -80,10 +80,7 @@ export const uiPl = {
   photos: {
     title: "Źródła i licencje zdjęć",
     intro:
-      "Zdjęcia w nagłówku strony głównej są ilustracyjne (przedstawiają Batumi, nie apartament) i pochodzą z Wikimedia Commons. Zostały przeskalowane i skonwertowane do formatu WebP; poza tym nie zmieniano ich treści. Zdjęcia apartamentu w galerii są własnością właściciela.",
-    author: "Autor",
-    fileLink: "Strona pliku",
-    license: "Licencja",
+      "Obrazy w nagłówku strony głównej to artystyczne ilustracje AI inspirowane Batumi – nie są fotografiami dokumentalnymi ani zdjęciami apartamentu. Zdjęcia apartamentu w galerii są własnością właściciela.",
   },
   booking: {
     title: "Rezerwacja",
@@ -222,10 +219,7 @@ export const uiEn: typeof uiPl = {
   photos: {
     title: "Photo sources and licences",
     intro:
-      "The photos in the home page header are illustrative (they show Batumi, not the apartment) and come from Wikimedia Commons. They were resized and converted to WebP; their content was not otherwise changed. The apartment photos in the gallery belong to the owner.",
-    author: "Author",
-    fileLink: "File page",
-    license: "Licence",
+      "The images in the home page header are artistic AI illustrations inspired by Batumi – not documentary photographs or photos of the apartment. The apartment photos in the gallery belong to the owner.",
   },
   booking: {
     title: "Booking",

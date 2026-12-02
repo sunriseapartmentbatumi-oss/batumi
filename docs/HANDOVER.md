@@ -35,7 +35,7 @@ Nowa rezerwacja wysyła mail do właściciela przez Resend (konfiguracja: `docs/
 
 Galeria na stronie głównej czyta listę z `src/lib/gallery.ts`. Dodanie/podmiana zdjęcia: (1) wrzuć plik JPG do `public/galeria/` (czytelna nazwa, np. `balkon-widok.jpg`, najlepiej do ok. 1600 px szerokości); (2) dopisz wpis `{ file, width, height, alt }` w tym pliku – kolejność wpisów = kolejność na stronie; (3) `alt` po polsku opisuje tylko to, co widać na zdjęciu (bez twierdzeń o cenach, odległościach itd.); (4) przed dodaniem sprawdź, że na zdjęciu nie ma twarzy, dokumentów ani danych osobowych (uwaga na odbicia w lustrach); (5) test `npm run test` sprawdza, czy pliki z manifestu istnieją. Obecne zdjęcia pochodzą z Facebooka (niska rozdzielczość) – docelowo do podmiany; brak jeszcze zdjęcia balkonu/widoku.
 
-Slider w nagłówku używa zdjęć ilustracyjnych Batumi z Wikimedia Commons (`heroPhotos` w `src/lib/gallery.ts`, pliki w `public/batumi/`). Każdy wpis musi mieć autora, link do strony pliku i licencję (CC BY/BY-SA wymagają atrybucji – jest pod sliderem i na `/zdjecia`). Nie dodawaj zdjęć bez potwierdzonej licencji ani generowanych przez AI.
+Slider w nagłówku używa ilustracji AI (`src/lib/hero-art.ts`, pliki w `public/batumi-ai/`, opis: `docs/HERO-AI-AND-MUSIC.md`). Dawne zdjęcia z Wikimedia Commons zostały usunięte; strona `/zdjecia` opisuje pochodzenie obrazów.
 
 „Spacer po pokojach” (`src/app/room-tour.tsx`) bierze pokoje z `rooms` w tym samym pliku: `photos` to nazwy plików z manifestu (bez duplikowania), opcjonalne `video` (plik w `public/galeria/`, np. `sypialnia.mp4`) i `panorama` (adres https panoramy 360°) pojawiają się dopiero po wpisaniu. Opisy pokoi tylko z potwierdzonych faktów.
 
