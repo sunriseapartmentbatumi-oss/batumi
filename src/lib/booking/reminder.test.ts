@@ -30,6 +30,8 @@ describe("szablon przypomnienia", () => {
   it("zawiera dane, markery i escapuje HTML", () => {
     const m = buildReminderEmail(row, "https://x.pl/rezerwacja/status");
     expect(m.text).toContain("BAT-ABCD2345");
+    expect(m.text).toContain("zameldowanie od 14:00, a wymeldowanie do 11:00");
+    expect(m.html).toContain("potwierdza ją w recepcji");
     expect(m.text).toContain("[DO POTWIERDZENIA]");
     expect(m.html).toContain("&lt;b&gt;Jan&lt;/b&gt;");
     expect(m.html).toContain("https://x.pl/rezerwacja/status");

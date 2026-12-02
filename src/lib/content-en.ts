@@ -1,7 +1,11 @@
 import type { Content } from "@/lib/i18n";
+import { stayHours } from "@/lib/site";
+
+const arrivalNote = `Standard check-in is from ${stayHours.checkIn} and check-out is by ${stayHours.checkOut}, Batumi local time. The host agrees a check-in time with you based on your planned arrival and confirms it with reception.`;
 
 // Angielska wersja treści – wierne tłumaczenie site.ts. Nie dodawaj tu twierdzeń, których nie ma w wersji polskiej.
 export const contentEn: Content = {
+  arrivalNote,
   hero: {
     title: "Discover Georgia. Feel Batumi. Stay at Sunrise Apartment.",
     text: "Sunrise Apartment Batumi is a private apartment on the 13th floor of the La Quinta by Wyndham Batumi building, in the New Boulevard district. Relax in 42 m² of living space, plus a balcony of about 6 m² with views of the Caucasus mountains.",
@@ -55,8 +59,9 @@ export const contentEn: Content = {
       {
         title: "Arrival and departure",
         paragraphs: [
+          arrivalNote,
           "You collect your key card at the 24-hour reception on presentation of your original passport, also after a late-night arrival. When guests change on the same day, you may have to wait for cleaning to be finished. In the meantime you can use the luggage storage and the lobby bar.",
-          "Check-out time is arranged individually. If the next guests arrive on the same or the following day, check-out is by 11:00 local time. You return the card at the reception.",
+          "If there are no new arrivals that day or the next, you can arrange a different check-out time with the host. Return your key card at reception.",
         ],
       },
     ],

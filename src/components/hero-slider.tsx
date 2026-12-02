@@ -74,7 +74,14 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
           />
         ))}
       </div>
-      <div className="hero-caption" role="region" aria-label={locale === "en" ? "About the apartment" : "O apartamencie"}>{children}</div>
+      <div
+        className="hero-caption"
+        tabIndex={0}
+        role="region"
+        aria-label={locale === "en" ? "About the apartment — scroll for more" : "O apartamencie — przewiń, aby przeczytać więcej"}
+      >
+        {children}
+      </div>
     </header>
     <div className="hero-toolbar">
       <p className="hero-credit">{locale === "en" ? "Artistic AI illustrations inspired by Batumi — not documentary photographs" : "Artystyczne ilustracje AI inspirowane Batumi — nie fotografie dokumentalne"}{" · "}<Link href={routePath("photos", locale)}>{ui.attribution}</Link></p>
