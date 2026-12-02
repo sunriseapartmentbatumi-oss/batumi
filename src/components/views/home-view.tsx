@@ -5,6 +5,7 @@ import { HeroSlider } from "../hero-slider";
 import { Gallery } from "../gallery";
 import { RoomTour } from "../room-tour";
 import { BatumiNow } from "../batumi-now";
+import { ApartmentVideo } from "../apartment-video";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -61,13 +62,12 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
       </Section>
 
-      <Section id="pokoje" title={ui.home.tour} alt>
+      <Section id="pokoje" title={locale === "en" ? "Photo walkthrough" : "Spacer fotograficzny"} alt>
+        <p>{locale === "en" ? "Explore the apartment through real photographs. Select a room and browse its photos." : "Poznaj apartament na prawdziwych zdjęciach. Wybierz pomieszczenie i przeglądaj jego ujęcia."}</p>
         <RoomTour locale={locale} />
       </Section>
 
-      <Section id="3d" title={c.tour.title}>
-        <div className="placeholder" role="note">{c.tour.text}</div>
-      </Section>
+      <ApartmentVideo locale={locale} />
 
       <Section id="galeria" title={c.gallery.title} alt>
         <p>{locale === "en" ? "Apartment photographs enhanced with AI retouching of light, colour and perspective. Fine details may differ from the originals." : "Zdjęcia apartamentu opracowane z użyciem AI: światło, kolor i perspektywa. Drobne detale mogą odbiegać od oryginałów."}</p>
