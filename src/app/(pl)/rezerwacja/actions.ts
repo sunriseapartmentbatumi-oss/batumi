@@ -1,6 +1,7 @@
 "use server";
 import { bookingSchema, makeReference } from "@/lib/booking/validation";
 import { notifyByEmail, sendGuestEmail, serverClient } from "@/lib/booking/server";
+import { isAvailable, type DateRange } from "@/lib/booking/availability";
 import { TBC } from "@/lib/site";
 import { logDbError, userMessage } from "@/lib/diagnostics";
 import { headers } from "next/headers";
@@ -76,6 +77,12 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
   }
 
   const v = parsed.data;
+  // Ta sama kontrola co w kalendarzu; ostateczną gwarancją pozostaje ograniczenie w bazie (reservations_no_active_overlap).
+  const { data: taken } = await db.rpc("get_unavailable_ranges");
+  if (!isAvailable({ check_in: v.check_in, check_out: v.check_out }, Array.isArray(taken) ? (taken as DateRange[]) : [])) {
+    await recordEvent("booking_validation_error", "submitBooking", { fields: ["check_out"], reason: "unavailable" });
+    return { error: "Wybrany termin jest już zajęty.", fieldErrors: { check_out: "Wybrany termin jest już zajęty." }, values: echoValues(formData) };
+  }
   const locale = localeFromForm(formData);
   const reference = makeReference();
   const holdExpiresAt = new Date(Date.now() + HOLD_MINUTES * 60_000).toISOString();

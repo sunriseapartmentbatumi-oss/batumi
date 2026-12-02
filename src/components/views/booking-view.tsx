@@ -15,9 +15,11 @@ async function unavailable(): Promise<DateRange[]> {
 export async function BookingView({ locale }: { locale: Locale }) {
   const ui = getUi(locale).booking;
   const showTaken = showUnavailableRanges();
-  const ranges = showTaken ? (await unavailable()).sort((a, b) => a.check_in.localeCompare(b.check_in)) : [];
+  // Zakresy zawsze trafiają do kalendarza (blokada dat, bez danych gości); lista "Zajęte terminy" tylko poza produkcją.
+  const ranges = (await unavailable()).sort((a, b) => a.check_in.localeCompare(b.check_in));
+  const today = new Date().toISOString().slice(0, 10);
   return (
-    <main className="page">
+    <main className="page page-booking">
       <h1>{ui.title}</h1>
       {showTaken && (
       <section>
@@ -34,7 +36,7 @@ export async function BookingView({ locale }: { locale: Locale }) {
       </section>
       )}
       <p>{ui.notConfirmed}</p>
-      <BookingForm locale={locale} />
+      <BookingForm locale={locale} today={today} unavailable={ranges} />
       <p><Link href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
       <p><Link href={routePath("home", locale)}>{ui.backHome}</Link></p>
     </main>
