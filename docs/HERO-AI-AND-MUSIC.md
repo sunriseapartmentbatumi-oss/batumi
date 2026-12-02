@@ -10,9 +10,9 @@ Slajdy zmieniają się co 6 sekund; dostępna pauza, strzałki i wybór slajdu. 
 
 ## Dźwięki bulwaru
 
-Przycisk „Włącz dźwięki bulwaru” uruchamia spokojny miks stereo w pętli. Składa się z fal na kamienistym brzegu, cichego szumu miasta, odległego gwaru i autorskiej melodii na syntetyzowanych strunach inspirowanych chonguri, instrumentem obecnym w tradycji Adżarii. Miks jest kompozycją z nagrań terenowych z różnych miejsc. [Chonguri w muzyce gruzińskiej](https://geofolk.ge/en/article/chonguris-tavgadasavali/101/)
+Spokojny miks stereo składa się z fal na kamienistym brzegu, cichego szumu miasta, odległego gwaru i autorskiej melodii na syntetyzowanych strunach inspirowanych chonguri, instrumentem obecnym w tradycji Adżarii. Miks jest kompozycją z nagrań terenowych z różnych miejsc. [Chonguri w muzyce gruzińskiej](https://geofolk.ge/en/article/chonguris-tavgadasavali/101/)
 
-Plik `public/audio/dzwieki-bulwaru.mp3` jest odtwarzany z serwera strony po kliknięciu. Start filmu i ukrycie karty zatrzymują dźwięk. Powrót do karty pozwala wznowić go przyciskiem.
+Strona przy wczytaniu próbuje odtworzyć w pętli plik `public/audio/dzwieki-bulwaru.mp3`. Przycisk „Wyłącz dźwięki bulwaru” zatrzymuje odtwarzanie. Jeśli przeglądarka zablokuje autoodtwarzanie, można je uruchomić przyciskiem „Włącz dźwięki bulwaru”. Start filmu i ukrycie karty zatrzymują dźwięk. Powrót do karty pozwala wznowić go przyciskiem.
 
 Nagrania terenowe użyte w miksie (CC0):
 
