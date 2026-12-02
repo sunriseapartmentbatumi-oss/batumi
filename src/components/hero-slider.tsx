@@ -60,18 +60,27 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
     >
       <div className="hero-slides" aria-live={paused || reduced ? "polite" : "off"}>
         {slides.map((p, idx) => (
-          <Image
-            key={p.file}
-            src={`/batumi-ai/${p.file}`}
-            alt={idx === i ? p.alt : ""}
-            aria-hidden={idx !== i}
-            width={p.width}
-            height={p.height}
-            sizes="100vw"
-            priority={idx === 0}
-            loading={idx === 0 ? undefined : "lazy"}
-            className={idx === i ? "hero-slide hero-slide-on" : "hero-slide"}
-          />
+          <picture key={p.file}>
+            {p.portrait && (
+              <source
+                media="(max-width: 560px), (max-aspect-ratio: 9/10)"
+                srcSet={`/batumi-ai/${p.portrait}`}
+                width={941}
+                height={1672}
+              />
+            )}
+            <Image
+              src={`/batumi-ai/${p.file}`}
+              alt={idx === i ? p.alt : ""}
+              aria-hidden={idx !== i}
+              width={p.width}
+              height={p.height}
+              sizes="100vw"
+              priority={idx === 0}
+              loading={idx === 0 ? undefined : "lazy"}
+              className={idx === i ? "hero-slide hero-slide-on" : "hero-slide"}
+            />
+          </picture>
         ))}
       </div>
       <div
