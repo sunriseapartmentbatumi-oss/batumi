@@ -1,50 +1,43 @@
 # Sunrise Apartment Batumi — wspólny stan Roberta i Konrada
-Stan sprawdzony: **2 grudnia 2026**, po pracach nad pogodą i zegarem. Plan powrotu: **2 grudnia około 08:00 czasu polskiego**, nie 3 grudnia.
 
-Ten dokument jest wspólnym punktem kontynuacji. Rozróżnia działający podgląd, zaakceptowane wymagania i pracę pozostającą do wykonania. Nie jest finalnym regulaminem ani potwierdzeniem integracji płatności.
+Stan na **2 grudnia 2026 r.**, po aktualizacji dźwięku i czwartego slajdu.
 
 ## 1. Gdzie oglądać i gdzie pracować
 
 | Miejsce | Stan |
 |---|---|
-| [Aktualny podgląd](https://batumi-git-style-sunrise-apartment-hero-batumi1.vercel.app/) | Najnowszy wygląd, galeria, zegar i pogoda |
-| [PR #34](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/34) | Otwarty draft do staging; gałąź style/sunrise-apartment-hero |
-| [PR #33](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/33) | Otwarty draft, osobny wariant spaceru fotograficznego; niescalony |
-| [Stała domena testowa](https://test.sunriseapartmentbatumi.pl) | Najnowsze zmiany wymagają ręcznej integracji do staging; nie utożsamiać jej z podglądem gałęzi |
-| staging | Podczas sprawdzenia: f36ddea85f6743ceea664c412e08ba1b1e3d4b34 |
-| main / produkcja | Nie zmieniano przez te prace; agent nie wykonał merge'a ani force-pusha |
+| [Stała strona testowa](https://test.sunriseapartmentbatumi.pl/) | `staging` na commicie [`4d973c9`](https://github.com/sunriseapartmentbatumi-oss/batumi/commit/4d973c9828d2c24e42fa3a05571f354959980b27). Zasady pobytu, glob i widżety trafiły tu przez [PR #43](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/43). |
+| [Najnowszy podgląd Vercel](https://batumi-git-feat-dzwieki-bulwaru-batumi1.vercel.app/) | Otwarty roboczy [PR #44](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/44) do `staging`. Zawiera dźwięki Bulwaru Batumi i nowy czwarty slajd. Sprawdzona wersja `decd7b9`. |
+| [Gałąź produkcyjna `main`](https://github.com/sunriseapartmentbatumi-oss/batumi/tree/main) | W chwili sprawdzenia wskazywała commit `3121934` z 25 listopada. Dzisiejsze wdrożenia obejmowały środowisko testowe i podgląd PR. |
 
-Kontrola wersji funkcjonalnej PR #34 przed dodaniem tego podsumowania: **2d6f9d81ffc82280d33b5a9698f9926f4c0b8ac4**. GitHub Actions „checks”: success; wdrożenie Vercel: wcześniej potwierdzone success. Pominięty Supabase Preview nie jest dowodem testów bazy. Ten dokument dodaje kolejny commit dokumentacyjny.
+Kod i dokumentacja są w GitHubie. Oryginały zdjęć i lokalne materiały robocze wymagają osobnego przekazania.
 
-**Ważne:** samo otwarcie tej rozmowy na innym komputerze nie synchronizuje lokalnych plików. Kod i publiczna dokumentacja są dostępne przez GitHub. Lokalne materiały robocze i oryginały zdjęć należy osobno bezpiecznie przekazać/zarchiwizować.
+## 2. Co zrobiliśmy 2 grudnia
 
-## 2. Gotowe w aktualnym podglądzie
+### Na stagingu
 
-- Pełna nazwa marki: **Sunrise Apartment Batumi**. Skrót wyłącznie w haśle: „Odkryj Gruzję. Poczuj Batumi. Zamieszkaj w Sunrise Apartment.”
-- Sześć zmieniających się co 6 sekund ilustracji Batumi: wizja wyspy, starówka, nocna dzielnica, hotel La Quinta, kuchnia gruzińska, panorama od morza. Grafiki oznaczone jako AI, nie fotografie dokumentalne.
-- Paleta: granat **#182B3A**, szampańskie ramki **#D8C8AE**, kość słoniowa **#FAF7F1**, subtelne złoto. Nagłówki **Cormorant Garamond**, treść **Manrope**, polskie znaki.
-- Rozmyte przewijane pole tekstowe zajmuje **dolne 24%** zdjęcia (pierwotne 30% pomniejszone o 20%). Górne 76% bez tekstu. Sterowanie, atrybucja i muzyka pod kadrem.
-- Dobrowolny ambient generowany w przeglądarce; start po kliknięciu, bez automatycznego odtwarzania. Pauza slajdów. Zmiany stanów sprawdzono w przeglądarce; nie wykonywano oceny odsłuchowej ani testu z niepodłączonym filmem.
-- **18 zdjęć w galerii:** 13 opracowanych zdjęć wnętrza, 4 widoki z balkonu, dodatkowa łazienka z umywalką, lustrem i suszarką. Podobne kadry rozdzielone. W sypialni zdjęcia 3 i 4 zamienione.
-- Zakładka „Balkon i widok”: cztery zdjęcia; na prośbę Roberta góry uwydatnione i lekko powiększone. Informacja o poglądowej skali widoczna. Budowy i dźwigi zachowano.
-- Łazienka: dodano fotografię suszarki i opis jej dostępności dla gości; odbicie fotografującego usunięto z opracowanej wersji.
-- Zdjęcia z retuszem generatywnym mogą różnić się drobnymi detalami; oryginały wnętrza zachowano. Materiał basenu pozostaje poza ofertą — bez potwierdzenia aktualności i dostępu.
-- Pod zdjęciami są dwa widżety: data i zegar Batumi **Asia/Tbilisi, UTC+4**, odświeżanie co sekundę; pogoda z temperaturą, wiatrem i godziną danych, odświeżanie co 15 minut.
-- Symbole dnia/nocy i warunków pogodowych z krótkimi animacjami, respektującymi ograniczenie ruchu. Motyw dnia/nocy używa przybliżonej pozycji słońca dla Batumi.
-- Pogoda: **MET Norway**, prognoza modelowa na bieżącą godzinę, nie pomiar z apartamentu. Zapytania serwerowe, cache, walidacja i komunikat błędu; bez lokalizacji gościa i bez kluczy w repo. W przeglądarce potwierdzono wczytanie danych, działanie zegara i motyw nocny.
-- Opis odległości PL/EN: **„Morze i plaża około 200 m w linii prostej od budynku.”** Google Maps pokazał ręczny pomiar około 181 m do brzegu. Trasa do punktu Batumi sea side prowadzi okrężnie 1,1 km / 15 min; najkrótszego rzeczywistego dojścia nie potwierdzono.
+- **Zasady pobytu.** Do trzech dorosłych bez dzieci lub do dwóch dorosłych z maksymalnie dwojgiem dzieci. Standardowe zameldowanie od **14:00**, a wymeldowanie do **11:00** czasu Batumi. Robert uzgadnia godzinę zameldowania z gośćmi według planowanego przyjazdu i potwierdza ją w recepcji. Godziny uwzględniono w ofercie, przy formularzu i w szablonie przypomnienia. [Decyzja D108](DECISIONS.md) · [PR #43](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/43)
+- **Formularz rezerwacji i panel administracyjny.** Formularz PL/EN ma kalendarz wyboru przyjazdu i wyjazdu, blokadę zajętych nocy, liczniki gości i ekran z numerem rezerwacji. Serwer sprawdza termin i limit gości. W kodzie ustawiono widoczność osobnej listy „Zajęte terminy” tylko w środowisku testowym. Odświeżono też wygląd panelu administracyjnego, listy rezerwacji i oznaczeń statusu. [PR #37](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/37) · [PR #40](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/40) · [PR #41](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/41)
+- **Glob i spacer fotograficzny.** Między zegarem a pogodą pojawił się glob o średnicy około **5 cm (189 px)** z widoczną granicą dnia i nocy. Pełny obrót trwa **5 minut**. Kliknięcie otwiera okno spaceru ze zdjęciami poszczególnych pomieszczeń. Dodano pauzę animacji, obsługę klawiatury i wersję dla preferencji ograniczenia ruchu. [PR #33](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/33) · [PR #43](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/43)
+- **Czas i pogoda w Batumi.** Zegar, glob i pogoda są w jednym rzędzie na dużym ekranie i w kolumnie na telefonie. Widżet pogody korzysta z prognozy MET Norway aktualizowanej co 15 minut. Animacje pokazują m.in. słońce, chmury, deszcz, śnieg, burzę i wiatr sztormowy. Na ciemnym tle napisy są białe. Zegar pokazuje czas Batumi, w dzień dobiera jaśniejsze tło do pogody, w nocy stosuje ciemne tło i białe napisy. W widżecie widać aktualną fazę Księżyca. [Dokumentacja widżetów](BATUMI-NOW.md)
+- **Układ strony i typografia.** Przewijane pole tekstowe zajmuje dolne **24%** kadru. Opis wykorzystuje szerokość pola, a przycisk „Zapytaj o termin” mieści się obok informacji o apartamencie na większych ekranach. Sterowanie slajdami, atrybucja i przycisk dźwięku są pod zdjęciem. Zastosowano **Manrope** w całym serwisie PL/EN oraz w panelu administracyjnym. Strona główna pokazuje sześć ilustracji z oznaczeniem AI. [PR #34](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/34) · [PR #38](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/38) · [PR #39](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/39) · [PR #43](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/43)
+- **Galeria i treść oferty.** Galeria obejmuje 18 zdjęć wnętrza, balkonu i łazienki z suszarką. Zamieniono miejscami zdjęcia 3 i 4 sypialni. Uwydatniono góry w widokach z balkonu i oznaczono poglądową skalę. Usunięto nieużywane zdjęcia z Wikimedia Commons. Opracowano opis odległości od morza i plaży jako około **200 m w linii prostej**. Najkrótsza trasa piesza pozostaje do potwierdzenia. [Retusz zdjęć](PHOTO-RETOUCH.md) · [Pomiar odległości](SEA-DISTANCE.md) · [PR #36](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/36)
 
-Szczegóły: [HERO-AI-AND-MUSIC.md](HERO-AI-AND-MUSIC.md), [PHOTO-RETOUCH.md](PHOTO-RETOUCH.md), [SEA-DISTANCE.md](SEA-DISTANCE.md), [BATUMI-NOW.md](BATUMI-NOW.md).
+### W podglądzie PR #44
 
-## 3. Ważne rozbieżności — nie uznawać za zakończone
+- **Dźwięki Bulwaru Batumi.** Dodano 68-sekundową pętlę stereo. W miksie słychać fale na kamieniach, spokojny szum miasta, odległy gwar i delikatną partię strun inspirowaną adżarskim chonguri. Strona próbuje odtworzyć dźwięk przy wczytaniu. Przycisk „Wyłącz dźwięki bulwaru” zatrzymuje odtwarzanie. Jeśli przeglądarka zablokuje autostart, „Włącz dźwięki bulwaru” pozwala zacząć ręcznie. Film lub ukrycie karty wstrzymuje dźwięk.
+- **Czwarty slajd „I ❤️ BATUMI”.** Zdjęcie Roberta opracowano w stylu ilustracji AI na stronie głównej, w świetle zachodu słońca. Zastąpiło ilustrację wejścia La Quinta. Osobny pionowy kadr pozwala na telefonie zobaczyć cały napis nad polem tekstowym. [PR #44](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/44)
 
-1. **Metraż:** późniejsze oświadczenie Roberta to **40,41 m² plus balkon około 6 m²**. W aktualnym kodzie i podglądzie nadal występuje **42 m²**. Trzeba poprawić wszystkie miejsca PL/EN, schemat, metadane i inne pochodne opisy. Oświadczenie nie jest ogólną interpretacją gruzińskich zasad pomiaru.
-2. **Spacer:** obecny podgląd pokazuje zdjęcia pomieszczeń oraz sekcję „Spacer 3D w przygotowaniu”. Nie ma gotowej panoramy 360° ani kompletnego skanu 3D. Film Robert przekazał Konradowi; hosting i podłączenie niepotwierdzone.
-3. **PR #33 i #34:** zawierają nakładające się komponenty galerii/spaceru. Konrad powinien porównać i połączyć je świadomie, zachowując aktualne 18 zdjęć, kolejność i wygląd. Nie scalać mechanicznie starego wariantu modelu 3D.
-4. **Regulamin i płatności:** zaakceptowane zasady zapisane w osobnych dokumentach nie oznaczają wdrożenia w formularzu, bazie lub bramce.
-5. **Statusy dokumentów:** starszy pakiet z 29 listopada zawiera nieaktualne fragmenty. Dla zasad pobytu stosować późniejsze zaakceptowane aktualizacje z 1 grudnia; dla wyglądu i mediów — ten dokument.
-6. **Przypomnienie:** poprzednie karty przygotowano na 3 grudnia. Robert doprecyzował powrót na **2 grudnia o 08:00 czasu polskiego**. Nie potwierdzono aktywnego przypomnienia na poprawiony termin; nie traktować kart propozycji jako uruchomionej automatyzacji.
-7. Referencja zdjęcia hotelu użyta w ilustracji AI wymaga rozstrzygnięcia praw do źródła przed publikacją produkcyjną. Retusz AI nie usuwa praw do fotografii źródłowej.
+### Weryfikacja
+
+Lint, TypeScript, **78 testów** i build Next.js przeszły dla obu zestawów zmian. W Chromium sprawdzono układ widżetów i panelu tekstowego, spacer z klawiatury, animacje pogody, fazy Księżyca, odtwarzanie dźwięku z autostartem i jego blokadą oraz czwarty slajd w czterech rozmiarach ekranu. GitHub Actions zakończyło się pomyślnie dla PR #43. Vercel potwierdził podgląd PR #44, a oba kadry porównano z plikami w repozytorium. [Kontrole PR #43](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/43/checks) · [Weryfikacja PR #44](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/44)
+
+## 3. Otwarte sprawy
+
+1. **Metraż.** Robert podał **40,41 m² plus balkon około 6 m²**. W aktualnym kodzie i podglądzie nadal występuje **42 m²**. Do korekty pozostają polskie i angielskie opisy, metadane i dane strukturalne.
+2. **Spacer 360° i film.** Do czasu przygotowania panoramy dostępny jest spacer fotograficzny. Robert przekazał film Konradowi. Hosting i podłączenie filmu pozostają do potwierdzenia.
+3. **Dźwięki i czwarty slajd.** PR #44 oczekuje na przegląd i scalenie do `staging`.
+4. **Regulamin i płatności.** Zasady opisane w dokumentach z 1 grudnia trzeba uzgodnić z logiką formularza, bazy i planowanej bramki.
 
 ## 4. Zaakceptowane wymagania biznesowe — do integracji przez Konrada
 
@@ -53,7 +46,7 @@ Szczegóły: [HERO-AI-AND-MUSIC.md](HERO-AI-AND-MUSIC.md), [PHOTO-RETOUCH.md](PH
 - [Aktualizacja zasad pobytu](https://github.com/sunriseapartmentbatumi-oss/batumi/blob/docs/zasady-pobytu-2026-12-01/docs/BOOKING-RULES-UPDATE-2026-12-01.md).
 - [Plan integracji](https://github.com/sunriseapartmentbatumi-oss/batumi/blob/docs/plan-integracji-2026-12-01/docs/INTEGRATION-PLAN-2026-12-01.md).
 
-Najważniejsze: minimum **2 noclegi**, obecnie bez kaucji; rozliczenie pobytu w **USD**; zameldowanie od **14:00 czasu Batumi**; zasady wymeldowania według uzgodnień. Zmodyfikowany harmonogram wpłat, anulowania, zwrotów i odpowiedzialności za szkody zapisano w powyższych dokumentach. **Termin zwrotów 14 dni zastępuje wcześniejsze 30 dni**; bez automatycznej utraty całości wpłat lub arbitralnych kar. Przegląd prawny i prawo właściwe pozostają otwarte.
+Do integracji pozostają ustalenia o minimum **2 noclegach**, rozliczeniu pobytu w **USD**, braku kaucji oraz harmonogramie wpłat, anulowania, zwrotów i odpowiedzialności za szkody. **Termin zwrotów 14 dni zastępuje wcześniejsze 30 dni**. Przegląd prawny i prawo właściwe pozostają otwarte.
 
 Docelowo bramka płatnicza, automatyczna informacja o wpłacie i integracja z TBC; Przelewy24 pożądane, wykonalność dla USD do sprawdzenia. Automatyczne przywrócenie po spóźnionej wpłacie tylko gdy termin nadal wolny, atomowo i z obsługą powtórnych zdarzeń. Nie deklarować gotowej integracji. Nie uruchamiać funkcji Open ani przepływu dokumentów tożsamości bez rozwiązania zaparkowanych kwestii.
 
@@ -74,11 +67,8 @@ Do publicznego repo trafiają zredagowane wymagania i dokumentacja techniczna. S
 
 ## 7. Kolejność dla Konrada
 
-1. Otworzyć PR #34 oraz ten dokument; pobrać aktualny stan GitHuba, sprawdzić branch/status i instrukcje AGENTS.md / CLAUDE.md / DECISIONS.md. Zabezpieczyć lokalne zmiany.
-2. Zintegrować dokumenty i fakt **40,41 m²**; rozstrzygnąć kolizję numeracji.
-3. Połączyć prace spaceru z PR #33 i stylistykę/galerię z PR #34; przejrzeć film i ustalić hosting.
-4. Odebrać od Roberta nowe multimedia i uzupełnić przewodnik po sprawdzeniu nazw, tras i cen.
-5. Doprecyzować bramkę USD, testy reguł rezerwacji i wymagane przeglądy prawne. Migracje wyłącznie nowe, stosowane ręcznie przez człowieka.
-6. Wykonać wymagane lint, typecheck, test, build i testy funkcjonalne integracji; ręczne scalenie do staging przez uprawnioną osobę. Produkcja wyłącznie odrębnie zatwierdzonym procesem.
-
-Robert i Konrad mogą korzystać z **tego samego linku GitHub do tego dokumentu** oraz **tego samego podglądu gałęzi**. Dokument przygotowano do przekazania; nie wysłano wiadomości do Konrada przez zewnętrzny kanał.
+1. Przejrzeć dźwięki i czwarty slajd w PR #44 przed scaleniem do `staging`.
+2. Uzgodnić poprawkę metrażu **40,41 m²** w kodzie i dokumentacji oraz rozstrzygnąć numerację decyzji.
+3. Przejrzeć film, ustalić hosting i sprawdzić materiały do panoramy 360°.
+4. Odebrać od Roberta multimedia i uzupełnić przewodnik po sprawdzeniu nazw, tras i cen.
+5. Doprecyzować bramkę USD, testy reguł rezerwacji i przegląd prawny. Migracje dodawać jako nowe pliki i stosować ręcznie.
