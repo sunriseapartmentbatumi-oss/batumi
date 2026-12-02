@@ -6,7 +6,7 @@ import { galleryPhotos, getGalleryPhotos, getHeroPhotos, getRooms, heroPhotos, r
 describe("manifest galerii", () => {
   it("każdy wpis ma istniejący plik, alt i wymiary", () => {
     for (const p of galleryPhotos) {
-      expect(existsSync(join(process.cwd(), "public/galeria", p.file)), p.file).toBe(true);
+      expect(existsSync(join(process.cwd(), "public/galeria-retusz", p.file)), p.file).toBe(true);
       expect(p.alt.length).toBeGreaterThan(10);
       expect(p.width).toBeGreaterThan(0);
       expect(p.height).toBeGreaterThan(0);

@@ -101,7 +101,7 @@ export function RoomTour({ locale }: { locale: Locale }) {
               else if (e.key === "ArrowLeft") step(-1);
             }}
           >
-            <Image key={photo.file} className="tour-img" src={`/galeria/${photo.file}`} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 900px) 60vw, 100vw" />
+            <Image key={photo.file} className="tour-img" src={`/galeria-retusz/${photo.file}`} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 900px) 60vw, 100vw" />
             {n > 1 && (
               <>
                 <button type="button" className="lb-btn lb-prev" onClick={() => step(-1)} aria-label={ui.prev}>‹</button>

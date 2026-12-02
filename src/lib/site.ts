@@ -17,7 +17,7 @@ export const contact = {
 // Treści strony (źródło: szkic redakcyjny 29.11.2026). Bez cen, regulaminu i obietnic kalendarza.
 export const content = {
   hero: {
-    title: "Morze blisko. Kaukaz za oknem. Twój apartament w Batumi.",
+    title: "Odkryj Gruzję. Poczuj Batumi. Zamieszkaj w Sunrise Apartment.",
     text: "Sunrise Apartment Batumi to prywatny apartament na 13. piętrze budynku La Quinta by Wyndham Batumi, w dzielnicy Nowego Bulwaru. Odpocznij w przestrzeni o powierzchni 42 m², z dodatkowym balkonem około 6 m² i widokiem na góry Kaukazu.",
     text2:
       "Duże łóżko, wyposażony aneks kuchenny, Wi-Fi i klimatyzacja z funkcją ogrzewania pozwalają wygodnie urządzić się również na dłużej. Zapraszamy do 3 dorosłych albo 2 dorosłych z 2 dzieci.",
@@ -34,6 +34,7 @@ export const content = {
     paragraphs: [
       "42 m² powierzchni wewnętrznej uzupełnia balkon około 6 m². Część sypialnianą z łóżkiem 200 × 220 cm można oddzielić od części dziennej ruchomą ścianką z pionowych lameli. Rozkładana kanapa pomieści jednego dorosłego lub maksymalnie dwoje dzieci.",
       "Z balkonu widać góry Kaukazu, przy sprzyjającej widoczności także ich ośnieżone szczyty. Widok obejmuje również rozwijającą się zabudowę Batumi; w otoczeniu prowadzone są prace budowlane.",
+      "Morze i plaża około 200 m w linii prostej od budynku.",
     ],
   },
   equipment: {

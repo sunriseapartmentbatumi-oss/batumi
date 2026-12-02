@@ -1,6 +1,6 @@
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Manrope, Cormorant_Garamond } from "next/font/google";
 
-const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-body-src" });
-const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-head-src" });
+const body = Manrope({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-body-src" });
+const heading = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], display: "swap", variable: "--font-head-src" });
 
-export const fontClass = `${dmSans.variable} ${fraunces.variable}`;
+export const fontClass = `${body.variable} ${heading.variable}`;

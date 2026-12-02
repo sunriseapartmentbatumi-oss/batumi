@@ -50,7 +50,7 @@ export function Gallery({ locale }: { locale: Locale }) {
                 setOpen(i);
               }}
             >
-              <Image src={`/galeria/${p.file}`} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 760px) 33vw, 50vw" loading="lazy" />
+              <Image src={`/galeria-retusz/${p.file}`} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 760px) 33vw, 50vw" loading="lazy" />
             </button>
           </li>
         ))}
@@ -72,7 +72,7 @@ export function Gallery({ locale }: { locale: Locale }) {
           <button type="button" className="lb-btn lb-close" onClick={close} aria-label={ui.close} autoFocus>×</button>
           <button type="button" className="lb-btn lb-prev" onClick={() => go(-1)} aria-label={ui.prev}>‹</button>
           <figure>
-            <Image src={`/galeria/${current.file}`} alt={current.alt} width={current.width} height={current.height} sizes="100vw" priority />
+            <Image src={`/galeria-retusz/${current.file}`} alt={current.alt} width={current.width} height={current.height} sizes="100vw" priority />
             <figcaption>{open + 1} / {n}</figcaption>
           </figure>
           <button type="button" className="lb-btn lb-next" onClick={() => go(1)} aria-label={ui.next}>›</button>

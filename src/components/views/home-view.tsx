@@ -4,6 +4,7 @@ import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 import { HeroSlider } from "../hero-slider";
 import { Gallery } from "../gallery";
 import { RoomTour } from "../room-tour";
+import { BatumiNow } from "../batumi-now";
 import { ApartmentVideo } from "../apartment-video";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
@@ -41,6 +42,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </dl>
         </div>
       </HeroSlider>
+      <BatumiNow locale={locale} />
 
       <Section id="apartament" title={ui.home.apartment}>
         <div className="grid2">
@@ -68,6 +70,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <ApartmentVideo locale={locale} />
 
       <Section id="galeria" title={c.gallery.title} alt>
+        <p>{locale === "en" ? "Apartment photographs enhanced with AI retouching of light, colour and perspective. Fine details may differ from the originals." : "Zdjęcia apartamentu opracowane z użyciem AI: światło, kolor i perspektywa. Drobne detale mogą odbiegać od oryginałów."}</p>
         <Gallery locale={locale} />
       </Section>
 

@@ -8,7 +8,7 @@ export const uiPl = {
   intlLocale: "pl-PL",
   banner: "STAGING – wersja testowa",
   nav: {
-    brand: "Sunrise Batumi",
+    brand: "Sunrise Apartment Batumi",
     home: "Strona główna",
     apartment: "Apartament",
     guide: "Przewodnik",
@@ -150,7 +150,7 @@ export const uiEn: typeof uiPl = {
   intlLocale: "en-GB",
   banner: "STAGING – test version",
   nav: {
-    brand: "Sunrise Batumi",
+    brand: "Sunrise Apartment Batumi",
     home: "Home",
     apartment: "Apartment",
     guide: "Guide",
