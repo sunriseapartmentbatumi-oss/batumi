@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { getGalleryPhotos, getRooms } from "@/lib/gallery";
 import { getUi, type Locale } from "@/lib/i18n";
 
@@ -19,6 +19,8 @@ export function RoomTour({ locale }: { locale: Locale }) {
   const rooms = getRooms(locale);
   const byFile = new Map(getGalleryPhotos(locale).map((p) => [p.file, p]));
   const ui = getUi(locale).tour;
+  const instanceId = useId();
+  const panelId = `${instanceId}-panel`;
   const [roomId, setRoomId] = useState(rooms[0].id);
   const [idx, setIdx] = useState(0);
   const touchX = useRef<number | null>(null);
@@ -56,9 +58,9 @@ export function RoomTour({ locale }: { locale: Locale }) {
               }}
               type="button"
               role="tab"
-              id={`tab-${r.id}`}
+              id={`${instanceId}-tab-${r.id}`}
               aria-selected={r.id === room.id}
-              aria-controls="tour-panel"
+              aria-controls={panelId}
               tabIndex={r.id === room.id ? 0 : -1}
               className="tour-tab"
               onClick={() => select(r.id)}
@@ -83,7 +85,7 @@ export function RoomTour({ locale }: { locale: Locale }) {
         <p className="tour-note">{ui.note}</p>
       </div>
 
-      <div id="tour-panel" role="tabpanel" aria-labelledby={`tab-${room.id}`} className="tour-panel" tabIndex={-1}>
+      <div id={panelId} role="tabpanel" aria-labelledby={`${instanceId}-tab-${room.id}`} className="tour-panel" tabIndex={-1}>
         <h3>{room.name}</h3>
         <p>{room.description}</p>
         {photo ? (

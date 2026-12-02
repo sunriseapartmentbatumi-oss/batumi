@@ -203,14 +203,14 @@ h1, h2, h3 { letter-spacing: -.025em; }
 .tour-tab { border-color: var(--line); }
 
 /* Local time and weather, below the hero without covering photos. */
-.batumi-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.batumi-now { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .now-card { background: #fffefa; border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.5rem; }
 .now-card h2 { font-size: 1.6rem; color: var(--brand-900); margin: 0 0 .65rem; }
 .now-clock, .now-temperature { display: block; font-size: clamp(1.7rem, 3vw, 2.4rem); font-variant-numeric: tabular-nums; color: var(--brand-900); font-weight: 600; }
 .now-card p { margin: .4rem 0; font-size: .95rem; }
 .now-card small { font-size: .75rem; }
 .now-source { display: block; margin-top: .5rem; }
-@media (max-width: 600px) { .batumi-now { grid-template-columns: 1fr; } }
+@media (max-width: 780px) { .batumi-now { grid-template-columns: 1fr; } }
 
 .now-card { position: relative; overflow: hidden; min-height: 190px; }
 .now-card h2, .now-clock, .now-temperature { position: relative; z-index: 1; padding-right: 100px; }
@@ -226,6 +226,86 @@ h1, h2, h3 { letter-spacing: -.025em; }
 @keyframes moon-welcome { from { opacity: .2; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes rain-welcome { from { opacity: .4; transform: translateY(-4px); } to { opacity: 1; transform: translateY(2px); } }
 @media(prefers-reduced-motion: reduce) { .now-scene * { animation: none; } }
+
+.now-globe {
+  --globe-diameter: 11.8rem;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: relative;
+  width: min(100%, calc(var(--globe-diameter) + 1.5rem));
+  justify-self: center;
+}
+.globe-tour-link {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  width: 100%;
+  color: var(--brand-900);
+  text-decoration: none;
+  border-radius: 12px;
+}
+.globe-disc {
+  display: grid;
+  width: min(100%, var(--globe-diameter));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #102037 url('/earth/poster.webp') center / cover no-repeat;
+  box-shadow: 0 0 0 1px #98a9ae, 0 0 0 5px #e8dfd1, 0 8px 18px #182b3a26;
+}
+.globe-disc canvas { display: block; width: 100%; height: auto; opacity: 0; }
+.globe-disc canvas.globe-live { opacity: 1; background: #102037; }
+.globe-link-label { font-weight: 700; font-size: .9rem; }
+.globe-tour-link:hover .globe-link-label { text-decoration: underline; text-underline-offset: .2em; }
+.globe-tour-link:hover .globe-disc { box-shadow: 0 0 0 1px #577481, 0 0 0 5px #d8c8ae, 0 8px 18px #182b3a35; }
+.globe-credit { font-size: .7rem; color: var(--brand-700); }
+.globe-motion {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  padding: 0;
+  background: #fffefa;
+  color: var(--brand-900);
+  border: 1px solid var(--line);
+}
+.globe-motion:hover { background: var(--tint-100); }
+.globe-icon-pause { width: .3rem; height: .7rem; border-inline: 2px solid currentColor; }
+.globe-icon-play { border-block: .35rem solid transparent; border-left: .55rem solid currentColor; margin-left: .12rem; }
+.globe-tour-dialog {
+  box-sizing: border-box;
+  width: min(60rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100% - 1.5rem);
+  padding: 0 clamp(.85rem, 3vw, 2rem) 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffefa;
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.globe-tour-dialog::backdrop { background: #101f2ad9; }
+body:has(.globe-tour-dialog[open]) { overflow: hidden; }
+.globe-dialog-header {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 1rem 0;
+  margin-bottom: .75rem;
+  background: #fffefa;
+  border-bottom: 1px solid var(--line);
+}
+.globe-dialog-header h2 { margin: 0; color: var(--brand-900); }
+.globe-dialog-close { flex: 0 0 2.5rem; height: 2.5rem; padding: 0; font-size: 1.4rem; line-height: 1; border-radius: 50%; }
 
 /* Booking form: card, calendar, counters, confirmation */
 .page-booking { max-width: 760px; }

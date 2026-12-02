@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { GlobeTour } from "./globe-tour";
 
 type Weather = { time: number; temperature_2m: number; weather_code: number; wind_speed_10m: number };
 const zone = "Asia/Tbilisi";
@@ -85,6 +86,7 @@ export function BatumiNow({ locale }: { locale: Locale }) {
         <p>{now ? new Intl.DateTimeFormat(language, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now) : (en ? "Loading date…" : "Wczytywanie daty…")}</p>
         <small>{en ? "Georgia · local time (UTC+4)" : "Gruzja · czas lokalny (UTC+4)"}</small>
       </div>
+      <GlobeTour locale={locale} />
       <div className={`now-card now-weather-card ${night ? "now-night" : "now-day"}`}>
         {weather && !stale && <WeatherScene night={night} code={weather.weather_code} />}
         <h2>{en ? "Weather in Batumi" : "Pogoda w Batumi"}</h2>

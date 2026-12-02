@@ -61,6 +61,14 @@ export const uiPl = {
     prev: "Poprzednie zdjęcie",
     next: "Następne zdjęcie",
   },
+  tourGlobe: {
+    open: "Otwórz spacer",
+    title: "Spacer fotograficzny po apartamencie",
+    close: "Zamknij spacer",
+    play: "Włącz obrót Ziemi",
+    pause: "Wstrzymaj obrót Ziemi",
+    credit: "Zdjęcia Ziemi:",
+  },
   guide: { source: "Źródło (dostęp 29.11.2026)", back: "Wróć na stronę główną" },
   contact: {
     title: "Kontakt",
@@ -219,6 +227,14 @@ export const uiEn: typeof uiPl = {
     pano: (name) => `360° panorama: ${name}`,
     prev: "Previous photo",
     next: "Next photo",
+  },
+  tourGlobe: {
+    open: "Open the tour",
+    title: "Apartment photo walkthrough",
+    close: "Close the tour",
+    play: "Start Earth rotation",
+    pause: "Pause Earth rotation",
+    credit: "Earth imagery:",
   },
   guide: { source: "Source (accessed 29 Nov 2026)", back: "Back to the home page" },
   contact: {
