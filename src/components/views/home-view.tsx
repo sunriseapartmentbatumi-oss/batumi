@@ -29,17 +29,17 @@ export function HomeView({ locale }: { locale: Locale }) {
           <h1>{c.hero.title}</h1>
           <p className="lead">{c.hero.text}</p>
           <p>{c.hero.text2}</p>
-          <p>
+          <div className="hero-row">
+            <dl className="facts">
+              {c.hero.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
             <Link className="btn" href={booking}>{c.hero.cta}</Link>
-          </p>
-          <dl className="facts">
-            {c.hero.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          </div>
         </div>
       </HeroSlider>
       <BatumiNow locale={locale} />
