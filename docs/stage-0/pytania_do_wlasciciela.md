@@ -10,8 +10,8 @@ Podział (D056): **Część A – Robert** (właściciel obiektu: oferta, ceny, 
 1. Nazwa handlowa i podmiot prawny prowadzący wynajem (D047, F001–F002).
 2. Dokładny adres/pinezka apartamentu; piętro, dostęp (F003–F004).
 3. Widok z okien oraz rzeczywista odległość/trasa do morza i plaży – nic nie zakładamy (D031, F005–F008).
-4. Maksymalna liczba gości, układ, łóżka, wyposażenie (D019, F010–F012).
-5. Check-in/check-out i zasady odbioru kluczy (D020).
+4. Układ, łóżka i wyposażenie (F010, F012).
+5. Zasady odbioru kluczy (F018).
 6. Ceny (PLN) i okresy; opłaty dodatkowe; podatki lokalne (D008, D015, D016, D018, D047).
 7. Preferowany kanał sprzedaży: bezpośrednia rezerwacja online, formularz, WhatsApp, telefon, zewnętrzny silnik; jak dziś przyjmujesz rezerwacje (D037).
 8. Dane kontaktowe do publikacji: telefon, WhatsApp, e-mail, godziny odpowiedzi.
@@ -60,6 +60,7 @@ Uwagi: porównuj cenę odnowienia, nie pierwszego roku. Wybór domeny wpływa na
 31. Kontakt do kierowcy (Nadar): zostajemy przy przekazaniu po potwierdzonej i opłaconej rezerwacji (rekomendacja), czy publiczna oferta ma zawierać numer? Numer nie jest w repo.
 
 ## Zamknięte
+- Limit gości i standardowe godziny pobytu (D108, F011 i F017) potwierdził Robert 2 grudnia 2026 r.
 - ~~Potwierdzenie stacku Next.js/Vercel/Supabase~~ – potwierdził Konrad, 2026-11-24 (D027).
 - ~~Tryb publikacji~~ – publikację robi Robert lub Konrad, potwierdzenie promptem, merge PR do `main` (D033, D068).
 

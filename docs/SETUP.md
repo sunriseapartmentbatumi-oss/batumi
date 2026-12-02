@@ -161,7 +161,7 @@ Ulepszenia panelu (pulpit, filtry, szczegóły, CSV, kalendarz) nie wymagają no
 - **Migracja (Konrad, ręcznie w SQL Editor stagingu, potem produkcji):** `supabase/migrations/20261125120000_reservation_reminder.sql` (kolumna `reminder_sent_at`). Wymagana, zanim cron zacznie działać.
 - **Zmienne (Vercel → Preview i Production):** `CRON_SECRET` – dowolny długi losowy ciąg (Vercel dołącza go automatycznie jako `Authorization: Bearer`; bez niego endpoint zwraca 401); `REMINDER_DAYS_BEFORE` – opcjonalnie.
 - **Uwaga:** Vercel uruchamia crony wyłącznie dla wdrożenia **Production**; na Preview/stagingu endpoint można sprawdzić ręcznie: `curl -H "Authorization: Bearer <CRON_SECRET>" <adres>/api/cron/przypomnienia`. Status ostatniego uruchomienia: `/admin/diagnostyka` (wymaga `app_events`).
-- Treść maila: dojazd, godziny zameldowania i kontakt to `[DO POTWIERDZENIA]` do czasu odpowiedzi Roberta.
+- Treść maila zawiera standardowe godziny pobytu i informację o uzgodnieniu zameldowania (D108). Dojazd, odbiór kluczy i kontakt w szablonie nadal wymagają uzupełnienia.
 
 ## 6h. Naprawa historii migracji (Supabase)
 
