@@ -1,4 +1,4 @@
-# Sześć ilustracji i opcjonalna muzyka
+# Sześć ilustracji i dźwięki bulwaru
 
 ## Zakres
 
@@ -8,9 +8,18 @@ Pliki WebP znajdują się w public/batumi-ai. Oryginały PNG zachowano w materia
 
 Slajdy zmieniają się co 6 sekund; dostępna pauza, strzałki i wybór slajdu. Preferencja ograniczenia ruchu wyłącza automatyczną zmianę. Nazwa obiektu pozostaje Sunrise Apartment Batumi; w haśle występuje Sunrise Apartment.
 
-## Muzyka
+## Dźwięki bulwaru
 
-Autorska kompozycja proceduralna: cztery spokojne akordy i łagodnie wybrzmiewające sinusoidalne tony. Nie jest nagraniem fortepianu ani gruzińską muzyką tradycyjną. Web Audio uruchamiane dopiero po przycisku, bez pobierania nagrań, autoplay, analityki i zależności zewnętrznych. Głośność ograniczona. Wyłączenie zamyka AudioContext, usuwa timer; start filmu lub ukrycie karty również wyłącza muzykę. Powrót nie włącza jej samoczynnie. Odtwarzanie niedostępne podczas aktywnego filmu.
+Przycisk „Włącz dźwięki bulwaru” uruchamia spokojny miks stereo w pętli. Składa się z fal na kamienistym brzegu, cichego szumu miasta, odległego gwaru i autorskiej melodii na syntetyzowanych strunach inspirowanych chonguri, instrumentem obecnym w tradycji Adżarii. Miks jest kompozycją z nagrań terenowych z różnych miejsc. [Chonguri w muzyce gruzińskiej](https://geofolk.ge/en/article/chonguris-tavgadasavali/101/)
+
+Plik `public/audio/dzwieki-bulwaru.mp3` jest odtwarzany z serwera strony po kliknięciu. Start filmu i ukrycie karty zatrzymują dźwięk. Powrót do karty pozwala wznowić go przyciskiem.
+
+Nagrania terenowe użyte w miksie (CC0):
+
+- LPA134 — [Ocean waves on small pebbles](https://freesound.org/people/LPA134/sounds/547232/)
+- kkenny101 — [Gentle Ocean Waves Loop](https://freesound.org/people/kkenny101/sounds/852826/)
+- simgo — [Soft City Park Ambience](https://freesound.org/people/simgo/sounds/380687/)
+- Awesoman — [Outdoor crowd noise](https://freesound.org/people/Awesoman/sounds/129344/)
 
 ## Wdrożenie
 
