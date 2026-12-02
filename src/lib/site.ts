@@ -5,6 +5,10 @@ export const siteConfig = {
   locale: "pl",
 } as const;
 
+export const stayHours = { checkIn: "14:00", checkOut: "11:00" } as const;
+
+const arrivalNote = `Standardowo zameldowanie od ${stayHours.checkIn}, a wymeldowanie do ${stayHours.checkOut} czasu lokalnego w Batumi. Gospodarz ustala godzinę zameldowania z gośćmi na podstawie planowanego przyjazdu i potwierdza ją w recepcji.`;
+
 // Kontakt publiczny. Instagram: pusty = link się nie renderuje [DO POTWIERDZENIA – adres poda Robert].
 export const contact = {
   email: "sunriseapartmentbatumi@gmail.com",
@@ -16,6 +20,7 @@ export const contact = {
 
 // Treści strony (źródło: szkic redakcyjny 29.11.2026). Bez cen, regulaminu i obietnic kalendarza.
 export const content = {
+  arrivalNote,
   hero: {
     title: "Odkryj Gruzję. Poczuj Batumi. Zamieszkaj w Sunrise Apartment.",
     text: "Sunrise Apartment Batumi to prywatny apartament na 13. piętrze budynku La Quinta by Wyndham Batumi, w dzielnicy Nowego Bulwaru. Odpocznij w przestrzeni o powierzchni 42 m², z dodatkowym balkonem około 6 m² i widokiem na góry Kaukazu.",
@@ -69,8 +74,9 @@ export const content = {
       {
         title: "Przyjazd i wyjazd",
         paragraphs: [
+          arrivalNote,
           "Kartę odbierzesz w całodobowej recepcji po okazaniu oryginału paszportu, również po nocnym przylocie. Przy zmianie gości tego samego dnia może być potrzebne oczekiwanie na sprzątanie. W tym czasie można skorzystać z przechowalni bagażu i lobby baru.",
-          "Godzinę wymeldowania ustalamy indywidualnie. Jeśli kolejni goście przyjeżdżają tego samego lub następnego dnia, wymeldowanie następuje do 11:00 czasu lokalnego. Kartę zwracasz w recepcji.",
+          "Jeśli kolejni goście nie przyjeżdżają tego samego ani następnego dnia, możesz uzgodnić inną godzinę wymeldowania z gospodarzem. Kartę zwracasz w recepcji.",
         ],
       },
     ],

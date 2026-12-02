@@ -5,6 +5,8 @@
 - `Open`: nie wolno samodzielnie założyć wartości biznesowej.
 - `Superseded`: zastąpione późniejszą decyzją.
 
+Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
+
 | ID | Decyzja | Status | Uzasadnienie / uwagi |
 |---|---|---|---|
 | D001 | Next.js + TypeScript | Accepted | Jeden stack dla UI i backendu aplikacyjnego |
@@ -90,6 +92,7 @@
 | D081 | **Odporność formularza i diagnostyka:** honeypot + min. czas wypełnienia (cicha odmowa), limiter best effort 8/10 min/IP, opcjonalna tabela `app_events` (bez PII) na metryki i ostatnie błędy, test e-maila w `/admin/diagnostyka`. Limiter w pamięci i honeypot to nie pełna ochrona (CAPTCHA/WAF platformy – Open). | Accepted | Prośba użytkownika |
 | D082 | **Kopia danych z panelu i szablon maila dla gościa (wyłączony):** eksport JSON/CSV w `/admin/kopia`; mail potwierdzenia dla gościa za flagą `GUEST_EMAIL_ENABLED=true` i tylko z nadawcą z własnej domeny. Treść maila zawiera [DO POTWIERDZENIA] (cena, zasady, kontakt). Włączenie wymaga decyzji o domenie (D077). | Accepted | Prośba użytkownika |
 | D083 | **Cron wraca tylko dla przypomnień o zameldowaniu** (Vercel Hobby, 1×/dzień): potwierdzone rezerwacje, przyjazd w ciągu `REMINDER_DAYS_BEFORE` dni, idempotencja przez `reminder_sent_at`, wysyłka tylko przy `GUEST_EMAIL_ENABLED` i własnej domenie. Wygasanie blokad nadal leniwe (D063 bez zmian). Cron działa tylko na Production. | Accepted | Prośba użytkownika; administrator potwierdza rezerwacje w panelu |
+| D108 | **Limit gości i godziny pobytu:** do trzech dorosłych bez dzieci lub do dwóch dorosłych z maksymalnie dwojgiem dzieci. Standardowo zameldowanie od 14:00 i wymeldowanie do 11:00 czasu Batumi. Robert ustala godzinę zameldowania z gośćmi na podstawie planowanego przyjazdu i potwierdza ją w recepcji. | Accepted | Potwierdzenie Roberta w rozmowie z 2 grudnia 2026 r. Rozstrzyga D019 i D020. |
 
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.

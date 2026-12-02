@@ -3,7 +3,7 @@ import { serverClient } from "@/lib/booking/server";
 import type { DateRange } from "@/lib/booking/availability";
 import { BookingForm } from "@/app/(pl)/rezerwacja/form";
 import { showUnavailableRanges } from "@/lib/booking/visibility";
-import { getUi, routePath, type Locale } from "@/lib/i18n";
+import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 
 async function unavailable(): Promise<DateRange[]> {
   const db = serverClient();
@@ -36,6 +36,7 @@ export async function BookingView({ locale }: { locale: Locale }) {
       </section>
       )}
       <p>{ui.notConfirmed}</p>
+      <p>{getContent(locale).arrivalNote}</p>
       <BookingForm locale={locale} today={today} unavailable={ranges} />
       <p><Link href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
       <p><Link href={routePath("home", locale)}>{ui.backHome}</Link></p>

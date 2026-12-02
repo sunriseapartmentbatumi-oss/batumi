@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { TBC } from "@/lib/site";
+import { content, TBC } from "@/lib/site";
 import { escapeHtml } from "./guest-email";
 
 const TZ = "Asia/Tbilisi";
@@ -48,7 +48,7 @@ export function buildReminderEmail(r: ReminderRow, statusUrl: string | null): { 
     `Numer referencyjny: ${r.reference}`,
     `Termin: ${r.check_in} – ${r.check_out}`,
     `Liczba osób: dorośli ${r.adults_count}, dzieci ${r.children_count}`,
-    `Godziny zameldowania i wymeldowania: ${TBC}`,
+    content.arrivalNote,
     `Dojazd i odbiór kluczy: ${TBC}`,
     ...(statusUrl ? ["", `Status rezerwacji (numer + Twój e-mail): ${statusUrl}`] : []),
     "",
@@ -60,7 +60,7 @@ export function buildReminderEmail(r: ReminderRow, statusUrl: string | null): { 
     `<ul><li>Numer referencyjny: <strong>${e(r.reference)}</strong></li>` +
     `<li>Termin: ${e(r.check_in)} – ${e(r.check_out)}</li>` +
     `<li>Liczba osób: dorośli ${r.adults_count}, dzieci ${r.children_count}</li>` +
-    `<li>Godziny zameldowania i wymeldowania: ${e(TBC)}</li>` +
+    `<li>${e(content.arrivalNote)}</li>` +
     `<li>Dojazd i odbiór kluczy: ${e(TBC)}</li></ul>` +
     (statusUrl ? `<p><a href="${e(statusUrl)}">Sprawdź status rezerwacji</a> (numer + Twój e-mail)</p>` : "") +
     `<p>Kontakt: ${e(TBC)}</p>`;
