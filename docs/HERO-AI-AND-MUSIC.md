@@ -2,9 +2,9 @@
 
 ## Zakres
 
-Nagłówek przedstawia sześć ilustracji AI w kolejności: artystyczna wyspa, starówka, nocne miasto, wejście La Quinta by Wyndham, kuchnia adżarska, panorama. Nie są dokumentalnymi fotografiami ani potwierdzeniem rzeczywistej zabudowy. Wspólny podpis wyjaśnia to bezpośrednio w nagłówku. Galeria apartamentu zachowuje autentyczne zdjęcia.
+Nagłówek przedstawia sześć ilustracji AI w kolejności: artystyczna wyspa, starówka, nocne miasto, napis „I ❤️ BATUMI”, kuchnia adżarska, panorama. Nie są dokumentalnymi fotografiami ani potwierdzeniem rzeczywistej zabudowy. Wspólny podpis wyjaśnia to bezpośrednio w nagłówku. Galeria apartamentu zachowuje autentyczne zdjęcia.
 
-Pliki WebP znajdują się w public/batumi-ai. Oryginały PNG zachowano w materiałach lokalnych. Ilustracja hotelu została opracowana na podstawie oficjalnego zdjęcia Wyndham: https://www.wyndhamhotels.com/content/dam/property-images/en-us/lq/ge/others/batumi/53588/53588_exterior_view_2.jpg . Edycja AI nie usuwa praw do referencji; uprawnienia do jej wykorzystania wymagają potwierdzenia przed finalną publikacją. Zapis i podgląd są na zlecenie właściciela, nie stanowią oświadczenia o uzyskaniu licencji.
+Pliki WebP znajdują się w `public/batumi-ai`. Oryginały PNG zachowano w materiałach lokalnych. Ilustrację napisu „I ❤️ BATUMI” opracowano na podstawie zdjęcia przekazanego przez właściciela. Ma osobny pionowy kadr, który pozwala pokazać cały napis na wąskim ekranie.
 
 Slajdy zmieniają się co 6 sekund; dostępna pauza, strzałki i wybór slajdu. Preferencja ograniczenia ruchu wyłącza automatyczną zmianę. Nazwa obiektu pozostaje Sunrise Apartment Batumi; w haśle występuje Sunrise Apartment.
 
