@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { nightsBetween } from "./availability";
+import { guestsAllowed } from "./range";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Podaj datę");
 
@@ -19,6 +20,8 @@ export function bookingSchema(today: string, minNights = 1) {
       accept_privacy: z.literal("on", "Wymagana zgoda"),
     })
     .superRefine((v, ctx) => {
+      if (!guestsAllowed(v.adults, v.children))
+        ctx.addIssue({ code: "custom", path: ["adults"], message: "Apartament: 3 dorosłych albo 2 dorosłych z 2 dzieci" });
       if (v.check_in < today) ctx.addIssue({ code: "custom", path: ["check_in"], message: "Data w przeszłości" });
       if (v.check_out <= v.check_in) ctx.addIssue({ code: "custom", path: ["check_out"], message: "Wyjazd musi być po przyjeździe" });
       else if (nightsBetween(v.check_in, v.check_out) < minNights)

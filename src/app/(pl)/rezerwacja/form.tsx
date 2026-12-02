@@ -1,42 +1,79 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { submitBooking, type BookingState } from "./actions";
 import Link from "next/link";
 import { getUi, routePath, type Locale } from "@/lib/i18n";
 import { formatHold } from "@/lib/booking/status";
 import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/booking/guard";
+import { canAddGuest, checkRange } from "@/lib/booking/range";
+import type { DateRange } from "@/lib/booking/availability";
+import { BookingCalendar } from "@/components/booking-calendar";
 
 const initial: BookingState = {};
 
-export function BookingForm({ locale = "pl" }: { locale?: Locale }) {
+function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
+  return (
+    <label className="field">
+      <span className="field-label">{label}</span>
+      {children}
+      {error && <small className="field-error" role="alert">{error}</small>}
+    </label>
+  );
+}
+
+function Counter({ label, value, name, more, less, canMore, canLess, onChange }: {
+  label: string; value: number; name: string; more: string; less: string; canMore: boolean; canLess: boolean; onChange: (n: number) => void;
+}) {
+  return (
+    <div className="counter">
+      <span className="field-label" id={`${name}-label`}>{label}</span>
+      <div className="counter-ctl" role="group" aria-labelledby={`${name}-label`}>
+        <button type="button" aria-label={less} disabled={!canLess} onClick={() => onChange(value - 1)}>−</button>
+        <output aria-live="polite">{value}</output>
+        <button type="button" aria-label={more} disabled={!canMore} onClick={() => onChange(value + 1)}>+</button>
+      </div>
+      <input type="hidden" name={name} value={value} />
+    </div>
+  );
+}
+
+export function BookingForm({ locale = "pl", today, unavailable = [] }: { locale?: Locale; today: string; unavailable?: DateRange[] }) {
   const ui = getUi(locale).form;
   const [state, action, pending] = useActionState(submitBooking, initial);
   const [started] = useState(() => String(Date.now()));
+  const v = (k: string, d = "") => state.values?.[k] ?? d;
+  const [range, setRange] = useState({ checkIn: v("check_in"), checkOut: v("check_out") });
+  const [adults, setAdults] = useState(Number(v("adults", "2")) || 2);
+  const [children, setChildren] = useState(Number(v("children", "0")) || 0);
+
   if (state.ok) {
     const sm = state.summary;
+    const nights = sm ? checkRange(sm.check_in, sm.check_out, [], "0000-01-01") : null;
     return (
-      <section role="status" aria-live="polite">
+      <section className="confirm card" role="status" aria-live="polite">
+        <span className="confirm-badge" aria-hidden="true">✓</span>
         <h2>{ui.thanks}</h2>
-        <p>{ui.referenceLead} <strong>{state.reference}</strong> {ui.referenceNote}</p>
-        <p>{ui.statusLead} <strong>{ui.statusPending}</strong></p>
+        <p className="confirm-ref">{ui.referenceLead} <strong>{state.reference}</strong></p>
+        <p>{ui.referenceNote}</p>
+        <p>{ui.statusLead} <span className="status-pill">{ui.statusPending}</span></p>
         {sm && (
           <>
-            <p>{ui.dates} {sm.check_in} – {sm.check_out}; {ui.adults}: {sm.adults}, {ui.children}: {sm.children}</p>
+            <p>{ui.dates} <strong>{sm.check_in} – {sm.check_out}</strong>{nights?.ok ? ` (${ui.nights(nights.nights)})` : ""}; {ui.adults}: {sm.adults}, {ui.children}: {sm.children}</p>
             <p>{ui.holdLead} {formatHold(sm.holdExpiresAt, locale)}{ui.holdTail}</p>
           </>
         )}
         <p>{ui.priceTbc}</p>
-        <p><Link href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
+        <p><Link className="btn" href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
       </section>
     );
   }
-  const v = (k: string, d = "") => state.values?.[k] ?? d;
   const errors = Object.values(state.fieldErrors ?? {});
-  const err = (k: string) => (state.fieldErrors?.[k] ? <small role="alert"> {state.fieldErrors[k]}</small> : null);
+  const fe = (k: string) => state.fieldErrors?.[k];
+  const rangeOk = Boolean(range.checkIn && range.checkOut && checkRange(range.checkIn, range.checkOut, unavailable, today).ok);
   return (
-    <form action={action} style={{ display: "grid", gap: "0.75rem" }}>
+    <form action={action} className="booking-form card">
       {state.error && (
-        <div role="alert" style={{ border: "2px solid #b91c1c", padding: "0.75rem" }}>
+        <div role="alert" className="form-alert">
           <strong>{state.error}</strong>
           {errors.length > 0 && <ul>{errors.map((e, i) => <li key={i}>{e}</li>)}</ul>}
         </div>
@@ -46,19 +83,47 @@ export function BookingForm({ locale = "pl" }: { locale?: Locale }) {
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
         <label>{ui.honeypot} <input name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" /></label>
       </div>
-      <label>{ui.checkIn} <input type="date" name="check_in" defaultValue={v("check_in")} required />{err("check_in")}</label>
-      <label>{ui.checkOut} <input type="date" name="check_out" defaultValue={v("check_out")} required />{err("check_out")}</label>
-      <label>{ui.adultsLabel} <input type="number" name="adults" min={1} defaultValue={v("adults", "2")} required />{err("adults")}</label>
-      <label>{ui.childrenLabel} <input type="number" name="children" min={0} defaultValue={v("children", "0")} />{err("children")}</label>
-      <label>{ui.firstName} <input name="first_name" defaultValue={v("first_name")} required autoComplete="given-name" />{err("first_name")}</label>
-      <label>{ui.lastName} <input name="last_name" defaultValue={v("last_name")} required autoComplete="family-name" />{err("last_name")}</label>
-      <label>{ui.email} <input type="email" name="email" defaultValue={v("email")} required autoComplete="email" />{err("email")}</label>
-      <label>{ui.phone} <input type="tel" name="phone" defaultValue={v("phone")} required autoComplete="tel" />{err("phone")}</label>
-      <label>{ui.message} <textarea name="message" rows={3} defaultValue={v("message")} /></label>
-      <label><input type="checkbox" name="accept_terms" defaultChecked={v("accept_terms") === "on"} /> {ui.terms}{err("accept_terms")}</label>
-      <label><input type="checkbox" name="accept_privacy" defaultChecked={v("accept_privacy") === "on"} /> {ui.privacy}{err("accept_privacy")}</label>
-      <p>{ui.priceTbc}</p>
-      <button type="submit" disabled={pending}>{pending ? ui.sending : ui.submit}</button>
+
+      <fieldset className="form-step">
+        <legend>{ui.datesTitle}</legend>
+        <BookingCalendar locale={locale} today={today} unavailable={unavailable} checkIn={range.checkIn} checkOut={range.checkOut} onChange={(checkIn, checkOut) => setRange({ checkIn, checkOut })} />
+        <input type="hidden" name="check_in" value={range.checkIn} />
+        <input type="hidden" name="check_out" value={range.checkOut} />
+        {(fe("check_in") || fe("check_out")) && <small className="field-error" role="alert">{fe("check_in") ?? fe("check_out")}</small>}
+      </fieldset>
+
+      <fieldset className="form-step">
+        <legend>{ui.guestsTitle}</legend>
+        <div className="counters">
+          <Counter label={ui.adultsLabel} name="adults" value={adults} more={ui.adultsMore} less={ui.adultsLess}
+            canMore={canAddGuest("adults", adults, children)} canLess={adults > 1} onChange={setAdults} />
+          <Counter label={ui.childrenLabel} name="children" value={children} more={ui.childrenMore} less={ui.childrenLess}
+            canMore={canAddGuest("children", adults, children)} canLess={children > 0} onChange={setChildren} />
+        </div>
+        <small className="field-hint">{ui.guestsLimit}</small>
+        {fe("adults") && <small className="field-error" role="alert">{fe("adults")}</small>}
+      </fieldset>
+
+      <fieldset className="form-step">
+        <legend>{ui.contactTitle}</legend>
+        <div className="field-row">
+          <Field label={ui.firstName} error={fe("first_name")}><input name="first_name" defaultValue={v("first_name")} required autoComplete="given-name" /></Field>
+          <Field label={ui.lastName} error={fe("last_name")}><input name="last_name" defaultValue={v("last_name")} required autoComplete="family-name" /></Field>
+        </div>
+        <div className="field-row">
+          <Field label={ui.email} error={fe("email")}><input type="email" name="email" defaultValue={v("email")} required autoComplete="email" /></Field>
+          <Field label={ui.phone} error={fe("phone")}><input type="tel" name="phone" defaultValue={v("phone")} required autoComplete="tel" /></Field>
+        </div>
+        <Field label={ui.message}><textarea name="message" rows={3} defaultValue={v("message")} /></Field>
+      </fieldset>
+
+      <label className="check"><input type="checkbox" name="accept_terms" defaultChecked={v("accept_terms") === "on"} /> <span>{ui.terms}</span></label>
+      {fe("accept_terms") && <small className="field-error" role="alert">{fe("accept_terms")}</small>}
+      <label className="check"><input type="checkbox" name="accept_privacy" defaultChecked={v("accept_privacy") === "on"} /> <span>{ui.privacy}</span></label>
+      {fe("accept_privacy") && <small className="field-error" role="alert">{fe("accept_privacy")}</small>}
+      <p className="form-note">{ui.priceTbc}</p>
+      <button type="submit" className="btn btn-submit" disabled={pending || !rangeOk}>{pending ? ui.sending : ui.submit}</button>
+      {!rangeOk && <small className="field-hint">{ui.needDates}</small>}
     </form>
   );
 }

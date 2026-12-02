@@ -36,6 +36,17 @@ describe("submitBooking", () => {
     expect(r.ok).toBe(true);
     expect(r.reference).toMatch(/^BAT-/);
   });
+  it("odrzuca zakres nachodzący na zajętą noc, nie wywołując zapisu", async () => {
+    rpc.mockResolvedValue({ data: [{ check_in: "2099-01-11", check_out: "2099-01-13" }], error: null });
+    const r = await submitBooking({}, browserForm());
+    expect(r.ok).toBeFalsy();
+    expect(r.fieldErrors?.check_out).toBe("Wybrany termin jest już zajęty.");
+    expect(rpc).not.toHaveBeenCalledWith("create_pending_reservation", expect.anything());
+  });
+  it("odrzuca przekroczony limit gości", async () => {
+    const r = await submitBooking({}, browserForm({ adults: "3", children: "1" }));
+    expect(r.fieldErrors?.adults).toMatch(/3 dorosłych/);
+  });
   it("zawsze zwraca komunikat przy błędzie walidacji", async () => {
     const r = await submitBooking({}, browserForm({}, ["accept_terms"]));
     expect(r.fieldErrors?.accept_terms).toBeTruthy();
