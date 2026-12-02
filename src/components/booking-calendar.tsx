@@ -71,8 +71,8 @@ export function BookingCalendar({ locale, today, unavailable, checkIn, checkOut,
         <strong className="cal-title" aria-live="polite">{monthLabel}</strong>
         <button type="button" className="cal-nav" aria-label={ui.calNext} onClick={() => setMonth(shiftMonth(month, 1))}>›</button>
       </div>
-      <div className="cal-grid" role="grid" aria-label={monthLabel}>
-        {weekdays.map((w) => <span key={w} className="cal-wd" role="columnheader">{w}</span>)}
+      <div className="cal-grid" role="group" aria-label={monthLabel}>
+        {weekdays.map((w) => <span key={w} className="cal-wd">{w}</span>)}
         {cells.map((date, i) => {
           if (!date) return <span key={`e${i}`} />;
           const past = date < today;
@@ -85,7 +85,6 @@ export function BookingCalendar({ locale, today, unavailable, checkIn, checkOut,
             <button
               key={date}
               type="button"
-              role="gridcell"
               className={cls}
               disabled={past}
               aria-disabled={blocked || undefined}
