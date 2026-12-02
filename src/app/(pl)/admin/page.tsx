@@ -19,28 +19,28 @@ export default async function AdminHome() {
   return (
     <main>
       <h1>Panel administracyjny</h1>
-      <p>Zalogowano: {email}</p>
+      <p className="admin-sub">Zalogowano: {email}</p>
       <section aria-labelledby="counts">
         <h2 id="counts">Rezerwacje wg statusu</h2>
-        <ul>
+        <ul className="stat-grid">
           {(Object.keys(STATUS_LABELS) as ReservationStatus[]).map((s) => (
-            <li key={s}><Link href={`/admin/rezerwacje?status=${s}`}>{STATUS_LABELS[s]}: {counts[s]}</Link></li>
+            <li key={s}><Link className="stat-card card" href={`/admin/rezerwacje?status=${s}`}><strong>{counts[s]}</strong><span>{STATUS_LABELS[s]}</span></Link></li>
           ))}
         </ul>
       </section>
       <section aria-labelledby="arr">
         <h2 id="arr">Najbliższe przyjazdy (14 dni)</h2>
-        {(arrivals.data ?? []).length === 0 ? <p>Brak.</p> : (
-          <ul>{(arrivals.data ?? []).map((r) => <li key={r.id}><Link href={`/admin/rezerwacje/${r.id}`}>{r.check_in} – {r.reference} ({r.guest_last_name}, {STATUS_LABELS[r.status as ReservationStatus]})</Link></li>)}</ul>
+        {(arrivals.data ?? []).length === 0 ? <p className="admin-empty">Brak.</p> : (
+          <ul className="admin-list card">{(arrivals.data ?? []).map((r) => <li key={r.id}><Link href={`/admin/rezerwacje/${r.id}`}>{r.check_in} – {r.reference} ({r.guest_last_name}, {STATUS_LABELS[r.status as ReservationStatus]})</Link></li>)}</ul>
         )}
       </section>
       <section aria-labelledby="dep">
         <h2 id="dep">Najbliższe wyjazdy (14 dni)</h2>
-        {(departures.data ?? []).length === 0 ? <p>Brak.</p> : (
-          <ul>{(departures.data ?? []).map((r) => <li key={r.id}><Link href={`/admin/rezerwacje/${r.id}`}>{r.check_out} – {r.reference} ({r.guest_last_name}, {STATUS_LABELS[r.status as ReservationStatus]})</Link></li>)}</ul>
+        {(departures.data ?? []).length === 0 ? <p className="admin-empty">Brak.</p> : (
+          <ul className="admin-list card">{(departures.data ?? []).map((r) => <li key={r.id}><Link href={`/admin/rezerwacje/${r.id}`}>{r.check_out} – {r.reference} ({r.guest_last_name}, {STATUS_LABELS[r.status as ReservationStatus]})</Link></li>)}</ul>
         )}
       </section>
-      <ul>
+      <ul className="quick-links">
         <li><Link href="/admin/rezerwacje">Wszystkie rezerwacje</Link></li>
         <li><Link href="/admin/kalendarz">Kalendarz</Link></li>
         <li><Link href="/admin/blokady">Blokady terminów</Link></li>

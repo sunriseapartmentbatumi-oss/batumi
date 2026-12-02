@@ -89,7 +89,7 @@ export default async function DiagnosticsPage() {
     <main>
       <h1>Diagnostyka</h1>
       <p>Pokazuje tylko informację, czy zmienne są ustawione – nigdy ich wartości.</p>
-      <ul>
+      <ul className="admin-list card">
         {checks.map((c) => (
           <li key={c.name}>
             {c.ok ? "✅" : "❌"} <strong>{c.name}</strong>: {c.info}
@@ -114,7 +114,7 @@ export default async function DiagnosticsPage() {
         <li>Rezerwacje utworzone w ostatnich 7 dniach: <strong>{m.reservations7}</strong>, w ostatnich 30 dniach: <strong>{m.reservations30}</strong></li>
       </ul>
       {f7 && f30 ? (
-        <table>
+        <div className="table-scroll"><table className="admin-table">
           <thead><tr><th scope="col">Formularz</th><th scope="col">7 dni</th><th scope="col">30 dni</th></tr></thead>
           <tbody>
             <tr><th scope="row">Zapisane rezerwacje</th><td>{f7.success}</td><td>{f30.success}</td></tr>
@@ -124,7 +124,7 @@ export default async function DiagnosticsPage() {
             <tr><th scope="row">Limit zapytań</th><td>{f7.rate_limited}</td><td>{f30.rate_limited}</td></tr>
             <tr><th scope="row">Konwersja (zapis / próby ludzi)</th><td>{f7.conversionPct === null ? "–" : `${f7.conversionPct}%`}</td><td>{f30.conversionPct === null ? "–" : `${f30.conversionPct}%`}</td></tr>
           </tbody>
-        </table>
+        </table></div>
       ) : (
         <p>❌ Brak dziennika zdarzeń (tabela <code>app_events</code>). Jest opcjonalna: wklej migrację <code>20261125100000_app_events.sql</code> w SQL Editor (docs/SETUP.md). Bez niej błędy są tylko w Vercel → Logs (szukaj [db-error], [validation-error], [action-error], [bot-blocked]).</p>
       )}

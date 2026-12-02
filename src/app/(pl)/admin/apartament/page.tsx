@@ -19,26 +19,26 @@ export default async function PropertyPage({ searchParams }: { searchParams: Pro
   return (
     <main>
       <h1>Apartament</h1>
-      {msg && messages[msg] && <p role="status">{messages[msg]}</p>}
-      <form action={saveProperty} style={{ display: "grid", gap: "0.75rem" }}>
-        <label>Nazwa <input name="name" required defaultValue={property?.name ?? TBC} /></label>
-        <button type="submit">{property ? "Zapisz" : "Utwórz apartament"}</button>
+      {msg && messages[msg] && <p role="status" className="admin-flash">{messages[msg]}</p>}
+      <form action={saveProperty} className="card admin-form">
+        <label className="field"><span className="field-label">Nazwa</span><input name="name" required defaultValue={property?.name ?? TBC} /></label>
+        <button type="submit" className="btn btn-submit">{property ? "Zapisz" : "Utwórz apartament"}</button>
       </form>
       <h2>Udogodnienia</h2>
-      <ul>
+      <ul className="admin-list card">
         {(amenities ?? []).map((a) => (
           <li key={a.id}>
             {a.name}{" "}
-            <form action={deleteAmenity} style={{ display: "inline" }}>
+            <form action={deleteAmenity} className="inline-form">
               <input type="hidden" name="id" value={a.id} />
-              <button type="submit">Usuń</button>
+              <button type="submit" className="btn-ghost">Usuń</button>
             </form>
           </li>
         ))}
       </ul>
-      <form action={addAmenity} style={{ display: "grid", gap: "0.75rem" }}>
-        <label>Nowe udogodnienie <input name="name" required /></label>
-        <button type="submit" disabled={!property}>Dodaj</button>
+      <form action={addAmenity} className="card admin-form">
+        <label className="field"><span className="field-label">Nowe udogodnienie</span><input name="name" required /></label>
+        <button type="submit" className="btn btn-submit" disabled={!property}>Dodaj</button>
       </form>
     </main>
   );
