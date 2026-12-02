@@ -1,25 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { getMoonIllumination, getPosition, type MoonIllumination } from "suncalc";
+import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { BatumiWeather, type Weather } from "./batumi-weather";
+import { BatumiWeather, getWeatherPresentation, type Weather } from "./batumi-weather";
 import { GlobeTour } from "./globe-tour";
 
 const zone = "Asia/Tbilisi";
+const minuteMs = 60_000;
+const moonPhases = [
+  ["Nów", "New moon"],
+  ["Przybywający sierp", "Waxing crescent"],
+  ["Pierwsza kwadra", "First quarter"],
+  ["Przybywający garb", "Waxing gibbous"],
+  ["Pełnia", "Full moon"],
+  ["Ubywający garb", "Waning gibbous"],
+  ["Ostatnia kwadra", "Last quarter"],
+  ["Ubywający sierp", "Waning crescent"],
+] as const;
 
-function ClockScene({ night }: { night: boolean }) {
-  return <svg className="now-scene" viewBox="0 0 120 90" aria-hidden="true">
-    {night ? <g className="scene-moon"><path d="M71 12a23 23 0 1 0 22 32A24 24 0 0 1 71 12Z" fill="#dfc593" /><circle cx="29" cy="16" r="2" fill="#dfc593" /><circle cx="102" cy="20" r="2" fill="#dfc593" /></g> : <g className="scene-sun"><circle cx="68" cy="33" r="17" fill="#d5ad65" />{[0,45,90,135,180,225,270,315].map(a=><path key={a} d="M68 6v5" stroke="#d5ad65" strokeWidth="3" strokeLinecap="round" transform={`rotate(${a} 68 33)`} />)}</g>}
-  </svg>;
+function moonPhaseIndex(phase: number) {
+  const quarter = phase * 4;
+  const nearest = Math.round(quarter);
+  // Nazwę głównej fazy pokazujemy w pobliżu przejścia, a pomiędzy nimi sierp lub garb.
+  return Math.abs(quarter - nearest) <= 0.045 ? (nearest * 2) % 8 : Math.floor(quarter) * 2 + 1;
 }
 
-// Approximate solar elevation for Batumi; avoids using the visitor's time zone.
-function isDaylight(date: Date) {
-  const day = (date.getTime() - Date.UTC(date.getUTCFullYear(), 0, 0)) / 86400000;
-  const declination = 23.44 * Math.sin(2 * Math.PI * (day - 81) / 365.25) * Math.PI / 180;
-  const latitude = 41.6209 * Math.PI / 180;
-  const hourAngle = ((date.getUTCHours() + date.getUTCMinutes() / 60 + 41.5921 / 15) - 12) * Math.PI / 12;
-  return Math.sin(latitude) * Math.sin(declination) + Math.cos(latitude) * Math.cos(declination) * Math.cos(hourAngle) > 0;
+function MoonPhase({ moon, en }: { moon: MoonIllumination; en: boolean }) {
+  const radius = 23;
+  const diameter = radius * 2;
+  const limb = moon.waxing ? 1 : 0;
+  const innerSweep = moon.fraction >= 0.5 ? limb : 1 - limb;
+  const shadowRadius = (radius * Math.abs(1 - 2 * moon.fraction)).toFixed(3);
+  const boundary = Number(shadowRadius) > 0 ? `A ${shadowRadius} ${radius} 0 0 ${innerSweep} ${radius} 0` : `L ${radius} 0`;
+  const clipPath = `path("M ${radius} 0 A ${radius} ${radius} 0 0 ${limb} ${radius} ${diameter} ${boundary} Z")`;
+
+  return (
+    <figure className="now-moon" aria-label={en ? "Moon phase" : "Faza Księżyca"}>
+      <span className="now-moon-disc" aria-hidden="true" style={{ width: diameter, height: diameter }}>
+        <span className="now-moon-lit" style={{ clipPath }} />
+      </span>
+      <figcaption>{moonPhases[moonPhaseIndex(moon.phase)][en ? 1 : 0]}</figcaption>
+    </figure>
+  );
 }
 
 export function BatumiNow({ locale }: { locale: Locale }) {
@@ -56,18 +79,30 @@ export function BatumiNow({ locale }: { locale: Locale }) {
   }, []);
   const timeFormat = new Intl.DateTimeFormat(language, { timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
   const stale = weather && now && now.getTime() - weather.time * 1000 > 2 * 60 * 60 * 1000;
-  const night = now ? !isDaylight(now) : false;
+  const currentWeather = stale ? null : weather;
+  const { theme } = useMemo(() => getWeatherPresentation(currentWeather), [currentWeather]);
+  const minute = now ? Math.floor(now.getTime() / minuteMs) : null;
+  const sky = useMemo(() => {
+    if (minute === null) return null;
+    const time = new Date(minute * minuteMs);
+    return { night: getPosition(time, 41.6209, 41.5921).altitude < 0, moon: getMoonIllumination(time) };
+  }, [minute]);
+  const night = sky?.night ?? false;
   return (
     <section className="batumi-now wrap" aria-label={en ? "Batumi right now" : "Batumi teraz"}>
-      <div className={`now-card now-time-card ${night ? "now-night" : "now-day"}`}>
-        {now && <ClockScene night={night} />}
+      <div className="now-card now-time-card" data-weather={theme} data-night={night}>
         <h2>{en ? "Time in Batumi" : "Czas w Batumi"}</h2>
-        <time className="now-clock" dateTime={now?.toISOString()}>{now ? timeFormat.format(now) : "—:—:—"}</time>
-        <p>{now ? new Intl.DateTimeFormat(language, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now) : (en ? "Loading date…" : "Wczytywanie daty…")}</p>
-        <small>{en ? "Georgia · local time (UTC+4)" : "Gruzja · czas lokalny (UTC+4)"}</small>
+        <div className="now-time-content">
+          <div className="now-time-reading">
+            <time className="now-clock" dateTime={now?.toISOString()}>{now ? timeFormat.format(now) : "—:—:—"}</time>
+            <p>{now ? new Intl.DateTimeFormat(language, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now) : (en ? "Loading date…" : "Wczytywanie daty…")}</p>
+            <small>{en ? "Georgia · local time (UTC+4)" : "Gruzja · czas lokalny (UTC+4)"}</small>
+          </div>
+          {sky && <MoonPhase moon={sky.moon} en={en} />}
+        </div>
       </div>
       <GlobeTour locale={locale} />
-      <BatumiWeather weather={stale ? null : weather} unavailable={unavailable || Boolean(stale)} night={night} locale={locale} />
+      <BatumiWeather weather={currentWeather} unavailable={unavailable || Boolean(stale)} night={night} locale={locale} />
     </section>
   );
 }

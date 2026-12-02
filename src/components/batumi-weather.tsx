@@ -42,6 +42,13 @@ function conditionOf(code: number, symbol?: string): keyof typeof labels {
   return "unknown";
 }
 
+export function getWeatherPresentation(weather: Weather | null) {
+  const condition = weather ? conditionOf(weather.weather_code, weather.symbol_code) : "unknown";
+  // Beaufort 8 zaczyna się przy 17,2 m/s, a prognoza jest podana w km/h.
+  const gale = weather !== null && weather.wind_speed_10m >= 17.2 * 3.6;
+  return { condition, gale, theme: gale ? "gale" as const : condition };
+}
+
 const particles = Array.from({ length: 14 }, (_, i) => ({
   "--x": `${(i * 43) % 97}%`,
   "--y": `${8 + (i * 29) % 68}%`,
@@ -105,12 +112,9 @@ export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable,
     };
   }, []);
 
-  const condition = weather ? conditionOf(weather.weather_code, weather.symbol_code) : "unknown";
-  // Beaufort 8 zaczyna się przy 17,2 m/s. Prognoza prędkości wiatru jest podana w km/h.
-  const gale = weather !== null && weather.wind_speed_10m >= 17.2 * 3.6;
+  const { condition, gale, theme } = getWeatherPresentation(weather);
   const hasArt = weather !== null && (condition !== "unknown" || gale);
   const dark = night || gale || ["cloudy", "rain", "drizzle", "freezing", "sleet", "thunder"].includes(condition);
-  const theme = gale ? "gale" : condition;
   const motionLabel = playing
     ? (en ? "Pause weather animation" : "Wstrzymaj animację pogody")
     : (en ? "Play weather animation" : "Włącz animację pogody");

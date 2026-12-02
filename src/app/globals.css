@@ -229,15 +229,32 @@ h1, h2, h3 { letter-spacing: -.025em; }
 }
 
 .now-card { position: relative; overflow: hidden; min-height: 190px; }
-.now-time-card h2, .now-clock { position: relative; z-index: 1; padding-right: 100px; }
-.now-day { background: linear-gradient(125deg, #fffefa 50%, #f5ead5); }
-.now-night { background: linear-gradient(125deg, #fffefa 50%, #e8edf2); }
-.now-scene { position: absolute; right: 12px; top: 24px; width: 110px; height: 85px; }
-.scene-sun { transform-origin: 68px 33px; animation: sun-welcome 4s ease-out; }
-.scene-moon { animation: moon-welcome 4s ease-out; }
-@keyframes sun-welcome { from { transform: rotate(-35deg); opacity: .4; } to { transform: rotate(0); opacity: 1; } }
-@keyframes moon-welcome { from { opacity: .2; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-@media(prefers-reduced-motion: reduce) { .now-scene * { animation: none; } }
+.now-time-card {
+  --clock-tint: #f5ead5;
+  color: var(--brand-900);
+  background: linear-gradient(125deg, #fffefa 30%, var(--clock-tint));
+}
+.now-time-card:is([data-weather="clear"], [data-weather="fair"]) { --clock-tint: #f5dfb2; }
+.now-time-card:is([data-weather="partly"], [data-weather="cloudy"], [data-weather="fog"]) { --clock-tint: #e0eaf0; }
+.now-time-card[data-weather="snow"] { --clock-tint: #e3f2f8; }
+.now-time-card:is([data-weather="rain"], [data-weather="sleet"], [data-weather="drizzle"], [data-weather="freezing"]) { --clock-tint: #d7e8f2; }
+.now-time-card[data-weather="thunder"] { --clock-tint: #e4e6f4; }
+.now-time-card[data-weather="gale"] { --clock-tint: #d5eae9; }
+.now-time-card[data-night="true"] {
+  color: #fff;
+  background: linear-gradient(125deg, #172b3b 24%, #304158);
+  border-color: #506781;
+}
+.now-time-card :is(h2, .now-clock) { color: inherit; }
+.now-time-card h2 { font-family: var(--font-body); }
+.now-clock { white-space: nowrap; }
+.now-time-content { display: grid; grid-template-columns: minmax(0, 1fr) clamp(3.75rem, 27%, 5.5rem); gap: .55rem; align-items: start; }
+.now-moon { display: grid; justify-items: center; gap: .4rem; margin: 0; text-align: center; }
+.now-moon figcaption { font-size: .75rem; line-height: 1.25; }
+.now-moon-disc { position: relative; overflow: hidden; border-radius: 50%; background: #222b38; box-shadow: 0 0 0 1px #71819a; }
+.now-moon-disc::before, .now-moon-lit { position: absolute; inset: 0; background: url('/moon/lro.webp') center / cover no-repeat; }
+.now-moon-disc::before { content: ""; filter: brightness(.36); }
+.now-moon-lit { filter: brightness(1.13); }
 
 .now-globe {
   --globe-diameter: 11.8rem;

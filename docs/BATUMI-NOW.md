@@ -2,6 +2,8 @@
 
 Widżety pod nagłówkiem strony głównej PL/EN nie zasłaniają zdjęć. Zegar aktualizuje się co sekundę według strefy Asia/Tbilisi (UTC+4), bazując na zegarze urządzenia. Data obejmuje dzień tygodnia i rok.
 
+Zegar za dnia używa jasnej palety związanej z prognozą i przechodzi na ciemne tło z białym tekstem, gdy Słońce w Batumi jest pod horyzontem. SunCalc przelicza pozycję Słońca i oświetlenie Księżyca co minutę. Faza jest widoczna za dnia i w nocy jako oświetlona część tarczy z podpisem. Tekstura WebP powstała z mozaiki LRO. [Mozaika NASA](https://science.nasa.gov/resource/moon-mosaic/) · [SunCalc](https://github.com/mourner/suncalc) · [Licencja SunCalc](../public/licenses/suncalc.txt)
+
 Pogoda: MET Norway Locationforecast 2.0, stałe współrzędne budynku 41.6209, 41.5921. Dane pobierane przez /api/weather po stronie serwera, bez geolokalizacji użytkownika, kluczy i nowych zależności. User-Agent zawiera publiczny adres repozytorium. Walidacja zod, timeout 8 sekund, cache 15 minut, odświeżanie klienta co 15 minut. Temperatura, wiatr w km/h i opis warunków z najbliższego czasowo punktu prognozy. Dane starsze niż doba (wydanie modelu) lub 2 godziny (punkt prognozy) odrzucane. Źródło i godzina danych widoczne w UI. To prognoza modelowa na bieżącą godzinę, nie pomiar stacji na żywo. Błędy pokazują komunikat; stare dane nie są przedstawiane jako aktualne.
 
 Atrybucja: MET Norway, dane CC BY 4.0. Dokumentacja i warunki: https://api.met.no/doc/ForecastJSON oraz https://api.met.no/doc/FAQ . Publiczne API dopuszcza zastosowania komercyjne; należy zachować cache, identyfikację aplikacji i atrybucję. Przed produkcją Konrad powinien zapoznać się z bieżącymi warunkami dostawcy. Bez płatnej subskrypcji i bez wdrożenia produkcyjnego.
