@@ -47,11 +47,3 @@ export const roomEn: Record<string, { name: string; description: string }> = {
     description: "A balcony of about 6 m² with views of the Caucasus mountains. AI-edited images enhance and slightly enlarge the mountains; the scale is illustrative. Ongoing construction is visible nearby.",
   },
 };
-
-export const heroAltEn: Record<string, string> = {
-  "bulwar-z-lotu-ptaka.webp": "Aerial view of the Batumi boulevard: palm-lined avenues, a cycle path, a building with columns and the beach on the Black Sea",
-  "zachod-wieza-alfabetu.webp": "Batumi skyscrapers and the Alphabet Tower against a colourful sunset sky",
-  "kolumnada-bulwar.webp": "A white colonnade in a seaside park in Batumi seen from above, with the sea in the background",
-  "morze-plaza-panorama.webp": "A pebble beach and the Black Sea at sunset, with the Batumi skyline on the horizon",
-  "latarnia-diabelski-mlyn-noc.webp": "Batumi's night illumination: a lit lighthouse and a Ferris wheel on the boulevard",
-};
