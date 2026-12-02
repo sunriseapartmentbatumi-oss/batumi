@@ -35,15 +35,15 @@ export default async function ReservationDetail({ params }: { params: Promise<{ 
   return (
     <main>
       <h1>Rezerwacja {r.reference}</h1>
-      <dl>
-        {rows.map(([k, v]) => (<div key={k}><dt><strong>{k}</strong></dt><dd>{v}</dd></div>))}
+      <dl className="card detail-list">
+        {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{k === "Status" ? <span className={`badge badge-${status}`}>{v}</span> : v}</dd></div>))}
       </dl>
       <p>Cena i opłaty: [DO POTWIERDZENIA]. Historia zmian statusu i notatki nie są jeszcze zapisywane (wymagałyby migracji).</p>
       {(["confirmed", "cancelled", "completed"] as ReservationStatus[]).filter((to) => canTransition(status, to)).map((to) => (
-        <form key={to} action={changeStatus} style={{ display: "inline", marginRight: "0.5rem" }}>
+        <form key={to} action={changeStatus} className="inline-form">
           <input type="hidden" name="id" value={r.id} />
           <input type="hidden" name="to" value={to} />
-          <button type="submit">{to === "confirmed" ? "Potwierdź" : to === "cancelled" ? "Anuluj" : "Zakończ"}</button>
+          <button type="submit" className={to === "confirmed" || to === "completed" ? "btn btn-submit" : "btn btn-danger"}>{to === "confirmed" ? "Potwierdź" : to === "cancelled" ? "Anuluj" : "Zakończ"}</button>
         </form>
       ))}
       <p><Link href="/admin/rezerwacje">← Lista rezerwacji</Link></p>

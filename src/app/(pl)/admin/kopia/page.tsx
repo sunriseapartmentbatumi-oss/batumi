@@ -15,9 +15,9 @@ export default async function BackupPage() {
     <main>
       <h1>Kopia zapasowa danych</h1>
       <p>Eksport zawiera dane osobowe gości – przechowuj pliki bezpiecznie. Zalecane: pobieranie pełnej kopii regularnie (np. raz w tygodniu i przed większymi zmianami).</p>
-      <p><a href="/admin/backup?format=json" download>Pobierz pełną kopię (JSON: rezerwacje, blokady, apartament, udogodnienia)</a></p>
+      <p><a className="btn btn-submit" href="/admin/backup?format=json" download>Pobierz pełną kopię (JSON: rezerwacje, blokady, apartament, udogodnienia)</a></p>
       <h2>Pojedyncze tabele (CSV)</h2>
-      <ul>
+      <ul className="admin-list card">
         {TABLES.map(([t, label]) => (
           <li key={t}><a href={`/admin/backup?format=csv&table=${t}`} download>{label} (CSV)</a></li>
         ))}

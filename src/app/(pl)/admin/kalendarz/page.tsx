@@ -30,17 +30,17 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   return (
     <main>
       <h1>Kalendarz {month}</h1>
-      <p>
+      <p className="admin-actions">
         <Link href={`/admin/kalendarz?m=${shiftMonth(month, -1)}`}>← Poprzedni</Link> | <Link href="/admin/kalendarz">Bieżący</Link> | <Link href={`/admin/kalendarz?m=${shiftMonth(month, 1)}`}>Następny →</Link>
       </p>
       <p>Komórka = noc rozpoczynająca się tego dnia (dzień wyjazdu jest wolny). Oczekująca = blokada do czasu wygaśnięcia.</p>
-      <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
+      <div className="table-scroll"><table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse", tableLayout: "fixed" }}>
         <thead><tr>{DAYS.map((d) => <th key={d} scope="col">{d}</th>)}</tr></thead>
         <tbody>
           {grid.map((w, i) => (
             <tr key={i}>
               {w.map((c) => (
-                <td key={c.date} style={{ border: "1px solid #86efac", verticalAlign: "top", padding: "0.25rem", fontSize: "0.8rem", opacity: c.inMonth ? 1 : 0.5 }}>
+                <td key={c.date} style={{ border: "1px solid var(--line)", verticalAlign: "top", padding: "0.25rem", fontSize: "0.8rem", opacity: c.inMonth ? 1 : 0.5 }}>
                   <strong>{Number(c.date.slice(8))}</strong>
                   {itemsForDay(items, c.date).map((it, j) => (
                     <div key={j} style={{ background: it.kind === "block" ? "#e5e7eb" : it.status === "confirmed" ? "#bbf7d0" : "#fef08a", color: "#14221a", marginTop: 2, padding: "0 2px" }}>
@@ -52,7 +52,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <p><Link href="/admin/blokady">Zarządzaj blokadami</Link></p>
     </main>
   );
