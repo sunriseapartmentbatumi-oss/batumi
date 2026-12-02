@@ -169,6 +169,7 @@ p { max-width: 68ch; }
 .hero-caption { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; height: auto; box-sizing: border-box; overflow: visible; background: rgba(24, 43, 58, .65); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #fff; padding: 1rem 1.5rem; }
 .hero-caption > .wrap { max-width: 1100px; margin: 0 auto; padding: 0; }
 .hero-caption h1 { font-size: clamp(1.35rem, 3vw, 2rem); max-width: none; margin-bottom: .6rem; }
+.hero-caption p, .hero-caption .lead { max-width: none; }
 .hero-caption .lead { font-size: 1rem; margin: 0 0 .75rem; }
 @media (max-width: 600px) { .hero-caption h1 { font-size: 1.3rem; margin-bottom: .4rem; } .hero-caption .lead { font-size: .92rem; } }
 .hero-caption:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
