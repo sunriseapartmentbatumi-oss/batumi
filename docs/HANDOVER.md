@@ -47,5 +47,9 @@ Slider w nagłówku używa ilustracji AI (`src/lib/hero-art.ts`, pliki w `public
 - Treści niepotwierdzone w PL (`[DO POTWIERDZENIA]`) pozostają takie w EN. Panel `/admin` zostaje po polsku.
 - Mail do gościa wychodzi w języku, w którym złożono zgłoszenie (język z formularza, bez migracji).
 
+## 6c. Auto-merge do `staging`
+
+Workflow `.github/workflows/automerge-staging.yml` włącza auto-merge (`gh pr merge --auto --merge`) dla każdego PR (nie-draft) do `staging`; scalenie następuje po zielonym checku `checks`. PR-y do `main` (publikacja) nie są scalane automatycznie – wymagają jawnej zgody (D033/D034). Workflow nie checkoutuje kodu z PR.
+
 ## 7. Gdy coś nie działa
 Zaloguj się do `/admin/diagnostyka` na danym środowisku; błędy szczegółowe: Vercel → Logs, szukaj `[db-error]`. Tam jest też przycisk „Wyślij testowy e-mail”, metryki rezerwacji i ostatnie błędy (wymaga opcjonalnej migracji `app_events`, patrz SETUP §6c). Konfiguracja środowisk i admina: `docs/SETUP.md`.
