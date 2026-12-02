@@ -1,0 +1,158 @@
+.now-card.now-weather-card {
+  --cloud-light: #fbfdff;
+  --cloud-shadow: #aabdc8;
+  isolation: isolate;
+  color: var(--brand-900);
+  background: linear-gradient(125deg, #fffefa 25%, #e0edf3);
+}
+.now-weather-card:is([data-theme="clear"], [data-theme="fair"]) {
+  background: linear-gradient(120deg, #fffaf0 28%, #e0eef4 72%, #f5dfb2);
+}
+.now-weather-card[data-dark="true"] {
+  --cloud-light: #8199ae;
+  --cloud-shadow: #3e526a;
+  color: #fff;
+  background: linear-gradient(123deg, #172b3b 24%, #273e54 74%, #465e74);
+  border-color: #506781;
+}
+.now-weather-card:is([data-theme="rain"], [data-theme="sleet"], [data-theme="drizzle"], [data-theme="freezing"]) {
+  background: linear-gradient(123deg, #172c3c 28%, #263f54 72%, #3b5f73);
+}
+.now-weather-card[data-theme="thunder"] {
+  background: linear-gradient(125deg, #182438 27%, #26354e 70%, #4b4d6e);
+}
+.now-weather-card[data-theme="gale"] {
+  background: linear-gradient(125deg, #152e3b 27%, #263f53 65%, #315c6b);
+}
+.now-weather-card h2 { font-family: var(--font-body); }
+.now-card.now-weather-card :is(h2, .now-temperature, a) { color: inherit; }
+.now-weather-card > p, .now-weather-card > small:not(.now-source) { max-width: 68%; }
+.now-weather-card > small { display: block; }
+.now-weather-card .now-source { padding-right: 2rem; }
+.now-weather-card[data-dark="true"] :is(a, button):focus-visible { outline-color: #fff; }
+
+.weather-art {
+  position: absolute;
+  z-index: -1;
+  inset: .5rem 0 2.4rem 41%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 31%);
+}
+.now-weather-card .weather-art[data-moving="false"] * { animation-play-state: paused; }
+.weather-sun, .weather-moon {
+  position: absolute;
+  top: 1.15rem;
+  right: 23%;
+  width: 3.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: weather-glow 5s ease-in-out infinite alternate;
+}
+.weather-sun {
+  background: radial-gradient(circle at 34% 30%, #fff8cc, #f8d675 56%, #f1ae4e);
+  box-shadow: 0 0 18px #f4c864aa, 0 0 37px #ffd36b80;
+}
+.weather-moon {
+  box-shadow: -.75rem .34rem 0 0 #f3e1b4;
+  filter: drop-shadow(0 0 7px #f3e1b459);
+}
+.weather-cloud {
+  position: absolute;
+  width: 6rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(165deg, var(--cloud-light), var(--cloud-shadow));
+  filter: drop-shadow(0 5px 10px #11273844);
+  animation: weather-drift 7s ease-in-out infinite alternate;
+}
+.weather-cloud::before, .weather-cloud::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+  background: inherit;
+}
+.weather-cloud::before { width: 2.55rem; height: 2.3rem; top: -1.25rem; left: 17%; }
+.weather-cloud::after { width: 2.15rem; height: 2rem; top: -.9rem; right: 14%; }
+.weather-cloud-back { top: 2.8rem; right: 27%; scale: .72; opacity: .67; animation-delay: -3s; }
+.weather-cloud-front { top: 4.1rem; right: 10%; z-index: 1; }
+.weather-precipitation { position: absolute; inset: 4.4rem 4% 0 8%; overflow: hidden; }
+.weather-precipitation span { position: absolute; left: var(--x); top: var(--y); }
+.weather-precipitation[data-precipitation="rain"] span {
+  width: 2px;
+  height: calc(var(--size) * 2.6);
+  border-radius: 3px;
+  background: linear-gradient(transparent, #a4d8f6);
+  rotate: 17deg;
+  animation: weather-rain 1.65s linear infinite;
+  animation-delay: var(--delay);
+}
+.weather-precipitation[data-precipitation="snow"] span {
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px #8aa9bc;
+  animation: weather-snow 4.7s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+.weather-lightning {
+  position: absolute;
+  width: 1.7rem;
+  height: 3.45rem;
+  top: 4.8rem;
+  right: 27%;
+  z-index: 2;
+  background: #fff1a7;
+  clip-path: polygon(55% 0, 100% 0, 68% 39%, 97% 39%, 13% 100%, 41% 53%, 10% 53%);
+  animation: weather-bolt 9s linear infinite;
+}
+.weather-fog {
+  position: absolute;
+  inset: 23% 6% 23% 9%;
+  background: repeating-linear-gradient(175deg, #f5f9fbe6 0 5px, transparent 10px 24px);
+  filter: blur(1.7px);
+  border-radius: 40%;
+  animation: weather-drift 6s ease-in-out infinite alternate;
+}
+.weather-waves {
+  position: absolute;
+  inset: auto -1rem 1.55rem 0;
+  height: 3rem;
+  opacity: .8;
+  border-radius: 55% 28% 0 0;
+  background: repeating-radial-gradient(ellipse at 42% -20%, #8cd0e4b3 0 2px, #367d94ad 4px 12px, transparent 15px 20px);
+  animation: weather-waves 3s ease-in-out infinite alternate;
+}
+.weather-motion {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: .65rem;
+  bottom: .65rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+}
+.weather-motion:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+
+@keyframes weather-glow { from { scale: .96; opacity: .8; } to { scale: 1.05; opacity: 1; } }
+@keyframes weather-drift { from { translate: -5px 0; } to { translate: 8px 0; } }
+@keyframes weather-rain {
+  0% { transform: translate(0, -72px); opacity: 0; }
+  22%, 76% { opacity: .9; }
+  100% { transform: translate(0, 78px); opacity: 0; }
+}
+@keyframes weather-snow {
+  0% { translate: -7px -55px; opacity: 0; }
+  30% { translate: 6px -17px; opacity: .95; }
+  75% { translate: -4px 23px; opacity: .95; }
+  100% { translate: 6px 61px; opacity: 0; }
+}
+@keyframes weather-waves { from { translate: 0 5px; } to { translate: -13px -4px; } }
+@keyframes weather-bolt { 0%, 15%, 100% { opacity: .52; } 7% { opacity: 1; } }

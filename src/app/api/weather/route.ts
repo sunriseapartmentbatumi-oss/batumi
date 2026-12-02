@@ -15,7 +15,9 @@ function weatherCode(symbol: string) {
   if (symbol.includes("snow") || symbol.includes("sleet")) return 73;
   if (symbol.includes("rain")) return 63;
   if (symbol.includes("fog")) return 45;
-  if (symbol.includes("clearsky")) return 0;
+  if (symbol.startsWith("clearsky")) return 0;
+  if (symbol.startsWith("fair")) return 1;
+  if (symbol.startsWith("partlycloudy")) return 2;
   return 3;
 }
 
@@ -31,8 +33,9 @@ export async function GET() {
     const point = properties.timeseries.reduce((a, b) => Math.abs(Date.parse(a.time) - Date.now()) <= Math.abs(Date.parse(b.time) - Date.now()) ? a : b);
     if (Math.abs(Date.now() - Date.parse(point.time)) > 2 * 60 * 60 * 1000) throw new Error("weather-stale");
     const details = point.data.instant.details;
+    const symbol = point.data.next_1_hours?.summary.symbol_code ?? point.data.next_6_hours?.summary.symbol_code ?? "cloudy";
     return NextResponse.json({ time: Date.parse(point.time) / 1000, temperature_2m: details.air_temperature,
-      weather_code: weatherCode(point.data.next_1_hours?.summary.symbol_code ?? point.data.next_6_hours?.summary.symbol_code ?? "cloudy"),
+      weather_code: weatherCode(symbol), symbol_code: symbol,
       wind_speed_10m: details.wind_speed * 3.6,
     }, { headers: { "Cache-Control": "public, s-maxage=900, stale-while-revalidate=60" } });
   } catch {

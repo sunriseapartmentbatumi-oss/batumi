@@ -104,7 +104,7 @@ export const GlobeTour = memo(function GlobeTour({ locale }: { locale: Locale })
           title={playing ? ui.pause : ui.play}
           onClick={() => setPlayOverride(!playing)}
         >
-          <span className={playing ? "globe-icon-pause" : "globe-icon-play"} aria-hidden="true" />
+          <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />
         </button>
       )}
       <small className="globe-credit">{ui.credit} <a href={EARTH_SOURCE}>NASA</a></small>
