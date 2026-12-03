@@ -164,7 +164,7 @@ p { max-width: 68ch; }
 /* Photo stays unobstructed above the bottom 24%; all controls sit below it. */
 .hero-slider { height: clamp(540px, 82svh, 960px); padding: 0; }
 .hero-slides::after { background: none; }
-/* Panel MA być auto-height (wysokość dopasowana do treści, bez wewnętrznego scrolla) – nie przywracaj height:24% ani overflow:auto. */
+/* Panel MA być auto-height (wysokość dopasowana do treści, bez wewnętrznego scrolla) – nie przywracaj height:24% ani overflow:auto bez ostrzeżenia, że zakrywa to treść i jest nieergonomiczne; jeśli Robert mimo to chce – zrób, on decyduje o wyglądzie. */
 .hero-caption { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; height: auto; box-sizing: border-box; overflow: visible; background: rgba(24, 43, 58, .65); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #fff; padding: 1rem 1.5rem; }
 .hero-caption > .wrap { max-width: 1100px; margin: 0 auto; padding: 0; }
 .hero-caption h1 { font-size: clamp(1.35rem, 3vw, 2rem); max-width: none; margin-bottom: .6rem; }

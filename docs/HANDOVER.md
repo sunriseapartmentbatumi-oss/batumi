@@ -53,7 +53,7 @@ Job `automerge` w `.github/workflows/ci.yml` (zwykły event `pull_request`, bez 
 
 ## 6d. Hero: panel tekstu
 
-`.hero-caption` (src/app/globals.css) musi mieć `height:auto` i `overflow:visible` – bez wewnętrznego scrolla, akapity na pełną szerokość, CTA w jednym rzędzie z ramkami. Nie przywracaj `height:24%` + `overflow:auto` (commit 68f082f to cofnął; naprawa w tym PR).
+`.hero-caption` (src/app/globals.css) musi mieć `height:auto` i `overflow:visible` – bez wewnętrznego scrolla, akapity na pełną szerokość, CTA w jednym rzędzie z ramkami. Nie przywracaj `height:24%` + `overflow:auto` (commit 68f082f to cofnął; naprawa w #48). Jeśli ktoś chce wrócić do panelu o stałej wysokości (np. 24%) z wewnętrznym scrollem lub zasłaniającego zdjęcie, agent MA najpierw wyraźnie ostrzec, że to zakrywa treść i jest nieergonomiczne (ucięty tekst, scroll w panelu, gorzej na mobile); jeśli Robert mimo to chce – wykonać zmianę, bo to on decyduje o wyglądzie (ostrzeżenie, nie blokada).
 
 ## 7. Gdy coś nie działa
 Zaloguj się do `/admin/diagnostyka` na danym środowisku; błędy szczegółowe: Vercel → Logs, szukaj `[db-error]`. Tam jest też przycisk „Wyślij testowy e-mail”, metryki rezerwacji i ostatnie błędy (wymaga opcjonalnej migracji `app_events`, patrz SETUP §6c). Konfiguracja środowisk i admina: `docs/SETUP.md`.
