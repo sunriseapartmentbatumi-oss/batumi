@@ -65,7 +65,7 @@ Kolizje terminów, rezerwacja stykająca się check-out/check-in, blokady admini
 Pełna lista pytań z priorytetami BLOKUJE/WAŻNE/OPCJONALNE: `stage-0/pytania_do_wlasciciela.md` (część A – Robert, część B – Konrad).
 
 ### Przed developmentem funkcji zależnych od reguły
-- maksymalna liczba gości,
+- maksymalna liczba gości (rozstrzygnięta w D108),
 - minimum stay albo jawne `1`,
 - cleaning fee albo jawne `0`,
 - dodatkowy gość albo jawne `0`.
@@ -80,8 +80,7 @@ Nie blokują scaffoldu ani podstawowej implementacji domeny, jeśli używane są
 ### Przed produkcją
 - nazwa handlowa,
 - rzeczywiste ceny i okresy dostępności,
-- max guests,
-- check-in/check-out,
+- maksymalna liczba gości i godziny zameldowania oraz wymeldowania (rozstrzygnięte w D108),
 - zwierzęta i dzieci,
 - podatki,
 - dane kontaktowe,

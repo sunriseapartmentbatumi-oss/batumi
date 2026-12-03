@@ -5,6 +5,8 @@
 - `Open`: nie wolno samodzielnie założyć wartości biznesowej.
 - `Superseded`: zastąpione późniejszą decyzją.
 
+Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
+
 | ID | Decyzja | Status | Uzasadnienie / uwagi |
 |---|---|---|---|
 | D001 | Next.js + TypeScript | Accepted | Jeden stack dla UI i backendu aplikacyjnego |
@@ -25,9 +27,9 @@
 | D016 | Extra guest fee | Open | Do decyzji; techniczny default `0` nie aktywuje opłaty |
 | D017 | Rabaty | Open | Poza aktywnym pricingiem do czasu zatwierdzenia |
 | D018 | Podatki/opłaty lokalne | Open | Wymagają ustalenia prawno-biznesowego |
-| D019 | Maksymalna liczba gości | Open | Wartość produkcyjna do ustalenia |
-| D020 | Check-in/check-out | Open | Wartości produkcyjne do ustalenia |
-| D021 | Zwierzęta i dzieci | Open | Reguły pobytu do ustalenia |
+| D019 | Maksymalna liczba gości | Superseded by D108 | Wartość produkcyjna do ustalenia. *Adnotacja 2026-12-03: rozstrzygnięte w D108 (potwierdził Robert); porządkowanie – decyzja Konrada.* |
+| D020 | Check-in/check-out | Superseded by D108 | Wartości produkcyjne do ustalenia. *Adnotacja 2026-12-03: rozstrzygnięte w D108 (14:00/11:00; potwierdził Robert); porządkowanie – decyzja Konrada.* |
+| D021 | Zwierzęta i dzieci | Open | Reguły pobytu do ustalenia. *Adnotacja 2026-12-03: limit dzieci reguluje D108; zwierzęta nadal do decyzji.* |
 | D022 | Retencja danych | Open | Wymaga dopasowania do obowiązków prawnych/księgowych |
 | D023 | Airbnb/Booking source w danych | Accepted | Tylko oznaczenie źródła ręcznie zarejestrowanej rezerwacji; nie oznacza integracji API |
 | D024 | Integracje Airbnb/Booking/channel manager | Open post-MVP | Jawnie poza MVP |
@@ -81,10 +83,16 @@
 | D072 | **Migracje stosowane ręcznie** (SQL Editor lub `supabase db push`), najpierw staging, potem produkcja; CI/Vercel ich nie uruchamiają. Po zmianie funkcji ewentualnie `notify pgrst, 'reload schema'`. | Accepted | Prostota dla właściciela (D059); brak zdalnych migracji z agenta (D034) |
 | D073 | **Pierwszy admin:** konto tworzone ręcznie w Supabase Auth z hasłem i *Auto Confirm* (domyślny SMTP Supabase ma niski limit maili); migracja `bootstrap_admin` nadaje rolę adresowi `sunriseapartmentbatumi@gmail.com`; rejestracja publiczna wyłączona. Zmiana adresu = nowa migracja. | Accepted | Lekcja ze stagingu 2026-11-24 |
 | D074 | **Diagnostyka i logi:** błędy DB logowane strukturalnie (`[db-error]` itd., bez PII/sekretów), formularz zawsze pokazuje wynik, `/admin/diagnostyka` pokazuje stan konfiguracji (env tylko true/false). Lekcja: ogólny komunikat bez logów uniemożliwiał diagnozę; działanie na stagingu najpierw sprawdzaj w diagnostyce i logach Vercel. | Accepted | PR #9, #10 |
-| D075 | **Zasady współpracy PR:** wszystkie zmiany PR-em do `staging`; brak auto-merge, merge ręczny po zielonym CI; `main` chroniony (PR + recenzent + CI, D068); agenci nie mergują. Praca z dowolnym agentem AI (Claude, Copilot) wg `CLAUDE.md`; Robert nie zakłada dostępu do GitHub Copilot (`docs/HANDOVER.md`). | Accepted | Prośba użytkownika; D033, D068 |
+| D075 | **Zasady współpracy PR:** wszystkie zmiany PR-em do `staging`; auto-merge dozwolony **tylko** dla PR-ów do `staging` po zielonym CI (job `automerge` w `ci.yml`; zmiana brzmienia 2026-12 – decyzja Konrada); `main`/produkcja bez automatu, merge `staging` → `main` wyłącznie za zgodą Roberta (D033); `main` chroniony (PR + recenzent + CI, D068); agenci nie mergują ręcznie. Praca z dowolnym agentem AI (Claude, Copilot) wg `CLAUDE.md`; Robert nie zakłada dostępu do GitHub Copilot (`docs/HANDOVER.md`). | Accepted | Prośba użytkownika; D033, D068 |
 | D076 | Ochrona gałęzi w GitHub (wymagany recenzent/CI dla `main` i `staging`) – faktyczny stan ustawień do potwierdzenia przez Konrada. | Open | SETUP §2 |
 | D077 | **Mailing rezerwacyjny: Resend (bez Gmail SMTP); domena własna do ustalenia** (rozszerzenie, nazwa, właściciel/płatnik, dostęp do DNS – pytanie 23 w `stage-0/pytania_do_wlasciciela.md`). Do czasu weryfikacji domeny Resend wysyła tylko na adres konta. Zakup domeny wyłącznie po zgodzie Roberta (D034). | Open | Rozwija D050 |
 | D078 | **E-mail przez Resend skonfigurowany** (Preview i Production, te same wartości; konto założył Konrad): powiadomienie do właściciela po rezerwacji, nadawca testowy `onboarding@resend.dev`, bez Gmail SMTP. Błąd maila nie blokuje rezerwacji. Maile do gości (potwierdzenia) niezaimplementowane – wymagają zweryfikowanej domeny (SPF/DKIM), zależne od D077 (Open). | Accepted | Potwierdzenie Konrada; `SETUP.md` §6e |
+| D079 | **Potwierdzenie i status rezerwacji dla gościa:** po zapisie pełne potwierdzenie (numer, status, koniec blokady), `/rezerwacja/status` sprawdza status po numerze + e-mailu; bezpieczeństwo: zapytanie serwerowe, jednolity komunikat „nie znaleziono”, prosty limiter w pamięci (best effort; mocniejsza ochrona – do rozważenia, Open). Bez cen i zasad ([DO POTWIERDZENIA]). | Accepted | Prośba użytkownika |
+| D080 | **Ulepszenia panelu admina bez migracji:** pulpit, filtry/wyszukiwanie, widok szczegółów, kalendarz miesięczny, eksport CSV z ochroną przed wstrzykiwaniem formuł. Notatki do zmian statusu i historia statusów – nie zaimplementowane (wymagają migracji; Open). | Accepted | Prośba użytkownika |
+| D081 | **Odporność formularza i diagnostyka:** honeypot + min. czas wypełnienia (cicha odmowa), limiter best effort 8/10 min/IP, opcjonalna tabela `app_events` (bez PII) na metryki i ostatnie błędy, test e-maila w `/admin/diagnostyka`. Limiter w pamięci i honeypot to nie pełna ochrona (CAPTCHA/WAF platformy – Open). | Accepted | Prośba użytkownika |
+| D082 | **Kopia danych z panelu i szablon maila dla gościa (wyłączony):** eksport JSON/CSV w `/admin/kopia`; mail potwierdzenia dla gościa za flagą `GUEST_EMAIL_ENABLED=true` i tylko z nadawcą z własnej domeny. Treść maila zawiera [DO POTWIERDZENIA] (cena, zasady, kontakt). Włączenie wymaga decyzji o domenie (D077). | Accepted | Prośba użytkownika |
+| D083 | **Cron wraca tylko dla przypomnień o zameldowaniu** (Vercel Hobby, 1×/dzień): potwierdzone rezerwacje, przyjazd w ciągu `REMINDER_DAYS_BEFORE` dni, idempotencja przez `reminder_sent_at`, wysyłka tylko przy `GUEST_EMAIL_ENABLED` i własnej domenie. Wygasanie blokad nadal leniwe (D063 bez zmian). Cron działa tylko na Production. | Accepted | Prośba użytkownika; administrator potwierdza rezerwacje w panelu |
+| D108 | **Limit gości i godziny pobytu:** do trzech dorosłych bez dzieci lub do dwóch dorosłych z maksymalnie dwojgiem dzieci. Standardowo zameldowanie od 14:00 i wymeldowanie do 11:00 czasu Batumi. Robert ustala godzinę zameldowania z gośćmi na podstawie planowanego przyjazdu i potwierdza ją w recepcji. | Accepted | Potwierdzenie Roberta w rozmowie z 2 grudnia 2026 r. Rozstrzyga D019 i D020. |
 
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.

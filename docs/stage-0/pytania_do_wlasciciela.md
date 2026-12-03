@@ -10,8 +10,8 @@ Podział (D056): **Część A – Robert** (właściciel obiektu: oferta, ceny, 
 1. Nazwa handlowa i podmiot prawny prowadzący wynajem (D047, F001–F002).
 2. Dokładny adres/pinezka apartamentu; piętro, dostęp (F003–F004).
 3. Widok z okien oraz rzeczywista odległość/trasa do morza i plaży – nic nie zakładamy (D031, F005–F008).
-4. Maksymalna liczba gości, układ, łóżka, wyposażenie (D019, F010–F012).
-5. Check-in/check-out i zasady odbioru kluczy (D020).
+4. Układ, łóżka i wyposażenie (F010, F012).
+5. Zasady odbioru kluczy (F018).
 6. Ceny (PLN) i okresy; opłaty dodatkowe; podatki lokalne (D008, D015, D016, D018, D047).
 7. Preferowany kanał sprzedaży: bezpośrednia rezerwacja online, formularz, WhatsApp, telefon, zewnętrzny silnik; jak dziś przyjmujesz rezerwacje (D037).
 8. Dane kontaktowe do publikacji: telefon, WhatsApp, e-mail, godziny odpowiedzi.
@@ -49,7 +49,18 @@ Orientacyjne ceny roczne **odnowienia** (źródła: oferty rejestratorów, paźd
 
 Uwagi: porównuj cenę odnowienia, nie pierwszego roku. Wybór domeny wpływa na wysyłkę maili do gości (Resend, D077).
 
+## MATERIAŁY (WAŻNE)
+24. Więcej zdjęć apartamentu, najlepiej w wysokiej rozdzielczości (oryginały z telefonu/aparatu, nie z Facebooka; w tym balkon i widok z okna). Następnie Robert i Konrad wspólnie wybiorą najlepsze do galerii (D052; przed wysłaniem sprawdź, że nie widać twarzy, dokumentów ani danych osobowych, także w odbiciach).
+25. Oryginalny plik wideo (mp4), z którego powstała rolka na Facebooku – nie wersja pobrana z Facebooka. Posłuży do klipów w „spacerze po pokojach”.
+26. Metraż: post na Facebooku podaje 41 m², dotychczasowe ustalenia 42 m² – która wartość jest właściwa? [DO POTWIERDZENIA] (strona używa teraz 42 m²; po odpowiedzi zaktualizować `src/lib/site.ts` i `rejestr_faktow.csv`).
+27. Podać adres profilu strony na Instagramie (po podaniu wpisać w `contact.instagram` w `src/lib/site.ts` – link pojawi się na stronie /kontakt). [DO POTWIERDZENIA]
+28. Potwierdzić, czy e-mail sunriseapartmentbatumi@gmail.com i profil na Facebooku mają być publiczne na stronie (/kontakt). [DO POTWIERDZENIA]
+29. Potwierdzić, że numer WhatsApp +48 531 321 921 ma być publiczny na stronie (/kontakt) i czy to numer Roberta. Pozostałych numerów (SMS/alerty) i danych bankowych nie publikujemy. [DO POTWIERDZENIA]
+30. Smart TV 46" – nowy szczegół z opisu oferty, nie ma go w dotychczasowych ustaleniach; potwierdzić. [DO POTWIERDZENIA]
+31. Kontakt do kierowcy (Nadar): zostajemy przy przekazaniu po potwierdzonej i opłaconej rezerwacji (rekomendacja), czy publiczna oferta ma zawierać numer? Numer nie jest w repo.
+
 ## Zamknięte
+- Limit gości i standardowe godziny pobytu (D108, F011 i F017) potwierdził Robert 2 grudnia 2026 r.
 - ~~Potwierdzenie stacku Next.js/Vercel/Supabase~~ – potwierdził Konrad, 2026-11-24 (D027).
 - ~~Tryb publikacji~~ – publikację robi Robert lub Konrad, potwierdzenie promptem, merge PR do `main` (D033, D068).
 
@@ -66,3 +77,26 @@ B5. Hosting i konta usług: Vercel, Supabase (Preview vs Production), Resend; se
 B6. Prosty runbook dla Roberta: uruchomienie, edycja treści, podgląd, rollback (D059).
 B7. Ochrona antyspamowa formularza i monitoring (REQUIREMENTS §18, §21).
 B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki pozostają „do weryfikacji” (SEO-CONTENT §5).
+
+## DO DECYZJI ROBERTA
+
+32. **DO DECYZJI ROBERTA – ostateczny metraż do publikacji** (rozszerza pytanie 26). Rozbieżne źródła: strona/kod `src/lib/site.ts`, `src/lib/content-en.ts`, `src/lib/gallery.ts`, `src/lib/ui-strings.ts` – **42 m²** + balkon ok. 6 m²; post na Facebooku – **41 m²** (pytanie 26); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (§3 pkt 1, §7) – Robert podał **40,41 m²** + balkon ok. 6 m²; `docs/stage-0/rejestr_faktow.csv` (F010) – [DO POTWIERDZENIA].
+    Wybierz jedną wartość (metraż wewnętrzny, bez balkonu): ☐ 40 · ☐ 40,41 · ☐ 41 · ☐ 42 · ☐ inna: ____ ; balkon ok. 6 m² potwierdzony: ☐ tak ☐ inaczej: ____ . Prosimy o źródło (akt notarialny, umowa, plan lokalu) – bez niego wartość pozostaje [DO POTWIERDZENIA].
+    **Decyzja Roberta (wpisać):** ____ m² (data: ____ , źródło: ____ ). Bez nowego numeru D.
+    **Po odpowiedzi zaktualizować wszystkie miejsca:** `src/lib/site.ts` (l. 26 opis, l. 31 fakty hero, l. 40 opis szczegółowy); `src/lib/content-en.ts` (l. 11, 16, 25); `src/lib/ui-strings.ts` (l. 57 PL, l. 224 EN – notka do planu); komentarz w `src/lib/gallery.ts` (l. 32); `docs/stage-0/rejestr_faktow.csv` (F010); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (migawka – dopisać korektę); dane strukturalne/SEO – w kodzie obecnie brak pola powierzchni, sprawdzić `docs/SEO-CONTENT.md` i metadane po zmianie; na końcu `grep -rnE "4[0-2]([,.]41)? ?m²" src docs`.
+
+33. **DO DECYZJI ROBERTA – domena .com.** Domena docelowa to `sunriseapartmentbatumi.pl` (decyzja Konrada). Czy kupować także `.com`? ☐ nie ☐ tak – przekierowanie `.com` → `.pl` ☐ tak – domena kanoniczna `.com`, `.pl` przekierowuje. Musi być jedna domena kanoniczna (canonical/sitemap/hreflang), pozostałe tylko przekierowują 301, żeby nie dublować SEO; zakup tylko po jawnej zgodzie (D034). Decyzja: ____ (data: ____ ). Bez nowego numeru D; w kodzie `.com` nie występuje.
+
+### Płatności (research: `docs/PAYMENTS-RESEARCH.md`, stan 2026-12-03)
+
+34. **DO DECYZJI ROBERTA – czy w ogóle rozważamy wariant A płatności** (przelew IBAN/SWIFT, ręczne potwierdzenie)? Wymaga umowy i regulaminu pobytu oraz ręcznej wysyłki, a w panelu admina akcji „potwierdź przelew” i „wyślij umowę i regulamin” (`docs/PAYMENTS-RESEARCH.md` §3). ☐ tak ☐ nie ☐ tylko na początek. Decyzja: ____
+35. Gdzie mieszkasz i płacisz podatki oraz jaka jest forma prawna wynajmu (osoba fizyczna / działalność w Gruzji / PL / inna)? Od tego zależy dostępność bramek (`PAYMENTS-RESEARCH.md` §2).
+36. Jakie konta do wpłat masz lub możesz mieć (TBC, Bank of Georgia, Wise, inne) i w jakich walutach?
+37. W jakiej walucie płaci gość (USD / EUR / GEL / PLN) i kto ponosi koszt przewalutowania?
+38. Polityka anulacji i los zaliczki: kiedy zaliczka przepada, kiedy jest zwracana (powiązane z D013, zwroty 14 dni)?
+39. Czy zaliczka 30% w ciągu 3 dni i reszta 14 dni przed przyjazdem dotyczą też rezerwacji last-minute? Jak wtedy płatność?
+40. Czy apartament jest/będzie też na Booking/Airbnb (synchronizacja iCal, pytanie 11)? Wpływa na blokady i podwójne rezerwacje.
+41. Kto potwierdza zapytanie w ciągu 24 h (Ty, Konrad, inna osoba) i co przy braku odpowiedzi (automatyczne wygaśnięcie)?
+42. Kaucja i opłaty dodatkowe (sprzątanie, media, podatek turystyczny) – czy będą i w jakiej wysokości? (nie aktywujemy bez Twojej decyzji)
+43. Zasady banku dla kart zagranicznych: czy Twój bank/bramka przyjmuje karty spoza Gruzji i jakie są prowizje? (do sprawdzenia w banku/u dostawcy)
+44. Czy dopuszczasz podmiot w UE (np. do Stripe – wariant C) lub konto firmowe w Gruzji (wariant B)? Kto je założy i ponosi koszty (D034: nic nie zakładamy bez zgody)?
