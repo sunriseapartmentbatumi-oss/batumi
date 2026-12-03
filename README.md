@@ -44,9 +44,12 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 RESEND_API_KEY=
 BOOKING_NOTIFY_EMAIL=
 BOOKING_FROM_EMAIL=
+GUEST_EMAIL_ENABLED=
+CRON_SECRET=
+REMINDER_DAYS_BEFORE=
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` i `RESEND_API_KEY` są server-only; `BOOKING_*` i `RESEND_API_KEY` razem włączają powiadomienie e-mail o rezerwacji (bez któregokolwiek jest pomijane; `docs/SETUP.md` §6e). `.env.local` nie trafia do Git. Preview (staging) i Production mają oddzielne wartości (osobne projekty Supabase). Zmienne płatności (operator – D011, Open) i cron (nieużywany – D063) nie istnieją; dojdą dopiero z odpowiednimi decyzjami.
+`SUPABASE_SERVICE_ROLE_KEY` i `RESEND_API_KEY` są server-only; `BOOKING_*` i `RESEND_API_KEY` razem włączają powiadomienie e-mail o rezerwacji (bez któregokolwiek jest pomijane; `docs/SETUP.md` §6e). `.env.local` nie trafia do Git. Preview (staging) i Production mają oddzielne wartości (osobne projekty Supabase). `GUEST_EMAIL_ENABLED` (maile do gości, domyślnie wyłączone), `CRON_SECRET` i `REMINDER_DAYS_BEFORE` dotyczą przypomnień o zameldowaniu (D082, D083; cron tylko Production). Zmienne płatności (operator – D011, Open) nie istnieją; dojdą z odpowiednimi decyzjami.
 
 ## CI
 ```bash
@@ -56,7 +59,7 @@ npm run test
 npm run build
 ```
 
-CI (`.github/workflows/ci.yml`) uruchamia lint, typecheck, test i build na PR oraz pushu do `main` i `staging`. Domyślnie wszystkie zmiany idą PR-ami do `staging`; promocja `staging` → `main` tylko na wyraźne życzenie Roberta lub Konrada. Przepływ: zmiany → PR do `staging` (Preview Vercel: `test-sunrise-batumi.vercel.app`) → po akceptacji PR `staging` → `main` (Production: `sunrise-batumi.vercel.app`; jeden projekt Vercel). Merge do `main` = publikacja produkcyjna, zatwierdza go Robert albo Konrad po jawnym potwierdzeniu w prompcie/czacie (D033, D068); runbook: `docs/SETUP.md`; Hobby = projekt hobbystyczny (D062); wygasanie hold bez crona: D063. Do publikacji treści `noindex`/brak własnej domeny. Migracje schematu są wersjonowane w `supabase/migrations` i stosowane ręcznie (SQL Editor lub `supabase db push`, `docs/SETUP.md` §6a) – CI i Vercel ich nie uruchamiają; repozytorium nie ma auto-merge, PR merguje człowiek po zielonym CI; zmiany niekompatybilne wstecz stosują expand-and-contract.
+CI (`.github/workflows/ci.yml`) uruchamia lint, typecheck, test i build na PR oraz pushu do `main` i `staging`. Domyślnie wszystkie zmiany idą PR-ami do `staging`; promocja `staging` → `main` tylko na wyraźne życzenie Roberta lub Konrada. Przepływ: zmiany → PR do `staging` (Preview Vercel: `test-sunrise-batumi.vercel.app`) → po akceptacji PR `staging` → `main` (Production: `sunrise-batumi.vercel.app`; jeden projekt Vercel). Merge do `main` = publikacja produkcyjna, zatwierdza go Robert albo Konrad po jawnym potwierdzeniu w prompcie/czacie (D033, D068); runbook: `docs/SETUP.md`; Hobby = projekt hobbystyczny (D062); wygasanie hold bez crona: D063. Do publikacji treści `noindex`/brak własnej domeny. Migracje schematu są wersjonowane w `supabase/migrations` i stosowane ręcznie (SQL Editor lub `supabase db push`, `docs/SETUP.md` §6a) – CI i Vercel ich nie uruchamiają; PR-y do `staging` mają auto-merge po zielonym CI (job `automerge` w `ci.yml`), a PR-y do `main` (publikacja) merguje człowiek po jawnej zgodzie; zmiany niekompatybilne wstecz stosują expand-and-contract.
 
 ## Zasady implementacji
 - PII nie trafia do logów; błędy DB loguj strukturalnie (`[db-error]`, bez PII i sekretów).
