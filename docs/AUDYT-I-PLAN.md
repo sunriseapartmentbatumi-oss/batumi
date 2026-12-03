@@ -26,7 +26,7 @@ Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview
 Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane (czeka na decyzję/odpowiedź).
 
 ### P0 – przed publikacją produkcyjną
-1. ⬜ Korekta metrażu (7) – zależy od potwierdzenia Roberta (40,41 vs 41).
+1. ⛔ Korekta metrażu (7) – **czeka na Roberta**: pytanie 32 w `docs/stage-0/pytania_do_wlasciciela.md` (opcje 40 / 40,41 / 41 / 42 / inna, ze źródłem; lista miejsc do zmiany w tym pytaniu).
 2. ⬜ Migracje na produkcji (5 plików, kolejno; D072) – Konrad, ręcznie.
 3. ⬜ Zmienne środowiskowe Production (w tym `CRON_SECRET`; `GUEST_EMAIL_ENABLED` dopiero z własną domeną nadawcy) – Konrad.
 4. ⬜ Ochrona gałęzi (D076) i potwierdzenie ustawień – Konrad.
