@@ -10,7 +10,7 @@ Konta zakłada Konrad samodzielnie. Agent/automatyzacja nie zakłada kont, nie k
 |---|---|---|---|
 | Vercel Hobby a użycie komercyjne | Plan Hobby wolno używać „wyłącznie do użytku osobistego lub niekomercyjnego”. Projekt jest na razie hobbystyczny (D062 Accepted); przy komercjalizacji wrócić do decyzji. | https://vercel.com/legal/terms (sekcja Hobby Plan, aktualizacja 2026-10-19) | D062 |
 | Vercel Hobby – limity | m.in. 1 mln wywołań funkcji, 100 GB transferu; po przekroczeniu funkcja bywa niedostępna przez 30 dni. | https://vercel.com/docs/plans/hobby, https://vercel.com/docs/limits/fair-use-guidelines | D062 |
-| Vercel Cron na Hobby | Tylko 1x dziennie, dokładność ±59 min. Nie używamy crona: wygasanie hold leniwe przez `hold_expires_at` (D063). | https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing | D063 |
+| Vercel Cron na Hobby | Tylko 1x dziennie, dokładność ±59 min. Jedyny cron: dzienne przypomnienia o zameldowaniu (D083); wygasanie hold nadal leniwe przez `hold_expires_at` (D063). | https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing | D063 |
 | Supabase Free | Pauzowanie projektu po 7 dniach niskiej aktywności; ok. 500 MB bazy, 1 GB plików, 2 aktywne projekty. | https://supabase.com/docs/guides/platform/free-project-pausing, https://supabase.com/pricing | D064 |
 
 Wniosek: projekt jest na razie hobbystyczny, więc darmowe plany wystarczają (D062, D063 Accepted). Przy komercjalizacji wróć do D062 i D064 (pauzowanie Supabase, Open).
@@ -19,8 +19,8 @@ Wniosek: projekt jest na razie hobbystyczny, więc darmowe plany wystarczają (D
 
 | Środowisko | Projekt Vercel | Gałąź | Supabase | Wdrożenie |
 |---|---|---|---|---|
-| Production | `sunrise-batumi` (`sunrise-batumi.vercel.app`) | `main` | projekt Supabase produkcyjny | automatyczne po merge do `main` = publikacja |
-| Staging (Preview) | ten sam projekt `sunrise-batumi` | `staging` | projekt Supabase staging | automatyczne po merge do `staging`; domena `test-sunrise-batumi.vercel.app` |
+| Production | `sunrise-batumi` (domena docelowa `sunriseapartmentbatumi.pl`; pomocniczo `sunrise-batumi.vercel.app`) | `main` | projekt Supabase produkcyjny | automatyczne po merge do `main` = publikacja |
+| Staging (Preview) | ten sam projekt `sunrise-batumi` | `staging` | projekt Supabase staging | automatyczne po merge do `staging`; domena `test.sunriseapartmentbatumi.pl` (pomocniczo `test-sunrise-batumi.vercel.app`) |
 
 Jeden projekt Vercel; staging to wdrożenie Preview gałęzi `staging` z przypiętą domeną.
 
@@ -45,7 +45,7 @@ Vercel – jeden projekt `sunrise-batumi`:
 Supabase:
 - [ ] Dwa osobne projekty: staging i production (D065). `SUPABASE_SERVICE_ROLE_KEY` tylko po stronie serwera (bez `NEXT_PUBLIC_`).
 
-Domena: zostaje `*.vercel.app`; własna domena dopiero za zgodą Roberta (D034, D066).
+Domena docelowa (decyzja Konrada): `https://sunriseapartmentbatumi.pl` – podawana gościom (Production); `https://test.sunriseapartmentbatumi.pl` = staging; `*.vercel.app` tylko pomocniczo do testów. Na Production ustaw `NEXT_PUBLIC_APP_URL=https://sunriseapartmentbatumi.pl` (bez niej kod i tak używa tej domeny przy `VERCEL_ENV=production`, `src/lib/site-url.ts`); na staging `https://test.sunriseapartmentbatumi.pl`. Zakup/DNS tylko za zgodą (D034, D066); DNS w Vercel → Settings → Domains.
 
 ## 3. Ostrzeżenia dot. darmowych planów (stan na 2026-11-24)
 
@@ -53,7 +53,7 @@ Domena: zostaje `*.vercel.app`; własna domena dopiero za zgodą Roberta (D034, 
 |---|---|---|---|
 | Vercel Hobby a użycie komercyjne | Plan Hobby wolno używać „wyłącznie do użytku osobistego lub niekomercyjnego”. Projekt jest na razie hobbystyczny; przy komercjalizacji wrócić do planu/hostingu. | https://vercel.com/legal/terms (sekcja Hobby Plan, aktualizacja 2026-10-19) | D062 |
 | Vercel Hobby – limity | m.in. 1 mln wywołań funkcji, 100 GB transferu; po przekroczeniu funkcja bywa niedostępna przez 30 dni. | https://vercel.com/docs/plans/hobby, https://vercel.com/docs/limits/fair-use-guidelines | D062 |
-| Vercel Cron na Hobby | Tylko 1x dziennie. Nie używamy crona: wygasanie hold leniwe przez `hold_expires_at`. | https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing | D063 |
+| Vercel Cron na Hobby | Tylko 1x dziennie. Jedyny cron: dzienne przypomnienia (D083); wygasanie hold leniwe. | https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing | D063 |
 | Supabase Free | Pauzowanie po 7 dniach niskiej aktywności; ok. 500 MB bazy, 1 GB plików, 2 aktywne projekty. | https://supabase.com/docs/guides/platform/free-project-pausing, https://supabase.com/pricing | D064 |
 
 Uwaga: Supabase Free pozwala na 2 aktywne projekty na organizację – staging + production mieszczą się dokładnie w limicie.
@@ -117,6 +117,10 @@ Inny admin: dodaj użytkownika w Auth i wstaw wiersz ręcznie: `insert into admi
 
 Gdy formularz rezerwacji zwraca błąd: zaloguj się do `/admin/diagnostyka` – pokazuje, które zmienne środowiskowe są ustawione (bez wartości), host Supabase, istnienie wiersza `properties` i funkcji z migracji, wraz z podpowiedzią naprawy. Szczegóły błędów baz danych są w logach serwera Vercel (Logs → szukaj `[db-error]` lub `[config-error]`); logi nie zawierają danych gości ani kluczy.
 
+Dodatkowo `/admin/diagnostyka` zawiera: przycisk „Wyślij testowy e-mail” (wynik także przy braku zmiennych), metryki (rezerwacje z ostatnich 7/30 dni; zapisy, błędy walidacji/zapisu, zablokowane boty i konwersja z dziennika zdarzeń) oraz listę ostatnich błędów.
+
+**Opcjonalna migracja `20261125100000_app_events.sql`** tworzy tabelę `app_events` (zdarzenia techniczne: rodzaj, operacja, kody błędów/nazwy pól – bez danych osobowych; zapis tylko przez service_role, odczyt tylko admin). Konrad wkleja ją w SQL Editor stagingu (potem produkcji). Bez niej aplikacja działa, a diagnostyka pokazuje komunikat o braku dziennika; błędy są wtedy tylko w Vercel Logs (`[db-error]`, `[validation-error]`, `[action-error]`, `[bot-blocked]`, `[rate-limited]`, `[email-error]`). Wbudowane opcje Vercela: **Logs** (logi serwera) i **Analytics** (ruch; włączane w projekcie Vercel, opcjonalne).
+
 ## 6d. Zmienne środowiskowe (komplet)
 
 | Zmienna | Gdzie | Uwagi |
@@ -124,9 +128,10 @@ Gdy formularz rezerwacji zwraca błąd: zaloguj się do `/admin/diagnostyka` –
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel Production i Preview (osobno) | publiczne; ustawiają, z którą bazą łączy się środowisko |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel Production i Preview (osobno) | **tylko serwer**, bez `NEXT_PUBLIC_`; używany wyłącznie przez formularz rezerwacji |
 | `NEXT_PUBLIC_APP_URL` | Vercel | bazowy adres (sitemap) |
+| `GUEST_EMAIL_ENABLED` | Vercel (opcjonalnie) | `true` włącza potwierdzenia dla gości; domyślnie wyłączone; działa tylko z `BOOKING_FROM_EMAIL` z własnej zweryfikowanej domeny (D082) |
 | `RESEND_API_KEY`, `BOOKING_NOTIFY_EMAIL`, `BOOKING_FROM_EMAIL` | Vercel Production i Preview (obecnie te same wartości) | wszystkie trzy wymagane do wysyłki, bez któregokolwiek e-mail jest pomijany; `BOOKING_FROM_EMAIL` w formacie `Nazwa <adres>` |
 
-Po zmianie zmiennych w Vercel wymagany jest redeploy. Brak zmiennych płatności i cron (D011 Open, D063).
+Po zmianie zmiennych w Vercel wymagany jest redeploy. Brak zmiennych płatności (D011 Open). Zmienne crona przypomnień: `CRON_SECRET` (wymagany do uruchomienia crona) i `REMINDER_DAYS_BEFORE` (opcjonalnie, domyślnie 3) – patrz §6g.
 
 ## 6e. Powiadomienia e-mail (Resend)
 
@@ -134,9 +139,40 @@ Stan (D078): konto Resend założył Konrad; w Vercelu ustawione `RESEND_API_KEY
 
 Działanie: po utworzeniu rezerwacji `notifyByEmail` (`src/lib/booking/server.ts`) wysyła jedno powiadomienie do właściciela przez API Resend (fetch, bez biblioteki). Błąd maila nie blokuje rezerwacji; bez wszystkich trzech zmiennych nic nie jest wysyłane.
 
-Ograniczenia: bez zweryfikowanej własnej domeny Resend dostarcza tylko na adres konta Resend. Maile do gości (potwierdzenia) **nie są zaimplementowane**; wymagają domeny z SPF/DKIM (D077, pytanie 23 do Roberta).
+Ograniczenia: bez zweryfikowanej własnej domeny Resend dostarcza tylko na adres konta Resend. Mail potwierdzenia dla gościa jest **zaimplementowany, ale wyłączony** (D082): włącza go `GUEST_EMAIL_ENABLED=true`, tylko gdy `BOOKING_FROM_EMAIL` jest z własnej domeny (nie `resend.dev`); do tego czasu nic do gości nie wychodzi. Wymaga domeny z SPF/DKIM i wymagają domeny z SPF/DKIM (D077, pytanie 23 do Roberta).
 
 Weryfikacja: złóż testową rezerwację na stagingu → sprawdź skrzynkę (także spam) → w Resend zakładka **Emails** (status dostarczenia) → w razie braku maila logi Vercel. Po zmianie zmiennych wymagany redeploy.
+
+Strona statusu gościa (`/rezerwacja/status`) nie wymaga nowej migracji ani zmiennych; korzysta z `SUPABASE_SERVICE_ROLE_KEY`. Test: złóż rezerwację, zapisz numer, sprawdź status z tym samym e-mailem oraz z błędnym (powinno być „nie znaleziono”).
+
+Ulepszenia panelu (pulpit, filtry, szczegóły, CSV, kalendarz) nie wymagają nowej migracji. Nie ma jeszcze historii statusów ani notatek do zmian statusu – wymagałyby nowej migracji (nowa tabela/kolumna; Konrad wkleiłby ją w SQL Editor stagingu).
+
+## 6f. Kopia zapasowa danych (D082)
+
+- **Z panelu:** `/admin/kopia` – pełna kopia JSON (rezerwacje, blokady, apartament, udogodnienia) i CSV poszczególnych tabel (admin-only; CSV z ochroną przed formułami). Plik zawiera dane osobowe gości – trzymaj go bezpiecznie.
+- **Częstotliwość (zalecenie):** raz w tygodniu oraz przed każdą migracją/większą zmianą; wersja produkcyjna po pierwszych realnych rezerwacjach – częściej.
+- **Supabase:** plan Free nie daje automatycznych kopii z odtwarzaniem [DO POTWIERDZENIA aktualne limity planu w dashboardzie Supabase]; pełny zrzut bazy: `pg_dump` z connection string (Dashboard → Database) lub eksport z dashboardu. Eksport z panelu nie obejmuje użytkowników Auth ani funkcji/migracji (te są w repo).
+- **Odtwarzanie:** dane z JSON/CSV importuje człowiek ręcznie (SQL Editor / Table Editor); nie ma automatycznego importu.
+
+## 6g. Cron przypomnień o zameldowaniu (D083)
+
+- **Co robi:** raz dziennie (`vercel.json`, 06:00 UTC ≈ 10:00 w Batumi; Hobby: okno do godziny) endpoint `/api/cron/przypomnienia` wysyła mail do gości **potwierdzonych** rezerwacji (potwierdza administrator w `/admin`), których przyjazd jest w ciągu `REMINDER_DAYS_BEFORE` dni (domyślnie 3) i którym jeszcze nie wysłano przypomnienia. Po udanej wysyłce ustawia `reminder_sent_at` (brak duplikatów); błąd jednej wiadomości nie przerywa pętli.
+- **Wysyła tylko** gdy `GUEST_EMAIL_ENABLED=true` i `BOOKING_FROM_EMAIL` z własnej zweryfikowanej domeny (§6e); inaczej nic nie wysyła i nic nie oznacza.
+- **Migracja (Konrad, ręcznie w SQL Editor stagingu, potem produkcji):** `supabase/migrations/20261125120000_reservation_reminder.sql` (kolumna `reminder_sent_at`). Wymagana, zanim cron zacznie działać.
+- **Zmienne (Vercel → Preview i Production):** `CRON_SECRET` – dowolny długi losowy ciąg (Vercel dołącza go automatycznie jako `Authorization: Bearer`; bez niego endpoint zwraca 401); `REMINDER_DAYS_BEFORE` – opcjonalnie.
+- **Uwaga:** Vercel uruchamia crony wyłącznie dla wdrożenia **Production**; na Preview/stagingu endpoint można sprawdzić ręcznie: `curl -H "Authorization: Bearer <CRON_SECRET>" <adres>/api/cron/przypomnienia`. Status ostatniego uruchomienia: `/admin/diagnostyka` (wymaga `app_events`).
+- Treść maila zawiera standardowe godziny pobytu i informację o uzgodnieniu zameldowania (D108). Dojazd, odbiór kluczy i kontakt w szablonie nadal wymagają uzupełnienia.
+
+## 6h. Naprawa historii migracji (Supabase)
+
+Migracje były początkowo wklejane ręcznie w SQL Editor, więc `supabase_migrations.schema_migrations` na stagingu może być niepełna, a check GitHuba „Supabase Preview” może zgłaszać błąd. Przyczyny nie zgadujemy – potrzebny jest log (GitHub → PR/commit → check „Supabase Preview” → Details; Supabase → Database → Migrations) [DO POTWIERDZENIA: treść błędu od Konrada].
+
+1. Sprawdź: `select version, name from supabase_migrations.schema_migrations order by version;`
+2. Pliki w repo mają wersje: `20261124120000` (initial_schema), `20261124140000` (create_reservation_rpc), `20261124150000` (bootstrap_admin), `20261125100000` (app_events), `20261125120000` (reservation_reminder).
+3. Dla migracji **faktycznie zastosowanych** (a tylko dla nich) dopisz brakujące wiersze:
+   `insert into supabase_migrations.schema_migrations (version, name) values ('20261124120000','initial_schema') on conflict do nothing;` (analogicznie pozostałe; kolumny tabeli sprawdź w swojej wersji Supabase [DO POTWIERDZENIA]).
+4. Pliki migracji są powtarzalne (`if not exists`, `drop ... if exists` + `create`, `create or replace`, `on conflict do nothing`), więc ponowne uruchomienie przez integrację nie powinno kończyć się błędem „already exists”.
+5. Repo nie zawiera `supabase/config.toml`; jeśli integracja wymaga katalogu `supabase` w root repo – układ jest zgodny (`supabase/migrations`), a `project_id`/powiązanie gałęzi z projektem ustawia się w panelu integracji [DO POTWIERDZENIA].
 
 ## 7. Otwarte punkty
 

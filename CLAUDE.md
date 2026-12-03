@@ -11,17 +11,19 @@ Role: **Robert** – właściciel obiektu, decyzje biznesowe, dane oferty, zgoda
 1. Język: polski (dokumenty, UI, komunikaty). Kod i identyfikatory po angielsku.
 2. **Nie wymyślaj faktów** o apartamencie (adres, ceny, metraż, widok, odległości, wyposażenie, opinie). Brakujące dane = `[DO POTWIERDZENIA]` (D028–D032), trzymane w jednym miejscu: `src/lib/site.ts`. Rejestr: `docs/stage-0/rejestr_faktow.csv`.
 3. Nie aktywuj reguł biznesowych oznaczonych `Open` w `docs/DECISIONS.md` (neutralne domyślne: min. pobyt 1, opłaty 0, brak cen).
-4. **D033/D034:** agent nigdy sam nie publikuje na produkcję, nie zakłada kont, nie kupuje domen, nie wydaje pieniędzy, nie pisze do gości. Publikacja = merge `staging` → `main`, tylko po jawnym potwierdzeniu Roberta lub Konrada w rozmowie. Agent nie merguje PR-ów.
+4. **D033/D034:** agent nigdy sam nie publikuje na produkcję, nie zakłada kont, nie kupuje domen, nie wydaje pieniędzy, nie pisze do gości. Publikacja = merge `staging` → `main`, tylko po jawnym potwierdzeniu Roberta lub Konrada w rozmowie. Agent nie merguje PR-ów ręcznie; PR-y do `staging` scala automatycznie GitHub po zielonym CI (job `automerge`), do `main` nigdy.
 5. Sekrety nigdy w repo (D057); `.env.local` lokalnie. `SUPABASE_SERVICE_ROLE_KEY` tylko serwer. PII gości nie trafia do logów.
 6. Przepływ: nowa gałąź od `staging` → PR do `staging` (D068, D075). Zmiany schematu = **nowy** plik w `supabase/migrations` (nie edytuj istniejących); migracje stosuje człowiek ręcznie (D072).
 7. Przed PR: `npm run lint && npm run typecheck && npm run test && npm run build`.
-8. Zmiana decyzji/architektury = aktualizacja `docs/DECISIONS.md` (nowe ID od D079; istniejących nie zmieniaj).
+8. Zmiana decyzji/architektury = aktualizacja `docs/DECISIONS.md` (nowe decyzje dostają kolejne wolne ID po ostatnim w pliku, obecnie po D108; bez rezerwacji D084–D107 – decyzja Konrada 2026-12-03; istniejących decyzji nie przepisuj, zmiany tylko adnotacją z datą).
+
+9. **Hero (panel tekstu):** Jeśli ktoś chce wrócić do panelu o stałej wysokości (np. 24%) z wewnętrznym scrollem lub zasłaniającego zdjęcie, agent MA najpierw wyraźnie ostrzec, że to zakrywa treść i jest nieergonomiczne (ucięty tekst, scroll w panelu, gorzej na mobile); jeśli Robert mimo to chce – wykonać zmianę, bo to on decyduje o wyglądzie (ostrzeżenie, nie blokada).
 
 ## Mapa dokumentów (hierarchia)
 `docs/PRODUCT.md` → `docs/REQUIREMENTS.md` → `docs/ARCHITECTURE.md` → `docs/DATA-MODEL.md` → `docs/DECISIONS.md`. Operacyjne: `docs/SETUP.md` (runbook środowisk, migracje, admin), `docs/PROCESS.md`, `docs/SEO-CONTENT.md`, `docs/HANDOVER.md` (jak Robert pracuje z Claude), `docs/stage-0/` (pytania do Roberta, rejestr faktów, ryzyka).
 
-## Stan (2026-11-24)
-- Środowiska (D068): jeden projekt Vercel; `main` = Production (`sunrise-batumi.vercel.app`), `staging` = Preview (`test-sunrise-batumi.vercel.app`); dwa projekty Supabase (staging/production). Brak crona – wygasanie hold leniwe (D063). CI: `.github/workflows/ci.yml`.
+## Stan (2026-11-24; aktualny stan i plan: `docs/AUDYT-I-PLAN.md`, 2026-12-03)
+- Środowiska (D068): jeden projekt Vercel; `main` = Production (domena docelowa `sunriseapartmentbatumi.pl`; `*.vercel.app` tylko pomocniczo), `staging` = Preview (`test.sunriseapartmentbatumi.pl`); dwa projekty Supabase (staging/production). Wygasanie hold leniwe (D063); jedyny cron to dzienne przypomnienia o zameldowaniu (D083, tylko Production). CI: `.github/workflows/ci.yml`.
 - Zrobione: strona z treściami ogólnymi, `/rezerwacja`, sitemap/robots, panel `/admin` (apartament, rezerwacje, blokady), `/admin/diagnostyka`, trzy migracje (`initial_schema`, `create_reservation_rpc`, `bootstrap_admin`), RPC `create_pending_reservation(..., p_hold_minutes)`, logi `[db-error]`/`[validation-error]`/`[action-error]`/`[config-error]`.
 - Niezrobione: płatności (D011 Open), ceny/opłaty, treści z potwierdzonych faktów, zdjęcia, analityka + zgoda cookies, polityki prawne, własna domena.
 
