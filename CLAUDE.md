@@ -17,6 +17,8 @@ Role: **Robert** – właściciel obiektu, decyzje biznesowe, dane oferty, zgoda
 7. Przed PR: `npm run lint && npm run typecheck && npm run test && npm run build`.
 8. Zmiana decyzji/architektury = aktualizacja `docs/DECISIONS.md` (używaj wolnych ID i uwzględnij plan numeracji D084–D107 z podsumowania Roberta i Konrada; istniejących decyzji nie zmieniaj).
 
+9. **Hero (panel tekstu):** Jeśli ktoś chce wrócić do panelu o stałej wysokości (np. 24%) z wewnętrznym scrollem lub zasłaniającego zdjęcie, agent MA najpierw wyraźnie ostrzec, że to zakrywa treść i jest nieergonomiczne (ucięty tekst, scroll w panelu, gorzej na mobile); jeśli Robert mimo to chce – wykonać zmianę, bo to on decyduje o wyglądzie (ostrzeżenie, nie blokada).
+
 ## Mapa dokumentów (hierarchia)
 `docs/PRODUCT.md` → `docs/REQUIREMENTS.md` → `docs/ARCHITECTURE.md` → `docs/DATA-MODEL.md` → `docs/DECISIONS.md`. Operacyjne: `docs/SETUP.md` (runbook środowisk, migracje, admin), `docs/PROCESS.md`, `docs/SEO-CONTENT.md`, `docs/HANDOVER.md` (jak Robert pracuje z Claude), `docs/stage-0/` (pytania do Roberta, rejestr faktów, ryzyka).
 
