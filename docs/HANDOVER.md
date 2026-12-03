@@ -49,7 +49,7 @@ Slider w nagłówku używa ilustracji AI (`src/lib/hero-art.ts`, pliki w `public
 
 ## 6c. Auto-merge do `staging`
 
-Workflow `.github/workflows/automerge-staging.yml` włącza auto-merge (`gh pr merge --auto --merge`) dla każdego PR (nie-draft) do `staging`; scalenie następuje po zielonym checku `checks`. PR-y do `main` (publikacja) nie są scalane automatycznie – wymagają jawnej zgody (D033/D034). Workflow nie checkoutuje kodu z PR.
+Job `automerge` w `.github/workflows/ci.yml` (zwykły event `pull_request`, bez checkoutu) włącza auto-merge (`gh pr merge --auto --merge`) dla każdego PR (nie-draft, z tego samego repo) do `staging`; scalenie następuje po zielonym checku `checks`. PR-y do `main` (publikacja) nie są scalane automatycznie – wymagają jawnej zgody (D033/D034).
 
 ## 6d. Hero: panel tekstu
 
