@@ -86,3 +86,17 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
     **Po odpowiedzi zaktualizować wszystkie miejsca:** `src/lib/site.ts` (l. 26 opis, l. 31 fakty hero, l. 40 opis szczegółowy); `src/lib/content-en.ts` (l. 11, 16, 25); `src/lib/ui-strings.ts` (l. 57 PL, l. 224 EN – notka do planu); komentarz w `src/lib/gallery.ts` (l. 32); `docs/stage-0/rejestr_faktow.csv` (F010); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (migawka – dopisać korektę); dane strukturalne/SEO – w kodzie obecnie brak pola powierzchni, sprawdzić `docs/SEO-CONTENT.md` i metadane po zmianie; na końcu `grep -rnE "4[0-2]([,.]41)? ?m²" src docs`.
 
 33. **DO DECYZJI ROBERTA – domena .com.** Domena docelowa to `sunriseapartmentbatumi.pl` (decyzja Konrada). Czy kupować także `.com`? ☐ nie ☐ tak – przekierowanie `.com` → `.pl` ☐ tak – domena kanoniczna `.com`, `.pl` przekierowuje. Musi być jedna domena kanoniczna (canonical/sitemap/hreflang), pozostałe tylko przekierowują 301, żeby nie dublować SEO; zakup tylko po jawnej zgodzie (D034). Decyzja: ____ (data: ____ ). Bez nowego numeru D; w kodzie `.com` nie występuje.
+
+### Płatności (research: `docs/PAYMENTS-RESEARCH.md`, stan 2026-12-03)
+
+34. **DO DECYZJI ROBERTA – czy w ogóle rozważamy wariant A płatności** (przelew IBAN/SWIFT, ręczne potwierdzenie)? Wymaga umowy i regulaminu pobytu oraz ręcznej wysyłki, a w panelu admina akcji „potwierdź przelew” i „wyślij umowę i regulamin” (`docs/PAYMENTS-RESEARCH.md` §3). ☐ tak ☐ nie ☐ tylko na początek. Decyzja: ____
+35. Gdzie mieszkasz i płacisz podatki oraz jaka jest forma prawna wynajmu (osoba fizyczna / działalność w Gruzji / PL / inna)? Od tego zależy dostępność bramek (`PAYMENTS-RESEARCH.md` §2).
+36. Jakie konta do wpłat masz lub możesz mieć (TBC, Bank of Georgia, Wise, inne) i w jakich walutach?
+37. W jakiej walucie płaci gość (USD / EUR / GEL / PLN) i kto ponosi koszt przewalutowania?
+38. Polityka anulacji i los zaliczki: kiedy zaliczka przepada, kiedy jest zwracana (powiązane z D013, zwroty 14 dni)?
+39. Czy zaliczka 30% w ciągu 3 dni i reszta 14 dni przed przyjazdem dotyczą też rezerwacji last-minute? Jak wtedy płatność?
+40. Czy apartament jest/będzie też na Booking/Airbnb (synchronizacja iCal, pytanie 11)? Wpływa na blokady i podwójne rezerwacje.
+41. Kto potwierdza zapytanie w ciągu 24 h (Ty, Konrad, inna osoba) i co przy braku odpowiedzi (automatyczne wygaśnięcie)?
+42. Kaucja i opłaty dodatkowe (sprzątanie, media, podatek turystyczny) – czy będą i w jakiej wysokości? (nie aktywujemy bez Twojej decyzji)
+43. Zasady banku dla kart zagranicznych: czy Twój bank/bramka przyjmuje karty spoza Gruzji i jakie są prowizje? (do sprawdzenia w banku/u dostawcy)
+44. Czy dopuszczasz podmiot w UE (np. do Stripe – wariant C) lub konto firmowe w Gruzji (wariant B)? Kto je założy i ponosi koszty (D034: nic nie zakładamy bez zgody)?
