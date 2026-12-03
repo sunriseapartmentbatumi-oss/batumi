@@ -13,7 +13,7 @@ vi.mock("@/lib/booking/server", () => ({
       store.push({
         reference: String(a.p_reference), guest_email: String(a.p_email), status: "pending_payment",
         check_in: String(a.p_check_in), check_out: String(a.p_check_out), adults_count: Number(a.p_adults), children_count: Number(a.p_children),
-        hold_expires_at: new Date(Date.now() + 15 * 60_000).toISOString(),
+        hold_expires_at: new Date(Date.now() + 24 * 60 * 60_000).toISOString(),
       });
       return { error: null };
     },
