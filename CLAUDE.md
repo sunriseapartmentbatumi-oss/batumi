@@ -15,7 +15,7 @@ Role: **Robert** – właściciel obiektu, decyzje biznesowe, dane oferty, zgoda
 5. Sekrety nigdy w repo (D057); `.env.local` lokalnie. `SUPABASE_SERVICE_ROLE_KEY` tylko serwer. PII gości nie trafia do logów.
 6. Przepływ: nowa gałąź od `staging` → PR do `staging` (D068, D075). Zmiany schematu = **nowy** plik w `supabase/migrations` (nie edytuj istniejących); migracje stosuje człowiek ręcznie (D072).
 7. Przed PR: `npm run lint && npm run typecheck && npm run test && npm run build`.
-8. Zmiana decyzji/architektury = aktualizacja `docs/DECISIONS.md` (używaj wolnych ID i uwzględnij plan numeracji D084–D107 z podsumowania Roberta i Konrada; istniejących decyzji nie zmieniaj).
+8. Zmiana decyzji/architektury = aktualizacja `docs/DECISIONS.md` (nowe decyzje dostają kolejne wolne ID po ostatnim w pliku, obecnie po D108; bez rezerwacji D084–D107 – decyzja Konrada 2026-12-03; istniejących decyzji nie przepisuj, zmiany tylko adnotacją z datą).
 
 9. **Hero (panel tekstu):** Jeśli ktoś chce wrócić do panelu o stałej wysokości (np. 24%) z wewnętrznym scrollem lub zasłaniającego zdjęcie, agent MA najpierw wyraźnie ostrzec, że to zakrywa treść i jest nieergonomiczne (ucięty tekst, scroll w panelu, gorzej na mobile); jeśli Robert mimo to chce – wykonać zmianę, bo to on decyduje o wyglądzie (ostrzeżenie, nie blokada).
 

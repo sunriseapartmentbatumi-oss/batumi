@@ -27,9 +27,9 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D016 | Extra guest fee | Open | Do decyzji; techniczny default `0` nie aktywuje opłaty |
 | D017 | Rabaty | Open | Poza aktywnym pricingiem do czasu zatwierdzenia |
 | D018 | Podatki/opłaty lokalne | Open | Wymagają ustalenia prawno-biznesowego |
-| D019 | Maksymalna liczba gości | Open | Wartość produkcyjna do ustalenia |
-| D020 | Check-in/check-out | Open | Wartości produkcyjne do ustalenia |
-| D021 | Zwierzęta i dzieci | Open | Reguły pobytu do ustalenia |
+| D019 | Maksymalna liczba gości | Superseded by D108 | Wartość produkcyjna do ustalenia. *Adnotacja 2026-12-03: rozstrzygnięte w D108 (potwierdził Robert); porządkowanie – decyzja Konrada.* |
+| D020 | Check-in/check-out | Superseded by D108 | Wartości produkcyjne do ustalenia. *Adnotacja 2026-12-03: rozstrzygnięte w D108 (14:00/11:00; potwierdził Robert); porządkowanie – decyzja Konrada.* |
+| D021 | Zwierzęta i dzieci | Open | Reguły pobytu do ustalenia. *Adnotacja 2026-12-03: limit dzieci reguluje D108; zwierzęta nadal do decyzji.* |
 | D022 | Retencja danych | Open | Wymaga dopasowania do obowiązków prawnych/księgowych |
 | D023 | Airbnb/Booking source w danych | Accepted | Tylko oznaczenie źródła ręcznie zarejestrowanej rezerwacji; nie oznacza integracji API |
 | D024 | Integracje Airbnb/Booking/channel manager | Open post-MVP | Jawnie poza MVP |
