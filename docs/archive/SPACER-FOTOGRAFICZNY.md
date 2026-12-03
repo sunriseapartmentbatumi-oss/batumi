@@ -1,3 +1,5 @@
+> **ARCHIWUM** – plan z 2026-12-01 (PR #25 scalony); opis spaceru jest wdrożony, zmienna `APARTMENT_TOUR_VIDEO_URL` nadal opisana w `docs/SETUP.md`. Zachowane bez zmian treści poniżej.
+
 # Spacer fotograficzny — 01.12.2026
 
 Ta gałąź zastępuje plan modelu 3D prezentacją realnych zdjęć. Wykorzystuje istniejący RoomTour i 13 zdjęć z public/galeria, bez nowych zależności. Usuwa osobną sekcję zapowiedzi 3D. Gałęzi feat/spacer-3d-2026-12-01 nie należy scalać jako docelowej wersji.
