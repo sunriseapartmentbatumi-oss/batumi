@@ -9,12 +9,12 @@ Stan: `staging` po PR #1–#49. Audyt przeglądowy (lektura dokumentów i grep k
 | 1 | `README.md` | „repozytorium nie ma auto-merge” | PR do `staging` ma auto-merge po zielonym CI (`ci.yml`, job `automerge`) | poprawione |
 | 2 | `README.md` | env: tylko 6 zmiennych; „cron nieużywany – D063” | są też `GUEST_EMAIL_ENABLED`, `CRON_SECRET`, `REMINDER_DAYS_BEFORE`; cron przypomnień (D083) | poprawione |
 | 3 | `CLAUDE.md` | „Agent nie merguje PR-ów”; stan z 2026-11-24 | auto-merge do `staging` robi GitHub; stan nieaktualny | poprawione (wskazanie na ten plik) |
-| 4 | `CONTINUE-2026-12-03.md` | pole tekstu hero 24% z przewijaniem | auto-height, bez scrolla (#48) | poprawione |
+| 4 | `archive/CONTINUE-2026-12-03.md` | pole tekstu hero 24% z przewijaniem | auto-height, bez scrolla (#48) | poprawione |
 | 5 | `DECISIONS.md` D075 | „brak auto-merge, merge ręczny” | auto-merge do `staging` | **poprawione** – D075 zaktualizowane (decyzja Konrada): auto-merge tylko do `staging`, `main` za zgodą Roberta |
 | 6 | `DECISIONS.md` D014/D019/D020/D021 | Open (min. pobyt, max gości, check-in/out) | D108 ustala limit gości i godziny 14:00/11:00; D019/D020 wciąż „Open” | do uzgodnienia (adnotacja „Superseded by D108” = decyzja) |
 | 7 | `src/lib/site.ts`, strony PL/EN | 42 m² | Robert podał 40,41 m² + balkon ~6 m² (status 2.12); rejestr faktów/SEO do sprawdzenia | **kod do poprawy** (osobny PR, wymaga potwierdzenia: 40,41 vs 41) |
-| 8 | `ROBERT-KONRAD-STATUS-2026-12-02.md` | m.in. pole 24%, PR #44 otwarty, `main`=3121934 | hero auto-height; stan PR/main zmienny | dokument migawkowy – nie edytowany |
-| 9 | `ROBERT-KONRAD-STATUS` §4 | min. 2 noce, USD, zwroty 14 dni | kod: min. pobyt 1 (neutralny default), brak cen | zgodnie: niezaimplementowane (Open) |
+| 8 | `archive/ROBERT-KONRAD-STATUS-2026-12-02.md` | m.in. pole 24%, PR #44 otwarty, `main`=3121934 | hero auto-height; stan PR/main zmienny | zarchiwizowany w `docs/archive/` (migawka) |
+| 9 | `archive/ROBERT-KONRAD-STATUS` §4 | min. 2 noce, USD, zwroty 14 dni | kod: min. pobyt 1 (neutralny default), brak cen | zgodnie: niezaimplementowane (Open) |
 | 10 | `SETUP.md`, `ARCHITECTURE.md` | domena `test-sunrise-batumi.vercel.app` | status wskazuje także `test.sunriseapartmentbatumi.pl` | **rozstrzygnięte** (Konrad): `.pl` docelowa, `test.` = staging, vercel.app pomocnicza; docs i kod (`site-url.ts`) zaktualizowane |
 | 11 | `DECISIONS.md` | numeracja D084–D107 zarezerwowana, D108 użyte | lokalne D077–D100 niezintegrowane | do uzgodnienia (plan numeracji) |
 | 12 | `README.md` stan | „blokada terminu bez płatności” | + kalendarz zakresu, limit gości, ukrycie „Zajęte terminy” na Production (VERCEL_ENV) | ogólnie zgodne |
@@ -26,7 +26,7 @@ Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview
 Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane (czeka na decyzję/odpowiedź).
 
 ### P0 – przed publikacją produkcyjną
-1. ⬜ Korekta metrażu (7) – zależy od potwierdzenia Roberta (40,41 vs 41).
+1. ⛔ Korekta metrażu (7) – **czeka na Roberta**: pytanie 32 w `docs/stage-0/pytania_do_wlasciciela.md` (opcje 40 / 40,41 / 41 / 42 / inna, ze źródłem; lista miejsc do zmiany w tym pytaniu).
 2. ⬜ Migracje na produkcji (5 plików, kolejno; D072) – Konrad, ręcznie.
 3. ⬜ Zmienne środowiskowe Production (w tym `CRON_SECRET`; `GUEST_EMAIL_ENABLED` dopiero z własną domeną nadawcy) – Konrad.
 4. ⬜ Ochrona gałęzi (D076) i potwierdzenie ustawień – Konrad.
@@ -55,3 +55,14 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 
 ## 3. Zależności (skrót)
 Metraż → SEO/dane strukturalne. Decyzje 7–9 → regulamin → płatności (11). Domena (6) → maile do gości (12) → produkcja z pełnym przepływem. Migracje produkcyjne (2) i env (3) → promocja (5).
+
+## 4. Punkt kontynuacji (przeniesiony z `archive/CONTINUE-2026-12-03.md`, stan 2026-12-03)
+
+- Zatwierdzona paleta: granat #182B3A, szampańskie ramki #D8C8AE, kość słoniowa #FAF7F1, delikatne złote akcenty; typografia Cormorant Garamond / Manrope; sześć ilustracji AI, dobrowolny ambient.
+- Hero: panel auto-height bez scrolla, sterowanie pod kadrem (CLAUDE.md pkt 9).
+- Opracowane zdjęcia wnętrza i cztery widoki z balkonu; basen poza ofertą. Morze/plaża ok. 200 m w linii prostej (metoda: `content/SEA-DISTANCE.md`; nie jako odległość piesza).
+- Robert dostarczy zdjęcia/filmy: port i rejs, delfinarium, starówka, wycieczka z kierowcą do restauracji w Zeda Chkhutuneti, Turcja (herbata, Rize; opcjonalnie bazar Hopa). Nazwa lokalu, przystanki, godziny i ceny wymagają weryfikacji; nie publikować dawnych kosztów jako cennika; numeru kierowcy brak w repo.
+
+## 5. Nieścisłości wymagające decyzji (bez zmian w D)
+
+Metraż (pyt. 32, Robert); D014/D019/D020/D021 „Open” vs D108 (adnotacja „Superseded by D108” = decyzja); numeracja D084–D107 i lokalne D077–D100 niezintegrowane; domena `.com` (Robert).

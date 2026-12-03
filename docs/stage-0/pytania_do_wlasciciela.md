@@ -78,4 +78,11 @@ B6. Prosty runbook dla Roberta: uruchomienie, edycja treści, podgląd, rollback
 B7. Ochrona antyspamowa formularza i monitoring (REQUIREMENTS §18, §21).
 B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki pozostają „do weryfikacji” (SEO-CONTENT §5).
 
+## DO DECYZJI ROBERTA
+
+32. **DO DECYZJI ROBERTA – ostateczny metraż do publikacji** (rozszerza pytanie 26). Rozbieżne źródła: strona/kod `src/lib/site.ts`, `src/lib/content-en.ts`, `src/lib/gallery.ts`, `src/lib/ui-strings.ts` – **42 m²** + balkon ok. 6 m²; post na Facebooku – **41 m²** (pytanie 26); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (§3 pkt 1, §7) – Robert podał **40,41 m²** + balkon ok. 6 m²; `docs/stage-0/rejestr_faktow.csv` (F010) – [DO POTWIERDZENIA].
+    Wybierz jedną wartość (metraż wewnętrzny, bez balkonu): ☐ 40 · ☐ 40,41 · ☐ 41 · ☐ 42 · ☐ inna: ____ ; balkon ok. 6 m² potwierdzony: ☐ tak ☐ inaczej: ____ . Prosimy o źródło (akt notarialny, umowa, plan lokalu) – bez niego wartość pozostaje [DO POTWIERDZENIA].
+    **Decyzja Roberta (wpisać):** ____ m² (data: ____ , źródło: ____ ). Bez nowego numeru D.
+    **Po odpowiedzi zaktualizować wszystkie miejsca:** `src/lib/site.ts` (l. 26 opis, l. 31 fakty hero, l. 40 opis szczegółowy); `src/lib/content-en.ts` (l. 11, 16, 25); `src/lib/ui-strings.ts` (l. 57 PL, l. 224 EN – notka do planu); komentarz w `src/lib/gallery.ts` (l. 32); `docs/stage-0/rejestr_faktow.csv` (F010); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (migawka – dopisać korektę); dane strukturalne/SEO – w kodzie obecnie brak pola powierzchni, sprawdzić `docs/SEO-CONTENT.md` i metadane po zmianie; na końcu `grep -rnE "4[0-2]([,.]41)? ?m²" src docs`.
+
 33. **DO DECYZJI ROBERTA – domena .com.** Domena docelowa to `sunriseapartmentbatumi.pl` (decyzja Konrada). Czy kupować także `.com`? ☐ nie ☐ tak – przekierowanie `.com` → `.pl` ☐ tak – domena kanoniczna `.com`, `.pl` przekierowuje. Musi być jedna domena kanoniczna (canonical/sitemap/hreflang), pozostałe tylko przekierowują 301, żeby nie dublować SEO; zakup tylko po jawnej zgodzie (D034). Decyzja: ____ (data: ____ ). Bez nowego numeru D; w kodzie `.com` nie występuje.

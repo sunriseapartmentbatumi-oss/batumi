@@ -1,3 +1,5 @@
+> **ARCHIWUM** – stan z 2026-12-01; paleta i ilustracje zostały wdrożone i zatwierdzone (patrz `docs/HANDOVER.md`, `docs/content/HERO-AI-AND-MUSIC.md`). Zachowane bez zmian treści poniżej.
+
 # Stylistyka — stan i dalsze prace 01.12.2026
 
 Pełna nazwa obiektu: Sunrise Apartment Batumi. Hasło zaakceptowane: „Odkryj Gruzję. Poczuj Batumi. Zamieszkaj w Sunrise Apartment.” Skrócona forma tylko w haśle. Kod PL/EN na tej gałęzi, PR #34 do staging, bez merge'a i produkcji.
