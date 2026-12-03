@@ -46,6 +46,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 14. ⬜ SEO/Lighthouse: pomiar wyników, strukturalne dane (po korekcie metrażu), indeksacja dopiero po publikacji (obecnie noindex).
 15. 🟡 A11y: kontrasty sprawdzane skryptami per PR; ⬜ audyt całościowy (axe, czytnik ekranu, kalendarz klawiaturą).
 16. ⬜ Analityka + zgoda cookies; ⬜ polityki prawne (regulamin, prywatność) – zależne od D049.
+16a. ⏳ **Admin: przegląd i redesign** – zaplanowane na później, czeka na zrzuty ekranu od Konrada. (1) Konrad dostarcza 2–3 zrzuty (dashboard, lista rezerwacji, szczegóły rezerwacji na telefonie) → ocena wyglądu. (2) Ewentualny pełniejszy redesign: nawigacja boczna/górna, ikony, widok kalendarza, formularze (apartament, udogodnienia, blokady) w stylu formularza rezerwacji. (3) Weryfikacja w przeglądarce i na mobile – po #41 sprawdzono tylko kontrast skryptem, nie wizualnie. Bez zmian logiki/uwierzytelniania; bez migracji.
 
 ### P3 – treści (czekają na Roberta)
 17. ⬜ Przewodnik: port/rejs, delfinarium, starówka, Zeda Chkhutuneti, Turcja – po materiałach i weryfikacji nazw/cen/godzin; bez niezweryfikowanych twierdzeń.
