@@ -1,13 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
+import { getHeroArt } from "@/lib/hero-art";
 import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 
 export function GuideView({ locale }: { locale: Locale }) {
   const content = getContent(locale);
   const ui = getUi(locale).guide;
   const g = content.guide;
+  const bg = getHeroArt(locale)[2];
   return (
     <main>
-      <header className="hero">
+      <header className="hero hero-photo">
+        <Image className="hero-photo-img" src={`/batumi-ai/${bg.file}`} alt="" aria-hidden="true" fill sizes="100vw" priority />
         <div className="wrap">
           <h1>{g.title}</h1>
           <p className="lead">{g.intro}</p>
