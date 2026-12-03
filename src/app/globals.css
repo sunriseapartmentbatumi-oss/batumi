@@ -438,3 +438,13 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .nav-links a { padding: 0.45rem 0.6rem; font-size: 0.95rem; }
 .nav-links { gap: 0.1rem; }
 @media (max-width: 1060px) { .nav-toggle { display: inline-block; } .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--brand-900); padding: 0.75rem 1rem 1rem; box-shadow: 0 12px 24px rgba(24, 43, 58, 0.35); } .nav-links.open { display: flex; } .nav-links a { display: block; padding: 0.8rem 1rem; } .nav-links a.nav-cta { margin: 0.5rem 0 0; text-align: center; } }
+
+/* Hero: kompaktowe ramki faktów (etykieta obok wartości) + przycisk w jednym rzędzie; panel pozostaje auto-height */
+.hero-row { gap: .5rem; align-items: center; }
+.hero-row .facts { display: flex; flex-wrap: wrap; flex: 1 1 auto; gap: .4rem; }
+.hero-row .facts div { background: rgba(10, 22, 32, .4); display: flex; align-items: baseline; gap: .4rem; padding: .3rem .7rem; border-radius: 8px; font-size: .9rem; line-height: 1.25; }
+.hero-row .facts dt { font-size: .8rem; }
+.hero-row .facts dt::after { content: ":"; }
+.hero-row .facts dd { font-weight: 700; }
+.hero-row .btn { padding: .45rem 1.1rem; font-size: .95rem; }
+@media (max-width: 600px) { .hero-row .facts div { font-size: .82rem; padding: .25rem .55rem; } .hero-row .btn { padding: .5rem 1rem; } }
