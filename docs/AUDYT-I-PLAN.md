@@ -16,7 +16,7 @@ Stan: `staging` po PR #1–#49. Audyt przeglądowy (lektura dokumentów i grep k
 | 8 | `archive/ROBERT-KONRAD-STATUS-2026-12-02.md` | m.in. pole 24%, PR #44 otwarty, `main`=3121934 | hero auto-height; stan PR/main zmienny | zarchiwizowany w `docs/archive/` (migawka) |
 | 9 | `archive/ROBERT-KONRAD-STATUS` §4 | min. 2 noce, USD, zwroty 14 dni | kod: min. pobyt 1 (neutralny default), brak cen | zgodnie: niezaimplementowane (Open) |
 | 10 | `SETUP.md`, `ARCHITECTURE.md` | domena `test-sunrise-batumi.vercel.app` | status wskazuje także `test.sunriseapartmentbatumi.pl` | **rozstrzygnięte** (Konrad): `.pl` docelowa, `test.` = staging, vercel.app pomocnicza; docs i kod (`site-url.ts`) zaktualizowane |
-| 11 | `DECISIONS.md` | numeracja D084–D107 zarezerwowana, D108 użyte | lokalne D077–D100 niezintegrowane | do uzgodnienia (plan numeracji) |
+| 11 | `DECISIONS.md` | dawny plan numeracji D084–D107 | lokalne D077–D100 Roberta nie zostały wgrane | **rozstrzygnięte** (Konrad, 2026-12-03): rezerwacja zniesiona, nowe D = kolejne wolne ID po D108 |
 | 12 | `README.md` stan | „blokada terminu bez płatności” | + kalendarz zakresu, limit gości, ukrycie „Zajęte terminy” na Production (VERCEL_ENV) | ogólnie zgodne |
 
 Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview, `vercel.json` cron 06:00, migracje (5 plików, stosowane ręcznie), brak zdjęć Commons (HANDOVER), ilustracje AI, `get_unavailable_ranges` bez zmian SQL.
@@ -65,4 +65,4 @@ Metraż → SEO/dane strukturalne. Decyzje 7–9 → regulamin → płatności (
 
 ## 5. Nieścisłości wymagające decyzji (bez zmian w D)
 
-Metraż (pyt. 32, Robert); D014/D019/D020/D021 „Open” vs D108 (adnotacja „Superseded by D108” = decyzja); numeracja D084–D107 i lokalne D077–D100 niezintegrowane; domena `.com` (Robert).
+Metraż (pyt. 32, Robert); D014 i D021 pozostają Open (D019/D020 oznaczone jako zastąpione przez D108); domena `.com` (Robert).
