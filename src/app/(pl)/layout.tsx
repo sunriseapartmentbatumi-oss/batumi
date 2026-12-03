@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { fontClass } from "@/components/fonts";
@@ -9,7 +10,7 @@ import "../globals.css";
 const isProd = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: getUi("pl").meta.siteDescription,
   robots: isProd ? { index: true, follow: true } : { index: false, follow: false },

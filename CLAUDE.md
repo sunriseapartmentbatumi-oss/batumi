@@ -23,7 +23,7 @@ Role: **Robert** – właściciel obiektu, decyzje biznesowe, dane oferty, zgoda
 `docs/PRODUCT.md` → `docs/REQUIREMENTS.md` → `docs/ARCHITECTURE.md` → `docs/DATA-MODEL.md` → `docs/DECISIONS.md`. Operacyjne: `docs/SETUP.md` (runbook środowisk, migracje, admin), `docs/PROCESS.md`, `docs/SEO-CONTENT.md`, `docs/HANDOVER.md` (jak Robert pracuje z Claude), `docs/stage-0/` (pytania do Roberta, rejestr faktów, ryzyka).
 
 ## Stan (2026-11-24; aktualny stan i plan: `docs/AUDYT-I-PLAN.md`, 2026-12-03)
-- Środowiska (D068): jeden projekt Vercel; `main` = Production (`sunrise-batumi.vercel.app`), `staging` = Preview (`test-sunrise-batumi.vercel.app`); dwa projekty Supabase (staging/production). Wygasanie hold leniwe (D063); jedyny cron to dzienne przypomnienia o zameldowaniu (D083, tylko Production). CI: `.github/workflows/ci.yml`.
+- Środowiska (D068): jeden projekt Vercel; `main` = Production (domena docelowa `sunriseapartmentbatumi.pl`; `*.vercel.app` tylko pomocniczo), `staging` = Preview (`test.sunriseapartmentbatumi.pl`); dwa projekty Supabase (staging/production). Wygasanie hold leniwe (D063); jedyny cron to dzienne przypomnienia o zameldowaniu (D083, tylko Production). CI: `.github/workflows/ci.yml`.
 - Zrobione: strona z treściami ogólnymi, `/rezerwacja`, sitemap/robots, panel `/admin` (apartament, rezerwacje, blokady), `/admin/diagnostyka`, trzy migracje (`initial_schema`, `create_reservation_rpc`, `bootstrap_admin`), RPC `create_pending_reservation(..., p_hold_minutes)`, logi `[db-error]`/`[validation-error]`/`[action-error]`/`[config-error]`.
 - Niezrobione: płatności (D011 Open), ceny/opłaty, treści z potwierdzonych faktów, zdjęcia, analityka + zgoda cookies, polityki prawne, własna domena.
 

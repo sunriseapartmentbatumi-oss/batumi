@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import { NextResponse } from "next/server";
 import { guestEmailEnabled } from "@/lib/booking/guest-email";
 import { isCronAuthorized, parseReminderDays, runReminders } from "@/lib/booking/reminder";
@@ -18,7 +19,7 @@ export async function GET(req: Request) {
   const db = serverClient();
   if (!db) return NextResponse.json({ error: "config" }, { status: 500 });
   try {
-    const base = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "");
+    const base = siteUrl();
     const run = await runReminders(db, sendGuestEmail, {
       now: new Date(),
       days: parseReminderDays(process.env.REMINDER_DAYS_BEFORE),
