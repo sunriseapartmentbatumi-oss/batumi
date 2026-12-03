@@ -1,0 +1,59 @@
+# Płatności za rezerwacje – research (stan na 2026-12-03)
+
+Dokument roboczy; **nie jest decyzją** i nie aktywuje reguł `Open` (D011/D012/D013/D048). Nowe decyzje po akceptacji Roberta dostaną kolejne wolne ID po D108. Dane wrażliwe (konta, numery) poza repozytorium.
+
+Oznaczenia: ✅ zweryfikowane 2026-12-03 w źródle pierwotnym · ⚠️ niepewne (blogi, zasłyszane, wymaga sprawdzenia u dostawcy/banku).
+
+## 1. Zalecany przepływ: request-to-book
+
+Brak płatności od razu po formularzu. Obecny formularz tworzy rezerwację wstępną (`pending`) z blokadą terminu – to zostaje.
+
+```
+pending (formularz, termin zablokowany)
+  → akceptacja przez właściciela (w ciągu 24 h)
+  → hold 24 h (czas na zaliczkę)
+  → zaliczka 30% → confirmed
+  → reszta należności 14 dni przed przyjazdem (balance_paid)
+  → expired (brak zaliczki w czasie hold) / cancelled (wg polityki anulacji)
+```
+
+Wartości (24 h, 30%, 14 dni) pochodzą z ustaleń z rozmów; **nie są potwierdzoną decyzją** i nie mają jeszcze miejsca w kodzie (dziś `p_hold_minutes` jest konfigurowalne, D063). Do ustalenia: czy dotyczą też rezerwacji last-minute (pytanie 38).
+
+## 2. Dostawcy płatności
+
+| Dostawca | Stan | Status |
+|---|---|---|
+| Stripe | Gruzji nie ma na liście krajów obsługiwanych (`stripe.com/global`, sprawdzone 2026-12-03: brak Georgia). Możliwy tylko przez podmiot w kraju obsługiwanym (np. UE) | ✅ lista; ⚠️ szczegóły podmiotu UE |
+| PayPal | W Gruzji raczej tylko wysyłanie płatności, brak odbierania; źródła niezgodne | ⚠️ |
+| Revolut (Business/płatności online) | Niedostępny dla podmiotu z Gruzji | ⚠️ |
+| Polskie bramki (Przelewy24, PayU, Tpay) | Wymagają podmiotu zarejestrowanego w PL (KYC, konto PLN) | ⚠️ (do potwierdzenia u dostawcy) |
+| Flitt (TBC) | Gruzińska bramka kartowa | ⚠️ dostępność, prowizje, wymagania, waluty |
+| Bank of Georgia – iPay | Gruzińska bramka kartowa | ⚠️ jw. |
+| Payze | Gruzińska bramka/agregator | ⚠️ jw. |
+
+Wszystkie gruzińskie bramki wymagają zwykle podmiotu/konta w Gruzji i weryfikacji (KYC); warunki, prowizje i obsługa kart zagranicznych do potwierdzenia bezpośrednio u dostawców i banku (pytanie 43). Nic nie zakładano ani nie zamawiano (D034).
+
+## 3. Warianty
+
+### Wariant A – przelew IBAN/SWIFT, ręczne potwierdzenie (**OPCJA DO DECYZJI ROBERTA, nie domyślny MVP**)
+Gość dostaje dane do przelewu, właściciel ręcznie potwierdza wpłatę. Wymaga: skonstruowania **umowy i regulaminu pobytu** oraz **ręcznej wysyłki** (decyzja Konrada/Robert: to koszt tego wariantu). W panelu admina potrzebne byłyby:
+- akcja „potwierdź wpłatę/przelew”;
+- akcja „wyślij umowę i regulamin pobytu” (szablony, status wysłano + data);
+- statusy `hold` / `deposit_paid` / `confirmed` / `balance_paid` / `expired`;
+- pola `hold_expires_at`, `deposit_due_at`, `balance_due_at`, `deposit_amount`, `currency`;
+- nowe maile Resend (zapytanie przyjęte, akceptacja + dane do przelewu, potwierdzenie wpłaty, przypomnienia o reszcie) – wymagają własnej domeny nadawcy (D077/D078);
+- cron wygaszania holdów i przypomnień (dziś jedyny cron: przypomnienia o zameldowaniu, D083);
+- migracja (nowy plik; D072) – dopiero po decyzji.
+Zalety: brak prowizji bramki, brak integracji. Wady: praca ręczna, ryzyko opóźnień, błędy przy dopasowaniu wpłat, konieczność umowy.
+
+### Wariant B – link płatności z bramki gruzińskiej + webhook
+Po akceptacji system generuje link do płatności zaliczki; webhook bramki jest źródłem prawdy (idempotencja, weryfikacja podpisu), tabela `payments`. Wymaga konta firmowego w Gruzji i wybranej bramki (Flitt/BoG iPay/Payze), obsługi walut i kart zagranicznych.
+
+### Wariant C – Stripe przez podmiot UE
+Pełna automatyzacja i dobra dokumentacja, ale wymaga podmiotu w kraju obsługiwanym przez Stripe i rozliczeń podatkowych tego podmiotu; implikacje prawne/podatkowe do sprawdzenia z doradcą.
+
+## 4. Rekomendacja robocza
+Do czasu odpowiedzi Roberta nie implementować płatności. Kolejność: odpowiedzi na pytania 34–44 → decyzja o wariancie → regulamin/umowa (D047/D049) → projekt statusów i migracji → implementacja. Wariant A najtańszy technicznie, ale najdroższy operacyjnie; B/C wymagają podmiotu.
+
+## 5. Powiązania
+`docs/stage-0/pytania_do_wlasciciela.md` (pytania 34–44), `docs/AUDYT-I-PLAN.md` (P1, pozycja 11a), `docs/DECISIONS.md` (D011, D012, D013, D048).
