@@ -10,12 +10,12 @@ Stan: `staging` po PR #1–#49. Audyt przeglądowy (lektura dokumentów i grep k
 | 2 | `README.md` | env: tylko 6 zmiennych; „cron nieużywany – D063” | są też `GUEST_EMAIL_ENABLED`, `CRON_SECRET`, `REMINDER_DAYS_BEFORE`; cron przypomnień (D083) | poprawione |
 | 3 | `CLAUDE.md` | „Agent nie merguje PR-ów”; stan z 2026-11-24 | auto-merge do `staging` robi GitHub; stan nieaktualny | poprawione (wskazanie na ten plik) |
 | 4 | `CONTINUE-2026-12-03.md` | pole tekstu hero 24% z przewijaniem | auto-height, bez scrolla (#48) | poprawione |
-| 5 | `DECISIONS.md` D075 | „brak auto-merge, merge ręczny” | auto-merge do `staging` | **do decyzji** (nie zmieniam D; sugerowana nowa D od Konrada) |
+| 5 | `DECISIONS.md` D075 | „brak auto-merge, merge ręczny” | auto-merge do `staging` | **poprawione** – D075 zaktualizowane (decyzja Konrada): auto-merge tylko do `staging`, `main` za zgodą Roberta |
 | 6 | `DECISIONS.md` D014/D019/D020/D021 | Open (min. pobyt, max gości, check-in/out) | D108 ustala limit gości i godziny 14:00/11:00; D019/D020 wciąż „Open” | do uzgodnienia (adnotacja „Superseded by D108” = decyzja) |
 | 7 | `src/lib/site.ts`, strony PL/EN | 42 m² | Robert podał 40,41 m² + balkon ~6 m² (status 2.12); rejestr faktów/SEO do sprawdzenia | **kod do poprawy** (osobny PR, wymaga potwierdzenia: 40,41 vs 41) |
 | 8 | `ROBERT-KONRAD-STATUS-2026-12-02.md` | m.in. pole 24%, PR #44 otwarty, `main`=3121934 | hero auto-height; stan PR/main zmienny | dokument migawkowy – nie edytowany |
 | 9 | `ROBERT-KONRAD-STATUS` §4 | min. 2 noce, USD, zwroty 14 dni | kod: min. pobyt 1 (neutralny default), brak cen | zgodnie: niezaimplementowane (Open) |
-| 10 | `SETUP.md`, `ARCHITECTURE.md` | domena `test-sunrise-batumi.vercel.app` | status wskazuje także `test.sunriseapartmentbatumi.pl` | do potwierdzenia przez Konrada, potem aktualizacja SETUP |
+| 10 | `SETUP.md`, `ARCHITECTURE.md` | domena `test-sunrise-batumi.vercel.app` | status wskazuje także `test.sunriseapartmentbatumi.pl` | **rozstrzygnięte** (Konrad): `.pl` docelowa, `test.` = staging, vercel.app pomocnicza; docs i kod (`site-url.ts`) zaktualizowane |
 | 11 | `DECISIONS.md` | numeracja D084–D107 zarezerwowana, D108 użyte | lokalne D077–D100 niezintegrowane | do uzgodnienia (plan numeracji) |
 | 12 | `README.md` stan | „blokada terminu bez płatności” | + kalendarz zakresu, limit gości, ukrycie „Zajęte terminy” na Production (VERCEL_ENV) | ogólnie zgodne |
 
@@ -31,7 +31,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 3. ⬜ Zmienne środowiskowe Production (w tym `CRON_SECRET`; `GUEST_EMAIL_ENABLED` dopiero z własną domeną nadawcy) – Konrad.
 4. ⬜ Ochrona gałęzi (D076) i potwierdzenie ustawień – Konrad.
 5. ⛔ Promocja `staging` → `main` – tylko po jawnej zgodzie Roberta/Konrada (D033/D034).
-6. ⬜ DNS/własna domena (D050/D066) – decyzja i zakup po zgodzie.
+6. 🟡 Domena `.pl` wybrana (rozstrzygnięte); DNS/zakup/przypięcie do Production – Konrad po zgodzie (D050/D066). ⛔ Domena `.com`: **czeka na Roberta** – pytanie 33 w `docs/stage-0/pytania_do_wlasciciela.md` (kupować? przekierowanie; jedna domena kanoniczna).
 
 ### P1 – reguły biznesowe Roberta (wszystkie ⛔ do czasu decyzji; nie aktywować Open)
 7. Sezon i ceny (USD), min. 2 noce (D014) → potrzebne: tabela sezonów, waluta (D046/D048).

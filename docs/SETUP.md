@@ -19,8 +19,8 @@ Wniosek: projekt jest na razie hobbystyczny, więc darmowe plany wystarczają (D
 
 | Środowisko | Projekt Vercel | Gałąź | Supabase | Wdrożenie |
 |---|---|---|---|---|
-| Production | `sunrise-batumi` (`sunrise-batumi.vercel.app`) | `main` | projekt Supabase produkcyjny | automatyczne po merge do `main` = publikacja |
-| Staging (Preview) | ten sam projekt `sunrise-batumi` | `staging` | projekt Supabase staging | automatyczne po merge do `staging`; domena `test-sunrise-batumi.vercel.app` |
+| Production | `sunrise-batumi` (domena docelowa `sunriseapartmentbatumi.pl`; pomocniczo `sunrise-batumi.vercel.app`) | `main` | projekt Supabase produkcyjny | automatyczne po merge do `main` = publikacja |
+| Staging (Preview) | ten sam projekt `sunrise-batumi` | `staging` | projekt Supabase staging | automatyczne po merge do `staging`; domena `test.sunriseapartmentbatumi.pl` (pomocniczo `test-sunrise-batumi.vercel.app`) |
 
 Jeden projekt Vercel; staging to wdrożenie Preview gałęzi `staging` z przypiętą domeną.
 
@@ -45,7 +45,7 @@ Vercel – jeden projekt `sunrise-batumi`:
 Supabase:
 - [ ] Dwa osobne projekty: staging i production (D065). `SUPABASE_SERVICE_ROLE_KEY` tylko po stronie serwera (bez `NEXT_PUBLIC_`).
 
-Domena: zostaje `*.vercel.app`; własna domena dopiero za zgodą Roberta (D034, D066).
+Domena docelowa (decyzja Konrada): `https://sunriseapartmentbatumi.pl` – podawana gościom (Production); `https://test.sunriseapartmentbatumi.pl` = staging; `*.vercel.app` tylko pomocniczo do testów. Na Production ustaw `NEXT_PUBLIC_APP_URL=https://sunriseapartmentbatumi.pl` (bez niej kod i tak używa tej domeny przy `VERCEL_ENV=production`, `src/lib/site-url.ts`); na staging `https://test.sunriseapartmentbatumi.pl`. Zakup/DNS tylko za zgodą (D034, D066); DNS w Vercel → Settings → Domains.
 
 ## 3. Ostrzeżenia dot. darmowych planów (stan na 2026-11-24)
 

@@ -1,4 +1,5 @@
 "use server";
+import { siteUrl } from "@/lib/site-url";
 import { bookingSchema, makeReference } from "@/lib/booking/validation";
 import { notifyByEmail, sendGuestEmail, serverClient } from "@/lib/booking/server";
 import { isAvailable, type DateRange } from "@/lib/booking/availability";
@@ -114,7 +115,7 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
   if (!mail.sent && !mail.reason.startsWith("Brak zmiennych")) await recordEvent("email_error", "notifyByEmail", { reason: mail.reason });
   if (guestEmailEnabled(process.env)) {
     try {
-      const base = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "");
+      const base = siteUrl();
       const guestMail = buildGuestEmail({
         reference, firstName: v.first_name, checkIn: v.check_in, checkOut: v.check_out, adults: v.adults, children: v.children,
         holdExpiresAtLabel: formatHold(holdExpiresAt, locale), statusUrl: base ? `${base}${routePath("status", locale)}` : null, locale,

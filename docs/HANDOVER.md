@@ -15,8 +15,8 @@ Wklej Claude odpowiedzi przy numerach pytań (np. „6. Cena: … PLN za noc”)
 
 ## 4. Zmiany krok po kroku
 1. Claude pracuje na gałęzi od `staging` i otwiera PR do `staging` (D075).
-2. Poczekaj na zielone CI, sprawdź efekt na `https://test-sunrise-batumi.vercel.app`.
-3. PR merguje człowiek (Ty lub Konrad) w GitHub – repo nie ma auto-merge.
+2. Poczekaj na zielone CI, sprawdź efekt na `https://test.sunriseapartmentbatumi.pl` (pomocniczo `test-sunrise-batumi.vercel.app`).
+3. PR do `staging` scala się automatycznie po zielonym CI (§6c, D075); `main`/produkcja – merge wyłącznie człowiek (Ty lub Konrad) po Twojej zgodzie (D033).
 4. Zmiany schematu bazy: Claude dodaje nowy plik migracji; Ty/Konrad wklejacie go w Supabase → SQL Editor (najpierw staging) – `docs/SETUP.md` §6a.
 
 ## 5. Zatwierdzanie publikacji (produkcja)

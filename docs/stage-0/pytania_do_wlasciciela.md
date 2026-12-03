@@ -77,3 +77,5 @@ B5. Hosting i konta usług: Vercel, Supabase (Preview vs Production), Resend; se
 B6. Prosty runbook dla Roberta: uruchomienie, edycja treści, podgląd, rollback (D059).
 B7. Ochrona antyspamowa formularza i monitoring (REQUIREMENTS §18, §21).
 B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki pozostają „do weryfikacji” (SEO-CONTENT §5).
+
+33. **DO DECYZJI ROBERTA – domena .com.** Domena docelowa to `sunriseapartmentbatumi.pl` (decyzja Konrada). Czy kupować także `.com`? ☐ nie ☐ tak – przekierowanie `.com` → `.pl` ☐ tak – domena kanoniczna `.com`, `.pl` przekierowuje. Musi być jedna domena kanoniczna (canonical/sitemap/hreflang), pozostałe tylko przekierowują 301, żeby nie dublować SEO; zakup tylko po jawnej zgodzie (D034). Decyzja: ____ (data: ____ ). Bez nowego numeru D; w kodzie `.com` nie występuje.
