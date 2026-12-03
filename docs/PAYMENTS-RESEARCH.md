@@ -17,7 +17,7 @@ pending (formularz, termin zablokowany)
   → expired (brak zaliczki w czasie hold) / cancelled (wg polityki anulacji)
 ```
 
-Wartości (24 h, 30%, 14 dni) pochodzą z ustaleń z rozmów; **nie są potwierdzoną decyzją** i nie mają jeszcze miejsca w kodzie (dziś `p_hold_minutes` jest konfigurowalne, D063). Do ustalenia: czy dotyczą też rezerwacji last-minute (pytanie 38).
+Wartości (24 h, 30%, 14 dni) pochodzą z ustaleń z rozmów; **nie są potwierdzoną decyzją** i nie mają jeszcze miejsca w kodzie (dziś `p_hold_minutes` jest konfigurowalne, D063). Do ustalenia: czy dotyczą też rezerwacji last-minute (pytanie 39).
 
 ## 2. Dostawcy płatności
 
