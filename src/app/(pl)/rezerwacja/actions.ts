@@ -31,7 +31,8 @@ function echoValues(formData: FormData): Record<string, string> {
   return out;
 }
 
-const HOLD_MINUTES = 15;
+const HOLD_HOURS = 24;
+const HOLD_MINUTES = HOLD_HOURS * 60;
 const allow = createRateLimiter(8, 10 * 60_000);
 
 // Boty dostają zwykłe potwierdzenie (nic nie zapisujemy); zbyt szybkie wysłanie – ogólny błąd bez ujawniania powodu.

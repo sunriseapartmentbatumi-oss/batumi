@@ -35,7 +35,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 
 ### P1 – reguły biznesowe Roberta (wszystkie ⛔ do czasu decyzji; nie aktywować Open)
 7. Sezon i ceny (USD), min. 2 noce (D014) → potrzebne: tabela sezonów, waluta (D046/D048).
-8. Hold 24 h (dziś `p_hold_minutes` konfigurowalne) – po decyzji wpisać wartość.
+8. 🟡 Hold 24 h: wdrożony w kodzie (`HOLD_HOURS` w `rezerwacja/actions.ts`, bez migracji – `p_hold_minutes` bez limitu w SQL); decyzja Konrada 2026-12-03, wartość produkcyjna do potwierdzenia przez Roberta.
 9. Zaliczka 30% / pełna płatność (D012), anulacje i zwroty 14 dni (D013), brak kaucji – zależne od regulaminu i prawnika (D047/D049).
 10. Nowe pola formularza (np. godzina przyjazdu) – wymagają migracji (nowy plik) i decyzji.
 11. Płatności (D011/D048, TBC/Przelewy24) – Faza C, zależne od 7–9; webhook jako źródło prawdy, idempotencja.
