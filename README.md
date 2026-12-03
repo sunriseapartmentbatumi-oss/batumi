@@ -18,6 +18,7 @@ Dokumenty operacyjne (podległe `REQUIREMENTS.md`):
 - [`docs/SETUP.md`](docs/SETUP.md) – runbook środowiska i CI/CD (staging/production, Vercel, Supabase, kroki ręczne).
 - [`docs/HANDOVER.md`](docs/HANDOVER.md) – jak Robert kontynuuje pracę z Claude (bez GitHub Copilot).
 - [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) – kontekst i zasady dla agentów AI (dowolnego dostawcy).
+- [`docs/README.md`](docs/README.md) – indeks dokumentacji (`content/` notatki treści, `archive/` dokumenty datowane).
 - [`docs/stage-0/`](docs/stage-0/) – artefakty Etapu 0 (założenia, rejestr faktów, pytania do właściciela, ryzyka, plan etapów); robocze, nienormatywne.
 
 Role (D056): Robert – właściciel obiektu, decyzje biznesowe i zgoda na publikację; Konrad – konfiguracja środowiska i narzędzi, tak by Robert mógł je prosto rozwijać i wdrażać (D059).
