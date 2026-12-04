@@ -89,11 +89,15 @@ export default async function DiagnosticsPage() {
     <main>
       <h1>Diagnostyka</h1>
       <p>Pokazuje tylko informację, czy zmienne są ustawione – nigdy ich wartości.</p>
-      <ul className="admin-list card">
+      <ul className="admin-list diag-list card">
         {checks.map((c) => (
           <li key={c.name}>
-            {c.ok ? "✅" : "❌"} <strong>{c.name}</strong>: {c.info}
-            {c.hint && <div><em>Co zrobić: {c.hint}</em></div>}
+            <span className="diag-icon" role="img" aria-label={c.ok ? "OK" : "Problem"}>{c.ok ? "✅" : "❌"}</span>
+            <strong className="diag-name">{c.name}</strong>
+            <span className="diag-info">
+              {c.info}
+              {c.hint && <em className="diag-hint">Co zrobić: {c.hint}</em>}
+            </span>
           </li>
         ))}
       </ul>
