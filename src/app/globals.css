@@ -384,7 +384,7 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 
 /* Admin panel: shares card, field and CTA styles with the booking form */
 .page.admin { max-width: var(--w-site); }
-.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; padding: .3rem .75rem; margin-bottom: 1.25rem; background: var(--brand-900); color: #fff; border-radius: 12px; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; padding: .3rem .75rem; margin-bottom: 2rem; background: var(--brand-900); color: #fff; border-radius: 12px; }
 .admin-brand { color: #fff; font-weight: 700; text-decoration: none; padding: .3rem .25rem; white-space: nowrap; }
 .admin-nav { display: flex; flex-wrap: nowrap; align-items: center; gap: .15rem; flex: 1 1 auto; min-width: 0; order: 3; width: 100%; overflow-x: auto; }
 .admin-nav a { padding: .35rem .75rem; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; white-space: nowrap; }
@@ -417,7 +417,7 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .admin-list { list-style: none; margin: 0 0 1.25rem; padding: .5rem 1rem; }
 .admin-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 0; border-bottom: 1px solid var(--tint-100); }
 .admin-list li:last-child { border-bottom: 0; }
-.diag-list li { display: grid; grid-template-columns: 1.75rem minmax(12rem, 22rem) minmax(0, 1fr); align-items: start; justify-content: stretch; gap: .25rem 1rem; text-align: left; }
+.diag-list li { display: grid; grid-template-columns: 1.75rem minmax(0, 40ch) minmax(0, 1fr); align-items: start; justify-content: stretch; gap: .25rem 1rem; text-align: left; }
 .diag-name { overflow-wrap: anywhere; }
 .diag-info { min-width: 0; overflow-wrap: anywhere; }
 .diag-hint { display: block; margin-top: .2rem; }
