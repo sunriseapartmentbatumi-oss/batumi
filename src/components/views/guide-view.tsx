@@ -9,7 +9,7 @@ export function GuideView({ locale }: { locale: Locale }) {
   const g = content.guide;
   const bg = getHeroArt(locale)[2];
   return (
-    <main>
+    <main className="guide-page">
       <header className="hero hero-photo">
         <Image className="hero-photo-img" src={`/batumi-ai/${bg.file}`} alt="" aria-hidden="true" fill sizes="100vw" priority />
         <div className="wrap">
