@@ -10,11 +10,12 @@ export const STATUS_LABELS: Record<ReservationStatus, string> = {
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
-export type ReservationFilters = { status?: ReservationStatus; from?: string; to?: string; q?: string };
+export type ReservationFilters = { status?: ReservationStatus; statuses?: ReservationStatus[]; from?: string; to?: string; q?: string };
 
 export function parseFilters(sp: { status?: string; from?: string; to?: string; q?: string }): ReservationFilters {
   const f: ReservationFilters = {};
-  if (sp.status && sp.status in STATUS_LABELS) f.status = sp.status as ReservationStatus;
+  if (sp.status === "active") f.statuses = ["pending_payment", "confirmed"];
+  else if (sp.status && sp.status in STATUS_LABELS) f.status = sp.status as ReservationStatus;
   if (sp.from && ISO.test(sp.from)) f.from = sp.from;
   if (sp.to && ISO.test(sp.to)) f.to = sp.to;
   const q = sp.q?.trim().slice(0, 100);

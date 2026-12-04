@@ -1,5 +1,7 @@
 import { applyReservationFilters } from "@/lib/admin/query";
 import { parseFilters, STATUS_LABELS, toCsv } from "@/lib/admin/reports";
+import { todayInBatumi } from "@/lib/admin/calendar-layout";
+import { withActiveWindow } from "@/lib/admin/res-list";
 import { requireAdmin } from "@/lib/admin/session";
 import { logDbError } from "@/lib/diagnostics";
 import type { ReservationStatus } from "@/types/database";
@@ -9,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const { db } = await requireAdmin();
   const sp = Object.fromEntries(new URL(req.url).searchParams);
-  const f = parseFilters(sp);
+  const f = withActiveWindow(parseFilters(sp), todayInBatumi());
   const { data, error } = await applyReservationFilters(
     db.from("reservations").select("reference,status,check_in,check_out,nights_count,adults_count,children_count,guest_first_name,guest_last_name,guest_email,guest_phone,guest_message,hold_expires_at,created_at").order("created_at", { ascending: false }).limit(5000),
     f,
