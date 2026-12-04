@@ -476,3 +476,8 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .legal-body h3 { color: var(--brand-900); font-size: 1.05rem; margin: 1rem 0 0.25rem; }
 .legal-body p { margin: 0.25rem 0; }
 .legal-draft { background: var(--sand-100); border-left: 4px solid var(--brand-700); padding: 0.5rem 0.75rem; }
+
+/* Przewodnik: szerokość zgodna z nagłówkiem (1200 px), bez wąskiego pasa treści */
+.guide-page .wrap { max-width: 1200px; }
+.guide-page .hero h1 { max-width: 30ch; }
+.guide-page .grid2 > * { min-width: 0; overflow-wrap: anywhere; }
