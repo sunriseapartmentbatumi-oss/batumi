@@ -82,7 +82,16 @@ export function monthGrid(month: string): DayCell[][] {
   return weeks;
 }
 
-export type CalendarItem = { kind: "reservation" | "block"; label: string; from: string; to: string; status?: ReservationStatus };
+export type CalendarItem = {
+  kind: "reservation" | "block";
+  label: string;
+  from: string;
+  to: string;
+  status?: ReservationStatus;
+  href?: string;
+  guests?: number;
+  holdLabel?: string;
+};
 
 // Zakresy [from, to): noc dnia D jest zajęta, gdy from <= D < to.
 export function itemsForDay(items: CalendarItem[], date: string): CalendarItem[] {
