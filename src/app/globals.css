@@ -1,4 +1,8 @@
 :root {
+  /* system szerokości: serwis 1200 px (jak nagłówek), kolumna czytania 760 px, akapit 75ch */
+  --w-site: 1200px;
+  --w-read: 760px;
+  --w-prose: 75ch;
   /* Batumi: granat, szampański beż i kość słoniowa */
   --brand-900: #182b3a;
   --brand-700: #304d63;
@@ -11,7 +15,7 @@
   --accent-dark: #263f53;
 }
 body { margin: 0; font-size: 1.0625rem; line-height: 1.7; background: var(--bg); color: var(--text); }
-.page { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+.page { max-width: var(--w-read); margin: 2rem auto; padding: 0 1.25rem; }
 .page h1, .page h2 { color: var(--brand-900); }
 .page h1 { border-bottom: 4px solid var(--brand-700); padding-bottom: 0.25rem; }
 .page section { background: var(--tint-100); border-left: 4px solid var(--brand-700); border-radius: 6px; padding: 0.5rem 1rem; margin: 1rem 0; }
@@ -30,8 +34,8 @@ html { scroll-behavior: smooth; }
 h1, h2, h3 { font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
 h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); }
 h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
-p { max-width: 68ch; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+p { max-width: var(--w-prose); }
+.wrap { max-width: var(--w-site); margin: 0 auto; padding: 0 1.25rem; }
 .hero { background: var(--brand-900); color: #fff; padding: 3rem 0 2.5rem; }
 .hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 0 0 1rem; max-width: 22ch; }
 .hero .lead { font-size: 1.15rem; max-width: 62ch; }
@@ -166,7 +170,7 @@ p { max-width: 68ch; }
 .hero-slides::after { background: none; }
 /* Panel MA być auto-height (wysokość dopasowana do treści, bez wewnętrznego scrolla) – nie przywracaj height:24% ani overflow:auto bez ostrzeżenia, że zakrywa to treść i jest nieergonomiczne; jeśli Robert mimo to chce – zrób, on decyduje o wyglądzie. */
 .hero-caption { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; height: auto; box-sizing: border-box; overflow: visible; background: rgba(24, 43, 58, .65); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #fff; padding: 1rem 1.5rem; }
-.hero-caption > .wrap { max-width: 1100px; margin: 0 auto; padding: 0; }
+.hero-caption > .wrap { max-width: var(--w-site); margin: 0 auto; padding: 0; }
 .hero-caption h1 { font-size: clamp(1.35rem, 3vw, 2rem); max-width: none; margin-bottom: .6rem; }
 .hero-caption p, .hero-caption .lead { max-width: none; }
 .hero-caption .lead { font-size: 1rem; margin: 0 0 .75rem; }
@@ -321,7 +325,7 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .globe-dialog-close { flex: 0 0 2.5rem; height: 2.5rem; padding: 0; font-size: 1.4rem; line-height: 1; border-radius: 50%; }
 
 /* Booking form: card, calendar, counters, confirmation */
-.page-booking { max-width: 760px; }
+.page-booking { max-width: var(--w-read); }
 .booking-form { display: grid; gap: 1.25rem; padding: 1.5rem; position: relative; }
 .form-step { border: 0; padding: 0; margin: 0; display: grid; gap: .75rem; min-width: 0; }
 .form-step legend { font-size: 1.35rem; font-weight: 600; color: var(--brand-900); padding: 0; margin-bottom: .5rem; }
@@ -477,7 +481,9 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .legal-body p { margin: 0.25rem 0; }
 .legal-draft { background: var(--sand-100); border-left: 4px solid var(--brand-700); padding: 0.5rem 0.75rem; }
 
-/* Przewodnik: szerokość zgodna z nagłówkiem (1200 px), bez wąskiego pasa treści */
-.guide-page .wrap { max-width: 1200px; }
+/* Przewodnik: długie słowa/URL-e nie rozpychają kart */
 .guide-page .hero h1 { max-width: 30ch; }
 .guide-page .grid2 > * { min-width: 0; overflow-wrap: anywhere; }
+
+/* Uwagi nad pełnoszerokimi galeriami: ta sama szerokość co galeria, nie wąski pas 68ch */
+.section-note { max-width: none; overflow-wrap: anywhere; }
