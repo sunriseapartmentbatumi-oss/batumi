@@ -7,6 +7,7 @@ import { formatHold } from "@/lib/booking/status";
 import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/booking/guard";
 import { canAddGuest, checkRange } from "@/lib/booking/range";
 import type { DateRange } from "@/lib/booking/availability";
+import { LegalDialog } from "@/components/legal-dialog";
 import { BookingCalendar } from "@/components/booking-calendar";
 
 const initial: BookingState = {};
@@ -117,9 +118,9 @@ export function BookingForm({ locale = "pl", today, unavailable = [] }: { locale
         <Field label={ui.message}><textarea name="message" rows={3} defaultValue={v("message")} /></Field>
       </fieldset>
 
-      <label className="check"><input type="checkbox" name="accept_terms" defaultChecked={v("accept_terms") === "on"} /> <span>{ui.terms}</span></label>
+      <label className="check"><input type="checkbox" name="accept_terms" defaultChecked={v("accept_terms") === "on"} /> <span>{ui.termsPre} <LegalDialog kind="terms" locale={locale} label={ui.termsLink} closeLabel={ui.legalClose} /></span></label>
       {fe("accept_terms") && <small className="field-error" role="alert">{fe("accept_terms")}</small>}
-      <label className="check"><input type="checkbox" name="accept_privacy" defaultChecked={v("accept_privacy") === "on"} /> <span>{ui.privacy}</span></label>
+      <label className="check"><input type="checkbox" name="accept_privacy" defaultChecked={v("accept_privacy") === "on"} /> <span>{ui.privacyPre} <LegalDialog kind="privacy" locale={locale} label={ui.privacyLink} closeLabel={ui.legalClose} /></span></label>
       {fe("accept_privacy") && <small className="field-error" role="alert">{fe("accept_privacy")}</small>}
       <p className="form-note">{ui.priceTbc}</p>
       <button type="submit" className="btn btn-submit" disabled={pending || !rangeOk}>{pending ? ui.sending : ui.submit}</button>

@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site-url";
 import { bookingSchema, makeReference } from "@/lib/booking/validation";
 import { notifyByEmail, sendGuestEmail, serverClient } from "@/lib/booking/server";
 import { isAvailable, type DateRange } from "@/lib/booking/availability";
-import { TBC } from "@/lib/site";
+import { LEGAL_VERSION } from "@/content/legal";
 import { logDbError, userMessage } from "@/lib/diagnostics";
 import { headers } from "next/headers";
 import { botVerdict, clientIp } from "@/lib/booking/guard";
@@ -99,8 +99,8 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
     p_email: v.email,
     p_phone: v.phone,
     p_message: v.message ?? null,
-    p_terms_version: TBC,
-    p_privacy_version: TBC,
+    p_terms_version: LEGAL_VERSION,
+    p_privacy_version: LEGAL_VERSION,
     p_hold_minutes: HOLD_MINUTES,
   });
   if (error) {

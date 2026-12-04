@@ -47,6 +47,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 14. ⬜ SEO/Lighthouse: pomiar wyników, strukturalne dane (po korekcie metrażu), indeksacja dopiero po publikacji (obecnie noindex).
 15. 🟡 A11y: kontrasty sprawdzane skryptami per PR; ⬜ audyt całościowy (axe, czytnik ekranu, kalendarz klawiaturą).
 16. ⬜ Analityka + zgoda cookies; ⬜ polityki prawne (regulamin, prywatność) – zależne od D049.
+16b. ⏳ **Regulamin i polityka prywatności – drafty w popupie formularza** (`src/content/legal.ts`, wersja zgód `draft-2026-12-04` zapisywana w `terms_version`/`privacy_version`): wdrożone jako PROJEKT, **czeka na Roberta** (pytanie 47: treść, dane administratora, pola `[DO POTWIERDZENIA]`) i weryfikację prawnika. Brak osobnych stron `/regulamin` i `/polityka-prywatnosci`.
 16a. ⏳ **Admin: przegląd i redesign** – zaplanowane na później, czeka na zrzuty ekranu od Konrada. (1) Konrad dostarcza 2–3 zrzuty (dashboard, lista rezerwacji, szczegóły rezerwacji na telefonie) → ocena wyglądu. (2) Ewentualny pełniejszy redesign: nawigacja boczna/górna, ikony, widok kalendarza, formularze (apartament, udogodnienia, blokady) w stylu formularza rezerwacji. (3) Weryfikacja w przeglądarce i na mobile – po #41 sprawdzono tylko kontrast skryptem, nie wizualnie. Bez zmian logiki/uwierzytelniania; bez migracji.
 
 ### P3 – treści (czekają na Roberta)
