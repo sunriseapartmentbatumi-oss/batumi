@@ -379,10 +379,18 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 
 /* Admin panel: shares card, field and CTA styles with the booking form */
 .page.admin { max-width: 1000px; }
-.admin-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .6rem; margin-bottom: 1.5rem; background: #fffefa; border: 1px solid var(--line); border-radius: 14px; }
-.admin-nav a { padding: .5rem .85rem; border-radius: 999px; color: var(--brand-900); text-decoration: none; font-weight: 600; min-height: 24px; }
-.admin-nav a:hover { background: var(--tint-100); }
-.admin-nav form { margin-left: auto; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; padding: .6rem .9rem; margin-bottom: 1.5rem; background: var(--brand-900); color: #fff; border-radius: 14px; }
+.admin-brand { color: #fff; font-weight: 700; text-decoration: none; padding: .35rem .25rem; }
+.admin-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; flex: 1 1 auto; min-width: 0; }
+.admin-nav a { padding: .45rem .8rem; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; min-height: 24px; }
+.admin-nav a:hover { background: var(--brand-700); }
+.admin-nav a[aria-current="page"] { background: var(--tint-100); color: var(--brand-900); }
+.admin-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-left: auto; }
+.admin-bar-end form { margin: 0; }
+.admin-viewsite { color: #fff; font-weight: 600; padding: .35rem .5rem; }
+.admin-bar a:focus-visible, .admin-bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.admin-bar .btn-ghost { color: #fff; border-color: #fff; }
+.admin-bar .btn-ghost:hover { background: var(--brand-700); color: #fff; }
 .btn-ghost { background: transparent; color: var(--brand-900); border: 1px solid var(--brand-900); border-radius: 999px; padding: .45rem 1rem; min-height: 40px; font-weight: 600; }
 .btn-ghost:hover { background: var(--tint-100); color: var(--brand-900); }
 .btn-danger { background: #fff; color: #991b1b; border: 2px solid #991b1b; cursor: pointer; }
@@ -429,7 +437,7 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
   .res-item { grid-template-columns: 1fr auto; }
   .res-dates, .res-guest { grid-column: 1 / -1; }
   .detail-list div { grid-template-columns: 1fr; }
-  .admin-nav form { margin-left: 0; }
+  .admin-bar-end { margin-left: 0; }
 }
 
 /* Menu w jednej linii */
