@@ -513,3 +513,11 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 
 /* Uwagi nad pełnoszerokimi galeriami: ta sama szerokość co galeria, nie wąski pas 68ch */
 .section-note { max-width: none; overflow-wrap: anywhere; }
+
+/* Hero na telefonie: czyste zdjęcie nad panelem tekstu (bez nakładania). Panel nadal auto-height (CLAUDE.md pkt 9). Desktop bez zmian. */
+@media (max-width: 700px) {
+  .hero-slider { height: auto; display: flex; flex-direction: column; }
+  .hero-slides { position: relative; inset: auto; height: clamp(320px, 58svh, 560px); }
+  .hero-caption { position: static; background: var(--brand-900); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero-caption .wrap > p:not(.lead) { display: none; }
+}
