@@ -107,7 +107,7 @@ export const content = {
     ],
   },
   guide: {
-    title: "Co robić – sześć rekomendacji nie tylko dla gości",
+    title: "Co robić – rekomendacje nie tylko dla gości",
     intro: "Propozycje gospodarza i ogólnodostępnych źródeł. Przed wyjazdem sprawdź aktualne godziny, ceny i warunki u organizatorów.",
     items: [
       {
@@ -131,7 +131,7 @@ export const content = {
         source: "https://bizzz.media/en/places/veshchevoj-rynok-hopa/",
       },
     ],
-    more: "Kolejne rekomendacje (wycieczki z kierowcą, wyjazd do Turcji) pojawią się po potwierdzeniu szczegółów.",
+    more: "Wkrótce dodamy kolejne rekomendacje, m.in. wycieczki z kierowcą i wyjazd do Turcji.",
   },
   tour: {
     title: "Spacer 3D po apartamencie",

@@ -92,7 +92,7 @@ export const contentEn: Content = {
     ],
   },
   guide: {
-    title: "What to do – six recommendations, not only for guests",
+    title: "What to do – recommendations, not only for guests",
     intro: "Suggestions from the host and from publicly available sources. Before you go, check current opening hours, prices and conditions with the organisers.",
     items: [
       {
@@ -116,7 +116,7 @@ export const contentEn: Content = {
         source: "https://bizzz.media/en/places/veshchevoj-rynok-hopa/",
       },
     ],
-    more: "More recommendations (trips with a driver, a trip to Turkey) will appear once the details are confirmed.",
+    more: "We will soon add more recommendations, including trips with a driver and a trip to Turkey.",
   },
   tour: {
     title: "3D walkthrough of the apartment",
