@@ -51,6 +51,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 
 ### P3 – treści (czekają na Roberta)
 17a. ⏳ **Przewodnik – rozbudowa:** czy dodawać kolejne rekomendacje (wycieczki z kierowcą, Turcja, inne) i kto dostarcza szczegóły/zdjęcia – **czeka na Roberta** (pytanie 45). Nagłówek nie podaje już liczby pozycji; strona zapowiada „wkrótce".
+17b. ⏳ **Kontakt – numer WhatsApp:** publicznie czy dopiero po potwierdzeniu rezerwacji (prywatność/RODO vs konwersja) – **czeka na Roberta** (pytanie 46). Dziś numer jest na stronie Kontakt.
 17. ⬜ Przewodnik: port/rejs, delfinarium, starówka, Zeda Chkhutuneti, Turcja – po materiałach i weryfikacji nazw/cen/godzin; bez niezweryfikowanych twierdzeń.
 18. ⬜ Spacer 360°/film – hosting do ustalenia (Konrad).
 19. ⬜ Odpowiedzi na `stage-0/pytania_do_wlasciciela.md` (część A) i uzupełnienie `rejestr_faktow.csv`/`site.ts`; Smart TV 46" do potwierdzenia.
