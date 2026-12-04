@@ -102,3 +102,170 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 44. Czy dopuszczasz podmiot w UE (np. do Stripe – wariant C) lub konto firmowe w Gruzji (wariant B)? Kto je założy i ponosi koszty (D034: nic nie zakładamy bez zgody)?
 45. Czy rozbudowujemy Przewodnik o kolejne rekomendacje? Jakie (wycieczki z kierowcą, wyjazd do Turcji, inne) i kto dostarcza szczegóły (nazwy, ceny, godziny) oraz zdjęcia? Do czasu odpowiedzi na stronie jest zapowiedź „wkrótce". Odpowiedź: …
 46. Czy podawać numer WhatsApp bezpośrednio na stronie (PL/EN), czy dopiero w mailu potwierdzającym rezerwację? Stan dziś: numer jest publicznie na stronie Kontakt (`contact-view.tsx`, dane w `src/lib/site.ts`) jako link wa.me; w dokumentach go nie powielamy. Plusy publikacji: łatwy kontakt, wyższa konwersja zapytań. Minusy: spam i boty, prywatność (czy to numer prywatny, czy dedykowany do wynajmu), RODO i zasada, by nie publikować numerów prywatnych bez zgody właściciela. Opcje: (a) zostaje na stronie; (b) osobny numer/konto WhatsApp Business do wynajmu; (c) tylko formularz i mail, numer po potwierdzeniu rezerwacji. Odpowiedź: …
+
+47. Zatwierdzenie draftów regulaminu i polityki prywatności (popup w formularzu rezerwacji; źródło treści: `src/content/legal.ts`, wersja zgód `draft-2026-12-04`). **PROJEKT – to nie jest porada prawna; wymaga weryfikacji prawnika i Twojej akceptacji.** Prosimy o: (a) akceptację lub poprawki treści poniżej, (b) dane administratora/wynajmującego (pola `[DO UZUPEŁNIENIA]`), (c) decyzje oznaczone `[DO POTWIERDZENIA]` (cena, zaliczka, anulacje, godziny, kaucja, okres przechowywania danych, cookies). Odpowiedź: …
+
+Pełna treść draftów (PL i EN):
+
+#### Regulamin (projekt) [PL]
+
+> PROJEKT – do zatwierdzenia przez właściciela. Treść wymaga weryfikacji prawnej i nie jest poradą prawną.
+
+**1. Postanowienia ogólne**
+
+Serwis dotyczy krótkoterminowego wynajmu jednego apartamentu w Batumi (Gruzja).
+
+Wynajmujący: [DO UZUPEŁNIENIA] (imię i nazwisko lub nazwa, adres, dane kontaktowe).
+
+**2. Zapytanie o rezerwację i blokada terminu**
+
+Wysłanie formularza jest zapytaniem o rezerwację, a nie potwierdzoną rezerwacją. Wynajmujący potwierdza dostępność i warunki.
+
+Po wysłaniu formularza termin jest tymczasowo blokowany na 24 godziny. Jeśli w tym czasie zapytanie nie zostanie potwierdzone, blokada wygasa.
+
+**3. Ceny i płatności**
+
+Cena, opłaty dodatkowe, zaliczka i terminy płatności: [DO POTWIERDZENIA]. Płatność online nie jest obecnie dostępna.
+
+**4. Anulowanie rezerwacji**
+
+Zasady anulowania i los zaliczki: [DO POTWIERDZENIA].
+
+**5. Zasady pobytu**
+
+Apartament może zajmować najwyżej 3 dorosłych albo 2 dorosłych i 2 dzieci.
+
+Godziny zameldowania i wymeldowania, zasady domowe, kaucja: [DO POTWIERDZENIA].
+
+**6. Odpowiedzialność i prawo właściwe**
+
+Zakres odpowiedzialności, prawo właściwe i sposób rozstrzygania sporów: [DO POTWIERDZENIA].
+
+**7. Kontakt**
+
+Dane kontaktowe znajdują się na stronie Kontakt.
+
+
+#### Polityka prywatności (projekt) [PL]
+
+> PROJEKT – do zatwierdzenia przez właściciela. Treść wymaga weryfikacji prawnej i nie jest poradą prawną.
+
+**1. Administrator danych**
+
+[DO UZUPEŁNIENIA] (imię i nazwisko lub nazwa, adres, kontakt w sprawach danych osobowych).
+
+**2. Jakie dane zbieramy**
+
+W formularzu rezerwacji: imię, nazwisko, adres e-mail, numer telefonu, treść wiadomości, wybrane daty pobytu, liczba gości oraz informacja o zaakceptowaniu regulaminu i polityki prywatności (wraz z wersją i czasem zgody).
+
+Dane techniczne służące ochronie formularza przed nadużyciami: [DO POTWIERDZENIA].
+
+**3. Cele i podstawy przetwarzania**
+
+Obsługa zapytania o rezerwację i kontakt z gościem (art. 6 ust. 1 lit. b RODO).
+
+Wykonanie obowiązków prawnych, np. rachunkowych (art. 6 ust. 1 lit. c RODO) – jeśli dotyczy.
+
+Zabezpieczenie serwisu i dochodzenie roszczeń (art. 6 ust. 1 lit. f RODO).
+
+**4. Odbiorcy danych**
+
+Dane są przetwarzane przez dostawców usług technicznych: Supabase (baza danych), Vercel (hosting) i Resend (powiadomienia e-mail).
+
+Przekazywanie danych poza Europejski Obszar Gospodarczy i zabezpieczenia: [DO POTWIERDZENIA].
+
+**5. Okres przechowywania**
+
+Okres przechowywania danych rezerwacji: [DO POTWIERDZENIA].
+
+**6. Prawa osoby, której dane dotyczą**
+
+Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu, a także prawo wniesienia skargi do organu nadzorczego.
+
+Aby skorzystać z tych praw, skontaktuj się z administratorem (dane w pkt 1).
+
+**7. Pliki cookies i analityka**
+
+Obecnie serwis nie korzysta z analityki; zasady cookies: [DO POTWIERDZENIA].
+
+
+#### Terms and conditions (draft) [EN]
+
+> DRAFT – to be approved by the owner. The text needs legal review and is not legal advice.
+
+**1. General**
+
+This website concerns the short-term rental of a single apartment in Batumi (Georgia).
+
+Host: [TO BE FILLED IN] (name, address, contact details).
+
+**2. Booking request and date hold**
+
+Submitting the form is a booking request, not a confirmed booking. The host confirms availability and conditions.
+
+After you submit the form, the dates are provisionally held for 24 hours. If the request is not confirmed within that time, the hold expires.
+
+**3. Prices and payments**
+
+Price, additional fees, deposit and payment deadlines: [TO BE CONFIRMED]. Online payment is not currently available.
+
+**4. Cancellation**
+
+Cancellation rules and the fate of the deposit: [TO BE CONFIRMED].
+
+**5. Rules of stay**
+
+The apartment may be occupied by at most 3 adults, or 2 adults and 2 children.
+
+Check-in and check-out times, house rules, security deposit: [TO BE CONFIRMED].
+
+**6. Liability and governing law**
+
+Scope of liability, governing law and dispute resolution: [TO BE CONFIRMED].
+
+**7. Contact**
+
+Contact details are on the Contact page.
+
+
+#### Privacy policy (draft) [EN]
+
+> DRAFT – to be approved by the owner. The text needs legal review and is not legal advice.
+
+**1. Data controller**
+
+[TO BE FILLED IN] (name, address, contact for personal data matters).
+
+**2. Data we collect**
+
+In the booking form: first name, last name, e-mail address, phone number, message, selected stay dates, number of guests, and your acceptance of the terms and privacy policy (with the version and time of consent).
+
+Technical data used to protect the form against abuse: [TO BE CONFIRMED].
+
+**3. Purposes and legal bases**
+
+Handling the booking request and contacting the guest (Art. 6(1)(b) GDPR).
+
+Meeting legal obligations, e.g. accounting (Art. 6(1)(c) GDPR) – where applicable.
+
+Securing the website and establishing or defending claims (Art. 6(1)(f) GDPR).
+
+**4. Recipients**
+
+Data is processed by technical service providers: Supabase (database), Vercel (hosting) and Resend (e-mail notifications).
+
+Transfers outside the European Economic Area and safeguards: [TO BE CONFIRMED].
+
+**5. Retention**
+
+Retention period for booking data: [TO BE CONFIRMED].
+
+**6. Your rights**
+
+You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with a supervisory authority.
+
+To exercise these rights, contact the controller (details in section 1).
+
+**7. Cookies and analytics**
+
+The website currently uses no analytics; cookie rules: [TO BE CONFIRMED].
