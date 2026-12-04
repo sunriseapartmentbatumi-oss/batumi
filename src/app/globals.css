@@ -417,6 +417,11 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .admin-list { list-style: none; margin: 0 0 1.25rem; padding: .5rem 1rem; }
 .admin-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 0; border-bottom: 1px solid var(--tint-100); }
 .admin-list li:last-child { border-bottom: 0; }
+.diag-list li { display: grid; grid-template-columns: 1.75rem minmax(12rem, 22rem) minmax(0, 1fr); align-items: start; justify-content: stretch; gap: .25rem 1rem; text-align: left; }
+.diag-name { overflow-wrap: anywhere; }
+.diag-info { min-width: 0; overflow-wrap: anywhere; }
+.diag-hint { display: block; margin-top: .2rem; }
+@media (max-width: 700px) { .diag-list li { grid-template-columns: 1.75rem minmax(0, 1fr); } .diag-info { grid-column: 2; } }
 .inline-form { display: inline; margin: 0 .5rem 0 0; }
 .stat-grid { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
 .stat-card { display: grid; gap: .15rem; padding: 1rem; text-decoration: none; color: var(--brand-900); }
