@@ -100,3 +100,4 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 42. Kaucja i opłaty dodatkowe (sprzątanie, media, podatek turystyczny) – czy będą i w jakiej wysokości? (nie aktywujemy bez Twojej decyzji)
 43. Zasady banku dla kart zagranicznych: czy Twój bank/bramka przyjmuje karty spoza Gruzji i jakie są prowizje? (do sprawdzenia w banku/u dostawcy)
 44. Czy dopuszczasz podmiot w UE (np. do Stripe – wariant C) lub konto firmowe w Gruzji (wariant B)? Kto je założy i ponosi koszty (D034: nic nie zakładamy bez zgody)?
+45. Czy rozbudowujemy Przewodnik o kolejne rekomendacje? Jakie (wycieczki z kierowcą, wyjazd do Turcji, inne) i kto dostarcza szczegóły (nazwy, ceny, godziny) oraz zdjęcia? Do czasu odpowiedzi na stronie jest zapowiedź „wkrótce". Odpowiedź: …
