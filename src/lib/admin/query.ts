@@ -3,6 +3,7 @@ import { searchTerm, type ReservationFilters } from "./reports";
 
 type Builder = {
   eq(c: string, v: string): Builder;
+  in(c: string, v: string[]): Builder;
   lte(c: string, v: string): Builder;
   gte(c: string, v: string): Builder;
   or(f: string): Builder;
@@ -12,6 +13,7 @@ type Builder = {
 export function applyReservationFilters<T>(query: T, f: ReservationFilters): T {
   let q = query as unknown as Builder;
   if (f.status) q = q.eq("status", f.status);
+  if (f.statuses) q = q.in("status", f.statuses);
   if (f.from) q = q.gte("check_out", f.from);
   if (f.to) q = q.lte("check_in", f.to);
   if (f.q) {

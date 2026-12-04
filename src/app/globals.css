@@ -526,3 +526,20 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
   .hero-caption { position: static; background: var(--brand-900); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .hero-caption .wrap > p:not(.lead) { display: none; }
 }
+
+/* Lista rezerwacji: kompaktowe wiersze, paginacja */
+.res-count { margin: .5rem 0; }
+.res-compact { gap: .35rem; }
+.res-row { display: grid; grid-template-columns: 8rem 14rem 1fr 1.5fr 4rem; gap: .25rem 1rem; align-items: center; padding: .5rem .9rem; }
+.res-row > * { min-width: 0; overflow-wrap: anywhere; }
+.res-needs-decision { box-shadow: inset 5px 0 0 #d97706; background: #fffbeb; }
+.res-nights { color: #5b5346; }
+.res-pax { text-align: right; }
+.res-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin: 1rem 0; }
+.res-pager-off { opacity: .45; pointer-events: none; }
+@media (max-width: 900px) {
+  .res-row { grid-template-columns: 1fr auto; }
+  .res-row .badge { justify-self: end; white-space: normal; }
+  .res-dates, .res-guest { grid-column: 1 / -1; }
+  .res-pax { grid-column: 1 / -1; text-align: left; }
+}
