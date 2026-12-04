@@ -325,7 +325,8 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .globe-dialog-close { flex: 0 0 2.5rem; height: 2.5rem; padding: 0; font-size: 1.4rem; line-height: 1; border-radius: 50%; }
 
 /* Booking form: card, calendar, counters, confirmation */
-.page-booking { max-width: var(--w-read); }
+.page-booking { max-width: 960px; }
+.page-booking > p, .page > p, .band .wrap > p { max-width: none; text-wrap: pretty; }
 .booking-form { display: grid; gap: 1.25rem; padding: 1.5rem; position: relative; }
 .form-step { border: 0; padding: 0; margin: 0; display: grid; gap: .75rem; min-width: 0; }
 .form-step legend { font-size: 1.35rem; font-weight: 600; color: var(--brand-900); padding: 0; margin-bottom: .5rem; }
