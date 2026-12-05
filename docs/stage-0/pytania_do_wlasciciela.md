@@ -10,7 +10,7 @@ Podział (D056): **Część A – Robert** (właściciel obiektu: oferta, ceny, 
 1. Nazwa handlowa i podmiot prawny prowadzący wynajem (D047, F001–F002).
 2. Dokładny adres/pinezka apartamentu; piętro, dostęp (F003–F004).
 3. Widok z okien oraz rzeczywista odległość/trasa do morza i plaży – nic nie zakładamy (D031, F005–F008).
-4. Układ, łóżka i wyposażenie (F010, F012).
+4. Układ, łóżka i wyposażenie (F038, F012).
 5. Zasady odbioru kluczy (F018).
 6. Ceny (PLN) i okresy; opłaty dodatkowe; podatki lokalne (D008, D015, D016, D018, D047).
 7. Preferowany kanał sprzedaży: bezpośrednia rezerwacja online, formularz, WhatsApp, telefon, zewnętrzny silnik; jak dziś przyjmujesz rezerwacje (D037).
@@ -52,7 +52,7 @@ Uwagi: porównuj cenę odnowienia, nie pierwszego roku. Wybór domeny wpływa na
 ## MATERIAŁY (WAŻNE)
 24. Więcej zdjęć apartamentu, najlepiej w wysokiej rozdzielczości (oryginały z telefonu/aparatu, nie z Facebooka; w tym balkon i widok z okna). Następnie Robert i Konrad wspólnie wybiorą najlepsze do galerii (D052; przed wysłaniem sprawdź, że nie widać twarzy, dokumentów ani danych osobowych, także w odbiciach).
 25. Oryginalny plik wideo (mp4), z którego powstała rolka na Facebooku – nie wersja pobrana z Facebooka. Posłuży do klipów w „spacerze po pokojach”.
-26. Metraż: post na Facebooku podaje 41 m², dotychczasowe ustalenia 42 m² – która wartość jest właściwa? [DO POTWIERDZENIA] (strona używa teraz 42 m²; po odpowiedzi zaktualizować `src/lib/site.ts` i `rejestr_faktow.csv`).
+26. Metraż do publikacji potwierdził Robert 5 grudnia 2026 r. Szczegóły w pytaniu 32 i rejestrze faktów (F010).
 27. Podać adres profilu strony na Instagramie (po podaniu wpisać w `contact.instagram` w `src/lib/site.ts` – link pojawi się na stronie /kontakt). [DO POTWIERDZENIA]
 28. Potwierdzić, czy e-mail sunriseapartmentbatumi@gmail.com i profil na Facebooku mają być publiczne na stronie (/kontakt). [DO POTWIERDZENIA]
 29. Potwierdzić, że numer WhatsApp +48 531 321 921 ma być publiczny na stronie (/kontakt) i czy to numer Roberta. Pozostałych numerów (SMS/alerty) i danych bankowych nie publikujemy. [DO POTWIERDZENIA]
@@ -80,10 +80,7 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 
 ## DO DECYZJI ROBERTA
 
-32. **DO DECYZJI ROBERTA – ostateczny metraż do publikacji** (rozszerza pytanie 26). Rozbieżne źródła: strona/kod `src/lib/site.ts`, `src/lib/content-en.ts`, `src/lib/gallery.ts`, `src/lib/ui-strings.ts` – **42 m²** + balkon ok. 6 m²; post na Facebooku – **41 m²** (pytanie 26); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (§3 pkt 1, §7) – Robert podał **40,41 m²** + balkon ok. 6 m²; `docs/stage-0/rejestr_faktow.csv` (F010) – [DO POTWIERDZENIA].
-    Wybierz jedną wartość (metraż wewnętrzny, bez balkonu): ☐ 40 · ☐ 40,41 · ☐ 41 · ☐ 42 · ☐ inna: ____ ; balkon ok. 6 m² potwierdzony: ☐ tak ☐ inaczej: ____ . Prosimy o źródło (akt notarialny, umowa, plan lokalu) – bez niego wartość pozostaje [DO POTWIERDZENIA].
-    **Decyzja Roberta (wpisać):** ____ m² (data: ____ , źródło: ____ ). Bez nowego numeru D.
-    **Po odpowiedzi zaktualizować wszystkie miejsca:** `src/lib/site.ts` (l. 26 opis, l. 31 fakty hero, l. 40 opis szczegółowy); `src/lib/content-en.ts` (l. 11, 16, 25); `src/lib/ui-strings.ts` (l. 57 PL, l. 224 EN – notka do planu); komentarz w `src/lib/gallery.ts` (l. 32); `docs/stage-0/rejestr_faktow.csv` (F010); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (migawka – dopisać korektę); dane strukturalne/SEO – w kodzie obecnie brak pola powierzchni, sprawdzić `docs/SEO-CONTENT.md` i metadane po zmianie; na końcu `grep -rnE "4[0-2]([,.]41)? ?m²" src docs`.
+32. **Zamknięte. Metraż do publikacji.** Robert potwierdził w rozmowie z 5 grudnia 2026 r. **około 41 m² powierzchni wewnętrznej i balkon około 6 m²**. Obie powierzchnie podajemy jako przybliżone. Wartości zapisano w rejestrze faktów (F010) i w `src/lib/site.ts` dla treści PL/EN.
 
 33. **DO DECYZJI ROBERTA – domena .com.** Domena docelowa to `sunriseapartmentbatumi.pl` (decyzja Konrada). Czy kupować także `.com`? ☐ nie ☐ tak – przekierowanie `.com` → `.pl` ☐ tak – domena kanoniczna `.com`, `.pl` przekierowuje. Musi być jedna domena kanoniczna (canonical/sitemap/hreflang), pozostałe tylko przekierowują 301, żeby nie dublować SEO; zakup tylko po jawnej zgodzie (D034). Decyzja: ____ (data: ____ ). Bez nowego numeru D; w kodzie `.com` nie występuje.
 

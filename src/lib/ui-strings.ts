@@ -1,5 +1,7 @@
 // Teksty interfejsu (menu, formularze, komunikaty) w obu językach. Treści stron: site.ts (PL) i content-en.ts (EN).
 // Dodając klucz, dopisz go w uiPl i uiEn – typ uiEn wymusza komplet.
+import { apartmentArea } from "@/lib/site";
+
 const TBC_PL = "[DO POTWIERDZENIA]";
 const TBC_EN = "[TO BE CONFIRMED]";
 
@@ -23,7 +25,7 @@ export const uiPl = {
   },
   footer: { credits: "Źródła i licencje zdjęć" },
   meta: {
-    siteDescription: "Prywatny apartament na 13. piętrze w Batumi – widok na Kaukaz, informacje i zapytanie o termin.",
+    siteDescription: `Prywatny apartament w Batumi, ok. ${apartmentArea.interiorM2} m² i balkon ok. ${apartmentArea.balconyM2} m². Widok na Kaukaz z 13. piętra. Zapytaj o termin.`,
     guideTitle: "Przewodnik",
     guideDescription: "Co robić w Batumi – rekomendacje gospodarza.",
     contactTitle: "Kontakt",
@@ -54,7 +56,7 @@ export const uiPl = {
     rooms: "Pomieszczenia",
     planLabel: "Schemat poglądowy apartamentu, bez skali",
     show: (name: string) => `Pokaż: ${name}`,
-    note: "Schemat poglądowy, bez skali; układ uproszczony. Powierzchnia: 42 m² + balkon ok. 6 m².",
+    note: `Uproszczony schemat bez skali. Apartament ma około ${apartmentArea.interiorM2} m², a balkon około ${apartmentArea.balconyM2} m².`,
     noPhotos: "Zdjęcia tego pomieszczenia dodamy wkrótce.",
     video: (name: string) => `Klip wideo: ${name}`,
     pano: (name: string) => `Panorama 360°: ${name}`,
@@ -193,7 +195,7 @@ export const uiEn: typeof uiPl = {
   },
   footer: { credits: "Photo sources and licences" },
   meta: {
-    siteDescription: "A private apartment on the 13th floor in Batumi – Caucasus views, information and availability enquiries.",
+    siteDescription: `Private apartment in Batumi, about ${apartmentArea.interiorM2} m² with a balcony of about ${apartmentArea.balconyM2} m². Caucasus views from the 13th floor. Ask about availability.`,
     guideTitle: "Guide",
     guideDescription: "What to do in Batumi – the host's recommendations.",
     contactTitle: "Contact",
@@ -224,7 +226,7 @@ export const uiEn: typeof uiPl = {
     rooms: "Rooms",
     planLabel: "Schematic plan of the apartment, not to scale",
     show: (name) => `Show: ${name}`,
-    note: "Schematic plan, not to scale; simplified layout. Area: 42 m² + balcony approx. 6 m².",
+    note: `Simplified plan, not to scale. The apartment is about ${apartmentArea.interiorM2} m² with a balcony of about ${apartmentArea.balconyM2} m².`,
     noPhotos: "Photos of this room will be added soon.",
     video: (name) => `Video clip: ${name}`,
     pano: (name) => `360° panorama: ${name}`,

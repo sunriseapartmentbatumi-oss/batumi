@@ -5,6 +5,9 @@ export const siteConfig = {
   locale: "pl",
 } as const;
 
+// Przybliżone powierzchnie do publikacji, potwierdzone przez właściciela.
+export const apartmentArea = { interiorM2: 41, balconyM2: 6 } as const;
+
 export const stayHours = { checkIn: "14:00", checkOut: "11:00" } as const;
 
 const arrivalNote = `Standardowo zameldowanie od ${stayHours.checkIn}, a wymeldowanie do ${stayHours.checkOut} czasu lokalnego w Batumi. Gospodarz ustala godzinę zameldowania z gośćmi na podstawie planowanego przyjazdu i potwierdza ją w recepcji.`;
@@ -23,12 +26,12 @@ export const content = {
   arrivalNote,
   hero: {
     title: "Odkryj Gruzję. Poczuj Batumi. Zamieszkaj w Sunrise Apartment.",
-    text: "Sunrise Apartment Batumi to prywatny apartament na 13. piętrze budynku La Quinta by Wyndham Batumi, w dzielnicy Nowego Bulwaru. Odpocznij w przestrzeni o powierzchni 42 m², z dodatkowym balkonem około 6 m² i widokiem na góry Kaukazu.",
+    text: `Sunrise Apartment Batumi to prywatny apartament na 13. piętrze budynku La Quinta by Wyndham Batumi, w dzielnicy Nowego Bulwaru. Apartament ma około ${apartmentArea.interiorM2} m² powierzchni wewnętrznej oraz balkon o powierzchni około ${apartmentArea.balconyM2} m² z widokiem na góry Kaukazu.`,
     text2:
       "Duże łóżko, wyposażony aneks kuchenny, Wi-Fi i klimatyzacja z funkcją ogrzewania pozwalają wygodnie urządzić się również na dłużej. Zapraszamy do 3 dorosłych albo 2 dorosłych z 2 dzieci.",
     cta: "Zapytaj o termin",
     facts: [
-      { label: "Powierzchnia", value: "42 m² + balkon ok. 6 m²" },
+      { label: "Powierzchnia", value: `ok. ${apartmentArea.interiorM2} m² + balkon ok. ${apartmentArea.balconyM2} m²` },
       { label: "Piętro", value: "13." },
       { label: "Goście", value: "3 dorosłych lub 2 + 2 dzieci" },
       { label: "Widok", value: "Góry Kaukazu" },
@@ -37,7 +40,7 @@ export const content = {
   space: {
     title: "Przestrzeń do odpoczynku",
     paragraphs: [
-      "42 m² powierzchni wewnętrznej uzupełnia balkon około 6 m². Część sypialnianą z łóżkiem 200 × 220 cm można oddzielić od części dziennej ruchomą ścianką z pionowych lameli. Rozkładana kanapa pomieści jednego dorosłego lub maksymalnie dwoje dzieci.",
+      `Około ${apartmentArea.interiorM2} m² powierzchni wewnętrznej uzupełnia balkon o powierzchni około ${apartmentArea.balconyM2} m². Część sypialnianą z łóżkiem 200 × 220 cm można oddzielić od części dziennej ruchomą ścianką z pionowych lameli. Rozkładana kanapa pomieści jednego dorosłego lub maksymalnie dwoje dzieci.`,
       "Z balkonu widać góry Kaukazu, przy sprzyjającej widoczności także ich ośnieżone szczyty. Widok obejmuje również rozwijającą się zabudowę Batumi; w otoczeniu prowadzone są prace budowlane.",
       "Morze i plaża około 200 m w linii prostej od budynku.",
     ],
