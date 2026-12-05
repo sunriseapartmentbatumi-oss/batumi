@@ -1,6 +1,8 @@
+import { HOLD_HOURS } from "@/lib/booking/policy";
+
 // Jedno źródło treści regulaminu i polityki prywatności (popup w formularzu, docs/stage-0/pytania_do_wlasciciela.md).
 // PROJEKT – wymaga zatwierdzenia przez właściciela i weryfikacji prawnika; to nie jest porada prawna.
-export const LEGAL_VERSION = "draft-2026-12-04";
+export const LEGAL_VERSION = "draft-2026-12-05";
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDoc = { title: string; draftBanner: string; sections: LegalSection[] };
@@ -24,7 +26,7 @@ export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
         ] },
         { heading: "2. Zapytanie o rezerwację i blokada terminu", paragraphs: [
           "Wysłanie formularza jest zapytaniem o rezerwację, a nie potwierdzoną rezerwacją. Wynajmujący potwierdza dostępność i warunki.",
-          "Po wysłaniu formularza termin jest tymczasowo blokowany na 24 godziny. Jeśli w tym czasie zapytanie nie zostanie potwierdzone, blokada wygasa.",
+          `Po wysłaniu formularza termin jest tymczasowo blokowany na ${HOLD_HOURS} godzin. Jeśli w tym czasie zapytanie nie zostanie potwierdzone, blokada wygasa.`,
         ] },
         { heading: "3. Ceny i płatności", paragraphs: [
           `Cena, opłaty dodatkowe, zaliczka i terminy płatności: ${TBC_PL}. Płatność online nie jest obecnie dostępna.`,
@@ -76,7 +78,7 @@ export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
         ] },
         { heading: "2. Booking request and date hold", paragraphs: [
           "Submitting the form is a booking request, not a confirmed booking. The host confirms availability and conditions.",
-          "After you submit the form, the dates are provisionally held for 24 hours. If the request is not confirmed within that time, the hold expires.",
+          `After you submit the form, the dates are provisionally held for ${HOLD_HOURS} hours. If the request is not confirmed within that time, the hold expires.`,
         ] },
         { heading: "3. Prices and payments", paragraphs: [
           `Price, additional fees, deposit and payment deadlines: ${TBC_EN}. Online payment is not currently available.`,

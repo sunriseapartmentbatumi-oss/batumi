@@ -20,6 +20,7 @@ export async function notifyByEmail(subject: string, text: string): Promise<Emai
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: process.env.BOOKING_FROM_EMAIL, to: process.env.BOOKING_NOTIFY_EMAIL, subject, text }),
+      signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) {
       console.error("[email-error]", JSON.stringify({ operation: "notifyByEmail", status: res.status }));
@@ -32,13 +33,22 @@ export async function notifyByEmail(subject: string, text: string): Promise<Emai
   }
 }
 
-// Potwierdzenie dla gościa: wyłączone domyślnie (guestEmailEnabled sprawdza flagę i domenę nadawcy w wywołującym).
-export async function sendGuestEmail(to: string, mail: { subject: string; text: string; html: string }): Promise<EmailResult> {
+// Wywołujący sprawdza flagę wysyłki i domenę nadawcy przez guestEmailEnabled.
+export async function sendGuestEmail(
+  to: string,
+  mail: { subject: string; text: string; html: string },
+  { replyTo, idempotencyKey }: { replyTo?: string; idempotencyKey?: string } = {},
+): Promise<EmailResult> {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.BOOKING_FROM_EMAIL, to, subject: mail.subject, text: mail.text, html: mail.html }),
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+        ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
+      },
+      body: JSON.stringify({ from: process.env.BOOKING_FROM_EMAIL, to, ...mail, reply_to: replyTo }),
+      signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) {
       console.error("[email-error]", JSON.stringify({ operation: "sendGuestEmail", status: res.status }));

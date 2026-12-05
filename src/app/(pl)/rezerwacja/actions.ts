@@ -1,7 +1,9 @@
 "use server";
 import { siteUrl } from "@/lib/site-url";
 import { bookingSchema, makeReference } from "@/lib/booking/validation";
-import { notifyByEmail, sendGuestEmail, serverClient } from "@/lib/booking/server";
+import { notifyByEmail, serverClient } from "@/lib/booking/server";
+import { notifyOwnerBySms } from "@/lib/booking/owner-sms";
+import { HOLD_HOURS } from "@/lib/booking/policy";
 import { isAvailable, type DateRange } from "@/lib/booking/availability";
 import { LEGAL_VERSION } from "@/content/legal";
 import { logDbError, userMessage } from "@/lib/diagnostics";
@@ -9,9 +11,8 @@ import { headers } from "next/headers";
 import { botVerdict, clientIp } from "@/lib/booking/guard";
 import { createRateLimiter } from "@/lib/booking/status";
 import { recordEvent } from "@/lib/events";
-import { buildGuestEmail, guestEmailEnabled } from "@/lib/booking/guest-email";
 import { formatHold } from "@/lib/booking/status";
-import { localeFromForm, routePath, translateServerMessage } from "@/lib/i18n";
+import { localeFromForm, translateServerMessage } from "@/lib/i18n";
 
 export type BookingState = {
   ok?: boolean;
@@ -31,7 +32,6 @@ function echoValues(formData: FormData): Record<string, string> {
   return out;
 }
 
-const HOLD_HOURS = 24;
 const HOLD_MINUTES = HOLD_HOURS * 60;
 const allow = createRateLimiter(8, 10 * 60_000);
 
@@ -88,7 +88,7 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
   const locale = localeFromForm(formData);
   const reference = makeReference();
   const holdExpiresAt = new Date(Date.now() + HOLD_MINUTES * 60_000).toISOString();
-  const { error } = await db.rpc("create_pending_reservation", {
+  const args = {
     p_reference: reference,
     p_check_in: v.check_in,
     p_check_out: v.check_out,
@@ -102,30 +102,29 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
     p_terms_version: LEGAL_VERSION,
     p_privacy_version: LEGAL_VERSION,
     p_hold_minutes: HOLD_MINUTES,
-  });
+  };
+  let created = await db.rpc("create_pending_reservation", { ...args, p_guest_locale: locale });
+  // Przed zastosowaniem migracji działa dotychczasowe API. Ponawiamy tylko przy braku nowego podpisu.
+  if (created.error?.code === "PGRST202") created = await db.rpc("create_pending_reservation", args);
+  const { error } = created;
   if (error) {
     const kind = logDbError("create_pending_reservation", error, { reference });
     await recordEvent("booking_db_error", "create_pending_reservation", { kind, code: error.code ?? null });
     return { error: userMessage(kind), values: echoValues(formData) };
   }
   await recordEvent("booking_success", "submitBooking");
-  const mail = await notifyByEmail(
-    `Nowa rezerwacja ${reference}`,
-    `${v.first_name} ${v.last_name}, ${v.email}, ${v.phone}\n${v.check_in} – ${v.check_out}, dorośli: ${v.adults}, dzieci: ${v.children}`,
-  );
+  const detail = typeof created.data === "string" ? `\nOtwórz zgłoszenie w panelu: ${siteUrl()}/admin/rezerwacje/${created.data}` : "";
+  const [mail, sms] = await Promise.all([
+    notifyByEmail(
+      `Nowe zapytanie o rezerwację ${reference}`,
+      `Numer zgłoszenia: ${reference}\n${v.first_name} ${v.last_name}, ${v.email}, ${v.phone}\n${v.check_in} – ${v.check_out}, dorośli: ${v.adults}, dzieci: ${v.children}\nBlokada do ${formatHold(holdExpiresAt)}.${detail}`,
+    ),
+    notifyOwnerBySms(`Sunrise Batumi: nowe zapytanie ${reference}, ${v.check_in} - ${v.check_out}. Otworz e-mail lub panel rezerwacji.`),
+  ]);
   if (!mail.sent && !mail.reason.startsWith("Brak zmiennych")) await recordEvent("email_error", "notifyByEmail", { reason: mail.reason });
-  if (guestEmailEnabled(process.env)) {
-    try {
-      const base = siteUrl();
-      const guestMail = buildGuestEmail({
-        reference, firstName: v.first_name, checkIn: v.check_in, checkOut: v.check_out, adults: v.adults, children: v.children,
-        holdExpiresAtLabel: formatHold(holdExpiresAt, locale), statusUrl: base ? `${base}${routePath("status", locale)}` : null, locale,
-      });
-      const sent = await sendGuestEmail(v.email, guestMail);
-      if (!sent.sent) await recordEvent("email_error", "sendGuestEmail", { reason: sent.reason });
-    } catch {
-      // e-mail do gościa nie może blokować rezerwacji
-    }
+  if (sms && !sms.sent) {
+    console.error("[sms-error]", JSON.stringify({ operation: "notifyOwnerBySms", reason: sms.reason }));
+    await recordEvent("sms_error", "notifyOwnerBySms", { reason: sms.reason });
   }
   return { ok: true, reference, summary: { check_in: v.check_in, check_out: v.check_out, adults: v.adults, children: v.children, holdExpiresAt } };
 }

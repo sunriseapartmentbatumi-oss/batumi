@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { routePath, switchPath, translateServerMessage } from "./i18n";
-import { buildGuestEmail } from "./booking/guest-email";
+import { buildGuestConfirmationEmail } from "./booking/guest-email";
 
 describe("i18n", () => {
   it("mapuje ścieżki między językami", () => {
@@ -15,11 +15,11 @@ describe("i18n", () => {
     expect(translateServerMessage("Minimalny pobyt: 3", "pl")).toBe("Minimalny pobyt: 3");
   });
   it("mail dla gościa w EN escapuje dane i linkuje status EN", () => {
-    const m = buildGuestEmail({
-      reference: "R-1", firstName: "<b>Ann</b>", checkIn: "2027-01-01", checkOut: "2027-01-03", adults: 2, children: 0,
-      holdExpiresAtLabel: "x", statusUrl: "https://e.x/en/booking/status", locale: "en",
+    const m = buildGuestConfirmationEmail({
+      reference: "R-1", firstName: "<b>Ann</b>", checkIn: "2027-01-01", checkOut: "2027-01-03",
+      statusUrl: "https://e.x/en/booking/status", locale: "en",
     });
-    expect(m.subject).toContain("Booking request R-1");
+    expect(m.subject).toContain("Booking confirmed – R-1");
     expect(m.html).not.toContain("<b>Ann");
     expect(m.text).toContain("/en/booking/status");
   });

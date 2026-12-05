@@ -9,6 +9,7 @@ export type EventKind =
   | "booking_rate_limited"
   | "admin_action_error"
   | "email_error"
+  | "sms_error"
   | "cron_reminders";
 
 // Best effort: zapis do opcjonalnej tabeli app_events; brak tabeli lub błąd nigdy nie psuje akcji.

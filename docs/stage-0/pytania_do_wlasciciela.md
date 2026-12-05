@@ -93,14 +93,14 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 38. Polityka anulacji i los zaliczki: kiedy zaliczka przepada, kiedy jest zwracana (powiązane z D013, zwroty 14 dni)?
 39. Czy zaliczka 30% w ciągu 3 dni i reszta 14 dni przed przyjazdem dotyczą też rezerwacji last-minute? Jak wtedy płatność?
 40. Czy apartament jest/będzie też na Booking/Airbnb (synchronizacja iCal, pytanie 11)? Wpływa na blokady i podwójne rezerwacje.
-41. Kto potwierdza zapytanie w ciągu 24 h (Ty, Konrad, inna osoba) i co przy braku odpowiedzi (automatyczne wygaśnięcie)?
+41. **Zamknięte 5 grudnia 2026 r.** Robert potwierdza termin w panelu. Nowe zapytanie blokuje termin na 48 godzin. Robert otrzymuje alert e-mail i SMS. Po zatwierdzeniu gość otrzymuje potwierdzenie z terminem oraz kontaktem e-mail, telefonicznym i WhatsApp. Niepotwierdzona blokada wygasa. [D109](../DECISIONS.md)
 42. Kaucja i opłaty dodatkowe (sprzątanie, media, podatek turystyczny) – czy będą i w jakiej wysokości? (nie aktywujemy bez Twojej decyzji)
 43. Zasady banku dla kart zagranicznych: czy Twój bank/bramka przyjmuje karty spoza Gruzji i jakie są prowizje? (do sprawdzenia w banku/u dostawcy)
 44. Czy dopuszczasz podmiot w UE (np. do Stripe – wariant C) lub konto firmowe w Gruzji (wariant B)? Kto je założy i ponosi koszty (D034: nic nie zakładamy bez zgody)?
 45. Czy rozbudowujemy Przewodnik o kolejne rekomendacje? Jakie (wycieczki z kierowcą, wyjazd do Turcji, inne) i kto dostarcza szczegóły (nazwy, ceny, godziny) oraz zdjęcia? Do czasu odpowiedzi na stronie jest zapowiedź „wkrótce". Odpowiedź: …
 46. Czy podawać numer WhatsApp bezpośrednio na stronie (PL/EN), czy dopiero w mailu potwierdzającym rezerwację? Stan dziś: numer jest publicznie na stronie Kontakt (`contact-view.tsx`, dane w `src/lib/site.ts`) jako link wa.me; w dokumentach go nie powielamy. Plusy publikacji: łatwy kontakt, wyższa konwersja zapytań. Minusy: spam i boty, prywatność (czy to numer prywatny, czy dedykowany do wynajmu), RODO i zasada, by nie publikować numerów prywatnych bez zgody właściciela. Opcje: (a) zostaje na stronie; (b) osobny numer/konto WhatsApp Business do wynajmu; (c) tylko formularz i mail, numer po potwierdzeniu rezerwacji. Odpowiedź: …
 
-47. Zatwierdzenie draftów regulaminu i polityki prywatności (popup w formularzu rezerwacji; źródło treści: `src/content/legal.ts`, wersja zgód `draft-2026-12-04`). **PROJEKT – to nie jest porada prawna; wymaga weryfikacji prawnika i Twojej akceptacji.** Prosimy o: (a) akceptację lub poprawki treści poniżej, (b) dane administratora/wynajmującego (pola `[DO UZUPEŁNIENIA]`), (c) decyzje oznaczone `[DO POTWIERDZENIA]` (cena, zaliczka, anulacje, godziny, kaucja, okres przechowywania danych, cookies). Odpowiedź: …
+47. Zatwierdzenie draftów regulaminu i polityki prywatności (popup w formularzu rezerwacji; źródło treści: `src/content/legal.ts`, wersja zgód `draft-2026-12-05`). **PROJEKT – to nie jest porada prawna; wymaga weryfikacji prawnika i Twojej akceptacji.** Prosimy o: (a) akceptację lub poprawki treści poniżej, (b) dane administratora/wynajmującego (pola `[DO UZUPEŁNIENIA]`), (c) decyzje oznaczone `[DO POTWIERDZENIA]` (cena, zaliczka, anulacje, godziny, kaucja, okres przechowywania danych, cookies). Odpowiedź: …
 
 Pełna treść draftów (PL i EN):
 
@@ -118,7 +118,7 @@ Wynajmujący: [DO UZUPEŁNIENIA] (imię i nazwisko lub nazwa, adres, dane kontak
 
 Wysłanie formularza jest zapytaniem o rezerwację, a nie potwierdzoną rezerwacją. Wynajmujący potwierdza dostępność i warunki.
 
-Po wysłaniu formularza termin jest tymczasowo blokowany na 24 godziny. Jeśli w tym czasie zapytanie nie zostanie potwierdzone, blokada wygasa.
+Po wysłaniu formularza termin jest tymczasowo blokowany na 48 godzin. Jeśli w tym czasie zapytanie nie zostanie potwierdzone, blokada wygasa.
 
 **3. Ceny i płatności**
 
@@ -200,7 +200,7 @@ Host: [TO BE FILLED IN] (name, address, contact details).
 
 Submitting the form is a booking request, not a confirmed booking. The host confirms availability and conditions.
 
-After you submit the form, the dates are provisionally held for 24 hours. If the request is not confirmed within that time, the hold expires.
+After you submit the form, the dates are provisionally held for 48 hours. If the request is not confirmed within that time, the hold expires.
 
 **3. Prices and payments**
 

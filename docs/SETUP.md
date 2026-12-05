@@ -83,7 +83,7 @@ Wymagany Node.js 20.9+ (CI używa 22).
 
 ## 6a. Migracje bazy (Supabase)
 
-Schemat: `supabase/migrations/*.sql` (szkic wg `docs/DATA-MODEL.md`: apartament, udogodnienia, blokady, rezerwacje, `admin_profiles`; RLS włączone, brak reguł cenowych i płatności – decyzje Open; wygasanie leniwe przez `hold_expires_at`, D063). Migracje **nie są** uruchamiane automatycznie przez CI ani Vercel. Pliki: `20261124120000_initial_schema.sql`, `20261124140000_create_reservation_rpc.sql`, `20261124150000_bootstrap_admin.sql` – stosuj w tej kolejności.
+Schemat opisuje `docs/DATA-MODEL.md`. Pliki z `supabase/migrations/*.sql` stosuj w kolejności ich wersji. CI i Vercel nie uruchamiają migracji automatycznie. Blokady wygasają przez `hold_expires_at` (D063).
 
 **Najprościej (bez CLI):** Supabase → SQL Editor → New query → wklej zawartość kolejnego pliku `.sql` → Run, po kolei dla każdego pliku, najpierw na stagingu, potem na produkcji. Po zmianie funkcji w bazie, jeśli API zgłasza brak funkcji, odśwież cache schematu (`notify pgrst, 'reload schema';`).
 
@@ -102,7 +102,7 @@ Po zmianie schematu zaktualizuj `src/types/database.ts` (`supabase gen types typ
 
 Panel: `/admin` (logowanie e-mail + hasło przez Supabase Auth, bez publicznej rejestracji). Dostęp mają tylko użytkownicy z aktywnym wierszem w `admin_profiles`. Zapisy idą przez sesję zalogowanego admina i RLS (`is_admin()`); `service_role` nie jest używany w panelu.
 
-**Przed pierwszym użyciem na stagingu** zastosuj obie migracje (`supabase db push`, §6a) – w tym `..._create_reservation_rpc.sql`, bez której formularz rezerwacji nie działa. Jeśli tego jeszcze nie zrobiono, zrób to teraz.
+**Przed pierwszym użyciem na stagingu** zastosuj migracje (§6a), w tym `..._create_reservation_rpc.sql` używaną przez formularz rezerwacji.
 
 Pierwszy admin (raz na staging i raz na production): migracja `20261124150000_bootstrap_admin.sql` automatycznie nadaje rolę admina użytkownikowi o e-mailu `sunriseapartmentbatumi@gmail.com` (backfill, jeśli już istnieje, oraz trigger przy tworzeniu konta). Hasła nie ma w repozytorium.
 1. Zastosuj migracje (§6a) na danym środowisku.
@@ -128,20 +128,18 @@ Dodatkowo `/admin/diagnostyka` zawiera: przycisk „Wyślij testowy e-mail” (w
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel Production i Preview (osobno) | publiczne; ustawiają, z którą bazą łączy się środowisko |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel Production i Preview (osobno) | **tylko serwer**, bez `NEXT_PUBLIC_`; używany wyłącznie przez formularz rezerwacji |
 | `NEXT_PUBLIC_APP_URL` | Vercel | bazowy adres (sitemap) |
-| `GUEST_EMAIL_ENABLED` | Vercel (opcjonalnie) | `true` włącza potwierdzenia dla gości; domyślnie wyłączone; działa tylko z `BOOKING_FROM_EMAIL` z własnej zweryfikowanej domeny (D082) |
+| `GUEST_EMAIL_ENABLED` | Vercel (opcjonalnie) | `true` włącza wiadomości do gości z własnej zweryfikowanej domeny. Potwierdzenia po akceptacji wymagają też migracji opisanej w §6e. |
 | `RESEND_API_KEY`, `BOOKING_NOTIFY_EMAIL`, `BOOKING_FROM_EMAIL` | Vercel Production i Preview (obecnie te same wartości) | wszystkie trzy wymagane do wysyłki, bez któregokolwiek e-mail jest pomijany; `BOOKING_FROM_EMAIL` w formacie `Nazwa <adres>` |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_MESSAGING_SERVICE_SID`, `BOOKING_NOTIFY_SMS_TO` | Vercel po stronie serwera (opcjonalnie) | Potrzebne do alertów SMS. Odbiorca to prywatny numer właściciela w formacie E.164. |
 
 Po zmianie zmiennych w Vercel wymagany jest redeploy. Brak zmiennych płatności (D011 Open). Zmienne crona przypomnień: `CRON_SECRET` (wymagany do uruchomienia crona) i `REMINDER_DAYS_BEFORE` (opcjonalnie, domyślnie 3) – patrz §6g.
 
-## 6e. Powiadomienia e-mail (Resend)
+## 6e. Powiadomienia e-mail i SMS
 
-Stan (D078): konto Resend założył Konrad; w Vercelu ustawione `RESEND_API_KEY`, `BOOKING_NOTIFY_EMAIL` (adres konta Resend) i `BOOKING_FROM_EMAIL` (testowy nadawca `Sunrise Batumi <onboarding@resend.dev>`) dla Preview i Production z tymi samymi wartościami. Wartości nie trafiają do repozytorium (D057). Resend, nie Gmail SMTP (limity, spam, ryzyko dla konta). Darmowy plan Resend: 3000 maili/mies., 100/dzień, do 3 domen (stan wg informacji od Konrada; **[DO POTWIERDZENIA]** w cenniku Resend).
-
-Działanie: po utworzeniu rezerwacji `notifyByEmail` (`src/lib/booking/server.ts`) wysyła jedno powiadomienie do właściciela przez API Resend (fetch, bez biblioteki). Błąd maila nie blokuje rezerwacji; bez wszystkich trzech zmiennych nic nie jest wysyłane.
-
-Ograniczenia: bez zweryfikowanej własnej domeny Resend dostarcza tylko na adres konta Resend. Mail potwierdzenia dla gościa jest **zaimplementowany, ale wyłączony** (D082): włącza go `GUEST_EMAIL_ENABLED=true`, tylko gdy `BOOKING_FROM_EMAIL` jest z własnej domeny (nie `resend.dev`); do tego czasu nic do gości nie wychodzi. Wymaga domeny z SPF/DKIM i wymagają domeny z SPF/DKIM (D077, pytanie 23 do Roberta).
-
-Weryfikacja: złóż testową rezerwację na stagingu → sprawdź skrzynkę (także spam) → w Resend zakładka **Emails** (status dostarczenia) → w razie braku maila logi Vercel. Po zmianie zmiennych wymagany redeploy.
+- **Po nowym zgłoszeniu** Resend wysyła e-mail do właściciela, a Twilio wysyła SMS, jeśli skonfigurowano te kanały. SMS obejmuje numer zgłoszenia i daty pobytu. Błędy dostawców nie cofają zapisu rezerwacji. [API SMS Twilio](https://www.twilio.com/docs/messaging/api/message-resource)
+- **Po kliknięciu „Potwierdź”** gość otrzymuje e-mail z datami pobytu i kontaktem do Roberta. Panel zapisuje czas przekazania wiadomości do Resend i pozwala ponowić próbę przy błędzie. Resend rozpoznaje ponowienia po kluczu idempotencji. Jeśli dostawca przyjął e-mail, a zapis znacznika w bazie się nie powiódł, należy sprawdzić wiadomość w Resend przed ponowieniem. [Idempotencja w Resend](https://resend.com/docs/dashboard/emails/idempotency-keys)
+- **Uruchomienie.** Konrad stosuje migrację `20261205110000_reservation_confirmation.sql` zgodnie z D072. Następnie ustawia zweryfikowaną domenę w `BOOKING_FROM_EMAIL` oraz `GUEST_EMAIL_ENABLED=true`. Nadawca testowy z `resend.dev` umożliwia wysyłkę wyłącznie na adres konta Resend. Dla SMS należy skonfigurować usługę Messaging Service oraz zmienne z §6d. Po zmianach zmiennych wykonuje się ponowne wdrożenie.
+- **Odbiór.** Złóż testowe zgłoszenie z własnym adresem na stagingu. Sprawdź 48-godzinną blokadę, alerty właściciela i potwierdzenie po zatwierdzeniu terminu. Status doręczenia sprawdź w Resend lub Twilio. Panel Diagnostyka pokazuje gotowość zmiennych i schematu oraz techniczne błędy wysyłek.
 
 Strona statusu gościa (`/rezerwacja/status`) nie wymaga nowej migracji ani zmiennych; korzysta z `SUPABASE_SERVICE_ROLE_KEY`. Test: złóż rezerwację, zapisz numer, sprawdź status z tym samym e-mailem oraz z błędnym (powinno być „nie znaleziono”).
 
@@ -168,7 +166,7 @@ Ulepszenia panelu (pulpit, filtry, szczegóły, CSV, kalendarz) nie wymagają no
 Migracje były początkowo wklejane ręcznie w SQL Editor, więc `supabase_migrations.schema_migrations` na stagingu może być niepełna, a check GitHuba „Supabase Preview” może zgłaszać błąd. Przyczyny nie zgadujemy – potrzebny jest log (GitHub → PR/commit → check „Supabase Preview” → Details; Supabase → Database → Migrations) [DO POTWIERDZENIA: treść błędu od Konrada].
 
 1. Sprawdź: `select version, name from supabase_migrations.schema_migrations order by version;`
-2. Pliki w repo mają wersje: `20261124120000` (initial_schema), `20261124140000` (create_reservation_rpc), `20261124150000` (bootstrap_admin), `20261125100000` (app_events), `20261125120000` (reservation_reminder).
+2. Sprawdź wersje plików w `supabase/migrations/`, w tym `20261205110000` (reservation_confirmation).
 3. Dla migracji **faktycznie zastosowanych** (a tylko dla nich) dopisz brakujące wiersze:
    `insert into supabase_migrations.schema_migrations (version, name) values ('20261124120000','initial_schema') on conflict do nothing;` (analogicznie pozostałe; kolumny tabeli sprawdź w swojej wersji Supabase [DO POTWIERDZENIA]).
 4. Pliki migracji są powtarzalne (`if not exists`, `drop ... if exists` + `create`, `create or replace`, `on conflict do nothing`), więc ponowne uruchomienie przez integrację nie powinno kończyć się błędem „already exists”.
