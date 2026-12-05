@@ -9,8 +9,11 @@ vi.mock("@/lib/booking/server", () => ({
   notifyByEmail: vi.fn(async () => ({ sent: true, reason: "ok" })),
   sendGuestEmail: vi.fn(async () => ({ sent: true, reason: "ok" })),
 }));
+vi.mock("@/lib/booking/owner-sms", () => ({ notifyOwnerBySms: vi.fn(async () => ({ sent: false, reason: "Timeout" })) }));
 
 import { submitBooking } from "./actions";
+import { notifyByEmail, sendGuestEmail } from "@/lib/booking/server";
+import { notifyOwnerBySms } from "@/lib/booking/owner-sms";
 
 function browserForm(over: Record<string, string> = {}, omit: string[] = []) {
   const f = new FormData();
@@ -30,11 +33,26 @@ beforeEach(() => {
 });
 
 describe("submitBooking", () => {
-  it("zapisuje poprawny formularz z przeglądarki", async () => {
+  it("zapisuje blokadę na 48 godzin i powiadamia właściciela, nawet gdy SMS się nie uda", async () => {
     rpc.mockResolvedValue({ data: "id", error: null });
-    const r = await submitBooking({}, browserForm());
+    const r = await submitBooking({}, browserForm({ locale: "en" }));
     expect(r.ok).toBe(true);
     expect(r.reference).toMatch(/^BAT-/);
+    expect(rpc).toHaveBeenCalledWith("create_pending_reservation", expect.objectContaining({ p_hold_minutes: 2880, p_guest_locale: "en" }));
+    expect(Date.parse(r.summary!.holdExpiresAt) - Date.now()).toBeGreaterThan(48 * 3600000 - 2000);
+    expect(notifyByEmail).toHaveBeenCalledWith(expect.stringContaining("Nowe zapytanie"), expect.stringContaining(r.reference!));
+    expect(notifyOwnerBySms).toHaveBeenCalledWith(expect.stringContaining(r.reference!));
+    expect(vi.mocked(notifyOwnerBySms).mock.calls.at(-1)?.[0]).not.toContain("jan@example.com");
+    expect(sendGuestEmail).not.toHaveBeenCalled();
+  });
+  it("zapisuje nowe zgłoszenie także przed migracją", async () => {
+    rpc.mockResolvedValueOnce({ data: [], error: null })
+      .mockResolvedValueOnce({ error: { code: "PGRST202" } })
+      .mockResolvedValueOnce({ data: "id", error: null });
+    expect((await submitBooking({}, browserForm())).ok).toBe(true);
+    expect(rpc).toHaveBeenCalledTimes(3);
+    expect(rpc.mock.calls[2][1]).toHaveProperty("p_hold_minutes", 2880);
+    expect(rpc.mock.calls[2][1]).not.toHaveProperty("p_guest_locale");
   });
   it("odrzuca zakres nachodzący na zajętą noc, nie wywołując zapisu", async () => {
     rpc.mockResolvedValue({ data: [{ check_in: "2099-01-11", check_out: "2099-01-13" }], error: null });

@@ -11,8 +11,8 @@ type Check = { name: string; ok: boolean; info: string; hint?: string };
 async function runChecks(): Promise<Check[]> {
   const checks: Check[] = [];
   const env = (k: string) => Boolean(process.env[k]);
-  for (const k of ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "RESEND_API_KEY", "BOOKING_NOTIFY_EMAIL", "BOOKING_FROM_EMAIL", "GUEST_EMAIL_ENABLED", "CRON_SECRET", "REMINDER_DAYS_BEFORE"]) {
-    const required = !/^(RESEND|BOOKING|GUEST|CRON|REMINDER)/.test(k);
+  for (const k of ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "RESEND_API_KEY", "BOOKING_NOTIFY_EMAIL", "BOOKING_FROM_EMAIL", "BOOKING_NOTIFY_SMS_TO", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_MESSAGING_SERVICE_SID", "GUEST_EMAIL_ENABLED", "CRON_SECRET", "REMINDER_DAYS_BEFORE"]) {
+    const required = !/^(RESEND|BOOKING|TWILIO|GUEST|CRON|REMINDER)/.test(k);
     checks.push({
       name: `Zmienna ${k}`,
       ok: env(k) || !required,
@@ -58,6 +58,13 @@ async function runChecks(): Promise<Check[]> {
     ok: !ranges.error,
     info: ranges.error ? `${ranges.error.code ?? ""} ${ranges.error.message}` : "dostępna",
     hint: ranges.error ? adminHint(classifyDbError(ranges.error)) : undefined,
+  });
+  const confirmation = await db.from("reservations").select("guest_locale,confirmation_email_sent_at", { head: true }).limit(1);
+  checks.push({
+    name: "Pola potwierdzenia e-mail",
+    ok: !confirmation.error,
+    info: confirmation.error ? "niedostępne" : "dostępne",
+    hint: confirmation.error ? "Sprawdź migrację 20261205110000_reservation_confirmation.sql." : undefined,
   });
   return checks;
 }

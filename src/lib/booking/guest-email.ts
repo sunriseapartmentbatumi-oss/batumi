@@ -1,22 +1,19 @@
-import { TBC } from "@/lib/site";
+import { contact, siteConfig, stayHours } from "@/lib/site";
 
-export type GuestEmailInput = {
+export type GuestConfirmationInput = {
   reference: string;
   firstName: string;
   checkIn: string;
   checkOut: string;
-  adults: number;
-  children: number;
-  holdExpiresAtLabel: string;
-  statusUrl: string | null;
-  locale?: "pl" | "en";
+  statusUrl: string;
+  locale: "pl" | "en";
 };
 
 export function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// Wysyłka do gości działa tylko po jawnym włączeniu i z nadawcą z własnej domeny (onboarding@resend.dev dostarcza wyłącznie na adres konta Resend).
+// Nadawca z resend.dev może dostarczać wiadomości tylko na adres konta Resend.
 export function guestEmailEnabled(env: Record<string, string | undefined>): boolean {
   if (env.GUEST_EMAIL_ENABLED !== "true") return false;
   const from = env.BOOKING_FROM_EMAIL;
@@ -25,70 +22,36 @@ export function guestEmailEnabled(env: Record<string, string | undefined>): bool
   return Boolean(domain) && domain !== "resend.dev" && !domain!.endsWith(".resend.dev");
 }
 
-function buildGuestEmailEn(i: GuestEmailInput): { subject: string; text: string; html: string } {
-  const tbc = "[TO BE CONFIRMED]";
-  const subject = `Booking request ${i.reference} – awaiting confirmation`;
-  const intro =
-    "thank you for your booking request for the apartment in Batumi. Your request is awaiting confirmation by the owner – it is not yet a confirmed booking.";
+export function buildGuestConfirmationEmail(i: GuestConfirmationInput): { subject: string; text: string; html: string } {
+  const en = i.locale === "en";
+  const dates = new Intl.DateTimeFormat(en ? "en-GB" : "pl-PL", { dateStyle: "long", timeZone: "UTC" });
+  const checkIn = dates.format(new Date(i.checkIn + "T00:00:00Z"));
+  const checkOut = dates.format(new Date(i.checkOut + "T00:00:00Z"));
+  const subject = en ? `Booking confirmed – ${i.reference}` : `Potwierdzenie rezerwacji – ${i.reference}`;
+  const greeting = en ? `Hello ${i.firstName},` : `Dzień dobry ${i.firstName},`;
+  const intro = en
+    ? `Welcome to ${siteConfig.name}! Your booking is confirmed.`
+    : `Witamy w ${siteConfig.name}! Potwierdzamy Twoją rezerwację.`;
+  const details = en
+    ? [`Booking reference: ${i.reference}`, `Check-in: ${checkIn}, from ${stayHours.checkIn}`, `Check-out: ${checkOut}, by ${stayHours.checkOut}`, "The times are local to Batumi. We will agree your check-in time based on your planned arrival."]
+    : [`Numer rezerwacji: ${i.reference}`, `Zameldowanie: ${checkIn}, od ${stayHours.checkIn}`, `Wymeldowanie: ${checkOut}, do ${stayHours.checkOut}`, "Godziny podajemy według czasu Batumi. Godzinę zameldowania uzgodnimy z Tobą na podstawie planowanego przyjazdu."];
+  const questions = en
+    ? "If you have any questions, feel free to reply to this email or contact us:"
+    : "Jeśli masz pytania lub wątpliwości, możesz odpowiedzieć na tę wiadomość lub skontaktować się z nami:";
+  const statusLabel = en ? "Check your booking status" : "Sprawdź status rezerwacji";
+  const signOff = en ? "See you in Batumi!" : "Do zobaczenia w Batumi!";
+  const phone = en ? "Phone / WhatsApp" : "Telefon / WhatsApp";
+  const whatsappUrl = `https://wa.me/${contact.whatsappDigits}`;
   const text = [
-    `Hello ${i.firstName},`,
-    "",
-    intro,
-    "",
-    `Reference number: ${i.reference}`,
-    "Status: awaiting confirmation",
-    `Dates: ${i.checkIn} – ${i.checkOut}`,
-    `Guests: adults ${i.adults}, children ${i.children}`,
-    `The dates are provisionally held until: ${i.holdExpiresAtLabel}`,
-    `Price, fees and house rules: ${tbc}`,
-    ...(i.statusUrl ? ["", `Check your booking status (reference + your email): ${i.statusUrl}`] : []),
-    "",
-    `Contact: ${tbc}`,
+    greeting, "", intro, "", ...details, "",
+    questions, `E-mail: ${contact.email}`, `${phone}: ${contact.whatsappDisplay} (${whatsappUrl})`, "",
+    `${statusLabel}: ${i.statusUrl}`, "", signOff, `Robert · ${siteConfig.name}`,
   ].join("\n");
   const e = escapeHtml;
-  const html =
-    `<p>Hello ${e(i.firstName)},</p><p>${intro}</p>` +
-    `<ul><li>Reference number: <strong>${e(i.reference)}</strong></li>` +
-    "<li>Status: awaiting confirmation</li>" +
-    `<li>Dates: ${e(i.checkIn)} – ${e(i.checkOut)}</li>` +
-    `<li>Guests: adults ${i.adults}, children ${i.children}</li>` +
-    `<li>The dates are provisionally held until: ${e(i.holdExpiresAtLabel)}</li>` +
-    `<li>Price, fees and house rules: ${e(tbc)}</li></ul>` +
-    (i.statusUrl ? `<p><a href="${e(i.statusUrl)}">Check your booking status</a> (reference + your email)</p>` : "") +
-    `<p>Contact: ${e(tbc)}</p>`;
-  return { subject, text, html };
-}
-
-export function buildGuestEmail(i: GuestEmailInput): { subject: string; text: string; html: string } {
-  if (i.locale === "en") return buildGuestEmailEn(i);
-  const subject = `Zgłoszenie rezerwacji ${i.reference} – oczekuje na potwierdzenie`;
-  const lines = [
-    `Dzień dobry ${i.firstName},`,
-    "",
-    "dziękujemy za zgłoszenie rezerwacji apartamentu w Batumi. Zgłoszenie oczekuje na potwierdzenie przez właściciela – to jeszcze nie jest potwierdzona rezerwacja.",
-    "",
-    `Numer referencyjny: ${i.reference}`,
-    "Status: oczekuje na potwierdzenie",
-    `Termin: ${i.checkIn} – ${i.checkOut}`,
-    `Liczba osób: dorośli ${i.adults}, dzieci ${i.children}`,
-    `Termin jest wstępnie zablokowany do: ${i.holdExpiresAtLabel}`,
-    `Cena, opłaty i zasady pobytu: ${TBC}`,
-    ...(i.statusUrl ? ["", `Sprawdź status rezerwacji (numer + Twój e-mail): ${i.statusUrl}`] : []),
-    "",
-    `Kontakt: ${TBC}`,
-  ];
-  const text = lines.join("\n");
-  const e = escapeHtml;
-  const html =
-    `<p>Dzień dobry ${e(i.firstName)},</p>` +
-    "<p>dziękujemy za zgłoszenie rezerwacji apartamentu w Batumi. Zgłoszenie oczekuje na potwierdzenie przez właściciela – to jeszcze nie jest potwierdzona rezerwacja.</p>" +
-    `<ul><li>Numer referencyjny: <strong>${e(i.reference)}</strong></li>` +
-    "<li>Status: oczekuje na potwierdzenie</li>" +
-    `<li>Termin: ${e(i.checkIn)} – ${e(i.checkOut)}</li>` +
-    `<li>Liczba osób: dorośli ${i.adults}, dzieci ${i.children}</li>` +
-    `<li>Termin jest wstępnie zablokowany do: ${e(i.holdExpiresAtLabel)}</li>` +
-    `<li>Cena, opłaty i zasady pobytu: ${e(TBC)}</li></ul>` +
-    (i.statusUrl ? `<p><a href="${e(i.statusUrl)}">Sprawdź status rezerwacji</a> (numer + Twój e-mail)</p>` : "") +
-    `<p>Kontakt: ${e(TBC)}</p>`;
+  const html = `<p>${e(greeting)}</p><p>${e(intro)}</p>` +
+    `<ul>${details.map((line) => `<li>${e(line)}</li>`).join("")}</ul>` +
+    `<p>${e(questions)}<br>E-mail: <a href="mailto:${e(contact.email)}">${e(contact.email)}</a><br>` +
+    `${e(phone)}: <a href="tel:+${e(contact.whatsappDigits)}">${e(contact.whatsappDisplay)}</a> · <a href="${e(whatsappUrl)}">WhatsApp</a></p>` +
+    `<p><a href="${e(i.statusUrl)}">${e(statusLabel)}</a></p><p>${e(signOff)}<br>Robert · ${e(siteConfig.name)}</p>`;
   return { subject, text, html };
 }

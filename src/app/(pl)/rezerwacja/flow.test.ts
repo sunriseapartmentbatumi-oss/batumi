@@ -4,6 +4,7 @@ type Row = { reference: string; guest_email: string; status: string; check_in: s
 const store: Row[] = [];
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": "9.9.9.9" }) }));
+vi.mock("@/lib/booking/owner-sms", () => ({ notifyOwnerBySms: vi.fn(async () => null) }));
 vi.mock("@/lib/booking/server", () => ({
   notifyByEmail: vi.fn(async () => ({ sent: true, reason: "ok" })),
   sendGuestEmail: vi.fn(async () => ({ sent: true, reason: "ok" })),
@@ -13,7 +14,7 @@ vi.mock("@/lib/booking/server", () => ({
       store.push({
         reference: String(a.p_reference), guest_email: String(a.p_email), status: "pending_payment",
         check_in: String(a.p_check_in), check_out: String(a.p_check_out), adults_count: Number(a.p_adults), children_count: Number(a.p_children),
-        hold_expires_at: new Date(Date.now() + 24 * 60 * 60_000).toISOString(),
+        hold_expires_at: new Date(Date.now() + Number(a.p_hold_minutes) * 60_000).toISOString(),
       });
       return { error: null };
     },

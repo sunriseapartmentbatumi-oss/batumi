@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildGuestEmail, escapeHtml, guestEmailEnabled } from "./guest-email";
+import { contact } from "@/lib/site";
+import { buildGuestConfirmationEmail, escapeHtml, guestEmailEnabled } from "./guest-email";
 
 const env = { GUEST_EMAIL_ENABLED: "true", RESEND_API_KEY: "k", BOOKING_FROM_EMAIL: "Sunrise <rezerwacje@example.pl>" };
 
@@ -15,22 +16,25 @@ describe("guestEmailEnabled", () => {
   });
 });
 
-describe("buildGuestEmail", () => {
-  const base = { reference: "BAT-ABCD2345", firstName: "Jan", checkIn: "2099-03-01", checkOut: "2099-03-04", adults: 2, children: 1, holdExpiresAtLabel: "01.03, 12:00", statusUrl: "https://x.pl/rezerwacja/status" };
-  it("zawiera kluczowe dane, status i markery", () => {
-    const m = buildGuestEmail(base);
-    for (const part of ["BAT-ABCD2345", "oczekuje na potwierdzenie", "2099-03-01", "https://x.pl/rezerwacja/status", "[DO POTWIERDZENIA]"]) {
+describe("buildGuestConfirmationEmail", () => {
+  const base = { reference: "BAT-ABCD2345", firstName: "Jan", checkIn: "2099-03-01", checkOut: "2099-03-04", statusUrl: "https://x.pl/rezerwacja/status", locale: "pl" as const };
+  it("zawiera potwierdzone daty, numer, powitanie i kontakt", () => {
+    const m = buildGuestConfirmationEmail(base);
+    for (const part of ["BAT-ABCD2345", "Potwierdzamy Twoją rezerwację", "1 marca 2099", "4 marca 2099", base.statusUrl, contact.email, `https://wa.me/${contact.whatsappDigits}`]) {
       expect(m.text).toContain(part);
       expect(m.html).toContain(part);
     }
   });
   it("escapuje dane gościa w HTML", () => {
-    const m = buildGuestEmail({ ...base, firstName: '<script>alert("x")</script>' });
+    const m = buildGuestConfirmationEmail({ ...base, firstName: '<script>alert("x")</script>' });
     expect(m.html).not.toContain("<script>");
     expect(m.html).toContain("&lt;script&gt;");
     expect(escapeHtml(`a&b'"`)).toBe("a&amp;b&#39;&quot;");
   });
-  it("pomija link gdy brak adresu aplikacji", () => {
-    expect(buildGuestEmail({ ...base, statusUrl: null }).html).not.toContain("<a ");
+  it("używa ustalonych godzin pobytu i nie wstawia niezatwierdzonych warunków", () => {
+    const { text } = buildGuestConfirmationEmail(base);
+    expect(text).toContain("od 14:00");
+    expect(text).toContain("do 11:00");
+    expect(text).not.toContain("[DO POTWIERDZENIA]");
   });
 });

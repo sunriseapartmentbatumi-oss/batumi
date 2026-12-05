@@ -3,12 +3,27 @@ import { notFound } from "next/navigation";
 import { canTransition, idSchema } from "@/lib/admin/logic";
 import { STATUS_LABELS } from "@/lib/admin/reports";
 import { requireAdmin } from "@/lib/admin/session";
+import { guestEmailEnabled } from "@/lib/booking/guest-email";
+import { formatHold } from "@/lib/booking/status";
 import type { ReservationStatus } from "@/types/database";
-import { changeStatus } from "../actions";
+import { changeStatus, retryConfirmationEmail } from "../actions";
 
 export const dynamic = "force-dynamic";
 
-export default async function ReservationDetail({ params }: { params: Promise<{ id: string }> }) {
+const messages: Record<string, string> = {
+  "confirmation-sent": "Rezerwacja jest potwierdzona. E-mail został przekazany do wysyłki.",
+  "confirmation-already-sent": "E-mail potwierdzający został już przekazany do wysyłki.",
+  "confirmation-inactive": "Rezerwacja jest potwierdzona. Wysyłka e-maila wymaga konfiguracji nadawcy i bazy.",
+  "confirmation-email-error": "Rezerwacja jest potwierdzona. Wysyłka e-maila się nie powiodła. Możesz ponowić próbę.",
+  "confirmation-not-recorded": "E-mail przekazano do wysyłki. Sprawdź jego status w Resend przed ponowieniem, ponieważ zapis wysyłki w panelu się nie powiódł.",
+  "confirmation-load-error": "Nie udało się odczytać rezerwacji. Spróbuj ponownie.",
+  transition: "Ta zmiana jest już niedostępna. Sprawdź aktualny status i czas blokady.",
+};
+
+export default async function ReservationDetail({ params, searchParams }: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ msg?: string }>;
+}) {
   const { id } = await params;
   if (!idSchema.safeParse(id).success) notFound();
   const { db } = await requireAdmin();
@@ -16,6 +31,8 @@ export default async function ReservationDetail({ params }: { params: Promise<{ 
   const { data: r } = await db.from("reservations").select("*").eq("id", id).maybeSingle();
   if (!r) notFound();
   const status = r.status as ReservationStatus;
+  const { msg } = await searchParams;
+  const canSendConfirmation = r.confirmation_email_sent_at !== undefined && guestEmailEnabled(process.env);
   const rows: [string, string][] = [
     ["Numer", r.reference],
     ["Status", STATUS_LABELS[status]],
@@ -26,15 +43,17 @@ export default async function ReservationDetail({ params }: { params: Promise<{ 
     ["Telefon", r.guest_phone],
     ["Wiadomość", r.guest_message ?? "—"],
     ["Zgody (wersje regulaminu / polityki)", `${r.terms_version} / ${r.privacy_version}; zaakceptowano: ${r.terms_accepted_at}`],
-    ["Blokada terminu do", r.hold_expires_at ?? "—"],
+    ["Blokada terminu do", r.hold_expires_at ? formatHold(r.hold_expires_at) : "—"],
     ["Utworzono", r.created_at],
     ["Potwierdzono", r.confirmed_at ?? "—"],
+    ["E-mail potwierdzający", r.confirmation_email_sent_at ? formatHold(r.confirmation_email_sent_at) : status === "confirmed" ? (canSendConfirmation ? "Do wysłania" : "Wysyłka nieaktywna") : "—"],
     ["Anulowano", r.cancelled_at ?? "—"],
     ["Zakończono", r.completed_at ?? "—"],
   ];
   return (
     <main>
       <h1>Rezerwacja {r.reference}</h1>
+      {msg && Object.hasOwn(messages, msg) && <p role="status" className="admin-flash">{messages[msg]}</p>}
       <dl className="card detail-list">
         {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{k === "Status" ? <span className={`badge badge-${status}`}>{v}</span> : v}</dd></div>))}
       </dl>
@@ -46,6 +65,12 @@ export default async function ReservationDetail({ params }: { params: Promise<{ 
           <button type="submit" className={to === "confirmed" || to === "completed" ? "btn btn-submit" : "btn btn-danger"}>{to === "confirmed" ? "Potwierdź" : to === "cancelled" ? "Anuluj" : "Zakończ"}</button>
         </form>
       ))}
+      {status === "confirmed" && canSendConfirmation && !r.confirmation_email_sent_at && msg !== "confirmation-not-recorded" && (
+        <form action={retryConfirmationEmail} className="inline-form">
+          <input type="hidden" name="id" value={r.id} />
+          <button type="submit" className="btn btn-submit">Wyślij e-mail potwierdzający</button>
+        </form>
+      )}
       <p><Link href="/admin/rezerwacje">← Lista rezerwacji</Link></p>
     </main>
   );
