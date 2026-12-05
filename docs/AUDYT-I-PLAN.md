@@ -13,9 +13,9 @@ Limit gości i standardowe godziny pobytu są już zatwierdzone. Apartament przy
 
 ### Decyzje do akceptacji Roberta
 
-| Nr | Sprawa | Decyzja potrzebna od Roberta |
+| Nr | Sprawa | Stan lub decyzja potrzebna od Roberta |
 |---|---|---|
-| 1 | Metraż oferty | Potwierdź metraż wewnętrzny i balkon oraz podaj źródło wartości. W kodzie jest 42 m², a w rozmowie z 2 grudnia podałeś 40,41 m² i balkon około 6 m². Wystarczy podać rodzaj źródła, np. plan lokalu. [Pytanie 32](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
+| 1 | Metraż oferty | **Zatwierdzone 5 grudnia.** Około 41 m² powierzchni wewnętrznej i balkon około 6 m². [Rejestr faktów F010](stage-0/rejestr_faktow.csv) |
 | 2 | Blokada terminu | Czy 24 godziny mają obowiązywać również po uruchomieniu wersji produkcyjnej? Wskaż, kto odpowiada na zapytania w tym czasie. [Pytanie 41](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
 | 3 | Regulamin i prywatność | Zgłoś poprawki do projektów i potwierdź skierowanie ich do weryfikacji prawnej. Ustal, kto występuje jako wynajmujący i administrator danych oraz jakie zasady pobytu dotyczą zwierząt. Dane do projektu należy przekazać prywatnie. [Projekty w formularzu](https://test.sunriseapartmentbatumi.pl/rezerwacja) |
 | 4 | Ceny i zasady rozliczeń | Potwierdź lub skoryguj propozycję minimum 2 nocy, cen w USD i pobytu bez kaucji. Do ustalenia są ceny sezonowe, zaliczka, zasady dla rezerwacji last minute, anulowania i zwrotów. [Pytania 37–42](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
@@ -24,7 +24,7 @@ Limit gości i standardowe godziny pobytu są już zatwierdzone. Apartament przy
 | 7 | Domena .com | Potwierdź, czy zostajemy przy `.pl`, czy rozważamy również `.com` z przekierowaniem. [Pytanie 33](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
 | 8 | Przewodnik | Wybierz, które polecenia opracować najpierw, np. rejs, delfinarium, wyjazd w góry lub Turcję. Wskaż, do których możesz przekazać zdjęcia lub filmy. [Przewodnik](https://test.sunriseapartmentbatumi.pl/przewodnik) |
 
-Punkty 1–3 wymagają decyzji przed odbiorem wersji produkcyjnej. **Po stronie Konrada** pozostają sprawdzenie migracji i konfiguracji środowiska produkcyjnego, pełna próba rezerwacji z zalogowanym panelem oraz hosting filmu do spaceru.
+Punkty 2 i 3 wymagają decyzji przed odbiorem wersji produkcyjnej. **Po stronie Konrada** pozostają sprawdzenie migracji i konfiguracji środowiska produkcyjnego, pełna próba rezerwacji z zalogowanym panelem oraz hosting filmu do spaceru.
 
 ## 1. Rozbieżności (dokument → kod)
 
@@ -38,7 +38,7 @@ Punkt wyjścia audytu z 3 grudnia: `staging` po PR #1–#49. Audyt obejmował le
 | 4 | `archive/CONTINUE-2026-12-03.md` | pole tekstu hero 24% z przewijaniem | auto-height, bez scrolla (#48) | poprawione |
 | 5 | `DECISIONS.md` D075 | „brak auto-merge, merge ręczny” | auto-merge do `staging` | **poprawione** – D075 zaktualizowane (decyzja Konrada): auto-merge tylko do `staging`, `main` za zgodą Roberta |
 | 6 | `DECISIONS.md` D014/D019/D020/D021 | Open (min. pobyt, max gości, check-in/out) | D108 ustala limit gości i godziny 14:00/11:00; D019/D020 wciąż „Open” | do uzgodnienia (adnotacja „Superseded by D108” = decyzja) |
-| 7 | `src/lib/site.ts`, strony PL/EN | 42 m² | Robert podał 40,41 m² + balkon ~6 m² (status 2.12); rejestr faktów/SEO do sprawdzenia | **kod do poprawy** (osobny PR, wymaga potwierdzenia: 40,41 vs 41) |
+| 7 | `src/lib/site.ts`, strony PL/EN | Metraż wymagał potwierdzenia | Robert zatwierdził przybliżony metraż. Treści PL/EN i metadane korzystają ze wspólnych wartości w `site.ts`. | poprawione 2026-12-05 |
 | 8 | `archive/ROBERT-KONRAD-STATUS-2026-12-02.md` | m.in. pole 24%, PR #44 otwarty, `main`=3121934 | hero auto-height; stan PR/main zmienny | zarchiwizowany w `docs/archive/` (migawka) |
 | 9 | `archive/ROBERT-KONRAD-STATUS` §4 | min. 2 noce, USD, zwroty 14 dni | kod: min. pobyt 1 (neutralny default), brak cen | zgodnie: niezaimplementowane (Open) |
 | 10 | `SETUP.md`, `ARCHITECTURE.md` | domena `test-sunrise-batumi.vercel.app` | status wskazuje także `test.sunriseapartmentbatumi.pl` | **rozstrzygnięte** (Konrad): `.pl` docelowa, `test.` = staging, vercel.app pomocnicza; docs i kod (`site-url.ts`) zaktualizowane |
@@ -52,7 +52,7 @@ Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview
 Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane (czeka na decyzję/odpowiedź).
 
 ### P0 – przed publikacją produkcyjną
-1. ⛔ Korekta metrażu (7) – **czeka na Roberta**: pytanie 32 w `docs/stage-0/pytania_do_wlasciciela.md` (opcje 40 / 40,41 / 41 / 42 / inna, ze źródłem; lista miejsc do zmiany w tym pytaniu).
+1. ✅ Metraż oferty potwierdzony przez Roberta i ujednolicony w treściach PL/EN.
 2. ⬜ Migracje na produkcji (5 plików, kolejno; D072) – Konrad, ręcznie.
 3. ⬜ Zmienne środowiskowe Production (w tym `CRON_SECRET`; `GUEST_EMAIL_ENABLED` dopiero z własną domeną nadawcy) – Konrad.
 4. ⬜ Ochrona gałęzi (D076) i potwierdzenie ustawień – Konrad.
@@ -70,7 +70,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 
 ### P2 – jakość
 13. 🟡 **102 testy jednostkowe i integracyjne** obejmują m.in. logikę rezerwacji, dokumenty prawne, listę rezerwacji i układ kalendarza administracyjnego. Do wykonania pozostaje pełna próba formularza, zapisu i obsługi rezerwacji w zalogowanym panelu.
-14. ⬜ SEO/Lighthouse: pomiar wyników, strukturalne dane (po korekcie metrażu), indeksacja dopiero po publikacji (obecnie noindex).
+14. ⬜ SEO/Lighthouse: pomiar wyników, przegląd danych strukturalnych i indeksacja po publikacji.
 15. 🟡 A11y: kontrasty sprawdzane skryptami per PR; ⬜ audyt całościowy (axe, czytnik ekranu, kalendarz klawiaturą).
 16. ⬜ Analityka i zgoda cookies czekają na ustalenia prawne (D049).
 16b. ⏳ **Regulamin i polityka prywatności – drafty w popupie formularza** (`src/content/legal.ts`, wersja zgód `draft-2026-12-04` zapisywana w `terms_version`/`privacy_version`): wdrożone jako PROJEKT, **czeka na Roberta** (pytanie 47: treść, dane administratora, pola `[DO POTWIERDZENIA]`) i weryfikację prawnika. Brak osobnych stron `/regulamin` i `/polityka-prywatnosci`.
@@ -85,7 +85,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 20. ✅ Zrobione: strona PL/EN, rezerwacja z kalendarzem i limitem gości, panel admina (nowy wygląd), diagnostyka, hero z ilustracjami AI, galeria/spacer, widżety, auto-merge do staging.
 
 ## 3. Zależności (skrót)
-Metraż → SEO/dane strukturalne. Decyzje 7–9 → regulamin → płatności (11). Domena (6) → maile do gości (12) → produkcja z pełnym przepływem. Migracje produkcyjne (2) i env (3) → promocja (5).
+Decyzje 7–9 → regulamin → płatności (11). Domena (6) → maile do gości (12) → produkcja z pełnym przepływem. Migracje produkcyjne (2) i env (3) → promocja (5).
 
 ## 4. Punkt kontynuacji (przeniesiony z `archive/CONTINUE-2026-12-03.md`, stan 2026-12-03)
 
@@ -96,4 +96,4 @@ Metraż → SEO/dane strukturalne. Decyzje 7–9 → regulamin → płatności (
 
 ## 5. Nieścisłości wymagające decyzji (bez zmian w D)
 
-Metraż (pyt. 32, Robert); D014 i D021 pozostają Open (D019/D020 oznaczone jako zastąpione przez D108); domena `.com` (Robert).
+D014 i D021 pozostają Open (D019/D020 oznaczone jako zastąpione przez D108). Domena `.com` czeka na decyzję Roberta.

@@ -1,5 +1,6 @@
 import { photoAltEn, roomEn } from "@/lib/gallery-en";
 import type { Locale } from "@/lib/i18n";
+import { apartmentArea } from "@/lib/site";
 
 // Manifest galerii. Aby dodać/podmienić zdjęcie: wrzuć opracowany plik do public/galeria-retusz/ (oryginały: public/galeria/) i dopisz wpis (kolejność = kolejność na stronie).
 // width/height to wymiary pliku w pikselach; alt opisuje wyłącznie to, co widać na zdjęciu.
@@ -29,7 +30,6 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
 // Pokoje do „spaceru”. photos = nazwy plików z galleryPhotos (bez duplikowania plików).
 // video: opcjonalny klip w public/galeria/ (np. "sypialnia.mp4") – bez wpisu nic się nie renderuje.
 // panorama: opcjonalny adres https osadzanej panoramy 360° – bez wpisu nic się nie renderuje.
-// Opisy tylko z potwierdzonych treści (42 m², balkon ok. 6 m², łóżko 200 × 220 cm, kanapa, lamelowa ścianka).
 export type Room = {
   id: string;
   name: string;
@@ -73,7 +73,7 @@ export const rooms: readonly Room[] = [
   {
     id: "balkon",
     name: "Balkon i widok",
-    description: "Balkon o powierzchni około 6 m² z widokiem na góry Kaukazu. Ujęcia opracowano AI: uwydatniono i lekko powiększono góry; skala widoku ma charakter poglądowy. W okolicy widoczne są trwające budowy.",
+    description: `Balkon o powierzchni około ${apartmentArea.balconyM2} m² z widokiem na góry Kaukazu. Ujęcia opracowano AI: uwydatniono i lekko powiększono góry; skala widoku ma charakter poglądowy. W okolicy widoczne są trwające budowy.`,
     photos: ["balkon-4.jpg", "balkon-3.jpg", "balkon-2.jpg", "balkon-1.jpg"],
   },
 ];

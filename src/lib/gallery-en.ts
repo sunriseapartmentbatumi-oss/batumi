@@ -1,3 +1,5 @@
+import { apartmentArea } from "@/lib/site";
+
 // Angielskie opisy do manifestu galerii (gallery.ts). Klucz = nazwa pliku / id pokoju; opis ma odpowiadać wersji polskiej.
 export const photoAltEn: Record<string, string> = {
   "lazienka-suszarka.jpg": "Bathroom with a washbasin, an illuminated mirror and a wall-mounted hair dryer",
@@ -44,6 +46,6 @@ export const roomEn: Record<string, { name: string; description: string }> = {
   },
   balkon: {
     name: "Balcony and view",
-    description: "A balcony of about 6 m² with views of the Caucasus mountains. AI-edited images enhance and slightly enlarge the mountains; the scale is illustrative. Ongoing construction is visible nearby.",
+    description: `A balcony of about ${apartmentArea.balconyM2} m² with views of the Caucasus mountains. AI-edited images enhance and slightly enlarge the mountains; the scale is illustrative. Ongoing construction is visible nearby.`,
   },
 };
