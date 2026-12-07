@@ -8,5 +8,3 @@
 - **`content/`:** notatki o treściach i metodach – `BATUMI-NOW.md`, `HERO-AI-AND-MUSIC.md`, `PHOTO-RETOUCH.md`, `SEA-DISTANCE.md`.
 - **`stage-0/`:** materiały Etapu 0 i pytania do Roberta (robocze, nienormatywne).
 - **`archive/`:** dokumenty datowane/migawkowe (status Roberta i Konrada 2.12, stylistyka 1.12, spacer 1.12, punkt kontynuacji 3.12); nie edytować, aktualny stan w `AUDYT-I-PLAN.md`.
-
-> **Uwaga:** na `main` trafiła wyłącznie dokumentacja; opisy kodu i funkcji dotyczą `staging`, dopóki nie nastąpi promocja `staging` → `main` (D033).

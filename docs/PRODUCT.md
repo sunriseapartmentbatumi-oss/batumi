@@ -10,7 +10,7 @@ Gość bez konta może poznać ofertę, sprawdzić termin i pełną cenę, zarez
 |---|---|
 | A – serwis treściowo-SEO | Strona oferty, lokalizacji, galerii, FAQ, kontaktu i przewodnik po Batumi; SEO, dostępność, wydajność |
 | B – kontakt i pomiar | Telefon, WhatsApp, formularz, GA4/Search Console ze zgodą cookies, publikacja po zgodzie właściciela |
-| C – rezerwacje bezpośrednie | Kalendarz, cennik, hold 15 min, płatność online, panel administratora (zakres MVP poniżej) |
+| C – rezerwacje bezpośrednie | Kalendarz, cennik, blokada terminu (obecnie 48 h, D109; przy płatności online hold do ustalenia), płatność online, panel administratora (zakres MVP poniżej) |
 
 Wszystko w jednej aplikacji Next.js. Do uruchomienia Fazy C ścieżką sprzedaży jest telefon/WhatsApp/formularz (D038); ostateczny kanał sprzedaży to decyzja otwarta (D037).
 
@@ -56,7 +56,7 @@ MVP obsługuje podstawową cenę za noc, ceny sezonowe, zatwierdzone opłaty obo
 1. Wybór terminu i liczby osób.
 2. Sprawdzenie dostępności i ceny.
 3. Dane gościa i wymagane zgody.
-4. Tymczasowa blokada na 15 minut.
+4. Tymczasowa blokada na 48 godzin (D109).
 5. Płatność przez operatora.
 6. Zweryfikowany webhook potwierdza płatność.
 7. Rezerwacja otrzymuje `CONFIRMED`.

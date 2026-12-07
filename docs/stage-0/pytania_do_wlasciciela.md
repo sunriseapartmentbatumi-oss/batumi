@@ -10,7 +10,7 @@ Podział (D056): **Część A – Robert** (właściciel obiektu: oferta, ceny, 
 1. Nazwa handlowa i podmiot prawny prowadzący wynajem (D047, F001–F002).
 2. Dokładny adres/pinezka apartamentu; piętro, dostęp (F003–F004).
 3. Widok z okien oraz rzeczywista odległość/trasa do morza i plaży – nic nie zakładamy (D031, F005–F008).
-4. Układ, łóżka i wyposażenie (F010, F012).
+4. Układ, łóżka i wyposażenie (F038, F012).
 5. Zasady odbioru kluczy (F018).
 6. Ceny (PLN) i okresy; opłaty dodatkowe; podatki lokalne (D008, D015, D016, D018, D047).
 7. Preferowany kanał sprzedaży: bezpośrednia rezerwacja online, formularz, WhatsApp, telefon, zewnętrzny silnik; jak dziś przyjmujesz rezerwacje (D037).
@@ -52,7 +52,7 @@ Uwagi: porównuj cenę odnowienia, nie pierwszego roku. Wybór domeny wpływa na
 ## MATERIAŁY (WAŻNE)
 24. Więcej zdjęć apartamentu, najlepiej w wysokiej rozdzielczości (oryginały z telefonu/aparatu, nie z Facebooka; w tym balkon i widok z okna). Następnie Robert i Konrad wspólnie wybiorą najlepsze do galerii (D052; przed wysłaniem sprawdź, że nie widać twarzy, dokumentów ani danych osobowych, także w odbiciach).
 25. Oryginalny plik wideo (mp4), z którego powstała rolka na Facebooku – nie wersja pobrana z Facebooka. Posłuży do klipów w „spacerze po pokojach”.
-26. Metraż: post na Facebooku podaje 41 m², dotychczasowe ustalenia 42 m² – która wartość jest właściwa? [DO POTWIERDZENIA] (strona używa teraz 42 m²; po odpowiedzi zaktualizować `src/lib/site.ts` i `rejestr_faktow.csv`).
+26. Metraż do publikacji potwierdził Robert 5 grudnia 2026 r. Szczegóły w pytaniu 32 i rejestrze faktów (F010).
 27. Podać adres profilu strony na Instagramie (po podaniu wpisać w `contact.instagram` w `src/lib/site.ts` – link pojawi się na stronie /kontakt). [DO POTWIERDZENIA]
 28. Potwierdzić, czy e-mail sunriseapartmentbatumi@gmail.com i profil na Facebooku mają być publiczne na stronie (/kontakt). [DO POTWIERDZENIA]
 29. Potwierdzić, że numer WhatsApp +48 531 321 921 ma być publiczny na stronie (/kontakt) i czy to numer Roberta. Pozostałych numerów (SMS/alerty) i danych bankowych nie publikujemy. [DO POTWIERDZENIA]
@@ -80,10 +80,7 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 
 ## DO DECYZJI ROBERTA
 
-32. **DO DECYZJI ROBERTA – ostateczny metraż do publikacji** (rozszerza pytanie 26). Rozbieżne źródła: strona/kod `src/lib/site.ts`, `src/lib/content-en.ts`, `src/lib/gallery.ts`, `src/lib/ui-strings.ts` – **42 m²** + balkon ok. 6 m²; post na Facebooku – **41 m²** (pytanie 26); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (§3 pkt 1, §7) – Robert podał **40,41 m²** + balkon ok. 6 m²; `docs/stage-0/rejestr_faktow.csv` (F010) – [DO POTWIERDZENIA].
-    Wybierz jedną wartość (metraż wewnętrzny, bez balkonu): ☐ 40 · ☐ 40,41 · ☐ 41 · ☐ 42 · ☐ inna: ____ ; balkon ok. 6 m² potwierdzony: ☐ tak ☐ inaczej: ____ . Prosimy o źródło (akt notarialny, umowa, plan lokalu) – bez niego wartość pozostaje [DO POTWIERDZENIA].
-    **Decyzja Roberta (wpisać):** ____ m² (data: ____ , źródło: ____ ). Bez nowego numeru D.
-    **Po odpowiedzi zaktualizować wszystkie miejsca:** `src/lib/site.ts` (l. 26 opis, l. 31 fakty hero, l. 40 opis szczegółowy); `src/lib/content-en.ts` (l. 11, 16, 25); `src/lib/ui-strings.ts` (l. 57 PL, l. 224 EN – notka do planu); komentarz w `src/lib/gallery.ts` (l. 32); `docs/stage-0/rejestr_faktow.csv` (F010); `docs/archive/ROBERT-KONRAD-STATUS-2026-12-02.md` (migawka – dopisać korektę); dane strukturalne/SEO – w kodzie obecnie brak pola powierzchni, sprawdzić `docs/SEO-CONTENT.md` i metadane po zmianie; na końcu `grep -rnE "4[0-2]([,.]41)? ?m²" src docs`.
+32. **Zamknięte. Metraż do publikacji.** Robert potwierdził w rozmowie z 5 grudnia 2026 r. **około 41 m² powierzchni wewnętrznej i balkon około 6 m²**. Obie powierzchnie podajemy jako przybliżone. Wartości zapisano w rejestrze faktów (F010) i w `src/lib/site.ts` dla treści PL/EN.
 
 33. **DO DECYZJI ROBERTA – domena .com.** Domena docelowa to `sunriseapartmentbatumi.pl` (decyzja Konrada). Czy kupować także `.com`? ☐ nie ☐ tak – przekierowanie `.com` → `.pl` ☐ tak – domena kanoniczna `.com`, `.pl` przekierowuje. Musi być jedna domena kanoniczna (canonical/sitemap/hreflang), pozostałe tylko przekierowują 301, żeby nie dublować SEO; zakup tylko po jawnej zgodzie (D034). Decyzja: ____ (data: ____ ). Bez nowego numeru D; w kodzie `.com` nie występuje.
 
@@ -96,7 +93,176 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 38. Polityka anulacji i los zaliczki: kiedy zaliczka przepada, kiedy jest zwracana (powiązane z D013, zwroty 14 dni)?
 39. Czy zaliczka 30% w ciągu 3 dni i reszta 14 dni przed przyjazdem dotyczą też rezerwacji last-minute? Jak wtedy płatność?
 40. Czy apartament jest/będzie też na Booking/Airbnb (synchronizacja iCal, pytanie 11)? Wpływa na blokady i podwójne rezerwacje.
-41. Kto potwierdza zapytanie w ciągu 24 h (Ty, Konrad, inna osoba) i co przy braku odpowiedzi (automatyczne wygaśnięcie)?
+41. **Zamknięte 5 grudnia 2026 r.** Robert potwierdza termin w panelu. Nowe zapytanie blokuje termin na 48 godzin. Robert otrzymuje alert e-mail i SMS. Po zatwierdzeniu gość otrzymuje potwierdzenie z terminem oraz kontaktem e-mail, telefonicznym i WhatsApp. Niepotwierdzona blokada wygasa. [D109](../DECISIONS.md)
 42. Kaucja i opłaty dodatkowe (sprzątanie, media, podatek turystyczny) – czy będą i w jakiej wysokości? (nie aktywujemy bez Twojej decyzji)
 43. Zasady banku dla kart zagranicznych: czy Twój bank/bramka przyjmuje karty spoza Gruzji i jakie są prowizje? (do sprawdzenia w banku/u dostawcy)
 44. Czy dopuszczasz podmiot w UE (np. do Stripe – wariant C) lub konto firmowe w Gruzji (wariant B)? Kto je założy i ponosi koszty (D034: nic nie zakładamy bez zgody)?
+45. Czy rozbudowujemy Przewodnik o kolejne rekomendacje? Jakie (wycieczki z kierowcą, wyjazd do Turcji, inne) i kto dostarcza szczegóły (nazwy, ceny, godziny) oraz zdjęcia? Do czasu odpowiedzi na stronie jest zapowiedź „wkrótce". Odpowiedź: …
+46. Czy podawać numer WhatsApp bezpośrednio na stronie (PL/EN), czy dopiero w mailu potwierdzającym rezerwację? Stan dziś: numer jest publicznie na stronie Kontakt (`contact-view.tsx`, dane w `src/lib/site.ts`) jako link wa.me; w dokumentach go nie powielamy. Plusy publikacji: łatwy kontakt, wyższa konwersja zapytań. Minusy: spam i boty, prywatność (czy to numer prywatny, czy dedykowany do wynajmu), RODO i zasada, by nie publikować numerów prywatnych bez zgody właściciela. Opcje: (a) zostaje na stronie; (b) osobny numer/konto WhatsApp Business do wynajmu; (c) tylko formularz i mail, numer po potwierdzeniu rezerwacji. Odpowiedź: …
+
+47. Zatwierdzenie draftów regulaminu i polityki prywatności (popup w formularzu rezerwacji; źródło treści: `src/content/legal.ts`, wersja zgód `draft-2026-12-05`). **PROJEKT – to nie jest porada prawna; wymaga weryfikacji prawnika i Twojej akceptacji.** Prosimy o: (a) akceptację lub poprawki treści poniżej, (b) dane administratora/wynajmującego (pola `[DO UZUPEŁNIENIA]`), (c) decyzje oznaczone `[DO POTWIERDZENIA]` (cena, zaliczka, anulacje, godziny, kaucja, okres przechowywania danych, cookies). Odpowiedź: …
+
+Pełna treść draftów (PL i EN):
+
+#### Regulamin (projekt) [PL]
+
+> PROJEKT – do zatwierdzenia przez właściciela. Treść wymaga weryfikacji prawnej i nie jest poradą prawną.
+
+**1. Postanowienia ogólne**
+
+Serwis dotyczy krótkoterminowego wynajmu jednego apartamentu w Batumi (Gruzja).
+
+Wynajmujący: [DO UZUPEŁNIENIA] (imię i nazwisko lub nazwa, adres, dane kontaktowe).
+
+**2. Zapytanie o rezerwację i blokada terminu**
+
+Wysłanie formularza jest zapytaniem o rezerwację, a nie potwierdzoną rezerwacją. Wynajmujący potwierdza dostępność i warunki.
+
+Po wysłaniu formularza termin jest tymczasowo blokowany na 48 godzin. Jeśli w tym czasie zapytanie nie zostanie potwierdzone, blokada wygasa.
+
+**3. Ceny i płatności**
+
+Cena, opłaty dodatkowe, zaliczka i terminy płatności: [DO POTWIERDZENIA]. Płatność online nie jest obecnie dostępna.
+
+**4. Anulowanie rezerwacji**
+
+Zasady anulowania i los zaliczki: [DO POTWIERDZENIA].
+
+**5. Zasady pobytu**
+
+Apartament może zajmować najwyżej 3 dorosłych albo 2 dorosłych i 2 dzieci.
+
+Godziny zameldowania i wymeldowania, zasady domowe, kaucja: [DO POTWIERDZENIA].
+
+**6. Odpowiedzialność i prawo właściwe**
+
+Zakres odpowiedzialności, prawo właściwe i sposób rozstrzygania sporów: [DO POTWIERDZENIA].
+
+**7. Kontakt**
+
+Dane kontaktowe znajdują się na stronie Kontakt.
+
+
+#### Polityka prywatności (projekt) [PL]
+
+> PROJEKT – do zatwierdzenia przez właściciela. Treść wymaga weryfikacji prawnej i nie jest poradą prawną.
+
+**1. Administrator danych**
+
+[DO UZUPEŁNIENIA] (imię i nazwisko lub nazwa, adres, kontakt w sprawach danych osobowych).
+
+**2. Jakie dane zbieramy**
+
+W formularzu rezerwacji: imię, nazwisko, adres e-mail, numer telefonu, treść wiadomości, wybrane daty pobytu, liczba gości oraz informacja o zaakceptowaniu regulaminu i polityki prywatności (wraz z wersją i czasem zgody).
+
+Dane techniczne służące ochronie formularza przed nadużyciami: [DO POTWIERDZENIA].
+
+**3. Cele i podstawy przetwarzania**
+
+Obsługa zapytania o rezerwację i kontakt z gościem (art. 6 ust. 1 lit. b RODO).
+
+Wykonanie obowiązków prawnych, np. rachunkowych (art. 6 ust. 1 lit. c RODO) – jeśli dotyczy.
+
+Zabezpieczenie serwisu i dochodzenie roszczeń (art. 6 ust. 1 lit. f RODO).
+
+**4. Odbiorcy danych**
+
+Dane są przetwarzane przez dostawców usług technicznych: Supabase (baza danych), Vercel (hosting) i Resend (powiadomienia e-mail).
+
+Przekazywanie danych poza Europejski Obszar Gospodarczy i zabezpieczenia: [DO POTWIERDZENIA].
+
+**5. Okres przechowywania**
+
+Okres przechowywania danych rezerwacji: [DO POTWIERDZENIA].
+
+**6. Prawa osoby, której dane dotyczą**
+
+Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu, a także prawo wniesienia skargi do organu nadzorczego.
+
+Aby skorzystać z tych praw, skontaktuj się z administratorem (dane w pkt 1).
+
+**7. Pliki cookies i analityka**
+
+Obecnie serwis nie korzysta z analityki; zasady cookies: [DO POTWIERDZENIA].
+
+
+#### Terms and conditions (draft) [EN]
+
+> DRAFT – to be approved by the owner. The text needs legal review and is not legal advice.
+
+**1. General**
+
+This website concerns the short-term rental of a single apartment in Batumi (Georgia).
+
+Host: [TO BE FILLED IN] (name, address, contact details).
+
+**2. Booking request and date hold**
+
+Submitting the form is a booking request, not a confirmed booking. The host confirms availability and conditions.
+
+After you submit the form, the dates are provisionally held for 48 hours. If the request is not confirmed within that time, the hold expires.
+
+**3. Prices and payments**
+
+Price, additional fees, deposit and payment deadlines: [TO BE CONFIRMED]. Online payment is not currently available.
+
+**4. Cancellation**
+
+Cancellation rules and the fate of the deposit: [TO BE CONFIRMED].
+
+**5. Rules of stay**
+
+The apartment may be occupied by at most 3 adults, or 2 adults and 2 children.
+
+Check-in and check-out times, house rules, security deposit: [TO BE CONFIRMED].
+
+**6. Liability and governing law**
+
+Scope of liability, governing law and dispute resolution: [TO BE CONFIRMED].
+
+**7. Contact**
+
+Contact details are on the Contact page.
+
+
+#### Privacy policy (draft) [EN]
+
+> DRAFT – to be approved by the owner. The text needs legal review and is not legal advice.
+
+**1. Data controller**
+
+[TO BE FILLED IN] (name, address, contact for personal data matters).
+
+**2. Data we collect**
+
+In the booking form: first name, last name, e-mail address, phone number, message, selected stay dates, number of guests, and your acceptance of the terms and privacy policy (with the version and time of consent).
+
+Technical data used to protect the form against abuse: [TO BE CONFIRMED].
+
+**3. Purposes and legal bases**
+
+Handling the booking request and contacting the guest (Art. 6(1)(b) GDPR).
+
+Meeting legal obligations, e.g. accounting (Art. 6(1)(c) GDPR) – where applicable.
+
+Securing the website and establishing or defending claims (Art. 6(1)(f) GDPR).
+
+**4. Recipients**
+
+Data is processed by technical service providers: Supabase (database), Vercel (hosting) and Resend (e-mail notifications).
+
+Transfers outside the European Economic Area and safeguards: [TO BE CONFIRMED].
+
+**5. Retention**
+
+Retention period for booking data: [TO BE CONFIRMED].
+
+**6. Your rights**
+
+You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with a supervisory authority.
+
+To exercise these rights, contact the controller (details in section 1).
+
+**7. Cookies and analytics**
+
+The website currently uses no analytics; cookie rules: [TO BE CONFIRMED].

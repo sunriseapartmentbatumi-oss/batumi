@@ -8,7 +8,7 @@ F006,lokalizacja,Odległość i trasa do plaży,[DO POTWIERDZENIA],wymaga_właś
 F007,lokalizacja,Odległość do morza,[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
 F008,lokalizacja,Widok z okien (morze/miasto/inny),[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
 F009,lokalizacja,"Dojazd, transport, parking w okolicy",[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
-F010,obiekt,"Metraż, układ, liczba sypialni i łóżek",[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
+F010,obiekt,Metraż wewnętrzny i balkon,Około 41 m² powierzchni wewnętrznej i balkon około 6 m²,potwierdzone,Rozmowa z właścicielem,2026-12-05,Robert,WAŻNE,Przybliżone wartości zaakceptowane do publikacji.
 F011,obiekt,Maksymalna liczba gości (D108),Do 3 dorosłych bez dzieci lub do 2 dorosłych z maksymalnie 2 dzieci,potwierdzone,Rozmowa z właścicielem,2026-12-02,Robert,BLOKUJE,
 F012,obiekt,"Wyposażenie i udogodnienia (kuchnia, klimatyzacja, pralka itp.)",[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
 F013,obiekt,Internet (dostępność i parametry),[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
@@ -36,3 +36,4 @@ F034,operacje,Istniejące rezerwacje i kalendarz (źródło prawdy),[DO POTWIERD
 F035,operacje,Obecne kanały sprzedaży (Airbnb/Booking/inne),[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
 F036,infra,"Domena (posiadana/do zakupu, D050)",[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
 F037,infra,Hosting i konta usług,[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
+F038,obiekt,"Układ, liczba sypialni i łóżek",[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,

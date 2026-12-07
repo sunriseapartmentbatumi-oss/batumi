@@ -10,14 +10,14 @@ Brak płatności od razu po formularzu. Obecny formularz tworzy rezerwację wst�
 
 ```
 pending (formularz, termin zablokowany)
-  → akceptacja przez właściciela (w ciągu 24 h)
-  → hold 24 h (czas na zaliczkę)
+  → akceptacja przez właściciela (w ciągu 48 h w obecnym procesie zapytań, D109)
+  → hold 24 h na zaliczkę (PROPOZYCJA dla przyszłych płatności, niepotwierdzona; nie mylić z obecną blokadą zapytania 48 h)
   → zaliczka 30% → confirmed
   → reszta należności 14 dni przed przyjazdem (balance_paid)
   → expired (brak zaliczki w czasie hold) / cancelled (wg polityki anulacji)
 ```
 
-Wartości (24 h, 30%, 14 dni) pochodzą z ustaleń z rozmów; **nie są potwierdzoną decyzją** i nie mają jeszcze miejsca w kodzie (dziś `p_hold_minutes` jest konfigurowalne, D063). Do ustalenia: czy dotyczą też rezerwacji last-minute (pytanie 39).
+Czas na zaliczkę, jej wysokość i termin dopłaty pozostają propozycjami dla przyszłej integracji płatności. Blokada na 48 godzin dotyczy obecnego procesu zapytań bez płatności online (D109). Warunki rezerwacji last minute wymagają decyzji (pytanie 39).
 
 ## 2. Dostawcy płatności
 
