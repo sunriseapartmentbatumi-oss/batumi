@@ -94,6 +94,31 @@ Decyzje 7–9 → regulamin → płatności (11). Domena (6) → maile do gości
 - Opracowane zdjęcia wnętrza i cztery widoki z balkonu; basen poza ofertą. Morze/plaża ok. 200 m w linii prostej (metoda: `content/SEA-DISTANCE.md`; nie jako odległość piesza).
 - Robert dostarczy zdjęcia/filmy: port i rejs, delfinarium, starówka, wycieczka z kierowcą do restauracji w Zeda Chkhutuneti, Turcja (herbata, Rize; opcjonalnie bazar Hopa). Nazwa lokalu, przystanki, godziny i ceny wymagają weryfikacji; nie publikować dawnych kosztów jako cennika; numeru kierowcy brak w repo.
 
-## 5. Nieścisłości wymagające decyzji (bez zmian w D)
+## 5. Przegląd reguł biznesowych (2026-12-06)
+
+Legenda: **Zdecydowane** = potwierdzone przez Roberta (źródło); **W kodzie** = zaimplementowane; **Otwarte** = tylko propozycja/rozmowa, nie aktywować (CLAUDE.md zasada 3). Nie zapisujemy tu danych prywatnych (konta, numery, dokumenty).
+
+| Reguła | Zdecydowane? (źródło) | W kodzie? | Uwagi |
+|---|---|---|---|
+| Blokada nowego zapytania 48 h | Tak – D109, pytanie 41 (5.12) | Tak – `HOLD_HOURS = 48` (`policy.ts`), formularz i projekt regulaminu | Starsze 24 h (status 1.12, D009, PRODUCT) nieaktualne – poprawione |
+| Ręczne potwierdzenie przez Roberta w panelu | Tak – D109 | Tak – akcja „Potwierdź” w `/admin` | Mail do gościa po potwierdzeniu zależy od `GUEST_EMAIL_ENABLED`, domeny i migracji (SETUP §6e) |
+| Alert e-mail + SMS dla właściciela | Tak – D109 | Tak, jeśli skonfigurowano Resend/Twilio | Konfiguracja po stronie Konrada |
+| Limit gości, 14:00/11:00 | Tak – D108 | Tak | – |
+| Metraż ok. 41 m² + balkon ok. 6 m² | Tak – 5.12, F010, pyt. 32 | Tak – `apartmentArea` w `site.ts` | Brak rozbieżności 41/42 w kodzie ani docs (archiwum 2.12 zawiera stare wartości – migawka) |
+| Sezon 25.10 – wymeldowanie 5.05 | Rozmowa 1.12 (`PROJECT-STATUS-2026-12-01`, gałąź docs) – nie jako D | Nie | Otwarte (tabela sezonów, D046/D048) |
+| Cena 50 USD/noc | Rozmowa 1.12; tylko okres 29.11.2026–05.05.2027 | Nie (brak cen) | Otwarte; nie rozszerzać na kolejne sezony |
+| Min. 2 noce, USD, brak kaucji | Propozycja (D014 Open, pyt. 37–42) | Nie (min. pobyt 1) | Otwarte, czeka na Roberta |
+| Zaliczka 30% w 3 dni, reszta 14 dni przed przyjazdem | Propozycja (D012 Open, pyt. 39) | Nie | Otwarte; `PAYMENTS-RESEARCH` to propozycja |
+| Anulowanie, zwroty 14 dni (zastępuje 30) | Propozycja (D013 Open, pyt. 38) | Nie | Otwarte; zależne od regulaminu/prawnika |
+| Last minute (pełna płatność w 24 h) | Propozycja (pyt. 39) | Nie | Otwarte |
+| Przypomnienia 21 dni (gość) / 14 dni (alert dla gospodarza o dokumencie) | Zaakceptowane ustnie 1.12, bez D; zależne od zaparkowanych kwestii prawnych | Nie. Działa tylko cron D083: mail do gościa `REMINDER_DAYS_BEFORE` dni (domyślnie 3) przed przyjazdem | Rozbieżność reguły z kodem – nie zmieniamy bez decyzji |
+| Płatności, wybór wariantu (pyt. 34–44) | Nie | Nie | Czeka na Roberta |
+| Przewodnik – rozbudowa (pyt. 45) | Nie | Zapowiedź „wkrótce” | Czeka na Roberta |
+| WhatsApp na stronie vs po potwierdzeniu (pyt. 46) | Nie | Numer publicznie na Kontakcie | Czeka na Roberta |
+| Regulamin i prywatność (pyt. 47) | Nie – projekt | Popup z draftami (`legal.ts`) | Wymaga Roberta i prawnika |
+
+Wykryte i poprawione niespójności: hold 24 h / 15 min w `PRODUCT.md`, `PAYMENTS-RESEARCH.md`, `DECISIONS.md` (D009 i wiersz śladu); numer „po D108” w `CLAUDE.md` (teraz D109). Do uzgodnienia z Robertem bez zmian w kodzie: reguła przypomnień 21/14 dni vs. kod (domyślnie 3 dni).
+
+## 6. Nieścisłości wymagające decyzji (bez zmian w D)
 
 D014 i D021 pozostają Open (D019/D020 oznaczone jako zastąpione przez D108). Domena `.com` czeka na decyzję Roberta.

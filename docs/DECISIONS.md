@@ -17,7 +17,7 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D006 | RLS | Accepted | Defense in depth dla danych Supabase |
 | D007 | PostgreSQL odpowiada za concurrency | Accepted | Double booking blokowany w DB |
 | D008 | Waluta MVP = PLN | Accepted | Jedna waluta na start |
-| D009 | Hold rezerwacji = 15 min | Accepted | Tymczasowa ochrona terminu podczas płatności. *Adnotacja 2026-12-03: obecny hold na staging to 24 h (decyzja Konrada: 15 min nie ma sensu bez płatności online); wartość produkcyjna do potwierdzenia przez Roberta.* *Adnotacja 2026-12-05: nowe zapytania bez płatności obejmuje D109.* |
+| D009 | Hold rezerwacji = 15 min | Accepted | Tymczasowa ochrona terminu podczas płatności. *Adnotacja 2026-12-03: obecny hold na staging to 24 h (decyzja Konrada: 15 min nie ma sensu bez płatności online); wartość produkcyjna do potwierdzenia przez Roberta.* *Adnotacja 2026-12-05: nowe zapytania bez płatności obejmuje D109.* *Adnotacja 2026-12-06: obowiązuje 48 h (D109, `HOLD_HOURS` w `src/lib/booking/policy.ts`); wcześniejsze 24 h (adnotacja z 2026-12-03) jest nieaktualne. 15 min dotyczyłoby wyłącznie przyszłej płatności online (D011 Open).* |
 | D010 | Resend | Accepted | E-mail transakcyjny |
 | D011 | Operator płatności: Stripe vs Przelewy24 | Open | Decyzja wymagana przed integracją płatności |
 | D012 | Pełna płatność vs zaliczka | Open | Wymaga reguły biznesowej |
@@ -124,7 +124,7 @@ Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Tr
 | PDF: protokół ZIP + PDF, formuła STATUS…NASTĘPNY ETAP, brak sekretów w ZIP | PROCESS §3–§4 | D036, D055, D057 |
 | PDF: pierwsze polecenie (pytania, harmonogram, metodologia, narzędzia, zakres Etapu 0) | PROCESS §6; `stage-0/*` | D035 |
 | PDF: język polski | REQUIREMENTS §19 | D045 |
-| Repo: bezpośrednia rezerwacja online, hold 15 min, exclusion constraint, webhook, panel admina, Resend | Bez zmian: REQUIREMENTS §2–§10, ARCHITECTURE, DATA-MODEL; Faza C | D001–D024, D026 |
+| Repo: bezpośrednia rezerwacja online, hold (D009 → obecnie 48 h wg D109), exclusion constraint, webhook, panel admina, Resend | Bez zmian: REQUIREMENTS §2–§10, ARCHITECTURE, DATA-MODEL; Faza C | D001–D024, D026 |
 | Repo: PLN, operator płatności Open | REQUIREMENTS §6, §11 | D008, D011, D046, D048 |
 | Repo: „merge do main = deployment produkcyjny” | README, ARCHITECTURE §8, PROCESS §7 | D033, D068 |
 | Repo: podstawowe SEO w MVP | rozszerzone do REQUIREMENTS §17–§19 | D039 |

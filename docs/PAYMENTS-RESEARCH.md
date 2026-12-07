@@ -11,7 +11,7 @@ Brak płatności od razu po formularzu. Obecny formularz tworzy rezerwację wst�
 ```
 pending (formularz, termin zablokowany)
   → akceptacja przez właściciela (w ciągu 48 h w obecnym procesie zapytań, D109)
-  → hold 24 h (czas na zaliczkę)
+  → hold 24 h na zaliczkę (PROPOZYCJA dla przyszłych płatności, niepotwierdzona; nie mylić z obecną blokadą zapytania 48 h)
   → zaliczka 30% → confirmed
   → reszta należności 14 dni przed przyjazdem (balance_paid)
   → expired (brak zaliczki w czasie hold) / cancelled (wg polityki anulacji)
