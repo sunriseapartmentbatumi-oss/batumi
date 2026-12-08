@@ -5,7 +5,8 @@ import { formatHoldShort, todayInBatumi } from "@/lib/admin/calendar-layout";
 import { parseFilters, STATUS_LABELS } from "@/lib/admin/reports";
 import { clampPage, listHref, pageCount, pageRange, parsePage, resolveScope, STATUS_ICONS, withActiveWindow } from "@/lib/admin/res-list";
 import { requireAdmin } from "@/lib/admin/session";
-import type { ReservationStatus } from "@/types/database";
+import { paymentBadge } from "@/lib/payments/status";
+import type { Reservation, ReservationStatus } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
@@ -29,12 +30,16 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
   await db.rpc("expire_stale_reservations").then(() => null, () => null);
   const page = parsePage(sp.page);
   const [lo, hi] = pageRange(page);
-  const base = applyReservationFilters(
-    db.from("reservations").select("id,reference,status,check_in,check_out,nights_count,adults_count,children_count,guest_first_name,guest_last_name,hold_expires_at", { count: "exact" }),
-    effective,
-  );
-  const ordered = scope === "active" ? base.order("check_in", { ascending: true }) : base.order("created_at", { ascending: false });
-  const { data, count } = await ordered.range(lo, hi);
+  const baseColumns = "id,reference,status,check_in,check_out,nights_count,adults_count,children_count,guest_first_name,guest_last_name,hold_expires_at";
+  const runQuery = (columns: string) => {
+    const base = applyReservationFilters(db.from("reservations").select(columns, { count: "exact" }), effective);
+    return (scope === "active" ? base.order("check_in", { ascending: true }) : base.order("created_at", { ascending: false })).range(lo, hi);
+  };
+  // Przed migracją płatności kolumn nie ma w bazie – wtedy lista działa bez plakietki.
+  let result = await runQuery(`${baseColumns},deposit_status,balance_status`);
+  if (result.error) result = await runQuery(baseColumns);
+  const { data: rows, count } = result;
+  const data = rows as unknown as (Pick<Reservation, "id" | "reference" | "status" | "check_in" | "check_out" | "nights_count" | "adults_count" | "children_count" | "guest_first_name" | "guest_last_name" | "hold_expires_at" | "deposit_status" | "balance_status">)[] | null;
   const total = count ?? 0;
   const pages = pageCount(total);
   if (total > 0 && page > pages) redirect(listHref({ status: scope, from: sp.from, to: sp.to, q: sp.q }, clampPage(page, total)));
@@ -70,6 +75,7 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
                 <span className="res-dates">{r.check_in} → {r.check_out} <span className="res-nights">({r.nights_count} n.)</span></span>
                 <span className="res-guest">{r.guest_first_name} {r.guest_last_name}</span>
                 <span className="res-pax">{r.adults_count + r.children_count} os.</span>
+                {paymentBadge(r) && <span className="badge badge-payment">{paymentBadge(r)}</span>}
               </li>
             );
           })}
