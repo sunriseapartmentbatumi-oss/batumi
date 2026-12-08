@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPaymentTransition, paymentBadge, paymentLabel, parseAmountMinor } from "./status";
+import { availableOps, parsePaymentOp, paymentTotals, canPaymentTransition, paymentBadge, paymentLabel, parseAmountMinor } from "./status";
 
 describe("przejścia płatności", () => {
   it("dopuszcza tylko zdefiniowane przejścia", () => {
@@ -26,5 +26,19 @@ describe("przejścia płatności", () => {
     expect(parseAmountMinor("-5")).toBeNull();
     expect(parseAmountMinor("1.234")).toBeNull();
     expect(parseAmountMinor("abc")).toBeNull();
+  });
+});
+
+describe("formularz płatności", () => {
+  it("pokazuje tylko dozwolone operacje", () => {
+    expect(availableOps({ deposit_status: "not_required", balance_status: "not_required" }).map((o) => o.value)).toEqual(["deposit:paid", "balance:paid"]);
+    expect(availableOps({ deposit_status: "paid", balance_status: "paid" }).map((o) => o.value)).toEqual(["deposit:refunded", "balance:refunded"]);
+    expect(availableOps({ deposit_status: "refunded", balance_status: "refunded" })).toEqual([]);
+  });
+  it("parsuje operację i liczy sumy", () => {
+    expect(parsePaymentOp("deposit:paid")).toEqual({ part: "deposit", to: "paid" });
+    expect(parsePaymentOp("deposit:failed")).toBeNull();
+    expect(paymentTotals([{ direction: "payment", amount_minor: 500 }, { direction: "refund", amount_minor: 100 }], 1000)).toEqual({ paid: 400, remaining: 600 });
+    expect(paymentTotals([], null).remaining).toBeNull();
   });
 });

@@ -6,11 +6,12 @@ import { requireAdmin } from "@/lib/admin/session";
 import { guestEmailEnabled } from "@/lib/booking/guest-email";
 import { formatHold } from "@/lib/booking/status";
 import type { ReservationStatus } from "@/types/database";
-import { canPaymentTransition, PART_LABELS, PAYMENT_STATUS_LABELS, type PaymentPart } from "@/lib/payments/status";
-import type { PaymentStatus, ReservationPayment } from "@/types/database";
+import { PaymentsSection } from "@/components/admin/payments-section";
+import type { ReservationPayment } from "@/types/database";
 import { changeStatus, recordPayment, retryConfirmationEmail } from "../actions";
 
 export const dynamic = "force-dynamic";
+
 
 const messages: Record<string, string> = {
   "confirmation-sent": "Rezerwacja jest potwierdzona. E-mail został przekazany do wysyłki.",
@@ -42,7 +43,6 @@ export default async function ReservationDetail({ params, searchParams }: {
   const ledger: ReservationPayment[] = paymentsReady
     ? ((await db.from("reservation_payments").select("*").eq("reservation_id", id).order("paid_at", { ascending: true })).data ?? [])
     : [];
-  const money = (minor: number | null | undefined) => (minor == null ? "—" : `${(minor / 100).toFixed(2)} ${r.currency}`);
   const { msg } = await searchParams;
   const canSendConfirmation = r.confirmation_email_sent_at !== undefined && guestEmailEnabled(process.env);
   const rows: [string, string][] = [
@@ -69,47 +69,7 @@ export default async function ReservationDetail({ params, searchParams }: {
       <dl className="card detail-list">
         {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{k === "Status" ? <span className={`badge badge-${status}`}>{v}</span> : v}</dd></div>))}
       </dl>
-      <section className="card" aria-labelledby="payments-h">
-        <h2 id="payments-h">Płatności</h2>
-        {!paymentsReady ? <p>Moduł płatności nieaktywny: brak migracji <code>20261208120000_reservation_payments</code>.</p> : (
-          <>
-            <dl className="detail-list">
-              {(["deposit", "balance"] as PaymentPart[]).map((part) => {
-                const st = (part === "deposit" ? r.deposit_status : r.balance_status) as PaymentStatus;
-                const due = part === "deposit" ? r.deposit_due_at : r.balance_due_at;
-                const paidAt = part === "deposit" ? r.deposit_paid_at : r.balance_paid_at;
-                const amt = part === "deposit" ? r.deposit_amount_minor : r.balance_amount_minor;
-                return (
-                  <div key={part}>
-                    <dt>{PART_LABELS[part]}</dt>
-                    <dd>{PAYMENT_STATUS_LABELS[st]} · kwota: {money(amt)} · termin: {due ? formatHold(due) : "—"} · wpłata: {paidAt ? formatHold(paidAt) : "—"}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-            {(["deposit", "balance"] as PaymentPart[]).map((part) => {
-              const st = (part === "deposit" ? r.deposit_status : r.balance_status) as PaymentStatus;
-              const actions = (["paid", "refunded"] as const).filter((to) => canPaymentTransition(st, to));
-              return actions.map((to) => (
-                <form key={`${part}-${to}`} action={recordPayment} className="inline-form payment-form">
-                  <input type="hidden" name="id" value={r.id} />
-                  <input type="hidden" name="part" value={part} />
-                  <input type="hidden" name="to" value={to} />
-                  <strong>{to === "paid" ? (part === "deposit" ? "Oznacz zaliczkę jako wpłaconą" : "Oznacz całość jako wpłaconą") : `Zwrot: ${PART_LABELS[part].toLowerCase()}`}</strong>
-                  <label>Kwota ({r.currency})<input name="amount" inputMode="decimal" required /></label>
-                  <label>Data<input name="paidAt" type="date" /></label>
-                  <label>Metoda<input name="method" maxLength={100} /></label>
-                  <label>Notatka (bez danych wrażliwych)<input name="note" maxLength={500} /></label>
-                  <button type="submit" className="btn btn-submit">Zapisz</button>
-                </form>
-              ));
-            })}
-            {ledger.length > 0 && (
-              <ul>{ledger.map((p) => <li key={p.id}>{p.paid_at.slice(0, 10)} · {PART_LABELS[p.part]} · {p.direction === "refund" ? "zwrot" : "wpłata"} {money(p.amount_minor)}{p.method ? ` · ${p.method}` : ""}</li>)}</ul>
-            )}
-          </>
-        )}
-      </section>
+      <PaymentsSection r={r} ledger={ledger} paymentsReady={paymentsReady} action={recordPayment} />
       <p>Cena i opłaty: [DO POTWIERDZENIA]. Historia zmian statusu i notatki nie są jeszcze zapisywane (wymagałyby migracji).</p>
       {(["confirmed", "cancelled", "completed"] as ReservationStatus[]).filter((to) => canTransition(status, to)).map((to) => (
         <form key={to} action={changeStatus} className="inline-form">
