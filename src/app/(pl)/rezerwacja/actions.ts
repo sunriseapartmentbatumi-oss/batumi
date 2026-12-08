@@ -3,6 +3,8 @@ import { siteUrl } from "@/lib/site-url";
 import { bookingSchema, makeReference } from "@/lib/booking/validation";
 import { notifyByEmail, serverClient } from "@/lib/booking/server";
 import { notifyOwnerBySms } from "@/lib/booking/owner-sms";
+import { loadBookingRules } from "@/lib/booking/rules-server";
+import { DEFAULT_RULES } from "@/lib/booking/rules";
 import { HOLD_HOURS } from "@/lib/booking/policy";
 import { isAvailable, type DateRange } from "@/lib/booking/availability";
 import { LEGAL_VERSION } from "@/content/legal";
@@ -60,7 +62,10 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
     return { error: "Zbyt wiele prób. Spróbuj ponownie za kilka minut.", values: echoValues(formData) };
   }
   const today = new Date().toISOString().slice(0, 10);
-  const parsed = bookingSchema(today).safeParse(Object.fromEntries(formData));
+  const db = serverClient();
+  // Walidacja serwerowa reguł z konfiguracji apartamentu; twarda gwarancja jest dodatkowo w RPC (min_stay / season).
+  const rules = db ? await loadBookingRules(db) : DEFAULT_RULES;
+  const parsed = bookingSchema(today, rules).safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] ??= i.message;
@@ -68,7 +73,6 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
     await recordEvent("booking_validation_error", "submitBooking", { fields: Object.keys(fieldErrors) });
     return { error: "Popraw zaznaczone pola formularza.", fieldErrors, values: echoValues(formData) };
   }
-  const db = serverClient();
   if (!db) {
     console.error("[config-error]", JSON.stringify({
       operation: "submitBooking",

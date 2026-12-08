@@ -3,6 +3,7 @@ export type DbError = { code?: string | null; message?: string | null; details?:
 export type ErrorKind =
   | "dates_unavailable"
   | "min_stay"
+  | "season"
   | "no_property"
   | "function_missing"
   | "permission"
@@ -15,6 +16,7 @@ export function classifyDbError(error: DbError): ErrorKind {
   const code = error.code ?? "";
   if (msg.includes("dates_unavailable")) return "dates_unavailable";
   if (msg.includes("min_stay")) return "min_stay";
+  if (msg.includes("season")) return "season";
   if (msg.includes("no_property")) return "no_property";
   if (code === "PGRST202" || code === "42883" || /could not find the function/i.test(msg)) return "function_missing";
   if (code === "42501" || /permission denied/i.test(msg)) return "permission";
@@ -30,6 +32,8 @@ export function userMessage(kind: ErrorKind): string {
       return "Wybrany termin jest już zajęty.";
     case "min_stay":
       return "Termin jest krótszy niż minimalny pobyt.";
+    case "season":
+      return "Termin jest poza sezonem rezerwacji.";
     case "no_property":
     case "function_missing":
     case "permission":

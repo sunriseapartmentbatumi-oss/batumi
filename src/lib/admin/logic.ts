@@ -28,7 +28,27 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Podaj hasło"),
 });
 
-export const propertySchema = z.object({ name: z.string().trim().min(1, "Podaj nazwę").max(200) });
+const monthDay = z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, "Podaj datę jako MM-DD");
+const maxDay = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const validMonthDay = (v: string) => Number(v.slice(3)) <= maxDay[Number(v.slice(0, 2)) - 1];
+
+// Sezon: oba pola albo żadne; początek ≠ koniec; początek po końcu = sezon przez przełom roku.
+export const propertySchema = z
+  .object({
+    name: z.string().trim().min(1, "Podaj nazwę").max(200),
+    minimum_stay_nights: z.coerce.number().int("Podaj liczbę całkowitą").min(1, "Min. 1 noc").max(365, "Maks. 365 nocy").optional(),
+    season_start: z.union([monthDay, z.literal("")]).optional(),
+    season_end: z.union([monthDay, z.literal("")]).optional(),
+  })
+  .superRefine((v, ctx) => {
+    const a = v.season_start ?? "";
+    const b = v.season_end ?? "";
+    if (Boolean(a) !== Boolean(b)) ctx.addIssue({ code: "custom", path: ["season_end"], message: "Podaj oba końce sezonu albo żaden" });
+    else if (a && b) {
+      if (!validMonthDay(a) || !validMonthDay(b)) ctx.addIssue({ code: "custom", path: ["season_start"], message: "Nieprawidłowa data" });
+      else if (a === b) ctx.addIssue({ code: "custom", path: ["season_end"], message: "Początek i koniec sezonu muszą się różnić" });
+    }
+  });
 export const amenitySchema = z.object({ name: z.string().trim().min(1, "Podaj nazwę").max(200) });
 
 export const blockSchema = z

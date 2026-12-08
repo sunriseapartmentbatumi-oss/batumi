@@ -8,6 +8,7 @@ import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/booking/guard";
 import { canAddGuest, checkRange } from "@/lib/booking/range";
 import type { DateRange } from "@/lib/booking/availability";
 import { LegalDialog } from "@/components/legal-dialog";
+import { DEFAULT_RULES, checkStayRules, type BookingRules } from "@/lib/booking/rules";
 import { BookingCalendar } from "@/components/booking-calendar";
 
 const initial: BookingState = {};
@@ -38,7 +39,7 @@ function Counter({ label, value, name, more, less, canMore, canLess, onChange }:
   );
 }
 
-export function BookingForm({ locale = "pl", today, unavailable = [] }: { locale?: Locale; today: string; unavailable?: DateRange[] }) {
+export function BookingForm({ locale = "pl", today, unavailable = [], rules = DEFAULT_RULES }: { locale?: Locale; today: string; unavailable?: DateRange[]; rules?: BookingRules }) {
   const ui = getUi(locale).form;
   const [state, action, pending] = useActionState(submitBooking, initial);
   const [started] = useState(() => String(Date.now()));
@@ -70,7 +71,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [] }: { locale
   }
   const errors = Object.values(state.fieldErrors ?? {});
   const fe = (k: string) => state.fieldErrors?.[k];
-  const rangeOk = Boolean(range.checkIn && range.checkOut && checkRange(range.checkIn, range.checkOut, unavailable, today).ok);
+  const rangeOk = Boolean(range.checkIn && range.checkOut && checkRange(range.checkIn, range.checkOut, unavailable, today).ok && !checkStayRules(range.checkIn, range.checkOut, rules));
   return (
     <form action={action} className="booking-form card">
       {state.error && (
@@ -87,7 +88,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [] }: { locale
 
       <fieldset className="form-step">
         <legend>{ui.datesTitle}</legend>
-        <BookingCalendar locale={locale} today={today} unavailable={unavailable} checkIn={range.checkIn} checkOut={range.checkOut} onChange={(checkIn, checkOut) => setRange({ checkIn, checkOut })} />
+        <BookingCalendar locale={locale} today={today} unavailable={unavailable} rules={rules} checkIn={range.checkIn} checkOut={range.checkOut} onChange={(checkIn, checkOut) => setRange({ checkIn, checkOut })} />
         <input type="hidden" name="check_in" value={range.checkIn} />
         <input type="hidden" name="check_out" value={range.checkOut} />
         {(fe("check_in") || fe("check_out")) && <small className="field-error" role="alert">{fe("check_in") ?? fe("check_out")}</small>}

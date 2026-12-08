@@ -20,7 +20,7 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D009 | Hold rezerwacji = 15 min | Accepted | Tymczasowa ochrona terminu podczas płatności. *Adnotacja 2026-12-03: obecny hold na staging to 24 h (decyzja Konrada: 15 min nie ma sensu bez płatności online); wartość produkcyjna do potwierdzenia przez Roberta.* *Adnotacja 2026-12-05: nowe zapytania bez płatności obejmuje D109.* *Adnotacja 2026-12-06: obowiązuje 48 h (D109, `HOLD_HOURS` w `src/lib/booking/policy.ts`); wcześniejsze 24 h (adnotacja z 2026-12-03) jest nieaktualne. 15 min dotyczyłoby wyłącznie przyszłej płatności online (D011 Open).* |
 | D010 | Resend | Accepted | E-mail transakcyjny |
 | D011 | Operator płatności: Stripe vs Przelewy24 | Open | Decyzja wymagana przed integracją płatności |
-| D012 | Pełna płatność vs zaliczka | Open | Wymaga reguły biznesowej |
+| D012 | Pełna płatność vs zaliczka | Open | Wymaga reguły biznesowej. Adnotacja 2026-12-08: minimalna liczba nocy i sezon są konfigurowalne w panelu apartamentu (bez wpisanej wartości jako decyzji) |
 | D013 | Cancellation/refund policy | Open | Wymagane przed finalizacją payment flow |
 | D014 | Minimum stay | Open | Do decyzji; techniczny default `1` nie oznacza decyzji biznesowej |
 | D015 | Cleaning fee | Open | Do decyzji; techniczny default `0` nie aktywuje opłaty |

@@ -90,6 +90,8 @@ check (minimum_stay_nights is null or minimum_stay_nights >= 1)
 ```
 `minimum_stay_nights` pozostaje `NULL`, dopóki reguła biznesowa nie zostanie zatwierdzona.
 
+> Aktualizacja 2026-12-08: w schemacie kolumna ma `default 1`, od migracji `20261208130000` nowe wiersze dostają 2 (konfigurowalna propozycja D012, nie decyzja). Doszły `properties.season_start`/`season_end` (`MM-DD`, powtarzalny sezon, NULL/NULL = bez ograniczenia; CHECK: oba albo żadne, różne). Egzekwowane w RPC `create_pending_reservation` (`min_stay`, `season`) i `stay_in_season`; szczegóły: `docs/SETUP.md` §6j.
+
 ## 7. Calendar blocks
 ```sql
 id uuid primary key default gen_random_uuid(),

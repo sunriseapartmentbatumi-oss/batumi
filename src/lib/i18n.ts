@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { content as contentPl } from "@/lib/site";
 import { contentEn } from "@/lib/content-en";
 import { uiEn, uiPl } from "@/lib/ui-strings";
+import { ruleMessage } from "@/lib/booking/rules";
 
 // Wersje językowe: PL bez prefiksu (domyślna), EN pod /en. Wszystkie teksty: site.ts (PL), content-en.ts (EN), ui-strings.ts (UI obu języków).
 export type Locale = "pl" | "en";
@@ -64,6 +65,13 @@ export function translateServerMessage(message: string | undefined, locale: Loca
   if (exact) return exact;
   const stay = /^Minimalny pobyt: (.+)$/.exec(message);
   if (stay) return `Minimum stay: ${stay[1]}`;
+  const min = /^Minimalny pobyt to (\d+) /.exec(message);
+  if (min) return ruleMessage({ kind: "min_nights", minNights: Number(min[1]) }, "en");
+  const season = /^Rezerwacje przyjmujemy w sezonie od (\d+)\.(\d+) do (\d+)\.(\d+)$/.exec(message);
+  if (season) {
+    const md = (d: string, m: string) => `${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+    return ruleMessage({ kind: "season", start: md(season[1], season[2]), end: md(season[3], season[4]) }, "en");
+  }
   return message;
 }
 
