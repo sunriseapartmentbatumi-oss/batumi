@@ -33,7 +33,7 @@ Niedostępne są okresy kolidujące z `CONFIRMED`, niewygasłym `PENDING_PAYMENT
 ## 4. Rezerwacja
 Statusy: `PENDING_PAYMENT`, `CONFIRMED`, `CANCELLED`, `EXPIRED`, `COMPLETED`.
 
-Przepływ: wybór dat → dostępność → cena → dane i zgody → 15-minutowa blokada → płatność → zweryfikowany webhook → `CONFIRMED` → e-mail.
+Przepływ: wybór dat → dostępność → cena → dane i zgody → 24-godzinna blokada → płatność → zweryfikowany webhook → `CONFIRMED` → e-mail.
 
 Noc wyjazdu nie jest zajęta. Rezerwacji nie usuwa się fizycznie. Zmiana cennika nie zmienia historycznej ceny.
 

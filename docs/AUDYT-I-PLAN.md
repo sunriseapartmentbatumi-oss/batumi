@@ -1,10 +1,36 @@
-> **Dotyczy `staging`:** ten dokument opisuje stan kodu na `staging` (kalendarz zakresu, panel admina, hero, workflow auto-merge, migracje 4–5 itd.). `main` (produkcja) otrzyma ten kod dopiero po promocji `staging` → `main` za zgodą Roberta (D033); do tego czasu opisane funkcje nie działają na produkcji.
+# Stan projektu, audyt dokumentacji i plan implementacji
 
-# Audyt dokumentacji i plan implementacji (2026-12-03)
+> **Dotyczy `staging`.** Opisane funkcje (formularz z blokadą 48 h, panel, powiadomienia, cron, popup z projektami regulaminu) są wdrożone na `staging`; Production (`main`) działa na wcześniejszej wersji kodu do czasu osobnej zgody Roberta/Konrada (D033/D034).
 
-Stan: `staging` po PR #1–#49. Audyt przeglądowy (lektura dokumentów i grep kodu); nie uruchamiano aplikacji ani CI. Bez nowych decyzji D; dane wrażliwe (bank, SMS, paszport, numer kierowcy) poza repo.
+## Stan na 5 grudnia 2026 r.
+
+- **Środowisko testowe.** Ostatnia wersja funkcjonalna to `a2b6b8f`. Vercel wdrożył ją pomyślnie, a kontrole PR #74 przeszły. Na stronie głównej są glob otwierający spacer fotograficzny, animowana pogoda, zegar z fazą Księżyca, dźwięki Bulwaru Batumi i ilustracja „I ❤️ BATUMI”. Na telefonie zdjęcie jest nad opisem, a menu ma ikonę otwierania i zamyka się po kliknięciu poza nim. Galeria zachowuje proporcje zdjęć. [Strona testowa](https://test.sunriseapartmentbatumi.pl/) · [PR #44](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/44) · [PR #63](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/63) · [PR #71](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/71) · [PR #72](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/72) · [Kontrole PR #74](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/74/checks)
+- **Formularz rezerwacji.** Nowe zapytanie blokuje termin na 48 godzin. Potwierdzenie terminu w panelu uruchamia wysyłkę wiadomości do gościa w skonfigurowanym środowisku. Formularz ma wybór dat i gości oraz okna z projektami regulaminu i polityki prywatności. Płatności są na etapie wyboru modelu. [Formularz testowy](https://test.sunriseapartmentbatumi.pl/rezerwacja) · [PR #60](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/60) · [PR #62](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/62)
+- **Panel administracyjny.** Ma własną nawigację, czytelniejszą diagnostykę, kalendarz z paskami pobytów i listę rezerwacji z domyślnym widokiem aktywnych pobytów oraz paginacją. Konto testowe jest potrzebne do odbioru widoków po zalogowaniu i przejścia całej ścieżki rezerwacji. [Panel testowy](https://test.sunriseapartmentbatumi.pl/admin) · [PR #68](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/68) · [PR #73](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/73) · [PR #74](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/74)
+- **Produkcja.** Domena `sunriseapartmentbatumi.pl` działa i pokazuje wcześniejszą wersję serwisu. Ostatnie scalenie na `main` (`53f1ad9`) dotyczyło dokumentacji. Wdrożenie zmian ze `staging` wymaga osobnej decyzji po odbiorze. [Strona produkcyjna](https://sunriseapartmentbatumi.pl/) · [PR #58](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/58)
+
+W Chromium sprawdzono mobilną stronę główną, spacer, odtwarzanie dźwięku, oba okna z projektami dokumentów, link WhatsApp i ekran logowania. Pełna próba rezerwacji i kontrola panelu po zalogowaniu pozostają do wykonania.
+
+Limit gości i standardowe godziny pobytu są już zatwierdzone. Apartament przyjmuje do trzech dorosłych bez dzieci lub do dwóch dorosłych z maksymalnie dwojgiem dzieci. Standardowe zameldowanie zaczyna się o 14:00, a wymeldowanie jest do 11:00 czasu Batumi. Robert uzgadnia godzinę zameldowania z gośćmi i potwierdza ją w recepcji. Projekty regulaminu powinny uwzględnić te ustalenia. [D108](DECISIONS.md)
+
+### Decyzje do akceptacji Roberta
+
+| Nr | Sprawa | Stan lub decyzja potrzebna od Roberta |
+|---|---|---|
+| 1 | Metraż oferty | **Zatwierdzone 5 grudnia.** Około 41 m² powierzchni wewnętrznej i balkon około 6 m². [Rejestr faktów F010](stage-0/rejestr_faktow.csv) |
+| 2 | Blokada terminu | **Zatwierdzone 5 grudnia.** Nowe zapytanie blokuje termin na 48 godzin. Robert otrzymuje alerty i ręcznie potwierdza rezerwację w panelu. [Pytanie 41](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
+| 3 | Regulamin i prywatność | Zgłoś poprawki do projektów i potwierdź skierowanie ich do weryfikacji prawnej. Ustal, kto występuje jako wynajmujący i administrator danych oraz jakie zasady pobytu dotyczą zwierząt. Dane do projektu należy przekazać prywatnie. [Projekty w formularzu](https://test.sunriseapartmentbatumi.pl/rezerwacja) |
+| 4 | Ceny i zasady rozliczeń | Potwierdź lub skoryguj propozycję minimum 2 nocy, cen w USD i pobytu bez kaucji. Do ustalenia są ceny sezonowe, zaliczka, zasady dla rezerwacji last minute, anulowania i zwrotów. [Pytania 37–42](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
+| 5 | Sposób płatności | Wybierz, czy opracowujemy ręczny przelew na start, badamy gruzińską bramkę, czy pozostajemy przy zapytaniach bez płatności przez stronę. Analiza opisuje także wariant z podmiotem w UE. [Warianty płatności](PAYMENTS-RESEARCH.md#3-warianty) |
+| 6 | WhatsApp | Wybierz, czy kontakt ma pozostać publiczny, przejść na osobne konto do wynajmu, czy być przekazywany dopiero po potwierdzeniu rezerwacji. [Kontakt na stronie testowej](https://test.sunriseapartmentbatumi.pl/kontakt) |
+| 7 | Domena .com | Potwierdź, czy zostajemy przy `.pl`, czy rozważamy również `.com` z przekierowaniem. [Pytanie 33](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
+| 8 | Przewodnik | Wybierz, które polecenia opracować najpierw, np. rejs, delfinarium, wyjazd w góry lub Turcję. Wskaż, do których możesz przekazać zdjęcia lub filmy. [Przewodnik](https://test.sunriseapartmentbatumi.pl/przewodnik) |
+
+Punkt 3 wymaga decyzji przed odbiorem wersji produkcyjnej. **Po stronie Konrada** pozostają sprawdzenie migracji i konfiguracji środowiska produkcyjnego, pełna próba rezerwacji z zalogowanym panelem oraz hosting filmu do spaceru.
 
 ## 1. Rozbieżności (dokument → kod)
+
+Punkt wyjścia audytu z 3 grudnia: `staging` po PR #1–#49. Audyt obejmował lekturę dokumentacji i kodu. Poniższe wpisy zachowują kontekst tego sprawdzenia.
 
 | # | Plik | Dokument mówi | Stan faktyczny | Status |
 |---|---|---|---|---|
@@ -14,7 +40,7 @@ Stan: `staging` po PR #1–#49. Audyt przeglądowy (lektura dokumentów i grep k
 | 4 | `archive/CONTINUE-2026-12-03.md` | pole tekstu hero 24% z przewijaniem | auto-height, bez scrolla (#48) | poprawione |
 | 5 | `DECISIONS.md` D075 | „brak auto-merge, merge ręczny” | auto-merge do `staging` | **poprawione** – D075 zaktualizowane (decyzja Konrada): auto-merge tylko do `staging`, `main` za zgodą Roberta |
 | 6 | `DECISIONS.md` D014/D019/D020/D021 | Open (min. pobyt, max gości, check-in/out) | D108 ustala limit gości i godziny 14:00/11:00; D019/D020 wciąż „Open” | do uzgodnienia (adnotacja „Superseded by D108” = decyzja) |
-| 7 | `src/lib/site.ts`, strony PL/EN | 42 m² | Robert podał 40,41 m² + balkon ~6 m² (status 2.12); rejestr faktów/SEO do sprawdzenia | **kod do poprawy** (osobny PR, wymaga potwierdzenia: 40,41 vs 41) |
+| 7 | `src/lib/site.ts`, strony PL/EN | Metraż wymagał potwierdzenia | Robert zatwierdził przybliżony metraż. Treści PL/EN i metadane korzystają ze wspólnych wartości w `site.ts`. | poprawione 2026-12-05 |
 | 8 | `archive/ROBERT-KONRAD-STATUS-2026-12-02.md` | m.in. pole 24%, PR #44 otwarty, `main`=3121934 | hero auto-height; stan PR/main zmienny | zarchiwizowany w `docs/archive/` (migawka) |
 | 9 | `archive/ROBERT-KONRAD-STATUS` §4 | min. 2 noce, USD, zwroty 14 dni | kod: min. pobyt 1 (neutralny default), brak cen | zgodnie: niezaimplementowane (Open) |
 | 10 | `SETUP.md`, `ARCHITECTURE.md` | domena `test-sunrise-batumi.vercel.app` | status wskazuje także `test.sunriseapartmentbatumi.pl` | **rozstrzygnięte** (Konrad): `.pl` docelowa, `test.` = staging, vercel.app pomocnicza; docs i kod (`site-url.ts`) zaktualizowane |
@@ -28,16 +54,16 @@ Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview
 Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane (czeka na decyzję/odpowiedź).
 
 ### P0 – przed publikacją produkcyjną
-1. ⛔ Korekta metrażu (7) – **czeka na Roberta**: pytanie 32 w `docs/stage-0/pytania_do_wlasciciela.md` (opcje 40 / 40,41 / 41 / 42 / inna, ze źródłem; lista miejsc do zmiany w tym pytaniu).
-2. ⬜ Migracje na produkcji (5 plików, kolejno; D072) – Konrad, ręcznie.
+1. ✅ Metraż oferty potwierdzony przez Roberta i ujednolicony w treściach PL/EN.
+2. ⬜ Migracje na produkcji (kolejno, D072) – Konrad, ręcznie. Potwierdzenia e-mail wymagają migracji `20261205110000`.
 3. ⬜ Zmienne środowiskowe Production (w tym `CRON_SECRET`; `GUEST_EMAIL_ENABLED` dopiero z własną domeną nadawcy) – Konrad.
 4. ⬜ Ochrona gałęzi (D076) i potwierdzenie ustawień – Konrad.
 5. ⛔ Promocja `staging` → `main` – tylko po jawnej zgodzie Roberta/Konrada (D033/D034).
-6. 🟡 Domena `.pl` wybrana (rozstrzygnięte); DNS/zakup/przypięcie do Production – Konrad po zgodzie (D050/D066). ⛔ Domena `.com`: **czeka na Roberta** – pytanie 33 w `docs/stage-0/pytania_do_wlasciciela.md` (kupować? przekierowanie; jedna domena kanoniczna).
+6. 🟡 Domena `.pl` wybrana i dostępna. Konrad potwierdzi konfigurację DNS domeny dla maili do gości. ⛔ Domena `.com` czeka na decyzję Roberta (pytanie 33).
 
 ### P1 – reguły biznesowe Roberta (wszystkie ⛔ do czasu decyzji; nie aktywować Open)
 7. Sezon i ceny (USD), min. 2 noce (D014) → potrzebne: tabela sezonów, waluta (D046/D048).
-8. Hold 24 h (dziś `p_hold_minutes` konfigurowalne) – po decyzji wpisać wartość.
+8. ✅ Blokada nowego zapytania trwa 48 godzin (D109). Alert SMS i e-mail potwierdzający dla gościa wymagają konfiguracji opisanej w [SETUP](SETUP.md#6e-powiadomienia-e-mail-i-sms).
 9. Zaliczka 30% / pełna płatność (D012), anulacje i zwroty 14 dni (D013), brak kaucji – zależne od regulaminu i prawnika (D047/D049).
 10. Nowe pola formularza (np. godzina przyjazdu) – wymagają migracji (nowy plik) i decyzji.
 11. Płatności (D011/D048, TBC/Przelewy24) – Faza C, zależne od 7–9; webhook jako źródło prawdy, idempotencja.
@@ -45,28 +71,56 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 12. Przypomnienia: 🟡 kod i cron są; włączenie maili dla gości zależy od domeny nadawcy (D077/D078).
 
 ### P2 – jakość
-13. 🟡 Testy: 78 jednostkowych/integracyjnych (logika zakresu, walidacja, akcje); ⬜ brak e2e (Playwright) kalendarza i formularza, ⬜ brak testów admina.
-14. ⬜ SEO/Lighthouse: pomiar wyników, strukturalne dane (po korekcie metrażu), indeksacja dopiero po publikacji (obecnie noindex).
+13. 🟡 **102 testy jednostkowe i integracyjne** obejmują m.in. logikę rezerwacji, dokumenty prawne, listę rezerwacji i układ kalendarza administracyjnego. Do wykonania pozostaje pełna próba formularza, zapisu i obsługi rezerwacji w zalogowanym panelu.
+14. ⬜ SEO/Lighthouse: pomiar wyników, przegląd danych strukturalnych i indeksacja po publikacji.
 15. 🟡 A11y: kontrasty sprawdzane skryptami per PR; ⬜ audyt całościowy (axe, czytnik ekranu, kalendarz klawiaturą).
-16. ⬜ Analityka + zgoda cookies; ⬜ polityki prawne (regulamin, prywatność) – zależne od D049.
-16a. ⏳ **Admin: przegląd i redesign** – zaplanowane na później, czeka na zrzuty ekranu od Konrada. (1) Konrad dostarcza 2–3 zrzuty (dashboard, lista rezerwacji, szczegóły rezerwacji na telefonie) → ocena wyglądu. (2) Ewentualny pełniejszy redesign: nawigacja boczna/górna, ikony, widok kalendarza, formularze (apartament, udogodnienia, blokady) w stylu formularza rezerwacji. (3) Weryfikacja w przeglądarce i na mobile – po #41 sprawdzono tylko kontrast skryptem, nie wizualnie. Bez zmian logiki/uwierzytelniania; bez migracji.
+16. ⬜ Analityka i zgoda cookies czekają na ustalenia prawne (D049).
+16b. ⏳ **Regulamin i polityka prywatności – drafty w popupie formularza** (`src/content/legal.ts`, wersja zgód `draft-2026-12-05` zapisywana w `terms_version`/`privacy_version`): wdrożone jako PROJEKT, **czeka na Roberta** (pytanie 47: treść, dane administratora, pola `[DO POTWIERDZENIA]`) i weryfikację prawnika. Brak osobnych stron `/regulamin` i `/polityka-prywatnosci`.
+16a. ⏳ **Admin: przegląd i redesign** – zaplanowane na później, czeka na zrzuty ekranu od Konrada. (1) Konrad dostarcza 2–3 zrzuty (dashboard, lista rezerwacji, szczegóły rezerwacji na telefonie) → ocena wyglądu. (2) Ewentualny pełniejszy redesign: nawigacja boczna/górna, ikony, widok kalendarza, formularze (apartament, udogodnienia, blokady) w stylu formularza rezerwacji. (3) Weryfikacja w przeglądarce i na mobile – po #41 sprawdzono tylko kontrast skryptem, nie wizualnie. Bez zmian logiki/uwierzytelniania; bez migracji. ✅ Zrobione (2026-12-04): admin ma własny root layout `src/app/(admin)` – jedna granatowa belka (nawigacja, „Zobacz stronę ↗", Wyloguj) bez nagłówka i stopki gościa; baner STAGING zachowany; belka na stronie logowania bez menu. Kalendarz admina zrobiony (2026-12-04): ciągłe paski pobytów zawijane po tygodniach (koniec = dzień wyjazdu), statusy odróżnione kolorem, wzorem i ikoną (oczekująca / potwierdzona / blokada) z legendą, imię lub referencja, liczba osób i godzina wygaśnięcia holdu (Asia/Tbilisi), podświetlony dzisiejszy dzień, nawigacja jako przyciski, lista na mobile. Lista rezerwacji przebudowana pod duży wolumen (2026-12-04): domyślnie „Aktywne" (oczekujące + potwierdzone, pobyty niezakończone, od najbliższego przyjazdu), „Wszystkie"/pojedyncze statusy w filtrze, paginacja serwerowa 25/stronę z licznikiem „Wyniki: N · strona X z Y", kompaktowe wiersze (status: ikona + tekst + kolor; oczekujące wyróżnione z „do" godziną holdu), karty <900 px; CSV eksportuje cały wynik filtra (limit techniczny 5000 wierszy). Reszta punktu (zrzuty, redesign pozostałych widoków) nadal czeka.
 
 ### P3 – treści (czekają na Roberta)
+17a. ⏳ **Przewodnik – rozbudowa:** czy dodawać kolejne rekomendacje (wycieczki z kierowcą, Turcja, inne) i kto dostarcza szczegóły/zdjęcia – **czeka na Roberta** (pytanie 45). Nagłówek nie podaje już liczby pozycji; strona zapowiada „wkrótce".
+17b. ⏳ **Kontakt – numer WhatsApp:** publicznie czy dopiero po potwierdzeniu rezerwacji (prywatność/RODO vs konwersja) – **czeka na Roberta** (pytanie 46). Dziś numer jest na stronie Kontakt.
 17. ⬜ Przewodnik: port/rejs, delfinarium, starówka, Zeda Chkhutuneti, Turcja – po materiałach i weryfikacji nazw/cen/godzin; bez niezweryfikowanych twierdzeń.
 18. ⬜ Spacer 360°/film – hosting do ustalenia (Konrad).
 19. ⬜ Odpowiedzi na `stage-0/pytania_do_wlasciciela.md` (część A) i uzupełnienie `rejestr_faktow.csv`/`site.ts`; Smart TV 46" do potwierdzenia.
 20. ✅ Zrobione: strona PL/EN, rezerwacja z kalendarzem i limitem gości, panel admina (nowy wygląd), diagnostyka, hero z ilustracjami AI, galeria/spacer, widżety, auto-merge do staging.
 
 ## 3. Zależności (skrót)
-Metraż → SEO/dane strukturalne. Decyzje 7–9 → regulamin → płatności (11). Domena (6) → maile do gości (12) → produkcja z pełnym przepływem. Migracje produkcyjne (2) i env (3) → promocja (5).
+Decyzje 7–9 → regulamin → płatności (11). Domena (6) → maile do gości (12) → produkcja z pełnym przepływem. Migracje produkcyjne (2) i env (3) → promocja (5).
 
 ## 4. Punkt kontynuacji (przeniesiony z `archive/CONTINUE-2026-12-03.md`, stan 2026-12-03)
 
-- Zatwierdzona paleta: granat #182B3A, szampańskie ramki #D8C8AE, kość słoniowa #FAF7F1, delikatne złote akcenty; typografia Cormorant Garamond / Manrope; sześć ilustracji AI, dobrowolny ambient.
-- Hero: panel auto-height bez scrolla, sterowanie pod kadrem (CLAUDE.md pkt 9).
+- Paleta łączy granat #182B3A, szampańskie ramki #D8C8AE, kość słoniową #FAF7F1 i złote akcenty. Serwis używa Manrope, sześciu ilustracji AI i dźwięków bulwaru z autostartem zależnym od przeglądarki.
+- Panel tekstowy dostosowuje wysokość do treści. Na telefonie jest pod zdjęciem, a na komputerze u dołu kadru. Sterowanie jest pod kadrem.
 - Opracowane zdjęcia wnętrza i cztery widoki z balkonu; basen poza ofertą. Morze/plaża ok. 200 m w linii prostej (metoda: `content/SEA-DISTANCE.md`; nie jako odległość piesza).
 - Robert dostarczy zdjęcia/filmy: port i rejs, delfinarium, starówka, wycieczka z kierowcą do restauracji w Zeda Chkhutuneti, Turcja (herbata, Rize; opcjonalnie bazar Hopa). Nazwa lokalu, przystanki, godziny i ceny wymagają weryfikacji; nie publikować dawnych kosztów jako cennika; numeru kierowcy brak w repo.
 
-## 5. Nieścisłości wymagające decyzji (bez zmian w D)
+## 5. Przegląd reguł biznesowych (2026-12-06)
 
-Metraż (pyt. 32, Robert); D014 i D021 pozostają Open (D019/D020 oznaczone jako zastąpione przez D108); domena `.com` (Robert).
+Legenda: **Zdecydowane** = potwierdzone przez Roberta (źródło); **W kodzie** = zaimplementowane; **Otwarte** = tylko propozycja/rozmowa, nie aktywować (CLAUDE.md zasada 3). Nie zapisujemy tu danych prywatnych (konta, numery, dokumenty).
+
+| Reguła | Zdecydowane? (źródło) | W kodzie? | Uwagi |
+|---|---|---|---|
+| Blokada nowego zapytania 48 h | Tak – D109, pytanie 41 (5.12) | Tak – `HOLD_HOURS = 48` (`policy.ts`), formularz i projekt regulaminu | Starsze 24 h (status 1.12, D009, PRODUCT) nieaktualne – poprawione |
+| Ręczne potwierdzenie przez Roberta w panelu | Tak – D109 | Tak – akcja „Potwierdź” w `/admin` | Mail do gościa po potwierdzeniu zależy od `GUEST_EMAIL_ENABLED`, domeny i migracji (SETUP §6e) |
+| Alert e-mail + SMS dla właściciela | Tak – D109 | Tak, jeśli skonfigurowano Resend/Twilio | Konfiguracja po stronie Konrada |
+| Limit gości, 14:00/11:00 | Tak – D108 | Tak | – |
+| Metraż ok. 41 m² + balkon ok. 6 m² | Tak – 5.12, F010, pyt. 32 | Tak – `apartmentArea` w `site.ts` | Brak rozbieżności 41/42 w kodzie ani docs (archiwum 2.12 zawiera stare wartości – migawka) |
+| Sezon 25.10 – wymeldowanie 5.05 | Rozmowa 1.12 (`PROJECT-STATUS-2026-12-01`, gałąź docs) – nie jako D | Nie | Otwarte (tabela sezonów, D046/D048) |
+| Cena 50 USD/noc | Rozmowa 1.12; tylko okres 29.11.2026–05.05.2027 | Nie (brak cen) | Otwarte; nie rozszerzać na kolejne sezony |
+| Min. 2 noce, USD, brak kaucji | Propozycja (D014 Open, pyt. 37–42) | Nie (min. pobyt 1) | Otwarte, czeka na Roberta |
+| Zaliczka 30% w 3 dni, reszta 14 dni przed przyjazdem | Propozycja (D012 Open, pyt. 39) | Nie | Otwarte; `PAYMENTS-RESEARCH` to propozycja |
+| Anulowanie, zwroty 14 dni (zastępuje 30) | Propozycja (D013 Open, pyt. 38) | Nie | Otwarte; zależne od regulaminu/prawnika |
+| Last minute (pełna płatność w 24 h) | Propozycja (pyt. 39) | Nie | Otwarte |
+| Przypomnienia 21 dni (gość) / 14 dni (alert dla gospodarza o dokumencie) | Zaakceptowane ustnie 1.12, bez D; zależne od zaparkowanych kwestii prawnych | Nie. Działa tylko cron D083: mail do gościa `REMINDER_DAYS_BEFORE` dni (domyślnie 3) przed przyjazdem | Rozbieżność reguły z kodem – nie zmieniamy bez decyzji |
+| Płatności, wybór wariantu (pyt. 34–44) | Nie | Nie | Czeka na Roberta |
+| Przewodnik – rozbudowa (pyt. 45) | Nie | Zapowiedź „wkrótce” | Czeka na Roberta |
+| WhatsApp na stronie vs po potwierdzeniu (pyt. 46) | Nie | Numer publicznie na Kontakcie | Czeka na Roberta |
+| Regulamin i prywatność (pyt. 47) | Nie – projekt | Popup z draftami (`legal.ts`) | Wymaga Roberta i prawnika |
+
+Wykryte i poprawione niespójności: hold 24 h / 15 min w `PRODUCT.md`, `PAYMENTS-RESEARCH.md`, `DECISIONS.md` (D009 i wiersz śladu); numer „po D108” w `CLAUDE.md` (teraz D109). Do uzgodnienia z Robertem bez zmian w kodzie: reguła przypomnień 21/14 dni vs. kod (domyślnie 3 dni).
+
+## 6. Nieścisłości wymagające decyzji (bez zmian w D)
+
+D014 i D021 pozostają Open (D019/D020 oznaczone jako zastąpione przez D108). Domena `.com` czeka na decyzję Roberta.
