@@ -1,5 +1,7 @@
 # SETUP – uruchomienie środowiska i CI/CD (runbook)
 
+> **Dotyczy `staging`.** Sekcje §6i (płatności – DB) i §6j (min. noce i sezon) opisują migracje i funkcje obecne na `staging`; na `main` (Production) kodu ani migracji jeszcze nie ma do czasu promocji.
+
 Dla: Konrad (konfiguracja), Robert (wiedza, jak to działa). Zasady: D034 (bez wydatków bez zgody), D057 (żadnych sekretów w repozytorium), D068 (merge do `main` = publikacja, tylko po zatwierdzeniu przez Roberta lub Konrada).
 
 Konta zakłada Konrad samodzielnie. Agent/automatyzacja nie zakłada kont, nie kupuje domen i nie wdraża na produkcję.
@@ -160,6 +162,21 @@ Ulepszenia panelu (pulpit, filtry, szczegóły, CSV, kalendarz) nie wymagają no
 - **Zmienne (Vercel → Preview i Production):** `CRON_SECRET` – dowolny długi losowy ciąg (Vercel dołącza go automatycznie jako `Authorization: Bearer`; bez niego endpoint zwraca 401); `REMINDER_DAYS_BEFORE` – opcjonalnie.
 - **Uwaga:** Vercel uruchamia crony wyłącznie dla wdrożenia **Production**; na Preview/stagingu endpoint można sprawdzić ręcznie: `curl -H "Authorization: Bearer <CRON_SECRET>" <adres>/api/cron/przypomnienia`. Status ostatniego uruchomienia: `/admin/diagnostyka` (wymaga `app_events`).
 - Treść maila zawiera standardowe godziny pobytu i informację o uzgodnieniu zameldowania (D108). Dojazd, odbiór kluczy i kontakt w szablonie nadal wymagają uzupełnienia.
+
+## 6j. Minimalny pobyt i sezon rezerwacji (migracja `20261208130000_booking_rules_season.sql`)
+Konfiguracja w `/admin/apartament`: **minimalna liczba nocy** (istniejące `properties.minimum_stay_nights`; domyślna dla nowych wierszy 2 – propozycja D012, Open) i **sezon** (`season_start`/`season_end`, tekst `MM-DD`, powtarza się co roku; puste = brak ograniczenia). Migracja nie wpisuje żadnych wartości sezonu – ustawiasz je w panelu po potwierdzeniu z Robertem (25.10–5.05 z rozmowy to wciąż `[DO POTWIERDZENIA]`).
+- Stosuj ręcznie w SQL Editor, najpierw staging. Idempotentna. Dodaje kolumny + CHECK, funkcję `stay_in_season` i nową wersję `create_pending_reservation` (13 arg., ta sama sygnatura; wrapper z `p_guest_locale` działa bez zmian).
+- Przed migracją kod działa: sezon jest ignorowany, minimum czytane z istniejącej kolumny; zapis sezonu w panelu zwraca komunikat z odsyłaczem tutaj.
+- Istniejący wiersz zachowuje dotychczasowe `minimum_stay_nights` (zmieniono tylko wartość domyślną dla nowych); ustaw je w panelu.
+- Semantyka sezonu: pobyt mieści się w całości w jednym oknie sezonu – przyjazd ≥ początek, wyjazd ≤ koniec (włącznie). Ostatnia dozwolona noc to noc przed dniem końca; wyjazd w dniu końca sezonu jest dozwolony. Początek późniejszy niż koniec (np. 10-25 → 05-05) = sezon przez przełom roku.
+- Podwójna walidacja: (1) formularz/kalendarz (pomocniczo: wyszarzone daty, podpowiedź), (2) akcja serwera (`bookingSchema`), (3) RPC w bazie (`min_stay`, `season`). Sezon **nie zastępuje** blokad terminów (`calendar_blocks`) – działają niezależnie.
+
+## 6i. Przygotowanie bazy pod płatności (bez bramki)
+
+- **Migracja (Konrad, ręcznie w SQL Editor, najpierw staging, potem produkcja – D072):** `supabase/migrations/20261208120000_reservation_payments.sql`. Idempotentna. Dodaje do `reservations` niezależne od statusu rezerwacji pola `deposit_status`/`balance_status` (`not_required`/`pending`/`paid`/`refunded`/`failed`, domyślnie `not_required`), kwoty (`*_amount_minor`, NULL), terminy (`*_due_at`, NULL), daty wpłat, `payment_method`, `payment_note`; tabelę `reservation_payments` (księga wpłat i zwrotów, tylko odczyt dla admina) oraz funkcję `record_reservation_payment` (jedyna ścieżka zapisu z panelu).
+- **Kolejność:** kod działa przed migracją (panel pokazuje „moduł płatności nieaktywny”, lista bez plakietki); po migracji w `/admin/rezerwacje/<id>` pojawiają się akcje zaliczki/całości. Formularz gościa, RPC `create_pending_reservation` i e-maile bez zmian.
+- **Nie ma reguł biznesowych:** żadna kwota, procent ani termin zaliczki nie jest wpisany (D012–D014 Open); wartości ustawia się per rezerwacja. Walutę i sumę niosą istniejące `currency` (domyślnie PLN, D008) i `total_amount_minor`.
+- **Dane wrażliwe:** nie wpisuj numerów kont/IBAN ani danych karty w `payment_note`/księdze (pole ma limit 500 znaków, to tylko krótka notatka).
 
 ## 6h. Naprawa historii migracji (Supabase)
 

@@ -90,6 +90,8 @@ check (minimum_stay_nights is null or minimum_stay_nights >= 1)
 ```
 `minimum_stay_nights` pozostaje `NULL`, dopóki reguła biznesowa nie zostanie zatwierdzona.
 
+> Aktualizacja 2026-12-08: w schemacie kolumna ma `default 1`, od migracji `20261208130000` nowe wiersze dostają 2 (konfigurowalna propozycja D012, nie decyzja). Doszły `properties.season_start`/`season_end` (`MM-DD`, powtarzalny sezon, NULL/NULL = bez ograniczenia; CHECK: oba albo żadne, różne). Egzekwowane w RPC `create_pending_reservation` (`min_stay`, `season`) i `stay_in_season`; szczegóły: `docs/SETUP.md` §6j.
+
 ## 7. Calendar blocks
 ```sql
 id uuid primary key default gen_random_uuid(),
@@ -121,6 +123,8 @@ Utworzenie rezerwacji przechodzi przez funkcję PostgreSQL/RPC, która w jednej 
 Przeterminowane `pending_payment` są cyklicznie ustawiane na `expired`; implementacja musi być bezpieczna wobec równoległego webhooka.
 
 ## 9. Payments
+
+> **Przygotowanie DB (migracja `20261208120000_reservation_payments`, bez bramki i bez zmian flow rezerwacji).** `reservations` ma niezależne od `status` pola `deposit_status`/`balance_status` (CHECK: `not_required`, `pending`, `paid`, `refunded`, `failed`; domyślnie `not_required`), `deposit_amount_minor`/`balance_amount_minor`, `deposit_due_at`/`balance_due_at`, `deposit_paid_at`/`balance_paid_at`, `payment_method`, `payment_note` (domyślnie NULL). Tabela `reservation_payments` (part `deposit|balance`, direction `payment|refund`, amount_minor > 0, currency, method, paid_at, external_reference, note, recorded_by) jest dopisywaną księgą; pola w `reservations` to stan zbiorczy aktualizowany w jednej transakcji przez `record_reservation_payment` (SECURITY DEFINER, wymaga `is_admin()` lub service_role). RLS: odczyt księgi tylko admin, brak zapisu bezpośredniego, brak dostępu anon. Wybór „księga + pola zbiorcze, bez triggera”: statusy `pending`/`failed` nie wynikają z samej księgi, więc trigger nie wystarcza; jedna funkcja pilnuje spójności i dozwolonych przejść. Waluta i suma: istniejące `currency`/`total_amount_minor`. Żadna reguła (procent zaliczki, terminy) nie jest wpisana – D012–D014 Open. Krok migracji: `docs/SETUP.md` §6i.
 Każdy rekord zawiera `reservation_id`, `provider`, `provider_payment_id`, `provider_event_id`, `status`, kwotę, walutę i znaczniki czasu. Unikalne częściowe indeksy na `(provider, provider_payment_id)` oraz `(provider, provider_event_id)` zapewniają idempotencję. `metadata jsonb` nie może zawierać danych kart ani zbędnych PII.
 
 ## 10. RLS

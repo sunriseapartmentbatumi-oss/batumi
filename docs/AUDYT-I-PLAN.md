@@ -67,6 +67,8 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 9. Zaliczka 30% / pełna płatność (D012), anulacje i zwroty 14 dni (D013), brak kaucji – zależne od regulaminu i prawnika (D047/D049).
 10. Nowe pola formularza (np. godzina przyjazdu) – wymagają migracji (nowy plik) i decyzji.
 11. Płatności (D011/D048, TBC/Przelewy24) – Faza C, zależne od 7–9; webhook jako źródło prawdy, idempotencja.
+11c. ✅ **Min. noce i sezon w konfiguracji apartamentu** (`/admin/apartament`, migracja `20261208130000`, SETUP §6j): wartości ustawiane w panelu, domyślnie brak sezonu; podwójna walidacja (serwer + RPC), blokady terminów niezależne. Sezon 25.10–5.05 i min. 2 noce nadal `[DO POTWIERDZENIA]` – nie są wpisane w kod ani dane.
+11b. 🟡 **DB pod płatności przygotowana** (migracja `20261208120000`, do zastosowania ręcznie przez Konrada, najpierw staging): osobne statusy zaliczki i całości, księga wpłat, ręczne oznaczanie w panelu. Bez bramki i bez reguł biznesowych (kwoty NULL).
 11a. ⛔ **Płatności – research i wybór wariantu** (`docs/PAYMENTS-RESEARCH.md`): przepływ request-to-book, dostawcy (Stripe nie obsługuje Gruzji; bramki gruzińskie Flitt/BoG iPay/Payze do weryfikacji), warianty A/B/C. Wariant A (przelew + umowa + ręczna wysyłka) to opcja do decyzji Roberta, nie domyślny MVP; wymagałby w adminie akcji „potwierdź przelew” i „wyślij umowę i regulamin”. **Czeka na decyzję Roberta** (pytania 34–44).
 12. Przypomnienia: 🟡 kod i cron są; włączenie maili dla gości zależy od domeny nadawcy (D077/D078).
 
@@ -81,6 +83,8 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 ### P3 – treści (czekają na Roberta)
 17a. ⏳ **Przewodnik – rozbudowa:** czy dodawać kolejne rekomendacje (wycieczki z kierowcą, Turcja, inne) i kto dostarcza szczegóły/zdjęcia – **czeka na Roberta** (pytanie 45). Nagłówek nie podaje już liczby pozycji; strona zapowiada „wkrótce".
 17b. ⏳ **Kontakt – numer WhatsApp:** publicznie czy dopiero po potwierdzeniu rezerwacji (prywatność/RODO vs konwersja) – **czeka na Roberta** (pytanie 46). Dziś numer jest na stronie Kontakt.
+17c. ⏳ **Konto SMS (Twilio lub alternatywa) i doładowanie** – **czeka na Roberta** (pytanie 48): założenie konta, doładowanie (ok. 20 USD, do potwierdzenia w cenniku), numer odbiorcy alertów (przekazany Konradowi prywatnie). Robert nie wysyła Auth Tokena publicznie; Konrad podepnie dane w Vercel wg SETUP §6e. Wymogi nadawcy w Polsce: do sprawdzenia w Twilio. Do tego czasu alerty SMS pozostają nieaktywne.
+17d. ⏳ **Model cenowy (stała cena vs sezony/ceny zmienne)** – **czeka na Roberta** (pytanie 49). W kodzie cena jest `[DO POTWIERDZENIA]`, dlatego brak kwot rezerwacji, zaliczki i „Pozostało” w płatnościach do czasu decyzji. Informacja „50 USD/noc, 29.11.2026–5.05.2027” pochodzi z rozmowy, nie z decyzji (status bez zmian, D012–D014 Open).
 17. ⬜ Przewodnik: port/rejs, delfinarium, starówka, Zeda Chkhutuneti, Turcja – po materiałach i weryfikacji nazw/cen/godzin; bez niezweryfikowanych twierdzeń.
 18. ⬜ Spacer 360°/film – hosting do ustalenia (Konrad).
 19. ⬜ Odpowiedzi na `stage-0/pytania_do_wlasciciela.md` (część A) i uzupełnienie `rejestr_faktow.csv`/`site.ts`; Smart TV 46" do potwierdzenia.
