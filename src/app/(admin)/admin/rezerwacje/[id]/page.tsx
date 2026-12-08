@@ -66,24 +66,26 @@ export default async function ReservationDetail({ params, searchParams }: {
     <main>
       <h1>Rezerwacja {r.reference}</h1>
       {msg && Object.hasOwn(messages, msg) && <p role="status" className="admin-flash">{messages[msg]}</p>}
-      <dl className="card detail-list">
-        {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{k === "Status" ? <span className={`badge badge-${status}`}>{v}</span> : v}</dd></div>))}
-      </dl>
-      <PaymentsSection r={r} ledger={ledger} paymentsReady={paymentsReady} action={recordPayment} />
-      <p>Cena i opłaty: [DO POTWIERDZENIA]. Historia zmian statusu i notatki nie są jeszcze zapisywane (wymagałyby migracji).</p>
-      {(["confirmed", "cancelled", "completed"] as ReservationStatus[]).filter((to) => canTransition(status, to)).map((to) => (
-        <form key={to} action={changeStatus} className="inline-form">
-          <input type="hidden" name="id" value={r.id} />
-          <input type="hidden" name="to" value={to} />
-          <button type="submit" className={to === "confirmed" || to === "completed" ? "btn btn-submit" : "btn btn-danger"}>{to === "confirmed" ? "Potwierdź" : to === "cancelled" ? "Anuluj" : "Zakończ"}</button>
-        </form>
-      ))}
+      <div className="status-actions">
+        {(["confirmed", "cancelled", "completed"] as ReservationStatus[]).filter((to) => canTransition(status, to)).map((to) => (
+          <form key={to} action={changeStatus} className="inline-form">
+            <input type="hidden" name="id" value={r.id} />
+            <input type="hidden" name="to" value={to} />
+            <button type="submit" className={to === "confirmed" || to === "completed" ? "btn btn-submit" : "btn btn-danger"}>{to === "confirmed" ? "Potwierdź" : to === "cancelled" ? "Anuluj" : "Zakończ"}</button>
+          </form>
+        ))}
       {status === "confirmed" && canSendConfirmation && !r.confirmation_email_sent_at && msg !== "confirmation-not-recorded" && (
         <form action={retryConfirmationEmail} className="inline-form">
           <input type="hidden" name="id" value={r.id} />
           <button type="submit" className="btn btn-submit">Wyślij e-mail potwierdzający</button>
         </form>
       )}
+      </div>
+      <dl className="card detail-list">
+        {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{k === "Status" ? <span className={`badge badge-${status}`}>{v}</span> : v}</dd></div>))}
+      </dl>
+      <PaymentsSection r={r} ledger={ledger} paymentsReady={paymentsReady} action={recordPayment} />
+      <p>Cena i opłaty: [DO POTWIERDZENIA]. Historia zmian statusu i notatki nie są jeszcze zapisywane (wymagałyby migracji).</p>
       <p><Link href="/admin/rezerwacje">← Lista rezerwacji</Link></p>
     </main>
   );

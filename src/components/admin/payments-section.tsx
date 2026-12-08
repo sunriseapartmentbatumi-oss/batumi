@@ -12,7 +12,8 @@ export function PaymentsSection({ r, ledger, paymentsReady, action }: {
 }) {
   const money = (minor: number | null | undefined) => (minor == null ? "—" : `${(minor / 100).toFixed(2)} ${r.currency}`);
   const ops = paymentsReady ? availableOps({ deposit_status: r.deposit_status as PaymentStatus, balance_status: r.balance_status as PaymentStatus }) : [];
-  const totals = paymentTotals(ledger, r.total_amount_minor);
+  const priceKnown = r.total_amount_minor != null && r.total_amount_minor > 0;
+  const totals = paymentTotals(ledger, priceKnown ? r.total_amount_minor : null);
   const today = new Date().toISOString().slice(0, 10);
   const recordPayment = action;
   return (
@@ -39,8 +40,8 @@ export function PaymentsSection({ r, ledger, paymentsReady, action }: {
               })}
             </div>
             <p className="pay-totals">
-              Całość rezerwacji: <strong>{money(r.total_amount_minor)}</strong> · Wpłacono: <strong>{money(totals.paid)}</strong>
-              {totals.remaining != null && <> · Pozostało: <strong>{money(totals.remaining)}</strong></>}
+              Całość rezerwacji: <strong>{priceKnown ? money(r.total_amount_minor) : "— (cena do ustalenia)"}</strong> · Wpłacono: <strong>{money(totals.paid)}</strong>
+              {priceKnown && totals.remaining != null && <> · Pozostało: <strong>{money(totals.remaining)}</strong></>}
             </p>
             {ops.length > 0 ? (
               <details className="pay-form-wrap" open={ops.some((o) => o.to === "paid")}>
