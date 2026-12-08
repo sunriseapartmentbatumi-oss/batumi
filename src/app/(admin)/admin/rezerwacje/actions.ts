@@ -10,7 +10,7 @@ import { sendGuestEmail } from "@/lib/booking/server";
 import { routePath } from "@/lib/i18n";
 import { contact } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
-import { canPaymentTransition, paymentActionSchema, parseAmountMinor } from "@/lib/payments/status";
+import { canPaymentTransition, paymentActionSchema, parseAmountMinor, parsePaymentOp } from "@/lib/payments/status";
 import type { Reservation } from "@/types/database";
 
 type AdminDb = Awaited<ReturnType<typeof requireAdmin>>["db"];
@@ -106,7 +106,9 @@ export async function retryConfirmationEmail(formData: FormData) {
 
 export async function recordPayment(formData: FormData) {
   const { db } = await requireAdmin();
-  const parsed = paymentActionSchema.safeParse(Object.fromEntries(formData));
+  const raw = Object.fromEntries(formData);
+  const op = parsePaymentOp(raw.op);
+  const parsed = paymentActionSchema.safeParse(op ? { ...raw, part: op.part, to: op.to } : raw);
   if (!parsed.success) redirect("/admin/rezerwacje?msg=invalid");
   const { id, part, to, amount, method, paidAt, note } = parsed.data;
   const back = (msg: string): never => {

@@ -60,3 +60,28 @@ export const paymentActionSchema = z.object({
   paidAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal("")),
   note: z.string().trim().max(500).optional(),
 });
+
+export type PaymentOp = { value: string; part: PaymentPart; to: "paid" | "refunded"; label: string };
+
+// Dozwolone operacje w jednym formularzu: wartość "część:cel" (np. "deposit:paid").
+export function availableOps(r: { deposit_status: PaymentStatus; balance_status: PaymentStatus }): PaymentOp[] {
+  const out: PaymentOp[] = [];
+  for (const to of ["paid", "refunded"] as const) {
+    for (const part of ["deposit", "balance"] as PaymentPart[]) {
+      const st = part === "deposit" ? r.deposit_status : r.balance_status;
+      if (canPaymentTransition(st, to)) out.push({ value: `${part}:${to}`, part, to, label: to === "paid" ? `${PART_LABELS[part]} wpłacona` : `Zwrot: ${PART_LABELS[part].toLowerCase()}` });
+    }
+  }
+  return out;
+}
+
+export function parsePaymentOp(op: unknown): { part: PaymentPart; to: "paid" | "refunded" } | null {
+  const m = typeof op === "string" ? /^(deposit|balance):(paid|refunded)$/.exec(op) : null;
+  return m ? { part: m[1] as PaymentPart, to: m[2] as "paid" | "refunded" } : null;
+}
+
+// Suma netto z księgi (wpłaty minus zwroty) i pozostałość względem sumy rezerwacji, jeśli znana.
+export function paymentTotals(ledger: { direction: string; amount_minor: number }[], total: number | null | undefined) {
+  const paid = ledger.reduce((a, p) => a + (p.direction === "refund" ? -p.amount_minor : p.amount_minor), 0);
+  return { paid, remaining: total == null ? null : Math.max(0, total - paid) };
+}
