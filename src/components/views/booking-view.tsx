@@ -3,6 +3,8 @@ import { serverClient } from "@/lib/booking/server";
 import type { DateRange } from "@/lib/booking/availability";
 import { BookingForm } from "@/app/(pl)/rezerwacja/form";
 import { showUnavailableRanges } from "@/lib/booking/visibility";
+import { loadBookingRules } from "@/lib/booking/rules-server";
+import { DEFAULT_RULES } from "@/lib/booking/rules";
 import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 
 async function unavailable(): Promise<DateRange[]> {
@@ -17,6 +19,8 @@ export async function BookingView({ locale }: { locale: Locale }) {
   const showTaken = showUnavailableRanges();
   // Zakresy zawsze trafiają do kalendarza (blokada dat, bez danych gości); lista "Zajęte terminy" tylko poza produkcją.
   const ranges = (await unavailable()).sort((a, b) => a.check_in.localeCompare(b.check_in));
+  const db = serverClient();
+  const rules = db ? await loadBookingRules(db) : DEFAULT_RULES;
   const today = new Date().toISOString().slice(0, 10);
   return (
     <main className="page page-booking">
@@ -37,7 +41,7 @@ export async function BookingView({ locale }: { locale: Locale }) {
       )}
       <p>{ui.notConfirmed}</p>
       <p>{getContent(locale).arrivalNote}</p>
-      <BookingForm locale={locale} today={today} unavailable={ranges} />
+      <BookingForm locale={locale} today={today} unavailable={ranges} rules={rules} />
       <p><Link href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
       <p><Link href={routePath("home", locale)}>{ui.backHome}</Link></p>
     </main>

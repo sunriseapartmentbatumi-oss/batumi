@@ -9,6 +9,8 @@ export type Property = {
   name: string;
   currency: string;
   minimum_stay_nights: number;
+  season_start?: string | null; // "MM-DD", powtarzalny co roku; brak = bez ograniczenia
+  season_end?: string | null;
   cleaning_fee_minor: number;
   extra_guest_fee_minor: number;
   tax_amount_minor: number;

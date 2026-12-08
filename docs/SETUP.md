@@ -161,6 +161,14 @@ Ulepszenia panelu (pulpit, filtry, szczegóły, CSV, kalendarz) nie wymagają no
 - **Uwaga:** Vercel uruchamia crony wyłącznie dla wdrożenia **Production**; na Preview/stagingu endpoint można sprawdzić ręcznie: `curl -H "Authorization: Bearer <CRON_SECRET>" <adres>/api/cron/przypomnienia`. Status ostatniego uruchomienia: `/admin/diagnostyka` (wymaga `app_events`).
 - Treść maila zawiera standardowe godziny pobytu i informację o uzgodnieniu zameldowania (D108). Dojazd, odbiór kluczy i kontakt w szablonie nadal wymagają uzupełnienia.
 
+## 6j. Minimalny pobyt i sezon rezerwacji (migracja `20261208130000_booking_rules_season.sql`)
+Konfiguracja w `/admin/apartament`: **minimalna liczba nocy** (istniejące `properties.minimum_stay_nights`; domyślna dla nowych wierszy 2 – propozycja D012, Open) i **sezon** (`season_start`/`season_end`, tekst `MM-DD`, powtarza się co roku; puste = brak ograniczenia). Migracja nie wpisuje żadnych wartości sezonu – ustawiasz je w panelu po potwierdzeniu z Robertem (25.10–5.05 z rozmowy to wciąż `[DO POTWIERDZENIA]`).
+- Stosuj ręcznie w SQL Editor, najpierw staging. Idempotentna. Dodaje kolumny + CHECK, funkcję `stay_in_season` i nową wersję `create_pending_reservation` (13 arg., ta sama sygnatura; wrapper z `p_guest_locale` działa bez zmian).
+- Przed migracją kod działa: sezon jest ignorowany, minimum czytane z istniejącej kolumny; zapis sezonu w panelu zwraca komunikat z odsyłaczem tutaj.
+- Istniejący wiersz zachowuje dotychczasowe `minimum_stay_nights` (zmieniono tylko wartość domyślną dla nowych); ustaw je w panelu.
+- Semantyka sezonu: pobyt mieści się w całości w jednym oknie sezonu – przyjazd ≥ początek, wyjazd ≤ koniec (włącznie). Ostatnia dozwolona noc to noc przed dniem końca; wyjazd w dniu końca sezonu jest dozwolony. Początek późniejszy niż koniec (np. 10-25 → 05-05) = sezon przez przełom roku.
+- Podwójna walidacja: (1) formularz/kalendarz (pomocniczo: wyszarzone daty, podpowiedź), (2) akcja serwera (`bookingSchema`), (3) RPC w bazie (`min_stay`, `season`). Sezon **nie zastępuje** blokad terminów (`calendar_blocks`) – działają niezależnie.
+
 ## 6h. Naprawa historii migracji (Supabase)
 
 Migracje były początkowo wklejane ręcznie w SQL Editor, więc `supabase_migrations.schema_migrations` na stagingu może być niepełna, a check GitHuba „Supabase Preview” może zgłaszać błąd. Przyczyny nie zgadujemy – potrzebny jest log (GitHub → PR/commit → check „Supabase Preview” → Details; Supabase → Database → Migrations) [DO POTWIERDZENIA: treść błędu od Konrada].

@@ -2,12 +2,14 @@
 import { useMemo, useState } from "react";
 import type { DateRange } from "@/lib/booking/availability";
 import { addDays, checkRange, isNightBlocked } from "@/lib/booking/range";
+import { DEFAULT_RULES, checkStayRules, isDateInSeason, ruleMessage, type BookingRules } from "@/lib/booking/rules";
 import { getUi, type Locale } from "@/lib/i18n";
 
 type Props = {
   locale: Locale;
   today: string;
   unavailable: DateRange[];
+  rules?: BookingRules;
   checkIn: string;
   checkOut: string;
   onChange: (checkIn: string, checkOut: string) => void;
@@ -22,7 +24,7 @@ function shiftMonth(iso: string, delta: number) {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + delta, 1)).toISOString().slice(0, 10);
 }
 
-export function BookingCalendar({ locale, today, unavailable, checkIn, checkOut, onChange }: Props) {
+export function BookingCalendar({ locale, today, unavailable, rules = DEFAULT_RULES, checkIn, checkOut, onChange }: Props) {
   const ui = getUi(locale).form;
   const [month, setMonth] = useState(() => monthStart(checkIn || today));
   const [message, setMessage] = useState("");
@@ -46,12 +48,21 @@ export function BookingCalendar({ locale, today, unavailable, checkIn, checkOut,
     const choosingEnd = checkIn && !checkOut && date > checkIn;
     if (choosingEnd) {
       const r = checkRange(checkIn, date, unavailable, today);
+      const rule = r.ok ? checkStayRules(checkIn, date, rules) : null;
+      if (rule) {
+        setMessage(ruleMessage(rule, locale));
+        return;
+      }
       if (!r.ok) {
         setMessage(ui.calConflict);
         return;
       }
       setMessage("");
       onChange(checkIn, date);
+      return;
+    }
+    if (!isDateInSeason(date, rules)) {
+      setMessage(ruleMessage({ kind: "season", start: rules.seasonStart!, end: rules.seasonEnd! }, locale));
       return;
     }
     if (isNightBlocked(date, unavailable)) {
@@ -62,6 +73,8 @@ export function BookingCalendar({ locale, today, unavailable, checkIn, checkOut,
     onChange(date, "");
   }
 
+  const seasonHint = rules.seasonStart && rules.seasonEnd ? ruleMessage({ kind: "season", start: rules.seasonStart, end: rules.seasonEnd }, locale) : "";
+  const stayHint = [rules.minNights > 1 ? ruleMessage({ kind: "min_nights", minNights: rules.minNights }, locale) : "", seasonHint].filter(Boolean).join(". ");
   const hint = message || (checkIn && !checkOut ? ui.calPickOut : !checkIn ? ui.calHint : "");
 
   return (
@@ -77,19 +90,20 @@ export function BookingCalendar({ locale, today, unavailable, checkIn, checkOut,
           if (!date) return <span key={`e${i}`} />;
           const past = date < today;
           const blocked = isNightBlocked(date, unavailable);
+          const offSeason = !past && !isDateInSeason(date, rules);
           const isStart = date === checkIn;
           const isEnd = date === checkOut;
           const inside = checkIn && checkOut && date > checkIn && date < checkOut;
-          const cls = ["cal-day", blocked && "is-taken", past && "is-past", (isStart || isEnd) && "is-edge", inside && "is-inside"].filter(Boolean).join(" ");
+          const cls = ["cal-day", blocked && "is-taken", (past || offSeason) && "is-past", (isStart || isEnd) && "is-edge", inside && "is-inside"].filter(Boolean).join(" ");
           return (
             <button
               key={date}
               type="button"
               className={cls}
               disabled={past}
-              aria-disabled={blocked || undefined}
+              aria-disabled={blocked || offSeason || undefined}
               aria-pressed={isStart || isEnd || undefined}
-              aria-label={`${dateFmt.format(new Date(Date.parse(date)))}${blocked ? `, ${ui.legendTaken}` : ""}`}
+              aria-label={`${dateFmt.format(new Date(Date.parse(date)))}${blocked ? `, ${ui.legendTaken}` : ""}${offSeason ? `, ${ui.calOutOfSeason}` : ""}`}
               onClick={() => pick(date)}
             >
               {Number(date.slice(8))}
@@ -103,6 +117,7 @@ export function BookingCalendar({ locale, today, unavailable, checkIn, checkOut,
         <li><i className="sw sw-sel" />{ui.legendSelected}</li>
       </ul>
       <p className={message ? "cal-msg is-error" : "cal-msg"} role="status">{hint}</p>
+      {stayHint && <p className="cal-msg">{stayHint}.</p>}
       {checkIn && checkOut && nights?.ok && (
         <p className="cal-summary">
           <strong>{dateFmt.format(new Date(Date.parse(checkIn)))} – {dateFmt.format(new Date(Date.parse(checkOut)))}</strong>
