@@ -169,6 +169,13 @@ Konfiguracja w `/admin/apartament`: **minimalna liczba nocy** (istniejące `prop
 - Semantyka sezonu: pobyt mieści się w całości w jednym oknie sezonu – przyjazd ≥ początek, wyjazd ≤ koniec (włącznie). Ostatnia dozwolona noc to noc przed dniem końca; wyjazd w dniu końca sezonu jest dozwolony. Początek późniejszy niż koniec (np. 10-25 → 05-05) = sezon przez przełom roku.
 - Podwójna walidacja: (1) formularz/kalendarz (pomocniczo: wyszarzone daty, podpowiedź), (2) akcja serwera (`bookingSchema`), (3) RPC w bazie (`min_stay`, `season`). Sezon **nie zastępuje** blokad terminów (`calendar_blocks`) – działają niezależnie.
 
+## 6i. Przygotowanie bazy pod płatności (bez bramki)
+
+- **Migracja (Konrad, ręcznie w SQL Editor, najpierw staging, potem produkcja – D072):** `supabase/migrations/20261208120000_reservation_payments.sql`. Idempotentna. Dodaje do `reservations` niezależne od statusu rezerwacji pola `deposit_status`/`balance_status` (`not_required`/`pending`/`paid`/`refunded`/`failed`, domyślnie `not_required`), kwoty (`*_amount_minor`, NULL), terminy (`*_due_at`, NULL), daty wpłat, `payment_method`, `payment_note`; tabelę `reservation_payments` (księga wpłat i zwrotów, tylko odczyt dla admina) oraz funkcję `record_reservation_payment` (jedyna ścieżka zapisu z panelu).
+- **Kolejność:** kod działa przed migracją (panel pokazuje „moduł płatności nieaktywny”, lista bez plakietki); po migracji w `/admin/rezerwacje/<id>` pojawiają się akcje zaliczki/całości. Formularz gościa, RPC `create_pending_reservation` i e-maile bez zmian.
+- **Nie ma reguł biznesowych:** żadna kwota, procent ani termin zaliczki nie jest wpisany (D012–D014 Open); wartości ustawia się per rezerwacja. Walutę i sumę niosą istniejące `currency` (domyślnie PLN, D008) i `total_amount_minor`.
+- **Dane wrażliwe:** nie wpisuj numerów kont/IBAN ani danych karty w `payment_note`/księdze (pole ma limit 500 znaków, to tylko krótka notatka).
+
 ## 6h. Naprawa historii migracji (Supabase)
 
 Migracje były początkowo wklejane ręcznie w SQL Editor, więc `supabase_migrations.schema_migrations` na stagingu może być niepełna, a check GitHuba „Supabase Preview” może zgłaszać błąd. Przyczyny nie zgadujemy – potrzebny jest log (GitHub → PR/commit → check „Supabase Preview” → Details; Supabase → Database → Migrations) [DO POTWIERDZENIA: treść błędu od Konrada].
