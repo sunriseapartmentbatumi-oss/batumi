@@ -65,6 +65,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 9. Zaliczka 30% / pełna płatność (D012), anulacje i zwroty 14 dni (D013), brak kaucji – zależne od regulaminu i prawnika (D047/D049).
 10. Nowe pola formularza (np. godzina przyjazdu) – wymagają migracji (nowy plik) i decyzji.
 11. Płatności (D011/D048, TBC/Przelewy24) – Faza C, zależne od 7–9; webhook jako źródło prawdy, idempotencja.
+11b. 🟡 **DB pod płatności przygotowana** (migracja `20261208120000`, do zastosowania ręcznie przez Konrada, najpierw staging): osobne statusy zaliczki i całości, księga wpłat, ręczne oznaczanie w panelu. Bez bramki i bez reguł biznesowych (kwoty NULL).
 11a. ⛔ **Płatności – research i wybór wariantu** (`docs/PAYMENTS-RESEARCH.md`): przepływ request-to-book, dostawcy (Stripe nie obsługuje Gruzji; bramki gruzińskie Flitt/BoG iPay/Payze do weryfikacji), warianty A/B/C. Wariant A (przelew + umowa + ręczna wysyłka) to opcja do decyzji Roberta, nie domyślny MVP; wymagałby w adminie akcji „potwierdź przelew” i „wyślij umowę i regulamin”. **Czeka na decyzję Roberta** (pytania 34–44).
 12. Przypomnienia: 🟡 kod i cron są; włączenie maili dla gości zależy od domeny nadawcy (D077/D078).
 

@@ -10,6 +10,7 @@ import { sendGuestEmail } from "@/lib/booking/server";
 import { routePath } from "@/lib/i18n";
 import { contact } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
+import { canPaymentTransition, paymentActionSchema, parseAmountMinor } from "@/lib/payments/status";
 import type { Reservation } from "@/types/database";
 
 type AdminDb = Awaited<ReturnType<typeof requireAdmin>>["db"];
@@ -101,4 +102,34 @@ export async function retryConfirmationEmail(formData: FormData) {
   }
   if (!booking) finishConfirmation(id.data, "transition");
   finishConfirmation(id.data, await sendConfirmation(db, booking));
+}
+
+export async function recordPayment(formData: FormData) {
+  const { db } = await requireAdmin();
+  const parsed = paymentActionSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) redirect("/admin/rezerwacje?msg=invalid");
+  const { id, part, to, amount, method, paidAt, note } = parsed.data;
+  const back = (msg: string): never => {
+    revalidatePath("/admin/rezerwacje");
+    revalidatePath(`/admin/rezerwacje/${id}`);
+    redirect(`/admin/rezerwacje/${id}?msg=${msg}`);
+  };
+  const { data: current, error: readError } = await db.from("reservations").select("*").eq("id", id).maybeSingle();
+  if (readError || !current) back("payment-error");
+  const from = part === "deposit" ? current?.deposit_status : current?.balance_status;
+  if (!from) back("payment-unavailable");
+  if (!from || !canPaymentTransition(from, to)) back("payment-transition");
+  const needsAmount = to === "paid" || to === "refunded";
+  const amountMinor = needsAmount ? parseAmountMinor(amount ?? "") : null;
+  if (needsAmount && amountMinor === null) back("payment-amount");
+  const { error } = await db.rpc("record_reservation_payment", {
+    p_reservation_id: id, p_part: part, p_to: to, p_amount_minor: amountMinor,
+    p_method: method || null, p_paid_at: paidAt ? `${paidAt}T12:00:00Z` : null, p_note: note || null,
+  });
+  if (error) {
+    logDbError("admin.recordPayment", error, { part, to });
+    await recordEvent("admin_action_error", "admin.recordPayment", { code: error.code ?? null });
+    back("payment-error");
+  }
+  back("payment-saved");
 }

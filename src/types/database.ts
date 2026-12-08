@@ -1,5 +1,6 @@
 // Ręcznie zsynchronizowane z supabase/migrations. Po zmianie schematu wygeneruj ponownie: supabase gen types typescript (docs/DATA-MODEL.md §12).
 export type ReservationStatus = "pending_payment" | "confirmed" | "cancelled" | "expired" | "completed";
+export type PaymentStatus = "not_required" | "pending" | "paid" | "refunded" | "failed";
 export type BookingSource = "direct" | "phone" | "airbnb" | "booking" | "other";
 
 type Timestamps = { created_at: string; updated_at: string };
@@ -62,6 +63,32 @@ export type Reservation = {
   reminder_sent_at: string | null;
   cancelled_at: string | null;
   completed_at: string | null;
+  // Pola płatności (migracja 20261208120000) – przed jej zastosowaniem nie ma ich w odpowiedzi.
+  deposit_status?: PaymentStatus;
+  balance_status?: PaymentStatus;
+  deposit_amount_minor?: number | null;
+  balance_amount_minor?: number | null;
+  deposit_due_at?: string | null;
+  balance_due_at?: string | null;
+  deposit_paid_at?: string | null;
+  balance_paid_at?: string | null;
+  payment_method?: string | null;
+  payment_note?: string | null;
 } & Timestamps;
+
+export type ReservationPayment = {
+  id: string;
+  reservation_id: string;
+  part: "deposit" | "balance";
+  direction: "payment" | "refund";
+  amount_minor: number;
+  currency: string;
+  method: string | null;
+  paid_at: string;
+  external_reference: string | null;
+  note: string | null;
+  recorded_by: string | null;
+  created_at: string;
+};
 
 export type AdminProfile = { user_id: string; role: string; is_active: boolean; created_at: string };

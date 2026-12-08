@@ -55,5 +55,8 @@ Pełna automatyzacja i dobra dokumentacja, ale wymaga podmiotu w kraju obsługiw
 ## 4. Rekomendacja robocza
 Do czasu odpowiedzi Roberta nie implementować płatności. Kolejność: odpowiedzi na pytania 34–44 → decyzja o wariancie → regulamin/umowa (D047/D049) → projekt statusów i migracji → implementacja. Wariant A najtańszy technicznie, ale najdroższy operacyjnie; B/C wymagają podmiotu.
 
+## 4a. Stan implementacji (2026-12-08)
+Baza jest **przygotowana** (migracja `20261208120000_reservation_payments`, `docs/SETUP.md` §6i): osobne statusy zaliczki i całości, kwoty/terminy jako NULL oraz księga wpłat; panel admina pozwala ręcznie oznaczyć wpłatę lub zwrot. **Nie ma bramki, e-maili o płatności ani zmian w formularzu gościa.** Wybór metody płatności, kwoty i terminów nadal czeka na Roberta (pytania 34–44).
+
 ## 5. Powiązania
 `docs/stage-0/pytania_do_wlasciciela.md` (pytania 34–44), `docs/AUDYT-I-PLAN.md` (P1, pozycja 11a), `docs/DECISIONS.md` (D011, D012, D013, D048).
