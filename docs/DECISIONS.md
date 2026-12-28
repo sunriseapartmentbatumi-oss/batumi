@@ -98,6 +98,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D111 | **Zewnętrzne linki zakupu ubezpieczenia (Allianz, Generali) i grafiki:** klient kupuje samodzielnie, oczekiwany dokument od razu po angielsku. | Open (linki, grafiki, warunki do weryfikacji) | Robert dostarczy materiały; przed dodaniem sprawdzić wymogi gruzińskie, wydanie polisy po angielsku oraz charakter odsyłaczy i wymagane oznaczenia. Bez zmian rezerwacji i bez obietnic przed potwierdzeniem. |
 | D112 | **Dwa niezależne rotujące banery ubezpieczycieli pod panelem informacyjnym**: Allianz pierwszy i Generali drugi; makieta bez aktywnych linków, właściwe grafiki i porównanie po dostarczeniu materiałów. | Accepted (układ testowy); Open (oferty i linki) | Robert 28.12.2026; preferencja Allianz, deklarowane polisy po gruzińsku wymagają sprawdzenia konkretnego produktu przed aktywacją. [Dokumentacja](content/TRAVEL-INSURANCE.md). |
 
+| D113 | **Porównanie wariantów ubezpieczeń bezpośrednio pod dwoma banerami**: tytuł „Jaki wariant ubezpieczenia jadąc do Gruzji?”, rodzinny przykład 2+1 / 7 dni, Allianz niebieski, Generali czerwony, PL/EN. | Accepted (podgląd staging); Open (finalne ceny i materiały) | Robert 28.12.2026; ceny Allianz orientacyjne, Generali do wyceny, bez ostatecznego rankingu lub gwarancji zgodności. [Zakres i dalsze kroki](content/TRAVEL-INSURANCE.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

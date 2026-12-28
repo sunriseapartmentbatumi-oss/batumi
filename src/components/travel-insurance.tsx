@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { InsuranceBanners } from "./insurance-banners";
+import { InsuranceComparison } from "./insurance-comparison";
 
 const sources = {
   law: "https://www.matsne.gov.ge/ka/document/view/6728816",
@@ -43,6 +44,7 @@ export function TravelInsurance({ locale }: { locale: Locale }) {
         </div>
       </div>
       <InsuranceBanners locale={locale} />
+      <InsuranceComparison locale={locale} />
     </section>
   );
 }
