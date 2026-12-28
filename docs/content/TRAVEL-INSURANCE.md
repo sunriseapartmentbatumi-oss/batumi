@@ -28,10 +28,17 @@ Wyjątki dotyczą m.in. odpowiednich wiz i paszportów dyplomatycznych oraz słu
 - Zwięzłe opracowanie w języku strony, widoczne minimum 30 000 GEL, pełny czas pobytu, język i forma dokumentu, kontrola graniczna i odsyłacze do urzędowych źródeł. Ubezpieczenie nie jest częścią ceny wynajmu ani procesu rezerwacji.
 - Komponent `src/components/travel-insurance.tsx`, dołączony do współdzielonego `HomeView`; CSS w `src/app/globals.css`. Nie zmienia płatności za apartament ani modelu danych.
 
+## Banery Allianz i Generali – makieta testowa (D112)
+
+- Robert zlecił dwa oddzielne zmieniające się banery pod panelem informacyjnym, Allianz pierwszy (preferencja właściciela) i Generali drugi; desktop obok siebie, telefon jeden pod drugim.
+- Na stagingu neutralna makieta tekstowa, bez oficjalnych logotypów, grafik i linków handlowych, z rotacją co 7 sekund, zatrzymaniem i ręcznym przewijaniem; respektuje ograniczenie ruchu.
+- Robert przekazał, że obie docelowe polisy są tłumaczone na gruziński i spełniają warunki Gruzji. To informacja właściciela, nie niezależna weryfikacja produktu: przed aktywacją odsyłaczy sprawdzić konkretny dokument/polisę oraz zakres. Wcześniejsza informacja o języku angielskim pozostaje do wyjaśnienia dla konkretnych produktów; przepisy dopuszczają angielski lub gruziński.
+- Po dostarczeniu materiałów przygotować porównanie obu ofert zgodnie z rzeczywistymi warunkami, bez faworyzowania na podstawie niezweryfikowanych parametrów.
+
 ## Kolejny krok – po dostarczeniu linków i grafik
 
 - [ ] Robert dostarcza dwa dokładne linki zewnętrzne (Allianz i Generali) i grafiki sprzedażowe wraz z potwierdzeniem uprawnień do ich wykorzystania.
-- [ ] Sprawdzić zakres terytorialny (Gruzja), zdrowotny/NNW, sumy/limity, możliwość objęcia wszystkich turystów i całego okresu, treść wymaganych danych oraz automatyczne udostępnienie polisy w j. angielskim. Wymaga potwierdzenia konkretnego produktu, bez gwarantowania zgodności przed weryfikacją.
+- [ ] Sprawdzić zakres terytorialny (Gruzja), zdrowotny/NNW, sumy/limity, możliwość objęcia wszystkich turystów i całego okresu, treść wymaganych danych oraz automatyczne udostępnienie polisy w j. gruzińskim lub angielskim. Wymaga potwierdzenia konkretnego produktu, bez gwarantowania zgodności przed weryfikacją.
 - [ ] Dodać dwie karty/linki z grafikami w tym samym panelu. Zakup dokonywany samodzielnie przez klienta na zewnętrznym serwisie, bez przekazywania danych z Sunrise i bez pobierania płatności przez Sunrise.
 - [ ] Ustalić charakter linków (informacyjne, partnerskie/afiliacyjne itd.) i ewentualne właściwe oznaczenia oraz wymagania dystrybucyjne przed publikacją. Nie wstawiać pustych linków ani niepotwierdzonych obietnic.
 - [ ] Sprawdzić aktualność wymogów, widok PL/EN na desktopie i telefonie, odsyłacze, dostępność klawiaturową oraz CI. Publikacja produkcyjna osobno po zgodzie Roberta/Konrada.
