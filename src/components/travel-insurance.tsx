@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { InsuranceBanners } from "./insurance-banners";
 
 const sources = {
   law: "https://www.matsne.gov.ge/ka/document/view/6728816",
@@ -41,6 +42,7 @@ export function TravelInsurance({ locale }: { locale: Locale }) {
           <p className="travel-insurance-source-note">{en ? "Summary of official requirements; exceptions are listed in the Georgian notice. Sources checked: 28 December 2026. Links open in new tabs." : "Opracowanie na podstawie oficjalnych przepisów; wyjątki od obowiązku wymieniono w komunikacie gruzińskim. Weryfikacja: 28.12.2026 r. Linki otwierają się w nowych kartach."}</p>
         </div>
       </div>
+      <InsuranceBanners locale={locale} />
     </section>
   );
 }
