@@ -5,6 +5,7 @@ import { HeroSlider } from "../hero-slider";
 import { Gallery } from "../gallery";
 import { RoomTour } from "../room-tour";
 import { BatumiNow } from "../batumi-now";
+import { TravelInsurance } from "../travel-insurance";
 import { ApartmentVideo } from "../apartment-video";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
@@ -43,6 +44,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
       </HeroSlider>
       <BatumiNow locale={locale} />
+      <TravelInsurance locale={locale} />
 
       <Section id="apartament" title={ui.home.apartment}>
         <div className="grid2">

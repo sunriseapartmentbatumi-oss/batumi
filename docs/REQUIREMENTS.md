@@ -135,6 +135,8 @@ Szczegóły i szablony: `SEO-CONTENT.md`.
 - **Przewodnik:** atrakcje, plaże, promenada, komunikacja, restauracje, aktywności rodzinne, sezonowość, wycieczki po Adżarii, praktyczne kwestie podróży; ceny/godziny/warunki z oficjalnych stron i data aktualizacji.
 - **Treści w repozytorium (D040):** pliki MDX/TS z frontmatter (data aktualizacji, źródła); bez CMS.
 
+- **Informacja o obowiązkowym ubezpieczeniu do Gruzji (D110):** na stronie głównej pod zegarem i pogodą pełnoszeroki, wyróżniony panel z wymaganiami wjazdowymi, datą weryfikacji i linkami do oficjalnych źródeł. W wersjach PL/EN. Linki do samodzielnego zakupu poza Sunrise pozostają otwarte do dostarczenia i zweryfikowania materiałów (D111); szczegóły w [notatce źródłowej](content/TRAVEL-INSURANCE.md).
+
 ## 18. SEO techniczne
 `sitemap.xml`, `robots.txt`, `canonical`, breadcrumbs, Open Graph, poprawne 404 i przekierowania, semantyczny HTML, obrazy WebP/AVIF z responsywnym `srcset`, lazy loading poza hero, cache. **Dane strukturalne (D058)** wyłącznie zgodne z realną zawartością i aktualnymi wytycznymi Google (np. Organization/Person, BreadcrumbList, FAQPage tylko jeśli zasadne); bez fałszywych ocen i bez obietnic rich results. Formularze: walidacja serwerowa, ochrona antyspamowa, rate limiting. Do czasu zgody na publikację środowiska nieprodukcyjne mają `noindex`.
 
