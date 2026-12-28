@@ -1,6 +1,6 @@
 # Obowiązkowe ubezpieczenie turystów wjeżdżających do Gruzji
 
-**Ustalenia Roberta i Jima, 28.12.2026.** D110 / D111. Stan: panel informacyjny przygotowany w gałęzi roboczej; publikacja produkcyjna tylko według D033. Linki i grafiki sprzedażowe oczekują na materiały właściciela (plan: 29.12.2026).
+**Ustalenia Roberta i Jima, 28.12.2026.** D110 / D111. Stan: panel informacyjny przygotowany. Robert 28.12.2026 zatwierdził udostępnienie panelu na stronie testowej (staging), jeszcze bez materiałów sprzedażowych; wdrożenie przez PR #86 zgodnie z D075. Publikacja produkcyjna tylko według D033. Linki i grafiki sprzedażowe oczekują na materiały właściciela (plan: 29.12.2026).
 
 ## Źródła pierwotne (sprawdzone 28.12.2026)
 
