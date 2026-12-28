@@ -35,6 +35,16 @@ Wyjątki dotyczą m.in. odpowiednich wiz i paszportów dyplomatycznych oraz słu
 - Robert przekazał, że obie docelowe polisy są tłumaczone na gruziński i spełniają warunki Gruzji. To informacja właściciela, nie niezależna weryfikacja produktu: przed aktywacją odsyłaczy sprawdzić konkretny dokument/polisę oraz zakres. Wcześniejsza informacja o języku angielskim pozostaje do wyjaśnienia dla konkretnych produktów; przepisy dopuszczają angielski lub gruziński.
 - Po dostarczeniu materiałów przygotować porównanie obu ofert zgodnie z rzeczywistymi warunkami, bez faworyzowania na podstawie niezweryfikowanych parametrów.
 
+## Porównanie wariantów – podgląd staging (D113, 28.12.2026)
+
+- Robert zatwierdził umieszczenie bezpośrednio pod banerami sekcji „Jaki wariant ubezpieczenia jadąc do Gruzji?” w tych samych barwach. Wersje PL/EN, karty responsywne, wspólna skala graficzna kosztów leczenia (5 mln PLN).
+- Symulacja: Batumi, 12–18.04.2027 (7 dni), roczniki 1990, 1992, 2017; wypoczynek, bez sportów wysokiego ryzyka, dodatkowych rozszerzeń i kodów rabatowych; żadnych danych rzeczywistych klientów.
+- Allianz „Moja podróż”: składki całej rodziny z kalkulacji 28.12.2026: Komfort 109 PLN, Plus 158 PLN, Ekstra 227 PLN, Max 354 PLN. Orientacyjne, nie oferta; dzienna składka na osobę = składka / 21.
+- Generali „Z myślą o podróży”: Oszczędny, Optymalny, Elastyczny; kalkulator nie wczytał listy krajów, brak wyceny dla Gruzji. Limity z publicznych materiałów produktowych, wariant Elastyczny – zakres do konfiguracji, nie gotowa wycena. Nie szacować ani nie wpisywać fikcyjnych cen.
+- Porównanie kosztów leczenia: Allianz odpowiednio 300 tys., 500 tys., 800 tys., 5 mln PLN; Generali 100 tys., 300 tys., do 5 mln PLN (leczenie i assistance wspólny limit). Pozostałe limity w `src/components/insurance-comparison.tsx`. Transport Allianz bez limitu kwotowego, Generali 10 mln PLN; wszystkie świadczenia według OWU.
+- Źródła sprawdzone 28.12.2026: [Allianz OWU od 21.05.2026](https://www.allianz.pl/content/dam/onemarketing/cee/azpl/dokumenty/turystyczne/moja-podroz/2026-05/MP-owu-przewodnik-05-26.pdf), [Generali OWU od 21.05.2026](https://www.generali.pl/media/Ogolne_Warunki_Ubezpieczenia_Generali_z_mysla_o_podrozy_obowiazujace_od_21_05_2026_r_9bc7c53061.pdf). Podgląd nie stanowi rekomendacji zakupowej ani potwierdzenia zgodności konkretnej polisy z przepisami Gruzji.
+- 29.12.2026: Robert dostarczy ceny oraz grafiki banerów, docelowe linki zakupu i materiały do weryfikacji. Zestawić oba rzeczywiste warianty na identycznych danych, sprawdzić strefę terytorialną Generali (Gruzja), język i zawartość dokumentu polisy. Dopiero po weryfikacji ustalić ewentualne wyróżnienie preferowanego Allianz i aktywować odsyłacze. Bez zmian na produkcji.
+
 ## Kolejny krok – po dostarczeniu linków i grafik
 
 - [ ] Robert dostarcza dwa dokładne linki zewnętrzne (Allianz i Generali) i grafiki sprzedażowe wraz z potwierdzeniem uprawnień do ich wykorzystania.
