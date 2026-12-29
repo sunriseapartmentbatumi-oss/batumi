@@ -5,23 +5,26 @@ import { BookingForm } from "@/app/(pl)/rezerwacja/form";
 import { showUnavailableRanges } from "@/lib/booking/visibility";
 import { loadBookingRules } from "@/lib/booking/rules-server";
 import { DEFAULT_RULES } from "@/lib/booking/rules";
+import { batumiDate, canSelectStay, type StaySelection } from "@/lib/stay-calendar";
 import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 
-async function unavailable(): Promise<DateRange[]> {
+async function unavailable(): Promise<DateRange[] | null> {
   const db = serverClient();
-  if (!db) return [];
-  const { data } = await db.rpc("get_unavailable_ranges");
-  return (data as DateRange[] | null) ?? [];
+  if (!db) return null;
+  const { data, error } = await db.rpc("get_unavailable_ranges");
+  return !error && Array.isArray(data) ? data as DateRange[] : null;
 }
 
-export async function BookingView({ locale }: { locale: Locale }) {
+export async function BookingView({ locale, requested }: { locale: Locale; requested?: StaySelection }) {
   const ui = getUi(locale).booking;
   const showTaken = showUnavailableRanges();
   // Zakresy zawsze trafiają do kalendarza (blokada dat, bez danych gości); lista "Zajęte terminy" tylko poza produkcją.
-  const ranges = (await unavailable()).sort((a, b) => a.check_in.localeCompare(b.check_in));
+  const fetched = await unavailable();
+  const ranges = (fetched ?? []).sort((a, b) => a.check_in.localeCompare(b.check_in));
   const db = serverClient();
   const rules = db ? await loadBookingRules(db) : DEFAULT_RULES;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = batumiDate();
+  const initialRange = fetched && requested && canSelectStay(requested.checkIn, requested.checkOut, { today, ranges, rules }) ? requested : undefined;
   return (
     <main className="page page-booking">
       <h1>{ui.title}</h1>
@@ -41,7 +44,7 @@ export async function BookingView({ locale }: { locale: Locale }) {
       )}
       <p>{ui.notConfirmed}</p>
       <p>{getContent(locale).arrivalNote}</p>
-      <BookingForm locale={locale} today={today} unavailable={ranges} rules={rules} />
+      <BookingForm locale={locale} today={today} unavailable={ranges} rules={rules} initialRange={initialRange} />
       <p><Link href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
       <p><Link href={routePath("home", locale)}>{ui.backHome}</Link></p>
     </main>

@@ -9,6 +9,7 @@ import { canAddGuest, checkRange } from "@/lib/booking/range";
 import type { DateRange } from "@/lib/booking/availability";
 import { LegalDialog } from "@/components/legal-dialog";
 import { DEFAULT_RULES, checkStayRules, type BookingRules } from "@/lib/booking/rules";
+import type { StaySelection } from "@/lib/stay-calendar";
 import { BookingCalendar } from "@/components/booking-calendar";
 
 const initial: BookingState = {};
@@ -39,12 +40,12 @@ function Counter({ label, value, name, more, less, canMore, canLess, onChange }:
   );
 }
 
-export function BookingForm({ locale = "pl", today, unavailable = [], rules = DEFAULT_RULES }: { locale?: Locale; today: string; unavailable?: DateRange[]; rules?: BookingRules }) {
+export function BookingForm({ locale = "pl", today, unavailable = [], rules = DEFAULT_RULES, initialRange }: { locale?: Locale; today: string; unavailable?: DateRange[]; rules?: BookingRules; initialRange?: StaySelection }) {
   const ui = getUi(locale).form;
   const [state, action, pending] = useActionState(submitBooking, initial);
   const [started] = useState(() => String(Date.now()));
   const v = (k: string, d = "") => state.values?.[k] ?? d;
-  const [range, setRange] = useState({ checkIn: v("check_in"), checkOut: v("check_out") });
+  const [range, setRange] = useState({ checkIn: v("check_in", initialRange?.checkIn), checkOut: v("check_out", initialRange?.checkOut) });
   const [adults, setAdults] = useState(Number(v("adults", "2")) || 2);
   const [children, setChildren] = useState(Number(v("children", "0")) || 0);
 

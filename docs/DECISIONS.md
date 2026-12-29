@@ -116,6 +116,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D122 | **Prognoza pogody na 3 kolejne pełne dni w kaflu pogody:** daty według czasu Batumi, miniatury w stylistyce D120, zakres temperatur z próbek modelu (min./maks.) oraz warunki dzienne. | Accepted (staging) | Robert 29.12.2026; to samo źródło MET Norway i pojedyncze pobranie danych, nie wymyślać brakujących wartości i nie przedstawiać próbek jako dokładnych ekstremów dobowych. [Dokumentacja](content/BATUMI-WEATHER.md). |
 
+| D123 | **Kalendarz pobytu i lotów na stronie głównej:** miesięczna siatka po spacerze, nagłówki PL/RU/EN/TR, 4 sezonowe ilustracje AI, święta ustawowe PL i GE, odrębne dni wolne administracji GE oraz zweryfikowane orientacyjne rozkłady lotów z Polski. | Accepted (staging) | Robert 29.12.2026; dostępność z tego samego RPC co formularz, odświeżanie co 30 s, wybór i przekazanie dat do formularza z ponowną walidacją. Noce [przyjazd, wyjazd), brak danych nie jest wolnym terminem. Loty statyczne, niepełne, z czasem lokalnym i źródłami; eSky jako odnośnik, nie integracja na żywo. [Dokumentacja](content/STAY-CALENDAR.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

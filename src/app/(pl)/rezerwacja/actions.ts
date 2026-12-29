@@ -1,4 +1,5 @@
 "use server";
+import { batumiDate } from "@/lib/stay-calendar";
 import { siteUrl } from "@/lib/site-url";
 import { bookingSchema, makeReference } from "@/lib/booking/validation";
 import { notifyByEmail, serverClient } from "@/lib/booking/server";
@@ -61,7 +62,7 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
     await recordEvent("booking_rate_limited", "submitBooking");
     return { error: "Zbyt wiele prób. Spróbuj ponownie za kilka minut.", values: echoValues(formData) };
   }
-  const today = new Date().toISOString().slice(0, 10);
+  const today = batumiDate();
   const db = serverClient();
   // Walidacja serwerowa reguł z konfiguracji apartamentu; twarda gwarancja jest dodatkowo w RPC (min_stay / season).
   const rules = db ? await loadBookingRules(db) : DEFAULT_RULES;
