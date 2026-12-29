@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
+import { getContent, getUi, routePath, sectionPath, type Locale } from "@/lib/i18n";
 import { HeroSlider } from "../hero-slider";
 import { Gallery } from "../gallery";
 import { RoomTour } from "../room-tour";
@@ -10,6 +10,7 @@ import { ApartmentVideo } from "../apartment-video";
 import { ApartmentFeatures, StayRules, TravelDirections } from "../apartment-features";
 import { StayCalendar } from "../stay-calendar";
 import { NeighbourhoodMap } from "../neighbourhood-map";
+import { AttractionCards } from "../attraction-cards";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -83,10 +84,15 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div className="neighbourhood-card">
           <div className="neighbourhood-copy">
             {c.area.paragraphs.map((p) => <p key={p}>{p}</p>)}
-            <p><Link href={routePath("guide", locale)}>{ui.home.seeGuide}</Link></p>
+            <p><Link href={sectionPath("atrakcje", locale)}>{ui.home.seeGuide}</Link></p>
           </div>
           <NeighbourhoodMap locale={locale} />
         </div>
+      </Section>
+
+      <Section id="atrakcje" title={c.guide.title} alt>
+        <p className="section-note">{c.guide.intro}</p>
+        <AttractionCards locale={locale} />
       </Section>
 
       <TravelInsurance locale={locale} />

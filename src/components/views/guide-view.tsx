@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getHeroArt } from "@/lib/hero-art";
-import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
+import { getContent, routePath, type Locale } from "@/lib/i18n";
+import { AttractionCards } from "../attraction-cards";
 
 export function GuideView({ locale }: { locale: Locale }) {
   const content = getContent(locale);
-  const ui = getUi(locale).guide;
   const g = content.guide;
   const bg = getHeroArt(locale)[2];
   return (
@@ -18,17 +18,8 @@ export function GuideView({ locale }: { locale: Locale }) {
         </div>
       </header>
       <section className="band">
-        <div className="wrap grid2">
-          {g.items.map((i, n) => (
-            <article className="card" key={i.title}>
-              <h2>{n + 1}. {i.title}</h2>
-              <p>{i.text}</p>
-              <p><a href={i.source} rel="noopener noreferrer" target="_blank">{ui.source}</a></p>
-            </article>
-          ))}
-        </div>
         <div className="wrap">
-          <p>{g.more}</p>
+          <AttractionCards locale={locale} headingLevel={2} />
           <p><Link className="btn" href={routePath("booking", locale)}>{content.hero.cta}</Link></p>
         </div>
       </section>

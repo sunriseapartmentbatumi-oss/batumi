@@ -128,6 +128,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D128 | **Okolica – mapa od razu widoczna:** domyślnie wczytać mapę bez przycisku uruchamiania; zachować nawigację i wymiary kafla. | Accepted (staging) | Robert 29.12.2026; zmienia sposób wczytywania z D127. Lazy loading w chwili zbliżania się do sekcji, informacja o połączeniu z Google i możliwość wyłączenia mapy; przycisk Street View ukryty do chwili dostępności zweryfikowanej panoramy. Przed produkcją zweryfikować politykę prywatności i zgodę na usługi zewnętrzne (D049). PL/EN, bez zmian produkcji. |
 
+| D129 | **Atrakcje – przewodnik po Batumi i pełna nawigacja:** na stronie głównej sześć kart (starówka, rejs jachtem, delfinarium, Bazar Hopa, Ogród Botaniczny, wycieczki z kierowcą). Te same karty na podstronie przewodnika. W menu dostępne wszystkie główne sekcje i dotychczasowe przyciski kontakt/rezerwacja/język. | Accepted (staging) | Robert 29.12.2026; sześć oddzielnych ilustracji AI z oznaczeniem niedokumentalnym; opisy PL/EN na podstawie Visit Batumi, Delfinarium i informacji o bazarze, weryfikacja 29.12.2026. Wycieczki: przykładowy kierunek Makhuntseti, szczegóły i cena tylko po uzgodnieniu; bez przypisywania usług kierowcy ani publikowania prywatnego kontaktu. Menu desktop w dwóch rzędach, na małym ekranie rozwijane, z rezerwacją zawsze widoczną; kotwice uwzględniają wysokość nagłówka. Film tylko gdy skonfigurowany. Bez zmian produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
