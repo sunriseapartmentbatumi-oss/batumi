@@ -8,3 +8,13 @@
 - Krople i płatki opadają, a składowa pozioma wiatru zmienia ich odchylenie. Efekt ilustracyjny, nie fizyczny model pogody ani radar. Brak kierunku = brak przesuwania chmur, opady pionowe; cisza wiatrowa poniżej 0,5 km/h. Bez aktualnych danych nie pokazujemy fikcyjnej pogody.
 - Animacja CSS, zatrzymywana poza ekranem, respektuje systemowe ograniczenie animacji i ma ręczne włączanie/wyłączanie. Dane odświeżane co 15 minut, stary lub niedostępny pomiar oznaczony jak wcześniej. Jednocześnie pobierane tylko aktualnie używane tło.
 - Bez zmian w rezerwacjach, ubezpieczeniach i produkcji. Testy pokrywają dobór obrazów, kierunki, prędkość oraz brak danych.
+
+
+## D121 — większy zegar i pory posiłków
+
+29.12.2026, staging, PL/EN.
+
+- Zwiększono rozmiar i czytelność godziny i temperatury; responsywna tarcza Księżyca o średnicy do 144 px (Ziemia 188,8 px). Tarcza nadal wykorzystuje istniejącą teksturę, a znormalizowana maska fazy skaluje się wraz z nią.
+- Pięć nowych fotorealistycznych ilustracji AI w WebP, dobieranych automatycznie według czasu `Asia/Tbilisi`: śniadanie 06:00–10:59, lunch 11:00–13:59, obiad 14:00–17:59, kolacja 18:00–22:59, spokojna noc 23:00–05:59. Przełączanie co minutę w zależności od zegara; bez karuzeli. 
+- To wyłącznie ozdobne inspiracje podróżnicze, nie regulamin godzin posiłków, menu, oferta wyżywienia ani zdjęcia konkretnego lokalu. Przy braku czasu nie pokazujemy zmyślonej pory.
+- Bez zmian w pozostałym działaniu pogody, rezerwacjach i produkcji. Testy granic okresów (w tym północ i czas letni w Polsce) oraz maski Księżyca.
