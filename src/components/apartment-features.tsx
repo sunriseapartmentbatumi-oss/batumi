@@ -3,17 +3,18 @@ import type { ReactNode } from "react";
 import { getContent, type Locale } from "@/lib/i18n";
 import styles from "./apartment-features.module.css";
 
-function FeatureCard({ id, title, image, alt, children }: {
+function FeatureCard({ id, title, image, imageHeight = 720, alt, children }: {
   id: string;
   title: string;
   image: string;
+  imageHeight?: number;
   alt: string;
   children: ReactNode;
 }) {
   return (
     <article id={id} className={styles.card} aria-labelledby={`${id}-heading`}>
       <header className={styles.banner}>
-        <Image src={image} alt={alt} width={1280} height={720} className={styles.image}
+        <Image src={image} alt={alt} width={1280} height={imageHeight} className={styles.image}
           sizes="(max-width: 759px) 100vw, (max-width: 1200px) 50vw, 600px" unoptimized loading="lazy" />
         <h3 id={`${id}-heading`}>{title}</h3>
       </header>
@@ -80,6 +81,29 @@ export function StayRules({ locale }: { locale: Locale }) {
       <p className={styles.note}>{en
         ? "AI illustrations, not photographs of actual guests, the promenade or the building's reception."
         : "Ilustracje AI – nie są zdjęciami rzeczywistych gości, promenady ani recepcji budynku."}</p>
+    </>
+  );
+}
+
+export function TravelDirections({ locale }: { locale: Locale }) {
+  const { directions } = getContent(locale);
+  const en = locale === "en";
+  const [kutaisi, istanbul] = directions.sections;
+  return (
+    <>
+      <div className={styles.grid}>
+        <FeatureCard id="przez-kutaisi" title={kutaisi.title} image="/travel/kutaisi.webp" imageHeight={853}
+          alt={en ? "AI illustration of an airport and passenger aircraft against the Caucasus mountains" : "Ilustracja AI lotniska i samolotu na tle gór Kaukazu"}>
+          {kutaisi.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </FeatureCard>
+        <FeatureCard id="przez-stambul" title={istanbul.title} image="/travel/istanbul.webp" imageHeight={853}
+          alt={en ? "AI illustration of the Bosphorus and the historic Istanbul skyline at sunset" : "Ilustracja AI Bosforu i zabytkowej panoramy Stambułu o zachodzie słońca"}>
+          {istanbul.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </FeatureCard>
+      </div>
+      <p className={styles.note}>{en
+        ? "AI travel illustrations, not documentary photographs of the airport or city."
+        : "Ilustracje podróżnicze AI – nie są zdjęciami dokumentalnymi lotniska ani miasta."}</p>
     </>
   );
 }

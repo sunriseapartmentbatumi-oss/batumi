@@ -120,6 +120,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D124 | **Galeria zdjęć w formie kliszy filmowej:** pojedynczy duży kadr, strzałki na zdjęciu i przewijany poziomo pasek wszystkich miniatur z perforacją. | Accepted (staging) | Robert 29.12.2026; zachowana kolejność, komplet zdjęć, opisy PL/EN i powiększenie, bez generowania nowych zdjęć. Pełny kadr bez przycinania, miniatury aktywne i zsynchronizowane z nawigacją. Bez zmian rezerwacji i produkcji. |
 
+| D125 | **Sekcja „Jak dotrzeć” pod kalendarzem pobytu i lotów:** dwa ilustrowane kafle – Przez Kutaisi (lotnisko, samolot i Kaukaz) i Przez Stambuł do Batumi (Bosfor i zabytkowa panorama), z zachętą do zwiedzania historycznego Konstantynopola przy odpowiednio długim postoju. | Accepted (staging) | Robert 29.12.2026; zachowane dotychczasowe informacje o transferach i obie wersje językowe, ilustracje AI oznaczone jako niedokumentalne, bez gwarancji możliwości zwiedzania podczas każdej przesiadki. Bez zmian kalendarza, rezerwacji i produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

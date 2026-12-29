@@ -110,7 +110,9 @@ export const content = {
       {
         title: "Przez Stambuł do Batumi",
         paragraphs: [
-          "Alternatywą jest połączenie do Batumi z przesiadką w Stambule. Na dojazd z lotniska Batumi z bagażem gospodarz poleca aplikację Bolt. Cenę kursu sprawdzisz przed zamówieniem.",
+          "Alternatywą jest połączenie do Batumi z przesiadką w Stambule.",
+          "Zaplanuj dłuższy postój lub dodatkowy nocleg, a podróż do Gruzji może przynieść również niezapomniane wrażenia z historycznego Konstantynopola. Spacer nad Bosforem, zabytkowe meczety, barwne bazary i turecka kuchnia to doskonały początek wakacji. Na zwiedzanie przeznacz odpowiednio dużo czasu, uwzględniając dojazd na lotnisko i formalności.",
+          "Na dojazd z lotniska Batumi z bagażem gospodarz poleca aplikację Bolt. Cenę kursu sprawdzisz przed zamówieniem.",
         ],
       },
     ],
