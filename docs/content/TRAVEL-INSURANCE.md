@@ -81,3 +81,18 @@ Robert zwrócił uwagę na ważny aspekt praktyczny: według jego doświadczenia
 
 - W kolejności wariantów porównania: Oszczędny 170 PLN, Optymalny 266 PLN, Elastyczny 526 PLN. Uzupełniono porównanie PL/EN na podstawie informacji właściciela.
 - Robert potwierdził: ceny za całą rodzinę 2+1 na 7 dni. Zatwierdził udostępnienie zaktualizowanego porównania na stronie testowej przez PR do staging. Dokładna konfiguracja zakresu wariantu Elastyczny nadal wymaga potwierdzenia; sama składka nie potwierdza maksymalnych limitów ochrony.
+
+
+## Aktualizacja materiałów i linków – 29.12.2026 (D115)
+
+Robert przekazał oba adresy kalkulatorów i materiały zdjęciowe, zlecił opracowanie grafik oraz aktualizację repozytorium i strony testowej. To akceptacja podglądu testowego, nie publikacji produkcyjnej.
+
+- Allianz: https://www.allianz.pl/pl_PL/kalkulator-ubezpieczenia-turystycznego.html?affiliateNumber=238918 (link partnerski, parametr afiliacyjny zachowany).
+- Generali: https://form.moje.generali.pl/ubezpieczenia-podrozne/zagraniczne/1795857 (docelowy adres ubezpieczenia podróżnego, zastępuje wcześniejszy niewłaściwy odsyłacz NNW dziecka; jego charakter partnerski do potwierdzenia). Nie wprowadzać danych klienta ani realizować zakupu przez Sunrise.
+- Przygotowano 10 ilustracji AI na podstawie zdjęć Roberta: Allianz – rodzinny spacer, przygoda terenowa, rodzina nad morzem, rodzice z dziećmi na plaży, rodzinna zabawa przy brzegu; Generali – para z mapą, podróżny z walizką, fotografująca para, para z lodami, panorama mariny. Formaty źródłowe PNG, wersje webowe WebP 16:9 w `public/insurance/`. Grafiki są ilustracyjne, szczegóły kadrów i znaki mogły zostać przerysowane przez AI; nie przedstawiają apartamentu i nie należy uważać ich za dokumentację Batumi ani oficjalnie zatwierdzone materiały ubezpieczycieli. Nie zawierają obietnic produktu ani poprzednich haseł reklamowych. Przed produkcją potwierdzić prawa do materiałów, zasady użycia marek i zgodność logotypów z oficjalnymi plikami.
+- Na stagingu dwa rotujące banery, po 5 zdjęć, rotacja co 6 s; niezależna zmiana, poprzedni/następny, pauza, wstrzymanie na fokusie i hoverze oraz szacunek dla preferencji ograniczonego ruchu. PL/EN, desktop obok siebie, telefon jeden pod drugim. Każdy baner otwiera przekazany kalkulator w nowej karcie; wyraźnie wskazano link partnerski Allianz, zakup poza Sunrise i konieczność sprawdzenia zakresu oraz języka dokumentu.
+- Próba odczytu obu dokładnych adresów narzędziem web 29.12.2026 nie powiodła się. Dostępność interaktywnych kalkulatorów oraz wydanie polisy po angielsku/gruzińsku, terytorium Gruzji, wymagane pola dokumentu i warunki świadczeń wymagają dalszego sprawdzenia. Użytkownik może przejść do dostarczonego przez właściciela adresu w podglądzie staging, ale nie gwarantujemy zgodności produktu lub bezgotówkowej obsługi. Przed wdrożeniem produkcyjnym rozstrzygnąć również oznaczenia linków partnerskich i wymogi dystrybucyjne.
+- Zachowano dotychczasowe porównanie cen rodziny 2+1 na 7 dni oraz informację z OWU o rozliczeniu leczenia (D113/D114); nie zmieniono treści, modelu danych, rezerwacji ani płatności.
+- Wdrożenie tylko przez PR do staging, automatyczny merge po zielonym CI. Brak ręcznego merge i publikacji na main.
+
+**Kontrola przed PR:** lint, typecheck, 127/127 testów (26 plików) i build Next.js zakończyły się poprawnie; w wygenerowanym HTML PL i EN sprawdzono 10 ścieżek grafik, oba dokładne linki i utrzymanie porównania cen. Zdalny status CI/Vercel wymaga potwierdzenia po PR.

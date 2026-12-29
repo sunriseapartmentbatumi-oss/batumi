@@ -9,7 +9,6 @@ const sources = {
   polandEn: "https://www.gov.pl/web/georgia/information-for-travelers-to-georgia",
 };
 
-// Linki zakupu i grafiki zostaną dodane po dostarczeniu i weryfikacji przez właściciela.
 export function TravelInsurance({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
