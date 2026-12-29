@@ -96,3 +96,12 @@ Robert przekazał oba adresy kalkulatorów i materiały zdjęciowe, zlecił opra
 - Wdrożenie tylko przez PR do staging, automatyczny merge po zielonym CI. Brak ręcznego merge i publikacji na main.
 
 **Kontrola przed PR:** lint, typecheck, 127/127 testów (26 plików) i build Next.js zakończyły się poprawnie; w wygenerowanym HTML PL i EN sprawdzono 10 ścieżek grafik, oba dokładne linki i utrzymanie porównania cen. Zdalny status CI/Vercel wymaga potwierdzenia po PR.
+
+
+## Korekty wizualne po przeglądzie strony testowej – 29.12.2026 (D116)
+
+- Kafel „Oficjalne informacje” wypełnia wysokość panelu na desktopie; tytuł wyróżniono mocniejszym krojem i złotobeżową linią. Na telefonie wysokość dostosowuje się do treści.
+- Porównanie wykorzystuje pełną szerokość dostępną w swojej sekcji, bez globalnego ograniczenia szerokości akapitów. Autorski, dyskretny ornament geometryczny w ciepłych szarościach nawiązuje do gruzińskich tkanin; jasne, wyraźne karty utrzymują czytelność. Ostatni kafelek nieparzystego zestawu wariantów rozciąga się na całą szerokość w układzie dwukolumnowym.
+- Robert zaakceptował wygląd banerów Allianz i Generali; ich grafiki, rotacja, oznaczenia i adresy pozostają bez zmian. Nie zmieniono również cen, warunków, porównania OWU, danych ani logiki.
+- W części pogody i zegara zmieniono etykietę otwierającą spacer na „Zobacz apartament od środka” / „Take a look inside the apartment”.
+- Zmiany tylko na staging, przez PR i automatyczne scalenie po poprawnym CI; bez publikacji produkcyjnej.
