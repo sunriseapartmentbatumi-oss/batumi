@@ -7,6 +7,7 @@ import { RoomTour } from "../room-tour";
 import { BatumiNow } from "../batumi-now";
 import { TravelInsurance } from "../travel-insurance";
 import { ApartmentVideo } from "../apartment-video";
+import { ApartmentFeatures } from "../apartment-features";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -47,21 +48,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <TravelInsurance locale={locale} />
 
       <Section id="apartament" title={ui.home.apartment}>
-        <div className="grid2">
-          <div className="card">
-            <h3>{c.space.title}</h3>
-            {c.space.paragraphs.map((p) => <p key={p}>{p}</p>)}
-          </div>
-          <div className="card">
-            <h3>{c.equipment.title}</h3>
-            <ul>{c.equipment.items.map((i) => <li key={i}>{i}</li>)}</ul>
-            <p>{c.equipment.note}</p>
-          </div>
-          <div className="card">
-            <h3>{c.included.title}</h3>
-            {c.included.paragraphs.map((p) => <p key={p}>{p}</p>)}
-          </div>
-        </div>
+        <ApartmentFeatures locale={locale} />
       </Section>
 
       <Section id="pokoje" title={locale === "en" ? "Photo walkthrough" : "Spacer fotograficzny"} alt>

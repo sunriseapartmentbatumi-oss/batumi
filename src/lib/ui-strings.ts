@@ -90,7 +90,7 @@ export const uiPl = {
   photos: {
     title: "Źródła i licencje zdjęć",
     intro:
-      "Obrazy w nagłówku strony głównej to artystyczne ilustracje AI inspirowane Batumi – nie są fotografiami dokumentalnymi ani zdjęciami apartamentu. Zdjęcia apartamentu w galerii są własnością właściciela.",
+      "Obrazy w nagłówku strony głównej to artystyczne ilustracje AI inspirowane Batumi – nie są fotografiami dokumentalnymi ani zdjęciami apartamentu. Zdjęcia apartamentu w galerii są własnością właściciela. W czterech kaflach sekcji Apartament dwie pierwsze grafiki powstały na podstawie zdjęć właściciela opracowanych z użyciem AI, a dwie ostatnie to ilustracje AI, nie zdjęcia apartamentu ani widoku z jego okien.",
   },
   booking: {
     title: "Rezerwacja",
@@ -261,7 +261,7 @@ export const uiEn: typeof uiPl = {
   photos: {
     title: "Photo sources and licences",
     intro:
-      "The images in the home page header are artistic AI illustrations inspired by Batumi – not documentary photographs or photos of the apartment. The apartment photos in the gallery belong to the owner.",
+      "The images in the home page header are artistic AI illustrations inspired by Batumi – not documentary photographs or photos of the apartment. The apartment photos in the gallery belong to the owner. In the four apartment information cards, the first two images are based on the owner’s AI-enhanced photographs; the other two are AI illustrations, not photographs of the apartment or its view.",
   },
   booking: {
     title: "Booking",

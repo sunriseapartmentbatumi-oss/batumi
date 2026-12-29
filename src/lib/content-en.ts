@@ -45,6 +45,18 @@ export const contentEn: Content = {
       "Additional cleaning with disinfection and a change of bed linen, towels and bathrobes can be ordered and paid for at the reception. The current price is confirmed by the reception.",
     ],
   },
+  faq: {
+    title: "FAQ – frequently asked questions",
+    items: [
+      { question: "How many people can stay in the apartment?", answer: "We welcome up to 3 adults, or 2 adults with 2 children. A large bed and a sofa bed are available." },
+      { question: "How far is the beach?", answer: "The sea and beach are approximately 200 m from the building in a straight line. The walking distance may differ." },
+      { question: "Can I check in at night?", answer: `Yes, reception is open 24 hours a day. Standard check-in is from ${stayHours.checkIn} and check-out is by ${stayHours.checkOut} local time. Agree your arrival time with the host and present your original passport when collecting your key card.` },
+      { question: "Can I bring a pet?", answer: "Yes, pets up to 10 kg are accepted at no extra charge, in line with the building's rules." },
+      { question: "Is parking available?", answer: "Parking in the area is free, but finding an available space may be difficult. We do not guarantee a parking space." },
+      { question: "Are bed linen, towels and cleaning included?", answer: "Bed linen, towels, bathrobes, apartment preparation and cleaning after departure are included in the price. Additional cleaning during the stay can be ordered at reception for a fee." },
+      { question: "How do I book a stay?", answer: "Select “Ask about availability” and send your request. The host will confirm availability and the terms of your stay. Sending the form is not a confirmed booking." },
+    ],
+  },
   rules: {
     title: "House rules",
     sections: [
