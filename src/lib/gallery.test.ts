@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { galleryPhotos, getGalleryPhotos, getRooms, rooms } from "@/lib/gallery";
+import { galleryPhotos, getGalleryPhotos, getRooms, rooms, galleryStep } from "@/lib/gallery";
 
 describe("manifest galerii", () => {
   it("każdy wpis ma istniejący plik, alt i wymiary", () => {
@@ -30,5 +30,21 @@ describe("manifest galerii", () => {
       expect(r.name, r.id).not.toBe(rooms[i].name);
       expect(r.description, r.id).not.toBe(rooms[i].description);
     });
+  });
+});
+
+describe("nawigacja kliszy galerii", () => {
+  it("przechodzi przez wszystkie zdjęcia w kolejności i wraca do pierwszego", () => {
+    let index = 0;
+    for (let i = 1; i < galleryPhotos.length; i++) {
+      index = galleryStep(index, 1, galleryPhotos.length);
+      expect(index).toBe(i);
+    }
+    expect(galleryStep(index, 1, galleryPhotos.length)).toBe(0);
+  });
+  it("strzałka wstecz od pierwszego prowadzi do ostatniego", () => {
+    expect(galleryStep(0, -1, galleryPhotos.length)).toBe(galleryPhotos.length - 1);
+    expect(galleryStep(0, -1, 0)).toBe(0);
+    expect(galleryStep(0, 1, 1)).toBe(0);
   });
 });

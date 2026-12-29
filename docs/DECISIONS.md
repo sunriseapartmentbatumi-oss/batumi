@@ -118,6 +118,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D123 | **Kalendarz pobytu i lotów na stronie głównej:** miesięczna siatka po spacerze, nagłówki PL/RU/EN/TR, 4 sezonowe ilustracje AI, święta ustawowe PL i GE, odrębne dni wolne administracji GE oraz zweryfikowane orientacyjne rozkłady lotów z Polski. | Accepted (staging) | Robert 29.12.2026; dostępność z tego samego RPC co formularz, odświeżanie co 30 s, wybór i przekazanie dat do formularza z ponowną walidacją. Noce [przyjazd, wyjazd), brak danych nie jest wolnym terminem. Loty statyczne, niepełne, z czasem lokalnym i źródłami; eSky jako odnośnik, nie integracja na żywo. [Dokumentacja](content/STAY-CALENDAR.md). |
 
+| D124 | **Galeria zdjęć w formie kliszy filmowej:** pojedynczy duży kadr, strzałki na zdjęciu i przewijany poziomo pasek wszystkich miniatur z perforacją. | Accepted (staging) | Robert 29.12.2026; zachowana kolejność, komplet zdjęć, opisy PL/EN i powiększenie, bez generowania nowych zdjęć. Pełny kadr bez przycinania, miniatury aktywne i zsynchronizowane z nawigacją. Bez zmian rezerwacji i produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
