@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { batumiDate, canSelectStay, easter, holidaysForYear, isCheckout, monthCells, seasonFor, stayDayStatus, type AvailabilitySnapshot } from "./stay-calendar";
+import { batumiDate, canSelectStay, classifyUnavailableRanges, easter, holidaysForYear, isCheckout, monthCells, seasonFor, stayDayStatus, type AvailabilitySnapshot } from "./stay-calendar";
 import { DEFAULT_RULES } from "./booking/rules";
 import { flightsForDay } from "./flight-calendar";
 describe("kalendarz pobytu", () => {
@@ -19,6 +19,32 @@ describe("kalendarz pobytu", () => {
     expect(canSelectStay("2027-01-02","2027-01-04",snapshot)).toBe(true);
     expect(canSelectStay("2027-01-02","2027-01-05",snapshot)).toBe(false);
     expect(canSelectStay("2027-01-10","2027-01-13",snapshot)).toBe(true);
+  });
+  it("odróżnia niepotwierdzoną rezerwację, blokuje jej noce i nie blokuje samego wyboru", () => {
+    const hold = { check_in:"2027-01-04", check_out:"2027-01-10" };
+    const pending = { ...snapshot, ranges: classifyUnavailableRanges([hold], [hold]) };
+    expect(stayDayStatus("2027-01-04", pending)).toBe("pending");
+    expect(stayDayStatus("2027-01-09", pending)).toBe("pending");
+    expect(stayDayStatus("2027-01-10", pending)).toBe("free");
+    expect(isCheckout("2027-01-10", pending)).toBe(false);
+    expect(canSelectStay("2027-01-02","2027-01-04",pending)).toBe(true);
+    expect(canSelectStay("2027-01-02","2027-01-05",pending)).toBe(false);
+    expect(canSelectStay("2027-01-10","2027-01-13",pending)).toBe(true);
+    const confirmed = { ...snapshot, ranges: classifyUnavailableRanges([hold], []) };
+    expect(stayDayStatus("2027-01-04", confirmed)).toBe("taken");
+    const expired = { ...snapshot, ranges: classifyUnavailableRanges([], []) };
+    expect(stayDayStatus("2027-01-04", expired)).toBe("free");
+    expect(canSelectStay("2027-01-04","2027-01-10",expired)).toBe(true);
+    expect(expired.ranges).toEqual([]);
+  });
+  it("nie odblokowuje nakładającej się blokady ani nowej rezerwacji pomiędzy odczytami", () => {
+    const hold = { check_in:"2027-01-04", check_out:"2027-01-10" };
+    const block = { check_in:"2027-01-06", check_out:"2027-01-08" };
+    const overlap = { ...snapshot, ranges: classifyUnavailableRanges([hold, block], [hold]) };
+    expect(stayDayStatus("2027-01-04", overlap)).toBe("pending");
+    expect(stayDayStatus("2027-01-06", overlap)).toBe("taken");
+    expect(stayDayStatus("2027-01-04", { ...snapshot, ranges: classifyUnavailableRanges([hold, hold], [hold]) })).toBe("taken");
+    expect(stayDayStatus("2027-01-04", { ...snapshot, ranges: classifyUnavailableRanges([], [hold]) })).toBe("pending");
   });
   it("nie obiecuje dostępności bez połączenia i odrzuca złą datę", () => {
     expect(stayDayStatus("2027-01-04",null)).toBe("unknown");

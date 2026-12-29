@@ -83,11 +83,6 @@ export function HomeView({ locale }: { locale: Locale }) {
         <p><Link href={routePath("guide", locale)}>{ui.home.seeGuide}</Link></p>
       </Section>
 
-      <Section id="zapytanie" title={c.cta.title}>
-        <p>{c.cta.text}</p>
-        <p><Link className="btn" href={booking}>{c.hero.cta}</Link></p>
-      </Section>
-
       <TravelInsurance locale={locale} />
     </main>
   );

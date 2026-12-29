@@ -2,7 +2,21 @@ import { addDays, checkRange, isNightBlocked } from "@/lib/booking/range";
 import type { DateRange } from "@/lib/booking/availability";
 import { checkStayRules, isDateInSeason, type BookingRules } from "@/lib/booking/rules";
 
-export type AvailabilitySnapshot = { today: string; ranges: DateRange[]; rules: BookingRules };
+export type StayAvailabilityRange = DateRange & { status?: "pending" | "taken" };
+export type AvailabilitySnapshot = { today: string; ranges: StayAvailabilityRange[]; rules: BookingRules; statusDetailsAvailable?: boolean };
+
+// Existing RPC is authoritative for blocking. Mark one exact RPC row per active
+// pending hold; keep additional identical/overlapping confirmed or manual blocks.
+// A new active hold appearing between the queries must be blocked too.
+export function classifyUnavailableRanges(ranges: readonly DateRange[], pending: readonly DateRange[]): StayAvailabilityRange[] {
+  const remaining = ranges.map(r => ({ ...r, status: "taken" as const }));
+  const pendingRanges = pending.map(r => {
+    const index = remaining.findIndex(s => s.check_in === r.check_in && s.check_out === r.check_out);
+    if (index >= 0) remaining.splice(index, 1);
+    return { ...r, status: "pending" as const };
+  });
+  return [...remaining, ...pendingRanges];
+}
 export type StaySelection = { checkIn: string; checkOut: string };
 export function batumiDate(now = new Date()): string {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tbilisi", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
@@ -35,13 +49,14 @@ export function canSelectStay(start: string, end: string, snapshot: Availability
 export function stayDayStatus(date: string, snapshot: AvailabilitySnapshot | null) {
   if (!snapshot) return "unknown";
   if (date < snapshot.today) return "past";
-  if (isNightBlocked(date, snapshot.ranges)) return "taken";
+  if (snapshot.ranges.some(r => r.status !== "pending" && isNightBlocked(date, [r]))) return "taken";
+  if (isNightBlocked(date, snapshot.ranges)) return "pending";
   // A checkout day is allowed even if its following night is unavailable.
   if (!isDateInSeason(date, snapshot.rules) || !isDateInSeason(addDays(date, 1), snapshot.rules)) return "off-season";
   return "free";
 }
 export function isCheckout(date: string, snapshot: AvailabilitySnapshot | null) {
-  return Boolean(snapshot?.ranges.some(r => r.check_out === date));
+  return Boolean(snapshot?.ranges.some(r => r.status !== "pending" && r.check_out === date));
 }
 
 type Holiday = { country: "PL" | "GE" | "GE-admin"; pl: string; en: string };

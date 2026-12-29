@@ -122,6 +122,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D125 | **Sekcja „Jak dotrzeć” pod kalendarzem pobytu i lotów:** dwa ilustrowane kafle – Przez Kutaisi (lotnisko, samolot i Kaukaz) i Przez Stambuł do Batumi (Bosfor i zabytkowa panorama), z zachętą do zwiedzania historycznego Konstantynopola przy odpowiednio długim postoju. | Accepted (staging) | Robert 29.12.2026; zachowane dotychczasowe informacje o transferach i obie wersje językowe, ilustracje AI oznaczone jako niedokumentalne, bez gwarancji możliwości zwiedzania podczas każdej przesiadki. Bez zmian kalendarza, rezerwacji i produkcji. |
 
+| D126 | **Rezerwacja w kalendarzu i rozróżnienie statusów:** usunąć osobną sekcję „Zapytaj o termin”, zachować przycisk w górnym menu, powiększyć przycisk „Zarezerwuj pobyt” w kalendarzu. Niepotwierdzona rezerwacja – pomarańczowy status po wysłaniu formularza; zajęte lub zablokowane noce – czerwone; wybór dat – niebieski. | Accepted (staging) | Robert 29.12.2026; bez blokowania przy samym kliknięciu dat, istniejąca blokada 48 h (D109), potwierdzenie w panelu gospodarza lub zwolnienie po wygaśnięciu, jeśli brak innych blokad. Odczyt statusu tylko po stronie serwera, bez PII, bez migracji i zmian reguł rezerwacji. Obie wersje PL/EN; bez zmian produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
