@@ -584,8 +584,13 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .status-actions .inline-form { margin: 0; }
 .pay-grid input[list]::-webkit-calendar-picker-indicator { display: none !important; }
 
-/* Obowiązkowe ubezpieczenie turystyczne – panel na szerokość serwisu pod BatumiNow. */
-.travel-insurance { padding-bottom: 1.5rem; }
+/* Odnośnik pod BatumiNow do pełnej sekcji ubezpieczeń na końcu strony. */
+.insurance-jump { font-size: .92rem; color: var(--brand-700); }
+.insurance-jump a { display: inline-block; padding: .25rem 0; text-decoration: underline; text-underline-offset: .2em; }
+.insurance-jump a:hover { color: var(--brand-900); }
+
+/* Obowiązkowe ubezpieczenie turystyczne – pełny panel po zaproszeniu do rezerwacji. */
+.travel-insurance { padding-bottom: 1.5rem; scroll-margin-top: 5.5rem; }
 .travel-insurance-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
