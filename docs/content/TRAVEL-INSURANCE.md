@@ -101,7 +101,7 @@ Robert przekazał oba adresy kalkulatorów i materiały zdjęciowe, zlecił opra
 ## Korekty wizualne po przeglądzie strony testowej – 29.12.2026 (D116)
 
 - Kafel „Oficjalne informacje” wypełnia wysokość panelu na desktopie; tytuł wyróżniono mocniejszym krojem i złotobeżową linią. Na telefonie wysokość dostosowuje się do treści.
-- Porównanie wykorzystuje pełną szerokość dostępną w swojej sekcji, bez globalnego ograniczenia szerokości akapitów. Autorski, dyskretny ornament geometryczny w ciepłych szarościach nawiązuje do gruzińskich tkanin; jasne, wyraźne karty utrzymują czytelność. Ostatni kafelek nieparzystego zestawu wariantów rozciąga się na całą szerokość w układzie dwukolumnowym.
+- Porównanie wykorzystuje pełną szerokość dostępną w swojej sekcji, bez globalnego ograniczenia szerokości akapitów. Autorski, dyskretny ornament geometryczny w ciepłych szarościach nawiązuje do gruzińskich tkanin; jasne, wyraźne karty utrzymują czytelność. Ostatni kafelek nieparzystego zestawu wariantów rozciąga się na całą szerokość w układzie dwukolumnowym; tor paska sumy ubezpieczenia zachowuje długość toru pozostałych wariantów, żeby ta sama suma nie wyglądała na większą wyłącznie z powodu szerszego kafla.
 - Robert zaakceptował wygląd banerów Allianz i Generali; ich grafiki, rotacja, oznaczenia i adresy pozostają bez zmian. Nie zmieniono również cen, warunków, porównania OWU, danych ani logiki.
 - W części pogody i zegara zmieniono etykietę otwierającą spacer na „Zobacz apartament od środka” / „Take a look inside the apartment”.
 - Zmiany tylko na staging, przez PR i automatyczne scalenie po poprawnym CI; bez publikacji produkcyjnej.
