@@ -55,7 +55,8 @@ export function StayCalendar({ locale }: { locale: Locale }) {
   const firstAllowed = today ? monthStart(today) : current;
   const ready = Boolean(snapshot && selection.checkIn && selection.checkOut && canSelectStay(selection.checkIn, selection.checkOut, snapshot));
   const statuses = {
-    free: t("Wolny", "Available"), taken: t("Zajęty", "Booked"), past: t("Minął", "Past"),
+    free: t("Wolny", "Available"), taken: t("Zajęty / blokada", "Booked / blocked"),
+    pending: t("Rezerwacja niepotwierdzona", "Awaiting confirmation"), past: t("Minął", "Past"),
     "off-season": t("Poza sezonem", "Outside season"), unknown: t("Brak danych", "Unknown"),
   };
   function choose(date: string) {
@@ -101,6 +102,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
       </div>
       <div className="stay-cal-legend">
         <span><i className="stay-swatch free" />{t("Wolna noc","Available night")}</span>
+        <span><i className="stay-swatch pending" />{t("Rezerwacja niepotwierdzona","Awaiting confirmation")}</span>
         <span><i className="stay-swatch taken" />{t("Zajęta noc / blokada","Booked / blocked night")}</span>
         <span><i className="stay-swatch off-season" />{t("Poza sezonem / minione","Outside season / past")}</span>
         <span><i className="stay-swatch selected" />{t("Twój termin","Your dates")}</span>
@@ -108,6 +110,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
         <span><b className="holiday-ge">GE</b> {t("Święto w Gruzji","Georgian holiday")}</span>
         <span><b className="holiday-admin">GE*</b> {t("Wolne w administracji","Public administration day off")}</span>
       </div>
+      {snapshot?.statusDetailsAvailable === false && <p className="stay-status-note" role="status">{t("Nie można teraz rozróżnić statusów rezerwacji. Wszystkie zajęte terminy pozostają zablokowane.", "Booking status details are temporarily unavailable. All occupied dates remain blocked.")}</p>}
       <p className="stay-scroll-hint">{t("Przesuń kalendarz w bok, by zobaczyć wszystkie dni i godziny lotów.","Swipe the calendar to see all days and flight times.")}</p>
       <div className="stay-cal-scroll" tabIndex={0} role="region" aria-label={t("Kalendarz miesięczny", "Monthly calendar")}>
         <div className="stay-cal-grid" role="group" aria-label={monthLabel}>
@@ -139,7 +142,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
                   {date === today && <span className="stay-today">{t("dziś","today")}</span>}
                   {!!countries.length && <span className="stay-holiday-flag">{countries.map(c => c === "GE-admin" ? "GE*" : c).join(" · ")}</span>}
                 </span>
-                <span className="stay-night-label">{ending ? t("Twój wyjazd","Your checkout") : status === "taken" ? t("Zajęte","Booked") : status === "free" ? checkout ? t("Wyjazd / wolna noc","Checkout / free night") : t("Wolne","Free") : statuses[status]}</span>
+                <span className="stay-night-label">{status === "pending" ? (ending ? t("Twój wyjazd / oczekuje","Your checkout / pending") : t("Oczekuje","Pending")) : status === "taken" ? (ending ? t("Twój wyjazd / zajęte","Your checkout / booked") : t("Zajęte","Booked")) : ending ? t("Twój wyjazd","Your checkout") : status === "free" ? checkout ? t("Wyjazd / wolna noc","Checkout / free night") : t("Wolne","Free") : statuses[status]}</span>
                 {dayHolidays.length > 0 && <span className="stay-holiday-name">{dayHolidays.map(h => h[locale]).join(" · ")}</span>}
                 {flights.map(f => <span className="stay-flight" key={f.number + f.departure}>
                   <strong>{f.route}</strong>
@@ -153,11 +156,14 @@ export function StayCalendar({ locale }: { locale: Locale }) {
       <div className="stay-cal-bottom">
         <div className="stay-selection">
           <strong>{selection.checkIn ? `${dateLabel(selection.checkIn)}${selection.checkOut ? " – " + dateLabel(selection.checkOut) : ""}` : t("Wybierz termin pobytu","Choose your stay")}</strong>
-          <p role="status">{message || (ready ? t("Termin wybrany. Przejdź do formularza, aby zarezerwować.","Dates selected. Continue to the booking form.") : selection.checkOut ? t("Dostępność wybranego terminu uległa zmianie lub jest niedostępna.","Availability changed or cannot be verified.") : selection.checkIn ? t("Wybierz dzień wyjazdu.","Select a checkout date.") : t("Kliknij datę przyjazdu i wyjazdu. Zajęte noce nie mogą należeć do pobytu.","Select arrival and departure. Booked nights cannot be included."))}</p>
+          <p role="status">{message || (ready ? t("Termin wybrany. Wyślij formularz, aby wstępnie zablokować pobyt.","Dates selected. Submit the booking form to place a provisional hold.") : selection.checkOut ? t("Dostępność wybranego terminu uległa zmianie lub jest niedostępna.","Availability changed or cannot be verified.") : selection.checkIn ? t("Wybierz dzień wyjazdu.","Select a checkout date.") : t("Kliknij datę przyjazdu i wyjazdu. Zajęte noce i niepotwierdzone rezerwacje nie mogą należeć do pobytu.","Select arrival and departure. Booked and provisionally held nights cannot be included."))}</p>
           <div className="stay-actions">
-            {ready && <Link className="btn" href={`${routePath("booking", locale)}?check_in=${selection.checkIn}&check_out=${selection.checkOut}`}>{t("Przejdź do rezerwacji","Continue to booking")}</Link>}
+            {ready || !selection.checkIn ? (
+              <Link className="btn stay-booking-cta" href={ready ? `${routePath("booking", locale)}?check_in=${selection.checkIn}&check_out=${selection.checkOut}` : routePath("booking", locale)}>{t("Zarezerwuj pobyt","Book your stay")}</Link>
+            ) : (
+              <button type="button" className="btn stay-booking-cta" disabled>{t("Zarezerwuj pobyt","Book your stay")}</button>
+            )}
             {selection.checkIn && <button type="button" className="stay-clear" onClick={() => {setSelection(EMPTY);setMessage("");}}>{t("Wyczyść wybór","Clear dates")}</button>}
-            {!selection.checkIn && <Link className="btn" href={routePath("booking", locale)}>{t("Formularz rezerwacyjny","Booking form")}</Link>}
           </div>
         </div>
         <div className="stay-details">
@@ -172,6 +178,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
       <div className="stay-cal-notes">
         <p>{t("Rozkład orientacyjny (wybrane zweryfikowane loty bezpośrednie z Polski; stan na 29.12.2026). Godziny lokalne, +1 oznacza przylot kolejnego dnia. Brak wpisu nie oznacza braku lotu. Przed zakupem sprawdź u przewoźnika.", "Indicative timetable (selected verified direct flights from Poland; checked 29 Dec 2026). Local airport times, +1 means next-day arrival. No entry does not imply no flights. Check the airline before booking.")} <a href="https://flyteam.jp/en/" target="_blank" rel="noreferrer">FlyTeam</a> · <a href="https://www.flight.info/" target="_blank" rel="noreferrer">Flight.info</a> · <a href="https://www.flightlist.io/pl/loty/poznan-poz-do-kutaisi-kut/" target="_blank" rel="noreferrer">FlightList</a>.</p>
         <p>{t("Święta ustawowe: ", "Statutory holidays: ")}<a href="https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20250000296/O/D20250296.pdf" target="_blank" rel="noreferrer">PL</a> · <a href="https://matsne.gov.ge/en/document/view/1155567" target="_blank" rel="noreferrer">GE</a> · <a href="https://manage.matsne.gov.ge/ka/document/view/7090519" target="_blank" rel="noreferrer">GE*</a>. {t("Weekendy wyróżniono oddzielnie; dodatkowe dni wolne mogą być ogłoszone później. Tła sezonowe: ilustracje AI, inspirowane Batumi.", "Weekends are marked separately; additional holidays may be announced later. Seasonal backgrounds: AI illustrations inspired by Batumi.")}</p>
+        <p>{t("Rezerwacja niepotwierdzona to wstępnie zablokowany termin po wysłaniu formularza. Sam wybór dat nie blokuje pobytu. Po potwierdzeniu przez gospodarza termin jest zajęty; po wygaśnięciu blokady wraca do dostępności, jeśli nie ma innej rezerwacji lub blokady.", "An unconfirmed booking is a provisional hold after submitting the form. Selecting dates alone does not reserve them. Once confirmed by the host, the dates are booked; once the hold expires, they become available unless another booking or block applies.")}</p>
         <p>{t("Kalendarz pokazuje zajęte noce; dzień wyjazdu może być dniem przyjazdu kolejnego gościa. Ostateczne potwierdzenie dostępności następuje w formularzu.", "Calendar shows occupied nights; checkout can be the next guest's arrival day. Final availability is checked in the booking form.")}</p>
       </div>
     </div>

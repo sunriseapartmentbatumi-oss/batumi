@@ -741,19 +741,19 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .stay-cal-legend { background:#102431e5; border:1px solid #ffffff40; border-radius:12px; display:flex; flex-wrap:wrap; gap:.5rem 1.15rem; align-items:center; padding:.7rem 1rem; margin:0 0 .85rem; font-size:.82rem; }
 .stay-cal-legend span { display:inline-flex; align-items:center; gap:.35rem; }
 .stay-swatch { display:inline-block; width:15px; height:15px; border-radius:4px; background:#f6faf4; border:1px solid #fff8; }
-.stay-swatch.free { background:#d8ead8; }.stay-swatch.taken{background:#e8a4a4}.stay-swatch.off-season{background:#b4bdc4}.stay-swatch.selected{background:#dbb96c}
+.stay-swatch.free { background:#d8ead8; }.stay-swatch.taken{background:#e8a4a4}.stay-swatch.pending{background:#f8bf79}.stay-swatch.off-season{background:#b4bdc4}.stay-swatch.selected{background:#91bddc}
 .stay-cal-legend .holiday-pl { color:#ffb6b6; }.stay-cal-legend .holiday-ge{color:#c6d6ff}
 .stay-cal-scroll { overflow-x:auto; padding:3px; border-radius:12px; scrollbar-color:#d9b76e #182b3a; }
 .stay-cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; min-width:690px; }
 .stay-weekday { background:#182b3af2; color:#f8f3e7; border-radius:8px; padding:.6rem .25rem; text-align:center; font-size:clamp(.7rem,1.1vw,.88rem); line-height:1.28; overflow-wrap:anywhere; }
 .stay-weekday span { display:block; }.stay-weekday span:first-child { font-weight:800; font-size:1.08em; color:white; margin-bottom:.1rem; }.stay-weekday.weekend{background:#4b3540ed}
 .stay-day { display:flex; flex-direction:column; align-items:stretch; gap:.28rem; text-align:left; color:#182b3a; border:1px solid #fff9; border-radius:9px; background:#f8f9f4ed; padding:.55rem .45rem .65rem; min-height:130px; box-shadow:0 2px 5px #0001; line-height:1.22; min-width:0; }
-.stay-day.free { box-shadow:inset 0 4px #559270; }.stay-day.taken{background:#f9d9d8f5; box-shadow:inset 0 4px #a33c46}.stay-day.off-season,.stay-day.past,.stay-day.unknown{background:#e0e5e8e8; box-shadow:inset 0 4px #8f9ca5}
-.stay-day.selected { background:#fff0c7f5; box-shadow:inset 0 4px #bf8d35, inset 0 0 0 2px #c38a2c; }.stay-day.focused{outline:2px solid #e6b951; outline-offset:1px}
-.stay-day:hover { background:#fff; color:#182b3a; }.stay-day.taken:hover{background:#ffe5e5}.stay-day.selected:hover{background:#fff1ca}
+.stay-day.free { box-shadow:inset 0 4px #559270; }.stay-day.taken{background:#f9d9d8f5; box-shadow:inset 0 4px #a33c46}.stay-day.pending{background:#ffe0b6f5; box-shadow:inset 0 4px #b15b12}.stay-day.off-season,.stay-day.past,.stay-day.unknown{background:#e0e5e8e8; box-shadow:inset 0 4px #8f9ca5}
+.stay-day.selected { background:#dcebfaf5; box-shadow:inset 0 4px #3b6b9b, inset 0 0 0 2px #3b6b9b; }.stay-day.focused{outline:2px solid #e6b951; outline-offset:1px}
+.stay-day:hover { background:#fff; color:#182b3a; }.stay-day.taken:hover{background:#ffe5e5}.stay-day.pending:hover{background:#ffebcd}.stay-day.selected:hover{background:#e4f0fc}
 .stay-day-top { display:flex; align-items:center; justify-content:space-between; gap:.2rem; flex-wrap:wrap; }
 .stay-date-number { font-size:1.7rem; line-height:1; font-variant-numeric:tabular-nums; }.stay-date-number.weekend{color:#6b4357}.stay-date-number.holiday-pl{color:#b31d32}.stay-date-number.holiday-ge{color:#234aa5}.stay-date-number.holiday-both{color:#90276b;text-decoration:underline double;text-decoration-color:#234aa5}
-.stay-today,.stay-holiday-flag { font-size:.67rem; font-weight:800; color:#253e56; }.stay-night-label { font-size:.71rem; font-weight:800; color:#345849; }.stay-day.taken .stay-night-label{color:#921f2a}.stay-day.off-season .stay-night-label,.stay-day.past .stay-night-label,.stay-day.unknown .stay-night-label{color:#4b5c6b}
+.stay-today,.stay-holiday-flag { font-size:.67rem; font-weight:800; color:#253e56; }.stay-night-label { font-size:.71rem; font-weight:800; color:#345849; }.stay-day.taken .stay-night-label{color:#921f2a}.stay-day.pending .stay-night-label{color:#863a06}.stay-day.off-season .stay-night-label,.stay-day.past .stay-night-label,.stay-day.unknown .stay-night-label{color:#4b5c6b}
 .stay-holiday-name { font-size:.7rem; color:#4b3341; font-weight:600; overflow-wrap:anywhere; }
 .stay-flight { display:flex; flex-direction:column; gap:.06rem; background:#e4edf5; border-left:3px solid #345d87; border-radius:4px; padding:.22rem .25rem; font-size:clamp(.64rem,.95vw,.78rem); font-variant-numeric:tabular-nums; color:#183d5a; overflow-wrap:anywhere; }
 .stay-flight strong { color:#193f62; font-size:1em; }
@@ -762,7 +762,12 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .stay-selection,.stay-details { background:#132b3aeb; color:#fff; border:1px solid #ffffff40; border-radius:12px; padding:1rem 1.2rem; min-width:0; }
 .stay-cal-bottom strong{font-size:1.05rem}.stay-cal-bottom p{font-size:.87rem;margin:.35rem 0;max-width:none;line-height:1.45}
 .stay-details a,.stay-cal-notes a{color:#ffe3a2;text-underline-offset:2px}.stay-details a{font-size:.86rem}
-.stay-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.7rem}.stay-actions .btn{font-size:.85rem;background:#fff0c7!important;color:#182b3a!important;border-color:#fff0c7!important;padding:.5rem 1rem}.stay-clear{background:transparent;text-decoration:underline;font-size:.85rem;color:white}
+.stay-actions{display:flex;flex-direction:column;align-items:stretch;gap:.65rem;margin-top:1rem}
+.stay-actions .stay-booking-cta{box-sizing:border-box;display:flex;justify-content:center;align-items:center;width:100%;min-height:60px;font-size:clamp(1.05rem,2vw,1.3rem);font-weight:800;text-align:center;background:#f5d992!important;color:#182b3a!important;border:2px solid #f5d992!important;border-radius:12px;padding:1rem 1.25rem;text-decoration:none}
+.stay-actions .stay-booking-cta:not(:disabled):hover{background:#ffe8b1!important;border-color:#ffe8b1!important}
+.stay-actions .stay-booking-cta:disabled{opacity:.55;cursor:not-allowed}
+.stay-clear{background:transparent;text-decoration:underline;font-size:.9rem;color:white;align-self:flex-start}
+.stay-status-note{background:#132b3aeb;color:#fff;border-radius:9px;padding:.65rem .85rem;font-size:.88rem;max-width:none;margin:.5rem 0}
 .stay-cal-notes { background:#132b3ae8; padding:.6rem .85rem; border-radius:12px; margin-top:.7rem; font-size:.77rem; line-height:1.5; }.stay-cal-notes p{max-width:none;margin:.25rem 0}
 .stay-scroll-hint { display:none; font-size:.8rem; margin:.1rem 0 .4rem; text-shadow:0 1px 3px #000; }
 .stay-calendar button:focus-visible,.stay-calendar a:focus-visible,.stay-cal-scroll:focus-visible { outline:3px solid #e8ba5b;outline-offset:2px }
@@ -770,6 +775,7 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 
 .stay-date-number.holiday-admin{color:#8b551b;text-decoration:underline dotted}.stay-cal-legend .holiday-admin{color:#ffd39e}
 
-.stay-day.taken.selected{background:#f9d9d8f5;box-shadow:inset 0 4px #a33c46,inset 0 0 0 2px #c38a2c}
+.stay-day.taken.selected{background:#f9d9d8f5;box-shadow:inset 0 4px #a33c46,inset 0 0 0 2px #3b6b9b}
+.stay-day.pending.selected{background:#ffe0b6f5;box-shadow:inset 0 4px #b15b12,inset 0 0 0 2px #3b6b9b}
 .stay-cal-top { min-height:165px; box-sizing:border-box; padding:1rem 1.1rem; border-radius:14px; background:linear-gradient(90deg,#122839b8 0%,#12283936 65%,#12283978 100%),var(--season-photo) center 42% / cover; border:1px solid #ffffff50; }
 @media(max-width:780px){.stay-cal-top{min-height:180px;padding:.65rem;gap:.45rem}.stay-month-controls{gap:.65rem}.stay-controls{padding:.55rem .65rem}}
