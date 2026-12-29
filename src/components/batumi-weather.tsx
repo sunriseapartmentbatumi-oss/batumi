@@ -2,86 +2,42 @@
 
 import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { getWeatherPresentation, precipitation, weatherAsset, weatherLabels, windMotion, type Condition, type Weather } from "@/lib/weather-art";
 import "./batumi-weather.css";
 
-export type Weather = {
-  time: number;
-  temperature_2m: number;
-  weather_code: number;
-  wind_speed_10m: number;
-  symbol_code?: string;
-};
-
-const labels = {
-  clear: ["Bezchmurnie", "Clear sky"],
-  fair: ["Przeważnie pogodnie", "Mostly clear"],
-  partly: ["Częściowe zachmurzenie", "Partly cloudy"],
-  cloudy: ["Zachmurzenie", "Cloudy"],
-  fog: ["Mgła", "Fog"],
-  drizzle: ["Mżawka", "Drizzle"],
-  freezing: ["Marznące opady", "Freezing precipitation"],
-  rain: ["Deszcz", "Rain"],
-  snow: ["Śnieg", "Snow"],
-  sleet: ["Deszcz ze śniegiem", "Sleet"],
-  thunder: ["Burza", "Thunderstorm"],
-  unknown: ["Aktualne warunki", "Current conditions"],
-} as const;
-
-function conditionOf(code: number, symbol?: string): keyof typeof labels {
-  if (code >= 95) return "thunder";
-  if (symbol?.includes("sleet")) return "sleet";
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
-  if ([56, 57, 66, 67].includes(code)) return "freezing";
-  if ([51, 53, 55].includes(code)) return "drizzle";
-  if ([61, 63, 65, 80, 81, 82].includes(code)) return "rain";
-  if ([45, 48].includes(code)) return "fog";
-  if (code === 3) return "cloudy";
-  if (code === 2) return "partly";
-  if (code === 1) return "fair";
-  if (code === 0) return "clear";
-  return "unknown";
-}
-
-export function getWeatherPresentation(weather: Weather | null) {
-  const condition = weather ? conditionOf(weather.weather_code, weather.symbol_code) : "unknown";
-  // Beaufort 8 zaczyna się przy 17,2 m/s, a prognoza jest podana w km/h.
-  const gale = weather !== null && weather.wind_speed_10m >= 17.2 * 3.6;
-  return { condition, gale, theme: gale ? "gale" as const : condition };
-}
-
-const particles = Array.from({ length: 14 }, (_, i) => ({
+const particles = Array.from({ length: 28 }, (_, i) => ({
   "--x": `${(i * 43) % 97}%`,
-  "--y": `${8 + (i * 29) % 68}%`,
-  "--delay": `${-(i * 0.41)}s`,
-  "--size": `${3 + i % 4}px`,
+  "--y": `${-15 + (i * 29) % 100}%`,
+  "--delay": `${-(i * 0.37)}s`,
+  "--size": `${2 + i % 4}px`,
 }) as CSSProperties);
 
-function WeatherArt({ condition, symbol, night, gale, moving }: {
-  condition: keyof typeof labels; symbol?: string; night: boolean; gale: boolean; moving: boolean;
+function WeatherArt({ asset, condition, symbol, night, wind, moving }: {
+  asset: string; condition: Condition; symbol?: string; night: boolean;
+  wind: ReturnType<typeof windMotion>; moving: boolean;
 }) {
-  const thunder = condition === "thunder";
-  const mixed = condition === "sleet" || (thunder && Boolean(symbol?.includes("sleet")));
-  const snow = mixed || condition === "snow" || (thunder && Boolean(symbol?.includes("snow")));
-  const rain = mixed || ["rain", "drizzle", "freezing"].includes(condition) || (thunder && !snow);
-  const clear = condition === "clear" || condition === "fair";
-  const cloud = !clear && condition !== "fog" && condition !== "unknown";
-
+  const { rain, snow, mixed } = precipitation(condition, symbol);
+  const drifting = asset !== "clear" && asset !== "night" && wind.direction !== null;
+  const style = {
+    "--weather-image": `url("/weather/${asset}.webp")`,
+    "--cloud-start-x": `${-wind.dx / 2}px`, "--cloud-start-y": `${-wind.dy / 2}px`,
+    "--cloud-end-x": `${wind.dx / 2}px`, "--cloud-end-y": `${wind.dy / 2}px`,
+    "--cloud-duration": `${wind.duration}s`,
+    "--rain-drift": `${wind.rainDrift}px`, "--rain-angle": `${wind.rainAngle}deg`,
+    "--rain-duration": `${wind.rainDuration}s`,
+  } as CSSProperties;
   return (
-    <div className="weather-art" data-moving={moving} aria-hidden="true">
-      {(clear || condition === "partly") && <span className={night ? "weather-moon" : "weather-sun"} />}
-      {cloud && <>
-        <span className="weather-cloud weather-cloud-back" />
-        <span className="weather-cloud weather-cloud-front" />
-      </>}
+    <div className="weather-art" style={style} data-moving={moving} data-night={night && asset !== "night"} aria-hidden="true">
+      <div className="weather-sky">
+        <span className="weather-photo" />
+        {drifting && <span className="weather-cloud-motion" />}
+      </div>
       {rain && <div className="weather-precipitation" data-precipitation="rain">
-        {particles.slice(0, mixed || condition === "drizzle" ? 8 : 14).map((style, i) => <span key={i} style={style} />)}
+        {particles.slice(0, mixed || condition === "drizzle" ? 14 : 28).map((style, i) => <span key={i} style={style} />)}
       </div>}
       {snow && <div className="weather-precipitation" data-precipitation="snow">
-        {particles.slice(mixed ? 6 : 0).map((style, i) => <span key={i} style={style} />)}
+        {particles.slice(mixed ? 14 : 0).map((style, i) => <span key={i} style={style} />)}
       </div>}
-      {condition === "fog" && <span className="weather-fog" />}
-      {gale && <span className="weather-waves" />}
-      {thunder && <span className="weather-lightning" />}
     </div>
   );
 }
@@ -113,25 +69,36 @@ export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable,
   }, []);
 
   const { condition, gale, theme } = getWeatherPresentation(weather);
-  const hasArt = weather !== null && (condition !== "unknown" || gale);
-  const dark = night || gale || ["cloudy", "rain", "drizzle", "freezing", "sleet", "thunder"].includes(condition);
+  const asset = weatherAsset(condition, night);
+  const wind = windMotion(weather?.wind_speed_10m ?? 0, weather?.wind_from_direction);
+  const { rain, snow } = precipitation(condition, weather?.symbol_code);
+  const hasMotion = asset !== null && (rain || snow || (asset !== "clear" && asset !== "night" && wind.direction !== null));
   const motionLabel = playing
     ? (en ? "Pause weather animation" : "Wstrzymaj animację pogody")
     : (en ? "Play weather animation" : "Włącz animację pogody");
 
   return (
-    <div ref={card} className="now-card now-weather-card" data-theme={theme} data-dark={dark}>
-      {hasArt && (
-        <WeatherArt key={`${condition}-${night}-${gale}`} condition={condition} symbol={weather.symbol_code} night={night} gale={gale} moving={playing && visible} />
-      )}
+    <div ref={card} className="now-card now-weather-card" data-theme={theme} data-dark={asset !== null}>
+      {asset && <WeatherArt key={`${asset}-${night}`} asset={asset} condition={condition} symbol={weather?.symbol_code} night={night} wind={wind} moving={playing && visible} />}
       <h2>{en ? "Weather in Batumi" : "Pogoda w Batumi"}</h2>
       {weather ? <>
         <strong className="now-temperature">{Math.round(weather.temperature_2m)}°C</strong>
-        <p>{labels[condition][en ? 1 : 0]} · {gale ? (en ? "Gale-force wind" : "Wiatr sztormowy") : (en ? "Wind" : "Wiatr")} {Math.round(weather.wind_speed_10m)} km/h</p>
+        <p>{weatherLabels[condition][en ? 1 : 0]}</p>
+        <p className="now-wind">
+          {wind.to !== null && <span className="weather-wind-arrow" style={{ rotate: `${wind.to}deg` }} aria-hidden="true">↑</span>}
+          <span>
+            <strong>{gale ? (en ? "Gale-force wind" : "Wiatr sztormowy") : (en ? "Wind" : "Wiatr")} {Math.round(weather.wind_speed_10m)} km/h</strong>
+            <span className="now-wind-direction">
+              {wind.calm ? (en ? "Calm" : "Cisza") : wind.cardinal && wind.direction !== null
+                ? (en ? `From ${wind.cardinal[2]} (${wind.cardinal[0]} · ${Math.round(wind.direction) % 360}°)` : `Z ${wind.cardinal[1]} (${wind.cardinal[0]} · ${Math.round(wind.direction) % 360}°)`)
+                : (en ? "Direction unavailable" : "Kierunek niedostępny")}
+            </span>
+          </span>
+        </p>
         <small>{en ? "Data for" : "Dane na"} {new Intl.DateTimeFormat(en ? "en-GB" : "pl-PL", { timeZone: "Asia/Tbilisi", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(weather.time * 1000))}{unavailable && (en ? " · refresh unavailable" : " · odświeżenie niedostępne")}</small>
       </> : <p role="status">{unavailable ? (en ? "Weather temporarily unavailable." : "Pogoda chwilowo niedostępna.") : (en ? "Loading weather…" : "Wczytywanie pogody…")}</p>}
-      <small className="now-source"><a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · {en ? "Model forecast · refresh every 15 min" : "Prognoza modelowa · odświeżanie co 15 min"}</small>
-      {hasArt && reduceMotion !== null && (
+      <small className="now-source"><a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · {en ? "Model forecast · refresh every 15 min" : "Prognoza modelowa · odświeżanie co 15 min"}{asset && <span className="weather-art-credit">{en ? "AI illustration" : "Tło ilustracyjne AI"}</span>}</small>
+      {hasMotion && reduceMotion !== null && (
         <button className="weather-motion" type="button" title={motionLabel} aria-label={motionLabel} onClick={() => setMotionOverride(!playing)}>
           <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />
         </button>

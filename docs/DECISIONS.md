@@ -110,6 +110,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D119 | **Ilustrowane kafle zasad pobytu:** Dzieci, zwierzęta i zasady (rodzina z małym psem) oraz Przyjazd i wyjazd (podróżni odbierający kartę w recepcji), po jednej statycznej grafice AI 16:9 w stylistyce D117. | Accepted (staging) | Robert 29.12.2026; obie wersje językowe, nie zmieniać potwierdzonych zasad ani układu D118. Obrazy nie dokumentują rzeczywistych gości, promenady ani recepcji. [Dokumentacja](content/APARTMENT-CARDS.md). |
 
+| D120 | **Realistyczny zegar i animowana pogoda w Batumi:** większa tarcza Księżyca z topografią, nazwa i procent fazy, fotorealistyczne tła pogodowe AI zależne od prognozy i pory dnia, opady oraz ruch chmur zależne od prędkości i kierunku wiatru. | Accepted (staging) | Robert 29.12.2026; kierunek z MET Norway, przerwanie animacji dostępne, brak symulowania nieznanych danych; bez zmian produkcji. [Dokumentacja](content/BATUMI-WEATHER.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

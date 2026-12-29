@@ -3,7 +3,8 @@
 import { getMoonIllumination, getPosition, type MoonIllumination } from "suncalc";
 import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { BatumiWeather, getWeatherPresentation, type Weather } from "./batumi-weather";
+import { BatumiWeather } from "./batumi-weather";
+import { getWeatherPresentation, type Weather } from "@/lib/weather-art";
 import { GlobeTour } from "./globe-tour";
 
 const zone = "Asia/Tbilisi";
@@ -27,7 +28,7 @@ function moonPhaseIndex(phase: number) {
 }
 
 function MoonPhase({ moon, en }: { moon: MoonIllumination; en: boolean }) {
-  const radius = 23;
+  const radius = 42;
   const diameter = radius * 2;
   const limb = moon.waxing ? 1 : 0;
   const innerSweep = moon.fraction >= 0.5 ? limb : 1 - limb;
@@ -40,7 +41,7 @@ function MoonPhase({ moon, en }: { moon: MoonIllumination; en: boolean }) {
       <span className="now-moon-disc" aria-hidden="true" style={{ width: diameter, height: diameter }}>
         <span className="now-moon-lit" style={{ clipPath }} />
       </span>
-      <figcaption>{moonPhases[moonPhaseIndex(moon.phase)][en ? 1 : 0]}</figcaption>
+      <figcaption>{moonPhases[moonPhaseIndex(moon.phase)][en ? 1 : 0]}<small className="now-moon-illumination">{Math.round(moon.fraction * 100)}% {en ? "illuminated" : "oświetlenia"}</small></figcaption>
     </figure>
   );
 }
@@ -89,7 +90,7 @@ export function BatumiNow({ locale }: { locale: Locale }) {
   }, [minute]);
   const night = sky?.night ?? false;
   return (
-    <section className="batumi-now wrap" aria-label={en ? "Batumi right now" : "Batumi teraz"}>
+    <section id="batumi-teraz" className="batumi-now wrap" aria-label={en ? "Batumi right now" : "Batumi teraz"}>
       <div className="now-card now-time-card" data-weather={theme} data-night={night}>
         <h2>{en ? "Time in Batumi" : "Czas w Batumi"}</h2>
         <div className="now-time-content">
