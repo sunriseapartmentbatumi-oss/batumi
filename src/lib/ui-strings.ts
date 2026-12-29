@@ -2,8 +2,6 @@
 // Dodając klucz, dopisz go w uiPl i uiEn – typ uiEn wymusza komplet.
 import { apartmentArea } from "@/lib/site";
 
-const TBC_PL = "[DO POTWIERDZENIA]";
-const TBC_EN = "[TO BE CONFIRMED]";
 
 export const uiPl = {
   htmlLang: "pl",
@@ -52,7 +50,7 @@ export const uiPl = {
     streetTitle: "Panorama Street View okolicy hotelu",
     load: "Wczytaj mapę Google",
     mapHint: "Przesuwaj mapę, by poznać okolicę hotelu. Wybierz Street View, aby przełączyć widok w tym samym oknie.",
-    mapHintUnavailable: "Przesuwaj mapę, by poznać okolicę hotelu.",
+    mapHintUnavailable: "Przesuwaj mapę, by poznać okolicę hotelu. Zweryfikowana panorama Street View przy wejściu do recepcji jest obecnie niedostępna.",
     privacy: "Wczytanie mapy łączy się z usługą Google Maps. Google może otrzymać dane Twojej przeglądarki.",
     privacyLink: "Prywatność Google",
     unavailableTitle: "Street View przy hotelu jest niedostępne",
@@ -60,6 +58,7 @@ export const uiPl = {
     back: "Wróć do mapy",
     close: "Wyłącz mapę",
     addressLabel: "Dojazd do hotelu",
+    openMaps: "Otwórz w Mapach Google",
   },
   hero: {
     roleDescription: "karuzela",
@@ -120,7 +119,10 @@ export const uiPl = {
   booking: {
     title: "Rezerwacja",
     taken: "Zajęte terminy",
-    noneTaken: "Brak zajętych terminów w kalendarzu (dostępność wymaga potwierdzenia).",
+    noneTaken: "Brak znanych przyszłych blokad (dostępność wymaga potwierdzenia).",
+    availabilityUnavailable: "Nie można teraz pobrać kalendarza dostępności. Spróbuj ponownie później lub skontaktuj się z gospodarzem; nie oznacza to, że terminy są wolne.",
+    requestedUnavailable: "Nie udało się potwierdzić dostępności wcześniej wybranych dat. Wybierz ponownie termin w kalendarzu.",
+    seasonNotConfigured: "Kalendarz nie ma skonfigurowanego zakresu sezonu. Potwierdź okres najmu z gospodarzem przed zakupem lotów.",
     notConfirmed: "Wysłanie zgłoszenia nie oznacza potwierdzonej rezerwacji. Gospodarz potwierdzi warunki i dostępność.",
     checkStatus: "Sprawdź status rezerwacji",
     backHome: "Wróć na stronę główną",
@@ -136,7 +138,7 @@ export const uiPl = {
     children: "dzieci",
     holdLead: "Termin jest wstępnie zablokowany do ok.",
     holdTail: "; po tym czasie blokada wygasa.",
-    priceTbc: `Cena, opłaty i dalsze kroki: ${TBC_PL}. Płatność online nie jest jeszcze dostępna.`,
+    priceTbc: "Cenę, ewentualne opłaty i warunki płatności ustalisz z gospodarzem. Formularz nie pobiera płatności online.",
     checkStatus: "Sprawdź status rezerwacji",
     honeypot: "Nie wypełniaj tego pola",
     checkIn: "Przyjazd",
@@ -164,6 +166,7 @@ export const uiPl = {
     calPickOut: "Teraz wybierz datę wyjazdu.",
     calBlocked: "Ta noc jest zajęta.",
     calOutOfSeason: "Ta data jest poza sezonem rezerwacji.",
+    calCheckoutAllowed: "Dozwolony dzień wyjazdu",
     calConflict: "W wybranym zakresie są zajęte noce. Wybierz inny termin.",
     calClear: "Wyczyść daty",
     legendFree: "Wolne",
@@ -248,7 +251,7 @@ export const uiEn: typeof uiPl = {
     streetTitle: "Street View panorama near the hotel",
     load: "Load Google Maps",
     mapHint: "Move around the map to explore the hotel surroundings. Select Street View to switch views in this same panel.",
-    mapHintUnavailable: "Move around the map to explore the hotel surroundings.",
+    mapHintUnavailable: "Move around the map to explore the hotel surroundings. A verified Street View panorama at the reception entrance is currently unavailable.",
     privacy: "Loading the map connects to Google Maps. Google may receive information from your browser.",
     privacyLink: "Google privacy",
     unavailableTitle: "Street View at the hotel is unavailable",
@@ -256,6 +259,7 @@ export const uiEn: typeof uiPl = {
     back: "Back to the map",
     close: "Close map",
     addressLabel: "Getting to the hotel",
+    openMaps: "Open in Google Maps",
   },
   hero: {
     roleDescription: "carousel",
@@ -316,7 +320,10 @@ export const uiEn: typeof uiPl = {
   booking: {
     title: "Booking",
     taken: "Unavailable dates",
-    noneTaken: "No unavailable dates in the calendar (availability needs to be confirmed).",
+    noneTaken: "No known future blocks (availability needs to be confirmed).",
+    availabilityUnavailable: "Availability cannot be loaded right now. Please try again later or contact the host; this does not mean dates are free.",
+    requestedUnavailable: "We could not verify the availability of your previously selected dates. Please choose your dates again.",
+    seasonNotConfigured: "The calendar has no configured booking season. Verify the rental period with the host before buying flights.",
     notConfirmed: "Sending a request is not a confirmed booking. The host will confirm the terms and availability.",
     checkStatus: "Check booking status",
     backHome: "Back to the home page",
@@ -332,7 +339,7 @@ export const uiEn: typeof uiPl = {
     children: "children",
     holdLead: "The dates are provisionally held until approx.",
     holdTail: "; after that time the hold expires.",
-    priceTbc: `Price, fees and next steps: ${TBC_EN}. Online payment is not available yet.`,
+    priceTbc: "Agree the price, any fees and payment arrangements with the host. This form does not collect online payments.",
     checkStatus: "Check booking status",
     honeypot: "Leave this field empty",
     checkIn: "Check-in",
@@ -360,6 +367,7 @@ export const uiEn: typeof uiPl = {
     calPickOut: "Now select your check-out date.",
     calBlocked: "This night is unavailable.",
     calOutOfSeason: "This date is outside the booking season.",
+    calCheckoutAllowed: "Checkout allowed",
     calConflict: "Some nights in the selected range are unavailable. Please choose other dates.",
     calClear: "Clear dates",
     legendFree: "Available",
@@ -396,6 +404,7 @@ export const uiEn: typeof uiPl = {
   holdSuffix: "(Batumi time)",
   serverMessages: {
     "Nie udało się zapisać rezerwacji. Spróbuj ponownie później.": "We could not save your booking. Please try again later.",
+    "Nie można teraz sprawdzić dostępności. Spróbuj ponownie później lub skontaktuj się z nami.": "We cannot verify availability right now. Please try again later or contact us.",
     "Zbyt wiele prób. Spróbuj ponownie za kilka minut.": "Too many attempts. Please try again in a few minutes.",
     "Popraw zaznaczone pola formularza.": "Please correct the highlighted fields.",
     "Rezerwacje są chwilowo niedostępne (brak konfiguracji). Skontaktuj się z nami bezpośrednio.": "Bookings are temporarily unavailable (missing configuration). Please contact us directly.",

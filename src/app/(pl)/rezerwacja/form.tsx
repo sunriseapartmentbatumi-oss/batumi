@@ -6,6 +6,7 @@ import { getUi, routePath, type Locale } from "@/lib/i18n";
 import { formatHold } from "@/lib/booking/status";
 import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/booking/guard";
 import { canAddGuest, checkRange } from "@/lib/booking/range";
+import { isIsoDate } from "@/lib/booking/availability";
 import type { DateRange } from "@/lib/booking/availability";
 import { LegalDialog } from "@/components/legal-dialog";
 import { DEFAULT_RULES, checkStayRules, type BookingRules } from "@/lib/booking/rules";
@@ -49,6 +50,20 @@ export function BookingForm({ locale = "pl", today, unavailable = [], rules = DE
   const [adults, setAdults] = useState(Number(v("adults", "2")) || 2);
   const [children, setChildren] = useState(Number(v("children", "0")) || 0);
 
+  function changeDates(checkIn: string, checkOut: string) {
+    setRange({ checkIn, checkOut });
+    // Daty to jedyna część szkicu przechowywana w adresie; bez nazwisk, e-maila i telefonu.
+    const url = new URL(window.location.href);
+    if (isIsoDate(checkIn) && isIsoDate(checkOut) && checkIn < checkOut) {
+      url.searchParams.set("check_in", checkIn);
+      url.searchParams.set("check_out", checkOut);
+    } else {
+      url.searchParams.delete("check_in");
+      url.searchParams.delete("check_out");
+    }
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
+
   if (state.ok) {
     const sm = state.summary;
     const nights = sm ? checkRange(sm.check_in, sm.check_out, [], "0000-01-01") : null;
@@ -89,7 +104,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [], rules = DE
 
       <fieldset className="form-step">
         <legend>{ui.datesTitle}</legend>
-        <BookingCalendar locale={locale} today={today} unavailable={unavailable} rules={rules} checkIn={range.checkIn} checkOut={range.checkOut} onChange={(checkIn, checkOut) => setRange({ checkIn, checkOut })} />
+        <BookingCalendar locale={locale} today={today} unavailable={unavailable} rules={rules} checkIn={range.checkIn} checkOut={range.checkOut} onChange={changeDates} />
         <input type="hidden" name="check_in" value={range.checkIn} />
         <input type="hidden" name="check_out" value={range.checkOut} />
         {(fe("check_in") || fe("check_out")) && <small className="field-error" role="alert">{fe("check_in") ?? fe("check_out")}</small>}

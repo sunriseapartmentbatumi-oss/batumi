@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { serverClient } from "@/lib/booking/server";
-import type { DateRange } from "@/lib/booking/availability";
+import { parseDateRanges, type DateRange } from "@/lib/booking/availability";
 import { BookingForm } from "@/app/(pl)/rezerwacja/form";
 import { showUnavailableRanges } from "@/lib/booking/visibility";
 import { loadBookingRules } from "@/lib/booking/rules-server";
@@ -11,8 +11,12 @@ import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 async function unavailable(): Promise<DateRange[] | null> {
   const db = serverClient();
   if (!db) return null;
-  const { data, error } = await db.rpc("get_unavailable_ranges");
-  return !error && Array.isArray(data) ? data as DateRange[] : null;
+  try {
+    const { data, error } = await db.rpc("get_unavailable_ranges");
+    return !error ? parseDateRanges(data) : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function BookingView({ locale, requested }: { locale: Locale; requested?: StaySelection }) {
@@ -24,18 +28,19 @@ export async function BookingView({ locale, requested }: { locale: Locale; reque
   const db = serverClient();
   const rules = db ? await loadBookingRules(db) : DEFAULT_RULES;
   const today = batumiDate();
+  const upcoming = ranges.filter(r => r.check_out > today);
   const initialRange = fetched && requested && canSelectStay(requested.checkIn, requested.checkOut, { today, ranges, rules }) ? requested : undefined;
   return (
     <main className="page page-booking">
       <h1>{ui.title}</h1>
-      {showTaken && (
+      {showTaken && fetched !== null && (
       <section>
         <h2>{ui.taken}</h2>
-        {ranges.length === 0 ? (
+        {upcoming.length === 0 ? (
           <p>{ui.noneTaken}</p>
         ) : (
           <ul>
-            {ranges.map((r) => (
+            {upcoming.map((r) => (
               <li key={r.check_in + r.check_out}>{r.check_in} – {r.check_out}</li>
             ))}
           </ul>
@@ -43,8 +48,19 @@ export async function BookingView({ locale, requested }: { locale: Locale; reque
       </section>
       )}
       <p>{ui.notConfirmed}</p>
+      {fetched !== null && !rules.seasonStart && !rules.seasonEnd && <p className="form-note">{ui.seasonNotConfigured}</p>}
       <p>{getContent(locale).arrivalNote}</p>
-      <BookingForm locale={locale} today={today} unavailable={ranges} rules={rules} initialRange={initialRange} />
+      {fetched === null ? (
+        <section className="card" role="status">
+          <p>{ui.availabilityUnavailable}</p>
+          <p><Link className="btn" href={routePath("contact", locale)}>{getUi(locale).nav.contact}</Link></p>
+        </section>
+      ) : (
+        <>
+          {requested && !initialRange && <p className="form-alert" role="status">{ui.requestedUnavailable}</p>}
+          <BookingForm locale={locale} today={today} unavailable={ranges} rules={rules} initialRange={initialRange} />
+        </>
+      )}
       <p><Link href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
       <p><Link href={routePath("home", locale)}>{ui.backHome}</Link></p>
     </main>

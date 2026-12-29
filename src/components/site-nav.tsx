@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { getUi, routePath, sectionPath, switchPath, type Locale } from "@/lib/i18n";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { getUi, routePath, sectionPath, switchLocation, type Locale } from "@/lib/i18n";
 
 function Flag({ lang }: { lang: string }) {
   return (
@@ -24,6 +24,15 @@ function Flag({ lang }: { lang: string }) {
       )}
     </svg>
   );
+}
+
+function LanguageLink({ locale, pathname, hash, onClick, query = "" }: { locale: Locale; pathname: string; hash: string; onClick: () => void; query?: string }) {
+  const ui = getUi(locale).nav;
+  return <Link href={switchLocation(pathname, locale === "en" ? "pl" : "en", hash, query)} className="nav-lang" hrefLang={ui.switchLang} lang={ui.switchLang} aria-label={ui.switchAria} onClick={onClick}><Flag lang={ui.switchLang} />{ui.switchShort}</Link>;
+}
+function CurrentLanguageLink(props: Omit<Parameters<typeof LanguageLink>[0], "query">) {
+  const params = useSearchParams();
+  return <LanguageLink {...props} query={params.toString()} />;
 }
 
 export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo?: boolean }) {
@@ -140,7 +149,9 @@ export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo
         <Link href={routePath("home", locale)} className="nav-brand" onClick={() => selectLink(routePath("home", locale))}>{ui.nav.brand}</Link>
         <div className="nav-utilities">
           <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined} onClick={() => selectLink(bookingHref)}>{ui.nav.cta}</Link>
-          <Link href={switchPath(pathname, locale === "en" ? "pl" : "en")} className="nav-lang" hrefLang={ui.nav.switchLang} lang={ui.nav.switchLang} aria-label={ui.nav.switchAria} onClick={() => setOpen(false)}><Flag lang={ui.nav.switchLang} />{ui.nav.switchShort}</Link>
+          <Suspense fallback={<LanguageLink locale={locale} pathname={pathname} hash={hash} onClick={() => setOpen(false)} />}>
+            <CurrentLanguageLink locale={locale} pathname={pathname} hash={hash} onClick={() => setOpen(false)} />
+          </Suspense>
         </div>
         <button
           ref={toggleRef}

@@ -34,7 +34,7 @@ beforeEach(() => {
 
 describe("submitBooking", () => {
   it("zapisuje blokadę na 48 godzin i powiadamia właściciela, nawet gdy SMS się nie uda", async () => {
-    rpc.mockResolvedValue({ data: "id", error: null });
+    rpc.mockResolvedValueOnce({ data: [], error: null }).mockResolvedValue({ data: "id", error: null });
     const r = await submitBooking({}, browserForm({ locale: "en" }));
     expect(r.ok).toBe(true);
     expect(r.reference).toMatch(/^BAT-/);
@@ -61,6 +61,17 @@ describe("submitBooking", () => {
     expect(r.fieldErrors?.check_out).toBe("Wybrany termin jest już zajęty.");
     expect(rpc).not.toHaveBeenCalledWith("create_pending_reservation", expect.anything());
   });
+  it.each([
+    { data: null, error: { code: "503" } },
+    { data: "invalid", error: null },
+    { data: [{ check_in: "2099-02-31", check_out: "2099-03-03" }], error: null },
+  ])("nie zapisuje ani nie potwierdza, gdy odczyt zajętości jest niewiarygodny", async (result) => {
+    rpc.mockResolvedValue(result);
+    const r = await submitBooking({}, browserForm({ locale: "en" }));
+    expect(r.ok).toBeFalsy();
+    expect(r.error).toMatch(/availability/i);
+    expect(rpc).not.toHaveBeenCalledWith("create_pending_reservation", expect.anything());
+  });
   it("odrzuca przekroczony limit gości", async () => {
     const r = await submitBooking({}, browserForm({ adults: "3", children: "1" }));
     expect(r.fieldErrors?.adults).toMatch(/3 dorosłych/);
@@ -77,7 +88,7 @@ describe("submitBooking", () => {
     expect(r.error).toBeTruthy();
   });
   it("mapuje zajęty termin", async () => {
-    rpc.mockResolvedValue({ error: { code: "P0001", message: "dates_unavailable" } });
+    rpc.mockResolvedValueOnce({ data: [], error: null }).mockResolvedValue({ error: { code: "P0001", message: "dates_unavailable" } });
     const r = await submitBooking({}, browserForm());
     expect(r.error).toMatch(/zajęty/);
   });

@@ -3,6 +3,7 @@ import { content as contentPl } from "@/lib/site";
 import { contentEn } from "@/lib/content-en";
 import { uiEn, uiPl } from "@/lib/ui-strings";
 import { ruleMessage } from "@/lib/booking/rules";
+import { isIsoDate } from "@/lib/booking/availability";
 
 // Wersje językowe: PL bez prefiksu (domyślna), EN pod /en. Wszystkie teksty: site.ts (PL), content-en.ts (EN), ui-strings.ts (UI obu języków).
 export type Locale = "pl" | "en";
@@ -49,6 +50,19 @@ export function switchPath(pathname: string, to: Locale): string {
     for (const l of locales) if (paths[route][l] === clean) return paths[route][to];
   }
   return paths.home[to];
+}
+
+/** W drugim języku zachowaj sekcję i wybrane daty, ale nigdy dane kontaktowe. */
+export function switchLocation(pathname: string, to: Locale, hash = "", query = ""): string {
+  const target = switchPath(pathname, to);
+  if (target === routePath("home", to) && /^#[a-z0-9-]+$/.test(hash)) return target + hash;
+  if (target === routePath("booking", to)) {
+    const params = new URLSearchParams(query);
+    const start = params.get("check_in");
+    const end = params.get("check_out");
+    if (isIsoDate(start) && isIsoDate(end) && start < end) return target + "?" + new URLSearchParams({ check_in: start, check_out: end });
+  }
+  return target;
 }
 
 export function alternates(route: Route, locale: Locale): Metadata["alternates"] {

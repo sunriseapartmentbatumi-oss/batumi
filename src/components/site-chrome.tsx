@@ -14,7 +14,11 @@ export function SiteChrome({ locale, children }: { locale: Locale; children: Rea
       <SiteNav locale={locale} hasVideo={hasVideo} />
       {children}
       <footer className="site-footer">
-        <Link href={routePath("photos", locale)}>{ui.footer.credits}</Link>
+        <div className="footer-links">
+          <Link href={routePath("status", locale)}>{ui.booking.checkStatus}</Link>
+          <Link href={routePath("contact", locale)}>{ui.nav.contact}</Link>
+          <Link href={routePath("photos", locale)}>{ui.footer.credits}</Link>
+        </div>
       </footer>
     </body>
   );
