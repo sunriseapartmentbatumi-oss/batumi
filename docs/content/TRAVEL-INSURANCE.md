@@ -105,3 +105,8 @@ Robert przekazał oba adresy kalkulatorów i materiały zdjęciowe, zlecił opra
 - Robert zaakceptował wygląd banerów Allianz i Generali; ich grafiki, rotacja, oznaczenia i adresy pozostają bez zmian. Nie zmieniono również cen, warunków, porównania OWU, danych ani logiki.
 - W części pogody i zegara zmieniono etykietę otwierającą spacer na „Zobacz apartament od środka” / „Take a look inside the apartment”.
 - Zmiany tylko na staging, przez PR i automatyczne scalenie po poprawnym CI; bez publikacji produkcyjnej.
+
+
+## Zmiana hierarchii strony – 29.12.2026 (D118)
+
+Robert zaakceptował rekomendację Jima, aby strona w pierwszej kolejności prezentowała pobyt w Batumi i apartament, a ubezpieczenie pozostawało praktycznym uzupełnieniem przygotowań do podróży. Dotychczasowa lokalizacja pełnego panelu z D110 zostaje zmieniona: po powitaniu, sekcji BatumiNow/spacerze, czterech kaflach apartamentu z FAQ, galeriach, zasadach, dojeździe, okolicy i zaproszeniu do rezerwacji (#zapytanie) wyświetla się pełna sekcja ubezpieczeń (#ubezpieczenie). Pod BatumiNow znajduje się krótki odnośnik do informacji o obowiązkowym ubezpieczeniu, po polsku i angielsku. Cała zawartość panelu, grafiki Allianz/Generali, źródła, odsyłacze, porównanie i dotychczasowe warunki pozostają bez zmian. Wyłącznie staging, bez publikacji produkcyjnej.
