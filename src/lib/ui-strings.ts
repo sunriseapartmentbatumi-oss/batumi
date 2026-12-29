@@ -64,7 +64,7 @@ export const uiPl = {
     next: "Następne zdjęcie",
   },
   tourGlobe: {
-    open: "Otwórz spacer",
+    open: "Zobacz apartament od środka",
     title: "Spacer fotograficzny po apartamencie",
     close: "Zamknij spacer",
     play: "Włącz obrót Ziemi",
@@ -235,7 +235,7 @@ export const uiEn: typeof uiPl = {
     next: "Next photo",
   },
   tourGlobe: {
-    open: "Open the tour",
+    open: "Take a look inside the apartment",
     title: "Apartment photo walkthrough",
     close: "Close the tour",
     play: "Start Earth rotation",

@@ -1,10 +1,36 @@
-.section { margin-top: 1.15rem; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--line); border-radius: 14px; background: #fffefa; color: var(--text); }
+/* Autorski ornament geometryczny inspirowany gruzińskimi tkaninami:
+   rytm rombów i krzyżyków, neutralne szarości z ciepłym beżem. */
+.section {
+  margin-top: 1.15rem;
+  padding: clamp(.85rem, 2.8vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+  background-color: #edeae4;
+  background-image:
+    linear-gradient(45deg, transparent 46%, #8a80731c 47% 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #8a80731c 47% 53%, transparent 54%),
+    radial-gradient(ellipse 1.4px 4.5px at center, #8a80734d 98%, transparent),
+    radial-gradient(ellipse 4.5px 1.4px at center, #8a80734d 98%, transparent);
+  background-size: 32px 32px;
+  background-position: 0 0;
+  color: var(--text);
+}
+.section p { max-width: none; }
+.intro, .settlement, .section > .note {
+  min-width: 0;
+  padding: clamp(.95rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 2px 8px #182b3a0d;
+}
 .intro { display: grid; gap: .55rem; margin-bottom: 1.2rem; }
 .intro h3 { margin: 0; color: var(--brand-900); font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.25; }
 .intro p, .note { margin: 0; line-height: 1.55; }
 .note { font-size: .86rem; }
 .providers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1rem; }
-.provider { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.provider { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 3px 10px #182b3a14; }
 .blue { --accent: #075198; --tint: #eaf3fa; }
 .red { --accent: #a71f32; --tint: #fbeef0; }
 .brand { padding: .8rem 1rem; background: var(--accent); color: #fff; }
@@ -27,15 +53,21 @@
 .common { padding: .75rem 1rem 1rem; display: grid; gap: .55rem; }
 .common a { color: var(--accent); font-size: .82rem; text-decoration: underline; overflow-wrap: anywhere; }
 .common a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (min-width: 600px) and (max-width: 899px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 600px) and (max-width: 899px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans > .plan:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media (min-width: 900px) { .providers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1180px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans > .plan:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 .settlement { display: grid; gap: .75rem; margin-bottom: 1.25rem; }
 .settlement > h4 { margin: 0; color: var(--brand-900); font-size: clamp(1.15rem, 2.5vw, 1.4rem); }
 .settlement p { margin: 0; line-height: 1.5; }
 .settlementGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
-.settlementCard { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--tint); display: flex; flex-direction: column; }
+.settlementCard { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--tint); display: flex; flex-direction: column; box-shadow: 0 2px 8px #182b3a0d; }
 .settlementCard h5 { margin: 0; padding: .65rem .9rem; background: var(--accent); color: #fff; font-size: 1.15rem; }
 .settlementCard dl { margin: 0; padding: .8rem .9rem 0; flex: 1; }
 .settlementCard dl div { margin-bottom: .65rem; }
