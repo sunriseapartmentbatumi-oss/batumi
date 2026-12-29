@@ -12,14 +12,14 @@ import { BATUMI_TIME_ZONE, mealLabels, mealPeriod, moonIlluminationPolygon, type
 const zone = BATUMI_TIME_ZONE;
 const minuteMs = 60_000;
 const moonPhases = [
-  ["Nów", "New moon"],
-  ["Przybywający sierp", "Waxing crescent"],
-  ["Pierwsza kwadra", "First quarter"],
-  ["Przybywający garb", "Waxing gibbous"],
-  ["Pełnia", "Full moon"],
-  ["Ubywający garb", "Waning gibbous"],
-  ["Ostatnia kwadra", "Last quarter"],
-  ["Ubywający sierp", "Waning crescent"],
+  ["Nów", "New moon", "Новолуние"],
+  ["Przybywający sierp", "Waxing crescent", "Растущий серп"],
+  ["Pierwsza kwadra", "First quarter", "Первая четверть"],
+  ["Przybywający garb", "Waxing gibbous", "Растущая Луна"],
+  ["Pełnia", "Full moon", "Полнолуние"],
+  ["Ubywający garb", "Waning gibbous", "Убывающая Луна"],
+  ["Ostatnia kwadra", "Last quarter", "Последняя четверть"],
+  ["Ubywający sierp", "Waning crescent", "Убывающий серп"],
 ] as const;
 
 function moonPhaseIndex(phase: number) {
@@ -29,32 +29,32 @@ function moonPhaseIndex(phase: number) {
   return Math.abs(quarter - nearest) <= 0.045 ? (nearest * 2) % 8 : Math.floor(quarter) * 2 + 1;
 }
 
-function MoonPhase({ moon, en }: { moon: MoonIllumination; en: boolean }) {
+function MoonPhase({ moon, locale, en }: { moon: MoonIllumination; locale: Locale; en: boolean }) {
   const clipPath = moonIlluminationPolygon(moon.fraction, moon.waxing);
 
   return (
-    <figure className="now-moon" aria-label={en ? "Moon phase" : "Faza Księżyca"}>
+    <figure className="now-moon" aria-label={locale === "ru" ? "Фаза Луны" : en ? "Moon phase" : "Faza Księżyca"}>
       <span className="now-moon-disc" aria-hidden="true">
         <span className="now-moon-lit" style={{ clipPath }} />
       </span>
-      <figcaption>{moonPhases[moonPhaseIndex(moon.phase)][en ? 1 : 0]}<small className="now-moon-illumination">{Math.round(moon.fraction * 100)}% {en ? "illuminated" : "oświetlenia"}</small></figcaption>
+      <figcaption>{moonPhases[moonPhaseIndex(moon.phase)][locale === "ru" ? 2 : en ? 1 : 0]}<small className="now-moon-illumination">{Math.round(moon.fraction * 100)}% {locale === "ru" ? "освещено" : en ? "illuminated" : "oświetlenia"}</small></figcaption>
     </figure>
   );
 }
 
-function MealIllustration({ period, en }: { period: MealPeriod; en: boolean }) {
+function MealIllustration({ period, locale, en }: { period: MealPeriod; locale: Locale; en: boolean }) {
   const style = { "--meal-image": `url("/meals/${period}.webp")` } as CSSProperties;
   return (
     <div className="now-meal" style={style}>
-      <strong>{mealLabels[period][en ? 1 : 0]}</strong>
-      <small>{en ? "AI illustration" : "Ilustracja AI"}</small>
+      <strong>{mealLabels[period][locale === "ru" ? 2 : en ? 1 : 0]}</strong>
+      <small>{locale === "ru" ? "Иллюстрация ИИ" : en ? "AI illustration" : "Ilustracja AI"}</small>
     </div>
   );
 }
 
 export function BatumiNow({ locale }: { locale: Locale }) {
   const en = locale === "en";
-  const language = en ? "en-GB" : "pl-PL";
+  const language = locale === "ru" ? "ru-RU" : en ? "en-GB" : "pl-PL";
   const [now, setNow] = useState<Date | null>(null);
   const [weather, setWeather] = useState<Weather | null>(null);
   const [unavailable, setUnavailable] = useState(false);
@@ -96,18 +96,18 @@ export function BatumiNow({ locale }: { locale: Locale }) {
   }, [minute]);
   const night = sky?.night ?? false;
   return (
-    <section id="batumi-teraz" className="batumi-now wrap" aria-label={en ? "Batumi right now" : "Batumi teraz"}>
+    <section id="batumi-teraz" className="batumi-now wrap" aria-label={locale === "ru" ? "Батуми сейчас" : en ? "Batumi right now" : "Batumi teraz"}>
       <div className="now-card now-time-card" data-weather={theme} data-night={night}>
-        <h2>{en ? "Time in Batumi" : "Czas w Batumi"}</h2>
+        <h2>{locale === "ru" ? "Время в Батуми" : en ? "Time in Batumi" : "Czas w Batumi"}</h2>
         <div className="now-time-content">
           <div className="now-time-reading">
             <time className="now-clock" dateTime={now?.toISOString()}>{now ? timeFormat.format(now) : "—:—:—"}</time>
-            <p>{now ? new Intl.DateTimeFormat(language, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now) : (en ? "Loading date…" : "Wczytywanie daty…")}</p>
-            <small>{en ? "Georgia · local time (UTC+4)" : "Gruzja · czas lokalny (UTC+4)"}</small>
+            <p>{now ? new Intl.DateTimeFormat(language, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now) : (locale === "ru" ? "Загрузка даты…" : en ? "Loading date…" : "Wczytywanie daty…")}</p>
+            <small>{locale === "ru" ? "Грузия · местное время (UTC+4)" : en ? "Georgia · local time (UTC+4)" : "Gruzja · czas lokalny (UTC+4)"}</small>
           </div>
-          {sky ? <MoonPhase moon={sky.moon} en={en} /> : <div className="now-moon-placeholder" aria-hidden="true" />}
+          {sky ? <MoonPhase moon={sky.moon} locale={locale} en={en} /> : <div className="now-moon-placeholder" aria-hidden="true" />}
         </div>
-        {sky ? <MealIllustration period={sky.meal} en={en} /> : <div className="now-meal now-meal-pending" aria-hidden="true" />}
+        {sky ? <MealIllustration period={sky.meal} locale={locale} en={en} /> : <div className="now-meal now-meal-pending" aria-hidden="true" />}
       </div>
       <GlobeTour locale={locale} />
       <BatumiWeather today={sky?.date} weather={currentWeather} unavailable={unavailable || Boolean(stale)} night={night} locale={locale} />

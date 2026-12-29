@@ -48,7 +48,7 @@ export function checkStayRules(checkIn: string, checkOut: string, rules: Booking
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export function formatMonthDay(md: string, locale: "pl" | "en"): string {
+export function formatMonthDay(md: string, locale: "pl" | "en" | "ru"): string {
   const m = Number(md.slice(0, 2));
   const d = Number(md.slice(3));
   return locale === "en" ? `${d} ${MONTHS_EN[m - 1]}` : `${d}.${String(m).padStart(2, "0")}`;
@@ -59,7 +59,8 @@ function nightsPl(n: number): string {
 }
 
 // Komunikat PL jest kanonicznym kluczem; tłumaczenie EN: translateServerMessage w i18n.ts (te same wzorce).
-export function ruleMessage(e: StayRuleError, locale: "pl" | "en" = "pl"): string {
+export function ruleMessage(e: StayRuleError, locale: "pl" | "en" | "ru" = "pl"): string {
+  if (locale === "ru") return e.kind === "min_nights" ? `Минимальный срок проживания — ${e.minNights} ноч.` : `Принимаем бронирования с ${formatMonthDay(e.start, "ru")} по ${formatMonthDay(e.end, "ru")}`;
   if (e.kind === "min_nights") return locale === "en" ? `Minimum stay is ${e.minNights} ${e.minNights === 1 ? "night" : "nights"}` : `Minimalny pobyt to ${nightsPl(e.minNights)}`;
   return locale === "en"
     ? `We accept bookings in the season from ${formatMonthDay(e.start, "en")} to ${formatMonthDay(e.end, "en")}`

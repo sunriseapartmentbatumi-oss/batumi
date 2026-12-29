@@ -1,11 +1,11 @@
 export const BATUMI_TIME_ZONE = "Asia/Tbilisi";
 
 export const mealLabels = {
-  breakfast: ["Pora na śniadanie", "Breakfast time"],
-  lunch: ["Pora na lunch", "Lunchtime"],
-  afternoon: ["Pora na obiad", "Afternoon meal"],
-  supper: ["Pora na kolację", "Dinner time"],
-  night: ["Spokojna noc", "A peaceful night"],
+  breakfast: ["Pora na śniadanie", "Breakfast time", "Время завтрака"],
+  lunch: ["Pora na lunch", "Lunchtime", "Время обеда"],
+  afternoon: ["Pora na obiad", "Afternoon meal", "Время полдника"],
+  supper: ["Pora na kolację", "Dinner time", "Время ужина"],
+  night: ["Spokojna noc", "A peaceful night", "Спокойной ночи"],
 } as const;
 
 export type MealPeriod = keyof typeof mealLabels;

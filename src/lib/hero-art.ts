@@ -10,11 +10,12 @@ const scenes = [
 ] as const;
 
 export function getHeroArt(locale: Locale) {
-  return scenes.map(([file, pl, en, portrait]) => ({
+  const ru = ["Художественное видение будущего Батуми: остров и марина", "Иллюстрация Старого Батуми", "Художественное видение ночного Батуми", "Иллюстрация ИИ: надпись I ❤️ BATUMI среди пальм на закате", "Иллюстрация аджарской кухни: хачапури и хинкали", "Художественная панорама побережья Батуми"];
+  return scenes.map(([file, pl, en, portrait], index) => ({
     file: `${file}.webp`,
     width: 1672,
     height: 941,
-    alt: locale === "en" ? en : pl,
+    alt: locale === "ru" ? ru[index] : locale === "en" ? en : pl,
     portrait: portrait && `${portrait}.webp`,
   }));
 }

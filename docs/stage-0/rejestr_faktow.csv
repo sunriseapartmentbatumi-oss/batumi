@@ -37,3 +37,5 @@ F035,operacje,Obecne kanały sprzedaży (Airbnb/Booking/inne),[DO POTWIERDZENIA]
 F036,infra,"Domena (posiadana/do zakupu, D050)",[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
 F037,infra,Hosting i konta usług,[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
 F038,obiekt,"Układ, liczba sypialni i łóżek",[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
+F039,okolica,Rabat w restauracji SABABA,10% dla gości apartamentu; tuż przy wyjściu z apartamentowca,potwierdzone,rozmowa z właścicielem,2026-12-30,Robert,WAŻNE,Warunki realizacji rabatu do uzgodnienia z restauracją
+F040,partnerstwo,Partner,GruzjadlaCiebie.pl,potwierdzone,rozmowa z właścicielem,2026-12-30,Robert,WAŻNE,

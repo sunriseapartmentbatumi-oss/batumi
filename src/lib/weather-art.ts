@@ -9,18 +9,18 @@ export type Weather = {
 };
 
 export const weatherLabels = {
-  clear: ["Bezchmurnie", "Clear sky"],
-  fair: ["Przeważnie pogodnie", "Mostly clear"],
-  partly: ["Częściowe zachmurzenie", "Partly cloudy"],
-  cloudy: ["Zachmurzenie", "Cloudy"],
-  fog: ["Mgła", "Fog"],
-  drizzle: ["Mżawka", "Drizzle"],
-  freezing: ["Marznące opady", "Freezing precipitation"],
-  rain: ["Deszcz", "Rain"],
-  snow: ["Śnieg", "Snow"],
-  sleet: ["Deszcz ze śniegiem", "Sleet"],
-  thunder: ["Burza", "Thunderstorm"],
-  unknown: ["Aktualne warunki", "Current conditions"],
+  clear: ["Bezchmurnie", "Clear sky", "Ясно"],
+  fair: ["Przeważnie pogodnie", "Mostly clear", "Преимущественно ясно"],
+  partly: ["Częściowe zachmurzenie", "Partly cloudy", "Переменная облачность"],
+  cloudy: ["Zachmurzenie", "Cloudy", "Облачно"],
+  fog: ["Mgła", "Fog", "Туман"],
+  drizzle: ["Mżawka", "Drizzle", "Морось"],
+  freezing: ["Marznące opady", "Freezing precipitation", "Замерзающие осадки"],
+  rain: ["Deszcz", "Rain", "Дождь"],
+  snow: ["Śnieg", "Snow", "Снег"],
+  sleet: ["Deszcz ze śniegiem", "Sleet", "Дождь со снегом"],
+  thunder: ["Burza", "Thunderstorm", "Гроза"],
+  unknown: ["Aktualne warunki", "Current conditions", "Текущие условия"],
 } as const;
 
 export type Condition = keyof typeof weatherLabels;

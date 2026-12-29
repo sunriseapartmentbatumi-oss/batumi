@@ -8,13 +8,14 @@ export const specialOffer = {
   checkOutBy: "2027-04-25",
 } as const;
 
-export function specialOfferDeadline(locale: "pl" | "en"): string {
-  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "pl-PL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(specialOffer.checkOutBy));
+export function specialOfferDeadline(locale: "pl" | "en" | "ru"): string {
+  return new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : locale === "en" ? "en-GB" : "pl-PL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(specialOffer.checkOutBy));
 }
 
-export function specialOfferSummary(locale: "pl" | "en"): string {
+export function specialOfferSummary(locale: "pl" | "en" | "ru"): string {
   const { nightlyUsd, minimumNights } = specialOffer;
   const deadline = specialOfferDeadline(locale);
+  if (locale === "ru") return `${nightlyUsd} USD за ночь за весь апартамент, при выезде не позднее ${deadline}. Минимум: ${minimumNights} ночи.`;
   return locale === "en"
     ? `${nightlyUsd} USD per night for the entire apartment, for stays ending by ${deadline}. Minimum stay: ${minimumNights} nights.`
     : `${nightlyUsd} USD za dobę za cały apartament, przy pobycie z wyjazdem najpóźniej ${deadline}. Minimum ${minimumNights} noclegi.`;
@@ -91,8 +92,18 @@ export const content = {
     title: "W cenie pobytu",
     paragraphs: [
       "Wi-Fi, prąd, woda i klimatyzacja są wliczone w cenę, również podczas dłuższych pobytów. Zapewniamy pościel, ręczniki i szlafroki dla liczby osób wskazanej w rezerwacji. Przygotowanie apartamentu i sprzątanie po wyjeździe nie wymagają dodatkowych opłat.",
+      "Recepcja i ochrona działają całą dobę. Możesz skorzystać z przechowalni bagażu, np. oczekując na przygotowanie apartamentu.",
       "Dodatkowe sprzątanie z dezynfekcją oraz wymianą pościeli, ręczników i szlafroków można zamówić i opłacić w recepcji. Aktualną cenę potwierdza recepcja.",
     ],
+  },
+  guestBenefits: {
+    title: "Dodatkowe korzyści dla naszych gości",
+    items: [
+      { title: "−10% w restauracji SABABA", text: "Restauracja znajduje się tuż przy wyjściu z apartamentowca. Skorzystaj ze zniżki podczas pobytu." },
+      { title: "Bezpośredni kontakt z prywatnym kierowcą", text: "Po potwierdzeniu i opłaceniu rezerwacji gospodarz udostępni kontakt do zaufanego kierowcy. Ustal bezpośrednio transfer lub wycieczkę po Gruzji." },
+      { title: "Pomoc w zaplanowaniu pobytu", text: "Skorzystaj z naszego przewodnika po Batumi, wskazówek dojazdu i rekomendacji gospodarza." },
+    ],
+    note: "Posiłki, transfery i wycieczki nie są wliczone w cenę najmu; rozliczasz je bezpośrednio z usługodawcą.",
   },
   faq: {
     title: "FAQ – najczęściej zadawane pytania",
