@@ -86,3 +86,8 @@ export function getGalleryPhotos(locale: Locale): readonly GalleryPhoto[] {
 export function getRooms(locale: Locale): readonly Room[] {
   return locale === "en" ? rooms.map((r) => ({ ...r, ...(roomEn[r.id] ?? {}) })) : rooms;
 }
+
+// Wspólna nawigacja galerii i powiększenia – cykliczna, bez wychodzenia poza manifest.
+export function galleryStep(index: number, direction: number, count: number): number {
+  return count > 0 ? ((index + direction) % count + count) % count : 0;
+}
