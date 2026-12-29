@@ -92,7 +92,9 @@ export const contentEn: Content = {
       {
         title: "Via Istanbul to Batumi",
         paragraphs: [
-          "An alternative is a connection to Batumi with a stopover in Istanbul. For the ride from Batumi airport with luggage, the host recommends the Bolt app. You can check the price of the ride before ordering.",
+          "An alternative is a connection to Batumi with a stopover in Istanbul.",
+          "Plan a longer stopover or an extra night and your journey to Georgia can also bring unforgettable experiences in historic Constantinople. A walk along the Bosphorus, historic mosques, colourful bazaars and Turkish cuisine make a wonderful start to your holiday. Allow enough time for sightseeing, airport transfers and formalities.",
+          "For the ride from Batumi airport with luggage, the host recommends the Bolt app. You can check the price of the ride before ordering.",
         ],
       },
     ],
