@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import { BatumiWeather } from "./batumi-weather";
 import { getWeatherPresentation, type Weather } from "@/lib/weather-art";
 import { GlobeTour } from "./globe-tour";
+import { batumiDateKey } from "@/lib/weather-forecast";
 import { BATUMI_TIME_ZONE, mealLabels, mealPeriod, moonIlluminationPolygon, type MealPeriod } from "@/lib/batumi-time";
 
 const zone = BATUMI_TIME_ZONE;
@@ -91,7 +92,7 @@ export function BatumiNow({ locale }: { locale: Locale }) {
   const sky = useMemo(() => {
     if (minute === null) return null;
     const time = new Date(minute * minuteMs);
-    return { night: getPosition(time, 41.6209, 41.5921).altitude < 0, moon: getMoonIllumination(time), meal: mealPeriod(time) };
+    return { night: getPosition(time, 41.6209, 41.5921).altitude < 0, moon: getMoonIllumination(time), meal: mealPeriod(time), date: batumiDateKey(time) };
   }, [minute]);
   const night = sky?.night ?? false;
   return (
@@ -109,7 +110,7 @@ export function BatumiNow({ locale }: { locale: Locale }) {
         {sky ? <MealIllustration period={sky.meal} en={en} /> : <div className="now-meal now-meal-pending" aria-hidden="true" />}
       </div>
       <GlobeTour locale={locale} />
-      <BatumiWeather weather={currentWeather} unavailable={unavailable || Boolean(stale)} night={night} locale={locale} />
+      <BatumiWeather today={sky?.date} weather={currentWeather} unavailable={unavailable || Boolean(stale)} night={night} locale={locale} />
     </section>
   );
 }

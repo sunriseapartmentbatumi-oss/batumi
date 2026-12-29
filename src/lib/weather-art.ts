@@ -5,6 +5,7 @@ export type Weather = {
   wind_speed_10m: number;
   wind_from_direction?: number;
   symbol_code?: string;
+  daily?: WeatherForecastDay[];
 };
 
 export const weatherLabels = {
@@ -24,7 +25,27 @@ export const weatherLabels = {
 
 export type Condition = keyof typeof weatherLabels;
 
-function conditionOf(code: number, symbol?: string): Condition {
+export type WeatherForecastDay = {
+  date: string;
+  temperature_min: number;
+  temperature_max: number;
+  condition: Condition;
+};
+
+export function weatherCode(symbol: string | undefined) {
+  if (!symbol) return -1;
+  if (symbol.includes("thunder")) return 95;
+  if (symbol.includes("snow") || symbol.includes("sleet")) return 73;
+  if (symbol.includes("rain")) return 63;
+  if (symbol.includes("fog")) return 45;
+  if (symbol.startsWith("clearsky")) return 0;
+  if (symbol.startsWith("fair")) return 1;
+  if (symbol.startsWith("partlycloudy")) return 2;
+  if (symbol.startsWith("cloudy")) return 3;
+  return -1;
+}
+
+export function conditionOf(code: number, symbol?: string): Condition {
   if (code >= 95) return "thunder";
   if (symbol?.includes("sleet")) return "sleet";
   if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";

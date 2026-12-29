@@ -2,7 +2,8 @@
 
 import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
-import { getWeatherPresentation, precipitation, weatherAsset, weatherLabels, windMotion, type Condition, type Weather } from "@/lib/weather-art";
+import { getWeatherPresentation, precipitation, weatherAsset, weatherLabels, windMotion, type Condition, type Weather, type WeatherForecastDay } from "@/lib/weather-art";
+import { followingDates } from "@/lib/weather-forecast";
 import "./batumi-weather.css";
 
 const particles = Array.from({ length: 28 }, (_, i) => ({
@@ -42,8 +43,68 @@ function WeatherArt({ asset, condition, symbol, night, wind, moving }: {
   );
 }
 
-export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable, night, locale }: {
-  weather: Weather | null; unavailable: boolean; night: boolean; locale: Locale;
+const forecastLabels: Record<Condition, readonly [string, string]> = {
+  clear: ["Słonecznie", "Sunny"],
+  fair: ["Przeważnie pogodnie", "Mostly clear"],
+  partly: ["Częściowe chmury", "Partly cloudy"],
+  cloudy: ["Pochmurno", "Cloudy"],
+  fog: ["Mgła", "Fog"],
+  drizzle: ["Możliwa mżawka", "Possible drizzle"],
+  freezing: ["Możliwe marznące opady", "Possible freezing rain"],
+  rain: ["Możliwy deszcz", "Possible rain"],
+  snow: ["Możliwy śnieg", "Possible snow"],
+  sleet: ["Możliwy deszcz ze śniegiem", "Possible sleet"],
+  thunder: ["Możliwa burza", "Possible thunder"],
+  unknown: ["Brak opisu", "No description"],
+};
+
+function ForecastDays({ daily, today, en, unavailable }: {
+  daily?: WeatherForecastDay[]; today?: string; en: boolean; unavailable: boolean;
+}) {
+  const dates = today ? followingDates(today) : [];
+  const weekday = new Intl.DateTimeFormat(en ? "en-GB" : "pl-PL", { weekday: "short", timeZone: "UTC" });
+  const calendar = new Intl.DateTimeFormat(en ? "en-GB" : "pl-PL", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+
+  return (
+    <section className="now-forecast" aria-label={en ? "Three-day weather forecast" : "Prognoza pogody na 3 dni"}>
+      <h3>{en ? "Next 3 days" : "Najbliższe 3 dni"}</h3>
+      {dates.length === 0 ? <p>{en ? "Loading forecast…" : "Wczytywanie prognozy…"}</p> : (
+        <>
+          <ul className="now-forecast-days">
+            {dates.map((date, index) => {
+              const day = Array.isArray(daily) ? daily.find(item => item.date === date) : undefined;
+              const valid = day && Number.isFinite(day.temperature_min) && Number.isFinite(day.temperature_max)
+                && day.temperature_min <= day.temperature_max;
+              const condition = valid && day && Object.hasOwn(forecastLabels, day.condition) ? day.condition : "unknown";
+              const asset = valid ? weatherAsset(condition, false) : null;
+              const style = asset ? { "--forecast-image": `url("/weather/${asset}.webp")` } as CSSProperties : undefined;
+              const dayDate = new Date(`${date}T12:00:00Z`);
+              return (
+                <li key={date} className="forecast-day" data-art={asset !== null} style={style}>
+                  <time dateTime={date} className="forecast-date">
+                    <strong>{index === 0 ? (en ? "Tomorrow" : "Jutro") : weekday.format(dayDate)}</strong>
+                    <span>{calendar.format(dayDate)}</span>
+                  </time>
+                  {valid && day ? <>
+                    <span className="forecast-condition">{forecastLabels[condition][en ? 1 : 0]}</span>
+                    <span className="forecast-temperatures">
+                      <span><small>{en ? "Low" : "Min."}</small><strong>{Math.round(day.temperature_min)}°</strong></span>
+                      <span><small>{en ? "High" : "Maks."}</small><strong>{Math.round(day.temperature_max)}°</strong></span>
+                    </span>
+                  </> : <span className="forecast-no-data">{unavailable ? (en ? "Unavailable" : "Niedostępna") : daily ? (en ? "No data" : "Brak danych") : (en ? "Loading…" : "Wczytywanie…")}</span>}
+                </li>
+              );
+            })}
+          </ul>
+          {daily && daily.length > 0 && <small className="forecast-note">{en ? "Temperatures: range of forecast samples (°C)." : "Temperatury: zakres z próbek prognozy (°C)."}</small>}
+        </>
+      )}
+    </section>
+  );
+}
+
+export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable, night, locale, today }: {
+  weather: Weather | null; unavailable: boolean; night: boolean; locale: Locale; today?: string;
 }) {
   const card = useRef<HTMLDivElement>(null);
   const en = locale === "en";
@@ -97,7 +158,8 @@ export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable,
         </p>
         <small>{en ? "Data for" : "Dane na"} {new Intl.DateTimeFormat(en ? "en-GB" : "pl-PL", { timeZone: "Asia/Tbilisi", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(weather.time * 1000))}{unavailable && (en ? " · refresh unavailable" : " · odświeżenie niedostępne")}</small>
       </> : <p role="status">{unavailable ? (en ? "Weather temporarily unavailable." : "Pogoda chwilowo niedostępna.") : (en ? "Loading weather…" : "Wczytywanie pogody…")}</p>}
-      <small className="now-source"><a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · {en ? "Model forecast · refresh every 15 min" : "Prognoza modelowa · odświeżanie co 15 min"}{asset && <span className="weather-art-credit">{en ? "AI illustration" : "Tło ilustracyjne AI"}</span>}</small>
+      <ForecastDays daily={weather ? weather.daily ?? [] : undefined} today={today} en={en} unavailable={unavailable} />
+      <small className="now-source"><a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · {en ? "Model forecast · refresh every 15 min" : "Prognoza modelowa · odświeżanie co 15 min"}{(asset || weather?.daily?.length) ? <span className="weather-art-credit">{en ? "AI illustrations" : "Tła ilustracyjne AI"}</span> : null}</small>
       {hasMotion && reduceMotion !== null && (
         <button className="weather-motion" type="button" title={motionLabel} aria-label={motionLabel} onClick={() => setMotionOverride(!playing)}>
           <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />
