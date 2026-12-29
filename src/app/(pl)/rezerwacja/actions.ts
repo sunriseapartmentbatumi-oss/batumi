@@ -7,7 +7,7 @@ import { notifyOwnerBySms } from "@/lib/booking/owner-sms";
 import { loadBookingRules } from "@/lib/booking/rules-server";
 import { DEFAULT_RULES } from "@/lib/booking/rules";
 import { HOLD_HOURS } from "@/lib/booking/policy";
-import { isAvailable, type DateRange } from "@/lib/booking/availability";
+import { isAvailable, parseDateRanges } from "@/lib/booking/availability";
 import { LEGAL_VERSION } from "@/content/legal";
 import { logDbError, userMessage } from "@/lib/diagnostics";
 import { headers } from "next/headers";
@@ -85,8 +85,13 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
 
   const v = parsed.data;
   // Ta sama kontrola co w kalendarzu; ostateczną gwarancją pozostaje ograniczenie w bazie (reservations_no_active_overlap).
-  const { data: taken } = await db.rpc("get_unavailable_ranges");
-  if (!isAvailable({ check_in: v.check_in, check_out: v.check_out }, Array.isArray(taken) ? (taken as DateRange[]) : [])) {
+  const { data: taken, error: takenError } = await db.rpc("get_unavailable_ranges");
+  const unavailable = !takenError ? parseDateRanges(taken) : null;
+  if (!unavailable) {
+    await recordEvent("booking_db_error", "submitBooking", { kind: "availability_unavailable" });
+    return { error: "Nie można teraz sprawdzić dostępności. Spróbuj ponownie później lub skontaktuj się z nami.", values: echoValues(formData) };
+  }
+  if (!isAvailable({ check_in: v.check_in, check_out: v.check_out }, unavailable)) {
     await recordEvent("booking_validation_error", "submitBooking", { fields: ["check_out"], reason: "unavailable" });
     return { error: "Wybrany termin jest już zajęty.", fieldErrors: { check_out: "Wybrany termin jest już zajęty." }, values: echoValues(formData) };
   }

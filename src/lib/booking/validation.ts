@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { guestsAllowed } from "./range";
+import { isIsoDate } from "./availability";
 import { checkStayRules, ruleMessage, DEFAULT_RULES, type BookingRules } from "./rules";
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Podaj datę");
+const isoDate = z.string().refine(isIsoDate, "Podaj datę");
 
 export function bookingSchema(today: string, rules: BookingRules | number = DEFAULT_RULES) {
   const r: BookingRules = typeof rules === "number" ? { ...DEFAULT_RULES, minNights: rules } : rules;

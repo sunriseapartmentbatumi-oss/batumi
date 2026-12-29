@@ -11,8 +11,9 @@ export const apartmentArea = { interiorM2: 41, balconyM2: 6 } as const;
 // Oficjalny kod osadzenia Google Maps (udostępnienie miejsca, 29.12.2026).
 // Pinezka oznacza hotel, nie zweryfikowany punkt drzwi wejściowych. Brak zdjęć Street View przy obiekcie według Google w dniu weryfikacji.
 // Po zweryfikowaniu rzeczywistej panoramy można wstawić oficjalny adres osadzenia (https://www.google.com/maps/embed?pb=...).
-export const neighbourhoodMap: { placeUrl: string; panoramaUrl: string | null; hotel: string; address: string } = {
+export const neighbourhoodMap: { placeUrl: string; externalUrl: string; panoramaUrl: string | null; hotel: string; address: string } = {
   placeUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2982.610026700018!2d41.592065399999996!3d41.6209439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x45eba165001ce225%3A0xceac14bdc23d591c!2sLa%20Quinta%20by%20Wyndham%20Batumi!5e0!3m2!1spl!2spl!4v1798581583754!5m2!1spl!2spl",
+  externalUrl: "https://maps.google.com/?cid=14892300873047562524",
   panoramaUrl: null,
   hotel: "La Quinta by Wyndham Batumi",
   address: "Adlia 1, Batumi",
@@ -82,7 +83,10 @@ export const content = {
       { question: "Czy mogę przyjechać ze zwierzęciem?", answer: "Tak, zwierzęta do 10 kg są akceptowane bez dopłaty, zgodnie z zasadami budynku." },
       { question: "Czy dostępny jest parking?", answer: "Parkingi w okolicy są bezpłatne, jednak znalezienie wolnego miejsca może być trudne. Nie gwarantujemy miejsca parkingowego." },
       { question: "Czy pościel, ręczniki i sprzątanie są w cenie?", answer: "Pościel, ręczniki, szlafroki oraz przygotowanie apartamentu i sprzątanie po wyjeździe są wliczone w cenę. Dodatkowe sprzątanie w trakcie pobytu można zamówić odpłatnie w recepcji." },
-      { question: "Jak zarezerwować pobyt?", answer: "Wybierz „Zapytaj o termin” i wyślij zgłoszenie. Gospodarz potwierdzi dostępność oraz warunki pobytu. Samo wysłanie formularza nie oznacza potwierdzonej rezerwacji." },
+      { question: "Jak zarezerwować pobyt?", answer: "Wybierz daty w kalendarzu lub „Zapytaj o termin” i wyślij zgłoszenie. Termin jest wstępnie blokowany na 48 godzin. Zachowaj numer zgłoszenia i sprawdzaj status rezerwacji. Gospodarz potwierdza dostępność i warunki; samo zgłoszenie nie jest potwierdzeniem pobytu." },
+      { question: "Ile kosztuje pobyt i jak zapłacić?", answer: "Cenę, ewentualne opłaty oraz warunki płatności uzgodnisz z gospodarzem dla wybranego terminu. Wysłanie formularza nie pobiera płatności online." },
+      { question: "Czy mogę pracować zdalnie?", answer: "Wi-Fi jest wliczone w cenę pobytu. Jeśli potrzebujesz określonej prędkości łącza, miejsca do pracy lub dokumentu rozliczeniowego dla firmy, skontaktuj się z gospodarzem przed rezerwacją." },
+      { question: "Czy są udogodnienia dla małych dzieci?", answer: "Możesz zgłosić potrzebę łóżeczka turystycznego i krzesełka do karmienia podczas rezerwacji. Gospodarz potwierdzi ich dostępność i ewentualną opłatę." },
     ],
   },
   rules: {

@@ -1,4 +1,4 @@
-import { nightsBetween, type DateRange } from "./availability";
+import { isAvailable, isIsoDate, nightsBetween, type DateRange } from "./availability";
 
 export const GUEST_LIMITS = { adultsOnly: 3, adultsWithChildren: 2, maxChildren: 2 } as const;
 
@@ -13,12 +13,12 @@ export function isNightBlocked(date: string, ranges: readonly DateRange[]): bool
 
 export type RangeCheck = { ok: true; nights: number } | { ok: false; reason: "order" | "past" | "conflict" };
 
-// Sprawdza cały zakres noc po nocy; dzień wyjazdu może być dniem przyjazdu następnego gościa.
+// Sprawdza nakładanie przedziałów bez iterowania po każdej nocy; wyjazd może być przyjazdem kolejnego gościa.
 export function checkRange(checkIn: string, checkOut: string, ranges: readonly DateRange[], today: string): RangeCheck {
   if (checkIn < today) return { ok: false, reason: "past" };
-  if (checkOut <= checkIn) return { ok: false, reason: "order" };
+  if (!isIsoDate(checkIn) || !isIsoDate(checkOut) || checkOut <= checkIn) return { ok: false, reason: "order" };
   const nights = nightsBetween(checkIn, checkOut);
-  for (let i = 0; i < nights; i++) if (isNightBlocked(addDays(checkIn, i), ranges)) return { ok: false, reason: "conflict" };
+  if (!isAvailable({ check_in: checkIn, check_out: checkOut }, ranges)) return { ok: false, reason: "conflict" };
   return { ok: true, nights };
 }
 

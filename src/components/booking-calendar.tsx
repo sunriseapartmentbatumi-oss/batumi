@@ -61,7 +61,7 @@ export function BookingCalendar({ locale, today, unavailable, rules = DEFAULT_RU
       onChange(checkIn, date);
       return;
     }
-    if (!isDateInSeason(date, rules)) {
+    if (!isDateInSeason(date, rules) || !isDateInSeason(addDays(date, 1), rules)) {
       setMessage(ruleMessage({ kind: "season", start: rules.seasonStart!, end: rules.seasonEnd! }, locale));
       return;
     }
@@ -90,7 +90,9 @@ export function BookingCalendar({ locale, today, unavailable, rules = DEFAULT_RU
           if (!date) return <span key={`e${i}`} />;
           const past = date < today;
           const blocked = isNightBlocked(date, unavailable);
-          const offSeason = !past && !isDateInSeason(date, rules);
+          const choosingEnd = Boolean(checkIn && !checkOut && date > checkIn);
+          const validCheckout = choosingEnd && checkRange(checkIn, date, unavailable, today).ok && !checkStayRules(checkIn, date, rules);
+          const offSeason = !past && (!isDateInSeason(date, rules) || !isDateInSeason(addDays(date, 1), rules));
           const isStart = date === checkIn;
           const isEnd = date === checkOut;
           const inside = checkIn && checkOut && date > checkIn && date < checkOut;
@@ -101,9 +103,9 @@ export function BookingCalendar({ locale, today, unavailable, rules = DEFAULT_RU
               type="button"
               className={cls}
               disabled={past}
-              aria-disabled={blocked || offSeason || undefined}
+              aria-disabled={((blocked || offSeason) && !validCheckout) || undefined}
               aria-pressed={isStart || isEnd || undefined}
-              aria-label={`${dateFmt.format(new Date(Date.parse(date)))}${blocked ? `, ${ui.legendTaken}` : ""}${offSeason ? `, ${ui.calOutOfSeason}` : ""}`}
+              aria-label={`${dateFmt.format(new Date(Date.parse(date)))}${blocked ? `, ${ui.legendTaken}` : ""}${offSeason ? `, ${ui.calOutOfSeason}` : ""}${validCheckout && (blocked || offSeason) ? `, ${ui.calCheckoutAllowed}` : ""}`}
               onClick={() => pick(date)}
             >
               {Number(date.slice(8))}

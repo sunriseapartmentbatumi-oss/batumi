@@ -23,7 +23,8 @@ export function NeighbourhoodMap({ locale }: { locale: Locale }) {
         <div>
           <span className="neighbourhood-map-label">{ui.addressLabel}</span>
           <strong>{neighbourhoodMap.hotel}</strong>
-          <span>{neighbourhoodMap.address}</span>
+          <span>{neighbourhoodMap.address}, {locale === "en" ? "Georgia" : "Gruzja"}</span>
+          <a className="neighbourhood-external" href={`${neighbourhoodMap.externalUrl}&hl=${locale}`} target="_blank" rel="noreferrer">{ui.openMaps} ↗</a>
         </div>
         {loaded && panorama && (
           <div className="neighbourhood-map-actions" role="group" aria-label={ui.mapTitle}>
@@ -50,7 +51,7 @@ export function NeighbourhoodMap({ locale }: { locale: Locale }) {
             <iframe
               key={view}
               title={view === "street" ? ui.streetTitle : ui.mapTitle}
-              src={view === "street" && panorama ? panorama : neighbourhoodMap.placeUrl}
+              src={view === "street" && panorama ? panorama : neighbourhoodMap.placeUrl.replaceAll("!1spl!2spl", `!1s${locale}!2s${locale}`)}
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />

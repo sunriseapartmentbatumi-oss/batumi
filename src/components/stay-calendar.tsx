@@ -110,6 +110,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
         <span><b className="holiday-ge">GE</b> {t("Święto w Gruzji","Georgian holiday")}</span>
         <span><b className="holiday-admin">GE*</b> {t("Wolne w administracji","Public administration day off")}</span>
       </div>
+      {snapshot && !snapshot.rules.seasonStart && !snapshot.rules.seasonEnd && <p className="stay-status-note" role="status">{t("Kalendarz nie ma skonfigurowanego zakresu sezonu. Potwierdź okres najmu z gospodarzem przed zakupem lotów.", "The calendar has no configured booking season. Verify the rental period with the host before buying flights.")}</p>}
       {snapshot?.statusDetailsAvailable === false && <p className="stay-status-note" role="status">{t("Nie można teraz rozróżnić statusów rezerwacji. Wszystkie zajęte terminy pozostają zablokowane.", "Booking status details are temporarily unavailable. All occupied dates remain blocked.")}</p>}
       <p className="stay-scroll-hint">{t("Przesuń kalendarz w bok, by zobaczyć wszystkie dni i godziny lotów.","Swipe the calendar to see all days and flight times.")}</p>
       <div className="stay-cal-scroll" tabIndex={0} role="region" aria-label={t("Kalendarz miesięczny", "Monthly calendar")}>

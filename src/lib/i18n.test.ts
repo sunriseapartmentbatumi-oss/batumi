@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getContent, routePath, switchPath, translateServerMessage } from "./i18n";
+import { getContent, routePath, switchLocation, switchPath, translateServerMessage } from "./i18n";
 import { buildGuestConfirmationEmail } from "./booking/guest-email";
 
 describe("i18n", () => {
@@ -8,6 +8,12 @@ describe("i18n", () => {
     expect(switchPath("/en/guide", "pl")).toBe("/przewodnik");
     expect(switchPath("/nieznana", "en")).toBe("/en");
     expect(routePath("contact", "en")).toBe("/en/contact");
+  });
+  it("zachowuje sekcję i poprawne daty przy zmianie języka, nie dane kontaktowe", () => {
+    expect(switchLocation("/", "en", "#atrakcje")).toBe("/en#atrakcje");
+    expect(switchLocation("/en", "pl", "#kalendarz")).toBe("/#kalendarz");
+    expect(switchLocation("/rezerwacja", "en", "", "check_in=2027-01-04&check_out=2027-01-10&email=private")).toBe("/en/booking?check_in=2027-01-04&check_out=2027-01-10");
+    expect(switchLocation("/en/booking", "pl", "", "check_in=2027-02-31&check_out=2027-03-10")).toBe("/rezerwacja");
   });
   it("tłumaczy komunikat o minimalnym pobycie, a nieznane zostawia", () => {
     expect(translateServerMessage("Minimalny pobyt: 3", "en")).toBe("Minimum stay: 3");
@@ -19,7 +25,7 @@ describe("i18n", () => {
     const en = getContent("en").faq;
     expect(pl.title).toContain("FAQ");
     expect(en.title).toContain("FAQ");
-    expect(pl.items).toHaveLength(7);
+    expect(pl.items).toHaveLength(10);
     expect(en.items).toHaveLength(pl.items.length);
     for (const faq of [pl, en]) {
       expect(new Set(faq.items.map((item) => item.question)).size).toBe(faq.items.length);

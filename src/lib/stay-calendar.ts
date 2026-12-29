@@ -1,5 +1,6 @@
 import { addDays, checkRange, isNightBlocked } from "@/lib/booking/range";
-import type { DateRange } from "@/lib/booking/availability";
+import { isIsoDate, type DateRange } from "@/lib/booking/availability";
+export { isIsoDate } from "@/lib/booking/availability";
 import { checkStayRules, isDateInSeason, type BookingRules } from "@/lib/booking/rules";
 
 export type StayAvailabilityRange = DateRange & { status?: "pending" | "taken" };
@@ -37,9 +38,6 @@ export function monthCells(month: string): (string | null)[] {
 export function seasonFor(month: string) {
   const m = Number(month.slice(5, 7));
   return m <= 2 || m === 12 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn";
-}
-export function isIsoDate(value: unknown): value is string {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 }
 export function canSelectStay(start: string, end: string, snapshot: AvailabilitySnapshot) {
   // Bound untrusted query/selection before looping over nights.

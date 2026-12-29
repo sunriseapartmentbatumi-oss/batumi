@@ -57,7 +57,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="pokoje" title={locale === "en" ? "Photo walkthrough" : "Spacer fotograficzny"} alt>
-        <p className="section-note">{locale === "en" ? "Explore the apartment through real photographs. Select a room and browse its photos." : "Poznaj apartament na prawdziwych zdjęciach. Wybierz pomieszczenie i przeglądaj jego ujęcia."}</p>
+        <p className="section-note">{locale === "en" ? "Explore the apartment through photos based on the owner’s originals, including AI retouching. Select a room and browse its photos." : "Poznaj apartament na zdjęciach opartych na oryginałach właściciela, w tym retuszowanych z użyciem AI. Wybierz pomieszczenie i przeglądaj jego ujęcia."}</p>
         <RoomTour locale={locale} />
       </Section>
 

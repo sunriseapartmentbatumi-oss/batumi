@@ -790,7 +790,7 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .neighbourhood-map-bar > div:first-child { display: grid; gap: .15rem; line-height: 1.35; }
 .neighbourhood-map-label { font-size: .79rem; color: #e9c782; font-weight: 600; letter-spacing: .035em; }
 .neighbourhood-map-bar strong { font-size: clamp(1rem, 2.1vw, 1.3rem); }
-.neighbourhood-map-bar > div:first-child > span:last-child { font-size: .89rem; color: #fff; }
+.neighbourhood-map-bar > div:first-child > span:not(.neighbourhood-map-label) { font-size: .89rem; color: #fff; }
 .neighbourhood-map-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .neighbourhood-map-actions button { min-height: 44px; padding: .5rem .85rem; border-radius: 999px; background: transparent; color: #fff; border: 1px solid #ffffff80; font-weight: 600; }
 .neighbourhood-map-actions button[aria-pressed="true"], .neighbourhood-map-actions button:hover { background: #e9c782; color: var(--brand-900); border-color: #e9c782; }
@@ -845,3 +845,9 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
   .nav-utilities .nav-cta { flex: 1; min-height: 44px; font-size: .93rem; }
   .nav-utilities .nav-lang { min-height: 44px; }
 }
+
+/* Audyt gościa: kluczowe informacje widoczne i szybka nawigacja także poza stroną główną. */
+.hero-caption .hero-art-notice { margin: 0 auto .25rem; padding: 0; max-width: var(--w-site); font-size: .82rem; font-weight: 600; color: #f3d9a7; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem 1.2rem; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.neighbourhood-external { color: #fff; font-size: .9rem; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
