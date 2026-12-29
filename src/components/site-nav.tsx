@@ -26,18 +26,28 @@ function Flag({ lang }: { lang: string }) {
   );
 }
 
-export function SiteNav({ locale }: { locale: Locale }) {
+export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo?: boolean }) {
   const pathname = usePathname();
   const ui = getUi(locale);
   const links = [
     { href: routePath("home", locale), label: ui.nav.home },
+    { href: sectionPath("batumi-teraz", locale), label: ui.nav.now },
     { href: sectionPath("apartament", locale), label: ui.nav.apartment },
-    { href: routePath("guide", locale), label: ui.nav.guide },
+    { href: sectionPath("pokoje", locale), label: ui.nav.tour },
+    ...(hasVideo ? [{ href: sectionPath("film", locale), label: ui.nav.video }] : []),
+    { href: sectionPath("kalendarz", locale), label: ui.nav.calendar },
+    { href: sectionPath("dojazd", locale), label: ui.nav.directions },
+    { href: sectionPath("galeria", locale), label: ui.nav.gallery },
+    { href: sectionPath("zasady", locale), label: ui.nav.rules },
+    { href: sectionPath("okolica", locale), label: ui.nav.area },
+    { href: sectionPath("atrakcje", locale), label: ui.nav.guide },
+    { href: sectionPath("ubezpieczenie", locale), label: ui.nav.insurance },
     { href: routePath("contact", locale), label: ui.nav.contact },
   ];
   const bookingHref = routePath("booking", locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hash, setHash] = useState("");
   const rootRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -48,7 +58,46 @@ export function SiteNav({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setHash(window.location.hash);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const update = () => document.documentElement.style.setProperty("--site-nav-height", `${Math.ceil(root.getBoundingClientRect().height)}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--site-nav-height");
+    };
+  }, []);
+
+  function selectLink(href: string) {
+    setOpen(false);
+    const anchor = href.indexOf("#");
+    setHash(anchor >= 0 ? href.slice(anchor) : "");
+  }
+
+  function currentLink(href: string) {
+    const anchor = href.indexOf("#");
+    if (anchor < 0) return pathname === href && !hash ? "page" as const : undefined;
+    const path = href.slice(0, anchor).replace(/\/$/, "") || "/";
+    return pathname === path && hash === href.slice(anchor) ? "location" as const : undefined;
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -88,7 +137,11 @@ export function SiteNav({ locale }: { locale: Locale }) {
   return (
     <nav ref={rootRef} className={`site-nav${scrolled ? " scrolled" : ""}`} aria-label={ui.nav.aria}>
       <div className="nav-inner">
-        <Link href={routePath("home", locale)} className="nav-brand">{ui.nav.brand}</Link>
+        <Link href={routePath("home", locale)} className="nav-brand" onClick={() => selectLink(routePath("home", locale))}>{ui.nav.brand}</Link>
+        <div className="nav-utilities">
+          <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined} onClick={() => selectLink(bookingHref)}>{ui.nav.cta}</Link>
+          <Link href={switchPath(pathname, locale === "en" ? "pl" : "en")} className="nav-lang" hrefLang={ui.nav.switchLang} lang={ui.nav.switchLang} aria-label={ui.nav.switchAria} onClick={() => setOpen(false)}><Flag lang={ui.nav.switchLang} />{ui.nav.switchShort}</Link>
+        </div>
         <button
           ref={toggleRef}
           type="button"
@@ -105,15 +158,9 @@ export function SiteNav({ locale }: { locale: Locale }) {
         <ul id="nav-links" className={`nav-links${open ? " open" : ""}`}>
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link>
+              <Link href={l.href} aria-current={currentLink(l.href)} onClick={() => selectLink(l.href)}>{l.label}</Link>
             </li>
           ))}
-          <li>
-            <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined}>{ui.nav.cta}</Link>
-          </li>
-          <li>
-            <Link href={switchPath(pathname, locale === "en" ? "pl" : "en")} className="nav-lang" hrefLang={ui.nav.switchLang} lang={ui.nav.switchLang} aria-label={ui.nav.switchAria}><Flag lang={ui.nav.switchLang} />{ui.nav.switchShort}</Link>
-          </li>
         </ul>
       </div>
     </nav>

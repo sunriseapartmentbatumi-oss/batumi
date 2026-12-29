@@ -13,7 +13,16 @@ export const uiPl = {
     brand: "Sunrise Apartment Batumi",
     home: "Strona główna",
     apartment: "Apartament",
-    guide: "Przewodnik",
+    guide: "Atrakcje",
+    now: "Batumi teraz",
+    tour: "Spacer",
+    video: "Film",
+    calendar: "Kalendarz",
+    directions: "Jak dotrzeć",
+    gallery: "Galeria",
+    rules: "Zasady pobytu",
+    area: "Okolica",
+    insurance: "Ubezpieczenie",
     contact: "Kontakt",
     cta: "Zapytaj o termin",
     aria: "Menu główne",
@@ -87,7 +96,7 @@ export const uiPl = {
     pause: "Wstrzymaj obrót Ziemi",
     credit: "Zdjęcia Ziemi:",
   },
-  guide: { source: "Źródło (dostęp 29.11.2026)", back: "Wróć na stronę główną" },
+  guide: { source: "Źródło (dostęp 29.12.2026)", back: "Wróć na stronę główną", askDriver: "Zapytaj gospodarza o kierowcę", imageNote: "Grafiki to ilustracje AI inspirowane miejscami, nie fotografie dokumentalne ani zdjęcia konkretnych usług." },
   contact: {
     title: "Kontakt",
     intro: "Masz pytania o apartament lub termin? Napisz do nas.",
@@ -106,7 +115,7 @@ export const uiPl = {
   photos: {
     title: "Źródła i licencje zdjęć",
     intro:
-      "Obrazy w nagłówku strony głównej to artystyczne ilustracje AI inspirowane Batumi – nie są fotografiami dokumentalnymi ani zdjęciami apartamentu. Zdjęcia apartamentu w galerii są własnością właściciela. W czterech kaflach sekcji Apartament dwie pierwsze grafiki powstały na podstawie zdjęć właściciela opracowanych z użyciem AI, a dwie ostatnie to ilustracje AI, nie zdjęcia apartamentu ani widoku z jego okien. Grafiki w sekcji Zasady pobytu są ilustracjami AI, nie zdjęciami rzeczywistych gości, promenady ani recepcji budynku.",
+      "Obrazy w nagłówku strony głównej to artystyczne ilustracje AI inspirowane Batumi – nie są fotografiami dokumentalnymi ani zdjęciami apartamentu. Zdjęcia apartamentu w galerii są własnością właściciela. W czterech kaflach sekcji Apartament dwie pierwsze grafiki powstały na podstawie zdjęć właściciela opracowanych z użyciem AI, a dwie ostatnie to ilustracje AI, nie zdjęcia apartamentu ani widoku z jego okien. Grafiki w sekcji Zasady pobytu są ilustracjami AI, nie zdjęciami rzeczywistych gości, promenady ani recepcji budynku. Sześć grafik w sekcji Atrakcje to ilustracje AI inspirowane miejscami, a nie fotografie dokumentalne lub zdjęcia rzeczywistych usług.",
   },
   booking: {
     title: "Rezerwacja",
@@ -200,7 +209,16 @@ export const uiEn: typeof uiPl = {
     brand: "Sunrise Apartment Batumi",
     home: "Home",
     apartment: "Apartment",
-    guide: "Guide",
+    guide: "Attractions",
+    now: "Batumi now",
+    tour: "Walkthrough",
+    video: "Video",
+    calendar: "Calendar",
+    directions: "Getting here",
+    gallery: "Gallery",
+    rules: "Stay rules",
+    area: "Neighbourhood",
+    insurance: "Insurance",
     contact: "Contact",
     cta: "Ask about availability",
     aria: "Main menu",
@@ -274,7 +292,7 @@ export const uiEn: typeof uiPl = {
     pause: "Pause Earth rotation",
     credit: "Earth imagery:",
   },
-  guide: { source: "Source (accessed 29 Nov 2026)", back: "Back to the home page" },
+  guide: { source: "Source (accessed 29 Dec 2026)", back: "Back to the home page", askDriver: "Ask the host about a driver", imageNote: "These AI travel illustrations are inspired by the locations; they are not documentary photographs or images of specific services." },
   contact: {
     title: "Contact",
     intro: "Questions about the apartment or dates? Write to us.",
@@ -293,7 +311,7 @@ export const uiEn: typeof uiPl = {
   photos: {
     title: "Photo sources and licences",
     intro:
-      "The images in the home page header are artistic AI illustrations inspired by Batumi – not documentary photographs or photos of the apartment. The apartment photos in the gallery belong to the owner. In the four apartment information cards, the first two images are based on the owner’s AI-enhanced photographs; the other two are AI illustrations, not photographs of the apartment or its view. The house rules images are AI illustrations, not photographs of actual guests, the promenade or the building's reception.",
+      "The images in the home page header are artistic AI illustrations inspired by Batumi – not documentary photographs or photos of the apartment. The apartment photos in the gallery belong to the owner. In the four apartment information cards, the first two images are based on the owner’s AI-enhanced photographs; the other two are AI illustrations, not photographs of the apartment or its view. The house rules images are AI illustrations, not photographs of actual guests, the promenade or the building's reception. The six attraction images are AI illustrations inspired by the locations, not documentary photographs or images of actual services.",
   },
   booking: {
     title: "Booking",
