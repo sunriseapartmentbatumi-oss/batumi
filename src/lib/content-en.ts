@@ -102,7 +102,8 @@ export const contentEn: Content = {
   area: {
     title: "The neighbourhood",
     paragraphs: [
-      "Nearby you will find restaurants, cafés and grocery shops. You can try local cuisine in town or buy ingredients to prepare in the kitchenette, including Georgian khinkali. According to the host, the area also has a pizzeria, sushi, a wine bar, fruit and vegetables, SPAR shops, a drugstore and service points.",
+      "Start exploring Batumi from the New Boulevard, right by Sunrise Apartment. Take a walk along the Black Sea, pause for a coffee or discover the flavours of Georgian cuisine in nearby restaurants.",
+      "If you prefer cooking for yourself, there are grocery shops, including SPAR, as well as fruit and vegetables nearby. You can prepare a meal in the kitchenette, including Georgian khinkali. According to the host, the area also has a pizzeria, sushi, a wine bar, a drugstore and service points.",
     ],
   },
   guide: {

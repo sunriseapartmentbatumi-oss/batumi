@@ -9,6 +9,7 @@ import { TravelInsurance } from "../travel-insurance";
 import { ApartmentVideo } from "../apartment-video";
 import { ApartmentFeatures, StayRules, TravelDirections } from "../apartment-features";
 import { StayCalendar } from "../stay-calendar";
+import { NeighbourhoodMap } from "../neighbourhood-map";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -78,9 +79,14 @@ export function HomeView({ locale }: { locale: Locale }) {
         <StayRules locale={locale} />
       </Section>
 
-      <Section id="okolica" title={c.area.title} alt>
-        {c.area.paragraphs.map((p) => <p key={p}>{p}</p>)}
-        <p><Link href={routePath("guide", locale)}>{ui.home.seeGuide}</Link></p>
+      <Section id="okolica" title={c.area.title}>
+        <div className="neighbourhood-card">
+          <div className="neighbourhood-copy">
+            {c.area.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            <p><Link href={routePath("guide", locale)}>{ui.home.seeGuide}</Link></p>
+          </div>
+          <NeighbourhoodMap locale={locale} />
+        </div>
       </Section>
 
       <TravelInsurance locale={locale} />
