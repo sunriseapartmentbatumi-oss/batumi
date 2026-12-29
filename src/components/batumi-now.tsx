@@ -1,13 +1,14 @@
 "use client";
 
 import { getMoonIllumination, getPosition, type MoonIllumination } from "suncalc";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { BatumiWeather } from "./batumi-weather";
 import { getWeatherPresentation, type Weather } from "@/lib/weather-art";
 import { GlobeTour } from "./globe-tour";
+import { BATUMI_TIME_ZONE, mealLabels, mealPeriod, moonIlluminationPolygon, type MealPeriod } from "@/lib/batumi-time";
 
-const zone = "Asia/Tbilisi";
+const zone = BATUMI_TIME_ZONE;
 const minuteMs = 60_000;
 const moonPhases = [
   ["Nów", "New moon"],
@@ -28,21 +29,25 @@ function moonPhaseIndex(phase: number) {
 }
 
 function MoonPhase({ moon, en }: { moon: MoonIllumination; en: boolean }) {
-  const radius = 42;
-  const diameter = radius * 2;
-  const limb = moon.waxing ? 1 : 0;
-  const innerSweep = moon.fraction >= 0.5 ? limb : 1 - limb;
-  const shadowRadius = (radius * Math.abs(1 - 2 * moon.fraction)).toFixed(3);
-  const boundary = Number(shadowRadius) > 0 ? `A ${shadowRadius} ${radius} 0 0 ${innerSweep} ${radius} 0` : `L ${radius} 0`;
-  const clipPath = `path("M ${radius} 0 A ${radius} ${radius} 0 0 ${limb} ${radius} ${diameter} ${boundary} Z")`;
+  const clipPath = moonIlluminationPolygon(moon.fraction, moon.waxing);
 
   return (
     <figure className="now-moon" aria-label={en ? "Moon phase" : "Faza Księżyca"}>
-      <span className="now-moon-disc" aria-hidden="true" style={{ width: diameter, height: diameter }}>
+      <span className="now-moon-disc" aria-hidden="true">
         <span className="now-moon-lit" style={{ clipPath }} />
       </span>
       <figcaption>{moonPhases[moonPhaseIndex(moon.phase)][en ? 1 : 0]}<small className="now-moon-illumination">{Math.round(moon.fraction * 100)}% {en ? "illuminated" : "oświetlenia"}</small></figcaption>
     </figure>
+  );
+}
+
+function MealIllustration({ period, en }: { period: MealPeriod; en: boolean }) {
+  const style = { "--meal-image": `url("/meals/${period}.webp")` } as CSSProperties;
+  return (
+    <div className="now-meal" style={style}>
+      <strong>{mealLabels[period][en ? 1 : 0]}</strong>
+      <small>{en ? "AI illustration" : "Ilustracja AI"}</small>
+    </div>
   );
 }
 
@@ -86,7 +91,7 @@ export function BatumiNow({ locale }: { locale: Locale }) {
   const sky = useMemo(() => {
     if (minute === null) return null;
     const time = new Date(minute * minuteMs);
-    return { night: getPosition(time, 41.6209, 41.5921).altitude < 0, moon: getMoonIllumination(time) };
+    return { night: getPosition(time, 41.6209, 41.5921).altitude < 0, moon: getMoonIllumination(time), meal: mealPeriod(time) };
   }, [minute]);
   const night = sky?.night ?? false;
   return (
@@ -99,8 +104,9 @@ export function BatumiNow({ locale }: { locale: Locale }) {
             <p>{now ? new Intl.DateTimeFormat(language, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now) : (en ? "Loading date…" : "Wczytywanie daty…")}</p>
             <small>{en ? "Georgia · local time (UTC+4)" : "Gruzja · czas lokalny (UTC+4)"}</small>
           </div>
-          {sky && <MoonPhase moon={sky.moon} en={en} />}
+          {sky ? <MoonPhase moon={sky.moon} en={en} /> : <div className="now-moon-placeholder" aria-hidden="true" />}
         </div>
+        {sky ? <MealIllustration period={sky.meal} en={en} /> : <div className="now-meal now-meal-pending" aria-hidden="true" />}
       </div>
       <GlobeTour locale={locale} />
       <BatumiWeather weather={currentWeather} unavailable={unavailable || Boolean(stale)} night={night} locale={locale} />
