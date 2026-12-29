@@ -48,3 +48,9 @@
 ## Wdrożenie
 
 Zmiany wyłącznie w PR do staging, zgodnie z D033/D075 i CI. Kontrole lint/typecheck/test/build wykonywane przez CI; status dostępny w PR. Brak zmian DB, migracji, produkcji i ustawień płatności. Po wdrożeniu sprawdzić przełączenie języka i linki. Raport nie jest certyfikacją gotowości do publikacji.
+
+## Weryfikacja wdrożenia D130 / uzupełnienie D131
+
+- PR #108 scalony automatycznie do staging (SHA `ca507168aa0e3eee42dca06ffb84422adf6c446c`). Lint, TypeScript, 170 testów w 30 plikach oraz build: sukces. Vercel Preview: sukces.
+- Na wdrożonej stronie PL→EN: zakres 4–10 stycznia (6 nocy) nadal wybrany; zmiana dat w formularzu EN na 5–9 stycznia (4 noce) aktualizuje link językowy. Ostrzeżenie o sezonie jest widoczne w obu wersjach. Nowe FAQ, link mapy i statusu są widoczne. Żadnego zapisu rezerwacji.
+- Zachowanie kotwicy #atrakcje w URL działało. Przy pierwszym przejściu EN→PL po dynamicznym załadowaniu kalendarza początek właściwej sekcji znalazł się jednak około 1 708 px poniżej górnej krawędzi okna. D131 dodaje ograniczone do 6 sekund wyrównanie kotwicy przy zmianach rozmiaru głównej treści, przerywane natychmiast po kontakcie użytkownika z interfejsem. To korekta po załadowaniu, nie stałe automatyczne przewijanie.

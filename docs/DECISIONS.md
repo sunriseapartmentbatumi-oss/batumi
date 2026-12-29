@@ -132,6 +132,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D130 | **Audyt ścieżek gościa (turysta, biznes, rodzina, globtroter).** Zachować sekcję i wybrane daty przy zmianie PL/EN, wyraźnie odróżniać brak danych o dostępności od pustej listy blokad, walidować daty, poprawić wybór ostatniego dnia wyjazdu, dodać szybki odnośnik do statusu i mapy, uzupełnić FAQ oraz oznaczenia ilustracji. | Accepted (zakres poprawek staging z 29.12.2026); Open (sezon, cennik, regulamin, polityka prywatności, test E2E i pozostałe punkty) | Robert 29.12.2026 zlecił audyt i korektę błędów. W podglądzie czerwiec 2027 był dostępny; nie wprowadzamy samodzielnie nowych zasad lub zmian w DB. Ostrzeżenie o braku skonfigurowanego sezonu widoczne na formularzu i kalendarzu. [Raport](AUDYT-GOSCIA-2026-12-29.md). Bez migracji, wysyłania prawdziwych zgłoszeń i publikacji produkcji. |
 
+| D131 | **Stabilizacja bezpośrednich kotwic po zmianie języka / wejściu z innej podstrony:** wyrównywać docelową sekcję podczas początkowych zmian wysokości treści, z ograniczeniem czasowym i natychmiastowym zakończeniem przy interakcji gościa. | Accepted (staging) | Audyt po wdrożeniu D130: data rezerwacji zachowana w PL→EN (4–10.01, 6 nocy), lecz pierwsze wejście w #atrakcje po zmianie języka zatrzymywało widok znacznie powyżej celu, po doładowaniu kalendarza. Bez zmian stylu pozostałych sekcji, bez zmian DB ani produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
