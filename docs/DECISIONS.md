@@ -108,6 +108,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D118 | **Hierarchia strony głównej z perspektywy gościa:** powitanie, zegar/pogoda i spacer, cztery kafle apartamentu z FAQ, galerie, zasady i okolica oraz zaproszenie do rezerwacji przed pełną sekcją ubezpieczeń. Pod zegarem/pogodą pozostaje jedynie zwięzły odnośnik do sekcji ubezpieczeń. | Accepted (staging) | Robert 29.12.2026 wprost zaakceptował rekomendację Jima i zlecił aktualizację strony testowej. Zmiana położenia z D110, bez zmian danych, grafik, odnośników handlowych, cen, rezerwacji i produkcji. [Dokumentacja](content/TRAVEL-INSURANCE.md). |
 
+| D119 | **Ilustrowane kafle zasad pobytu:** Dzieci, zwierzęta i zasady (rodzina z małym psem) oraz Przyjazd i wyjazd (podróżni odbierający kartę w recepcji), po jednej statycznej grafice AI 16:9 w stylistyce D117. | Accepted (staging) | Robert 29.12.2026; obie wersje językowe, nie zmieniać potwierdzonych zasad ani układu D118. Obrazy nie dokumentują rzeczywistych gości, promenady ani recepcji. [Dokumentacja](content/APARTMENT-CARDS.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

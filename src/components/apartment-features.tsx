@@ -59,3 +59,27 @@ export function ApartmentFeatures({ locale }: { locale: Locale }) {
     </>
   );
 }
+
+
+export function StayRules({ locale }: { locale: Locale }) {
+  const { rules } = getContent(locale);
+  const en = locale === "en";
+  const [family, arrival] = rules.sections;
+  return (
+    <>
+      <div className={styles.grid}>
+        <FeatureCard id="dzieci-zwierzeta" title={family.title} image="/apartment/zasady-rodzina.webp"
+          alt={en ? "AI illustration of a family with a child and a small dog on a seaside promenade" : "Ilustracja AI rodziny z dzieckiem i małym psem na nadmorskiej promenadzie"}>
+          {family.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </FeatureCard>
+        <FeatureCard id="przyjazd-wyjazd" title={arrival.title} image="/apartment/przyjazd-wyjazd.webp"
+          alt={en ? "AI illustration of travellers receiving a key card at an imagined hotel reception" : "Ilustracja AI podróżnych odbierających kartę w wyobrażonej recepcji hotelowej"}>
+          {arrival.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </FeatureCard>
+      </div>
+      <p className={styles.note}>{en
+        ? "AI illustrations, not photographs of actual guests, the promenade or the building's reception."
+        : "Ilustracje AI – nie są zdjęciami rzeczywistych gości, promenady ani recepcji budynku."}</p>
+    </>
+  );
+}
