@@ -8,6 +8,7 @@ import { BatumiNow } from "../batumi-now";
 import { TravelInsurance } from "../travel-insurance";
 import { ApartmentVideo } from "../apartment-video";
 import { ApartmentFeatures, StayRules } from "../apartment-features";
+import { StayCalendar } from "../stay-calendar";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -59,6 +60,10 @@ export function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       <ApartmentVideo locale={locale} />
+
+      <Section id="kalendarz" title={locale === "en" ? "Availability & travel calendar" : "Kalendarz pobytu i lotów"}>
+        <StayCalendar locale={locale} />
+      </Section>
 
       <Section id="galeria" title={c.gallery.title} alt>
         <p className="section-note">{locale === "en" ? "Apartment photographs enhanced with AI retouching of light, colour and perspective. Fine details may differ from the originals." : "Zdjęcia apartamentu opracowane z użyciem AI: światło, kolor i perspektywa. Drobne detale mogą odbiegać od oryginałów."}</p>

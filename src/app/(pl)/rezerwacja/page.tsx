@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   alternates: alternates("booking", "pl"),
 };
 
-export default async function BookingPage() {
-  return <BookingView locale="pl" />;
+export default async function BookingPage({ searchParams }: { searchParams: Promise<{ check_in?: string | string[]; check_out?: string | string[] }> }) {
+  const { check_in, check_out } = await searchParams;
+  const requested = typeof check_in === "string" && typeof check_out === "string" ? { checkIn: check_in, checkOut: check_out } : undefined;
+  return <BookingView locale="pl" requested={requested} />;
 }
