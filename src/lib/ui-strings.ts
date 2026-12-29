@@ -35,7 +35,7 @@ export const uiPl = {
     statusTitle: "Status rezerwacji",
     photosTitle: "Źródła i licencje zdjęć",
   },
-  home: { apartment: "Apartament", tour: "Spacer po pokojach", seeGuide: "Zobacz przewodnik po Batumi →" },
+  home: { apartment: "Apartament", tour: "Spacer po pokojach", seeGuide: "Zobacz przewodnik po Batumi →", insuranceNotice: "Ważne przed podróżą: obowiązkowe ubezpieczenie do Gruzji" },
   hero: {
     roleDescription: "karuzela",
     label: "Zdjęcia Batumi",
@@ -206,7 +206,7 @@ export const uiEn: typeof uiPl = {
     statusTitle: "Booking status",
     photosTitle: "Photo sources and licences",
   },
-  home: { apartment: "Apartment", tour: "Room-by-room tour", seeGuide: "See the guide to Batumi →" },
+  home: { apartment: "Apartment", tour: "Room-by-room tour", seeGuide: "See the guide to Batumi →", insuranceNotice: "Before you travel: mandatory travel insurance for Georgia" },
   hero: {
     roleDescription: "carousel",
     label: "Photos of Batumi",
