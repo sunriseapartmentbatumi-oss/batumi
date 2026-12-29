@@ -79,14 +79,14 @@ export function Gallery({ locale }: { locale: Locale }) {
 
   if (!current) return null;
   return (
-    <div className="gallery-viewer" aria-label={en ? "Apartment photo gallery" : "Galeria zdjęć apartamentu"} onKeyDown={onKey}>
+    <div className="gallery-viewer" aria-label={locale === "ru" ? "Фотогалерея апартамента" : en ? "Apartment photo gallery" : "Galeria zdjęć apartamentu"} onKeyDown={onKey}>
       <figure className="gallery-feature">
         <div className="gallery-stage" onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={() => { touch.current = null; }}>
           <button type="button" ref={zoom} className="gallery-main-photo" aria-label={ui.zoom(active + 1, n, current.alt)} onClick={() => {
             if (Date.now() >= swipeUntil.current) setExpanded(true);
           }}>
             <Image key={current.file} src={`/galeria-retusz/${current.file}`} alt={current.alt} width={current.width} height={current.height} sizes="(min-width: 1240px) 1160px, calc(100vw - 40px)" />
-            <span className="gallery-enlarge" aria-hidden="true">⤢ <span>{en ? "Enlarge" : "Powiększ"}</span></span>
+            <span className="gallery-enlarge" aria-hidden="true">⤢ <span>{locale === "ru" ? "Увеличить" : en ? "Enlarge" : "Powiększ"}</span></span>
           </button>
           {n > 1 && <>
             <button type="button" className="gallery-arrow gallery-prev" aria-label={ui.prev} onClick={() => go(-1)}>‹</button>
@@ -100,12 +100,12 @@ export function Gallery({ locale }: { locale: Locale }) {
         </figcaption>
       </figure>
 
-      <div className="gallery-film-scroll" ref={strip} role="region" aria-label={en ? "Filmstrip – all photos" : "Klisza filmowa – wszystkie zdjęcia"}>
+      <div className="gallery-film-scroll" ref={strip} role="region" aria-label={locale === "ru" ? "Фотолента — все фотографии" : en ? "Filmstrip – all photos" : "Klisza filmowa – wszystkie zdjęcia"}>
         <ul className="gallery-filmstrip">
           {photos.map((p, index) => (
             <li key={p.file}>
               <button type="button" className="gallery-frame" aria-pressed={index === active}
-                aria-label={en ? `Show photo ${index + 1} of ${n}: ${p.alt}` : `Pokaż zdjęcie ${index + 1} z ${n}: ${p.alt}`}
+                aria-label={locale === "ru" ? `Показать фотографию ${index + 1} из ${n}: ${p.alt}` : en ? `Show photo ${index + 1} of ${n}: ${p.alt}` : `Pokaż zdjęcie ${index + 1} z ${n}: ${p.alt}`}
                 onClick={() => setActive(index)}>
                 <Image src={`/galeria-retusz/${p.file}`} alt="" width={p.width} height={p.height} sizes="(max-width: 600px) 100px, 140px" loading="lazy" />
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

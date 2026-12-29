@@ -1,38 +1,40 @@
 import type { Metadata } from "next";
 import { content as contentPl } from "@/lib/site";
+import { contentRu } from "@/lib/content-ru";
+import { uiRu } from "@/lib/ui-ru";
 import { contentEn } from "@/lib/content-en";
 import { uiEn, uiPl } from "@/lib/ui-strings";
 import { ruleMessage } from "@/lib/booking/rules";
 import { isIsoDate } from "@/lib/booking/availability";
 
-// Wersje językowe: PL bez prefiksu (domyślna), EN pod /en. Wszystkie teksty: site.ts (PL), content-en.ts (EN), ui-strings.ts (UI obu języków).
-export type Locale = "pl" | "en";
-export const locales: readonly Locale[] = ["pl", "en"];
+// Wersje publiczne: PL bez prefiksu (domyślna), EN pod /en i RU pod /ru.
+export type Locale = "pl" | "en" | "ru";
+export const locales: readonly Locale[] = ["pl", "en", "ru"];
 
 type Widen<T> = T extends string ? string : T extends readonly (infer U)[] ? readonly Widen<U>[] : T extends object ? { [K in keyof T]: Widen<T[K]> } : T;
 export type Content = Widen<typeof contentPl>;
 
 export function getContent(locale: Locale): Content {
-  return locale === "en" ? contentEn : contentPl;
+  return locale === "ru" ? contentRu : locale === "en" ? contentEn : contentPl;
 }
 
 export function getUi(locale: Locale) {
-  return locale === "en" ? uiEn : uiPl;
+  return locale === "ru" ? uiRu : locale === "en" ? uiEn : uiPl;
 }
 
 export function isLocale(v: unknown): v is Locale {
-  return v === "pl" || v === "en";
+  return v === "pl" || v === "en" || v === "ru";
 }
 
 export type Route = "home" | "guide" | "contact" | "booking" | "status" | "photos";
 
 const paths: Record<Route, Record<Locale, string>> = {
-  home: { pl: "/", en: "/en" },
-  guide: { pl: "/przewodnik", en: "/en/guide" },
-  contact: { pl: "/kontakt", en: "/en/contact" },
-  booking: { pl: "/rezerwacja", en: "/en/booking" },
-  status: { pl: "/rezerwacja/status", en: "/en/booking/status" },
-  photos: { pl: "/zdjecia", en: "/en/photos" },
+  home: { pl: "/", en: "/en", ru: "/ru" },
+  guide: { pl: "/przewodnik", en: "/en/guide", ru: "/ru/guide" },
+  contact: { pl: "/kontakt", en: "/en/contact", ru: "/ru/contact" },
+  booking: { pl: "/rezerwacja", en: "/en/booking", ru: "/ru/booking" },
+  status: { pl: "/rezerwacja/status", en: "/en/booking/status", ru: "/ru/booking/status" },
+  photos: { pl: "/zdjecia", en: "/en/photos", ru: "/ru/photos" },
 };
 
 export function routePath(route: Route, locale: Locale): string {
@@ -40,7 +42,7 @@ export function routePath(route: Route, locale: Locale): string {
 }
 
 export function sectionPath(id: string, locale: Locale): string {
-  return `${locale === "en" ? "/en" : ""}/#${id}`.replace("/en/#", "/en#");
+  return `${routePath("home", locale)}#${id}`;
 }
 
 // Odpowiednik bieżącej ścieżki w drugim języku (dla przełącznika); nieznane ścieżki prowadzą na stronę główną.
@@ -68,27 +70,28 @@ export function switchLocation(pathname: string, to: Locale, hash = "", query = 
 export function alternates(route: Route, locale: Locale): Metadata["alternates"] {
   return {
     canonical: paths[route][locale],
-    languages: { pl: paths[route].pl, en: paths[route].en, "x-default": paths[route].pl },
+    languages: { pl: paths[route].pl, en: paths[route].en, ru: paths[route].ru, "x-default": paths[route].pl },
   };
 }
 
-// Komunikaty zwracane przez akcje serwerowe są po polsku; wersja EN tłumaczy je słownikiem (brak wpisu = oryginał).
+// Komunikaty zwracane przez akcje serwerowe są po polsku; EN i RU tłumaczą je słownikiem.
 export function translateServerMessage(message: string | undefined, locale: Locale): string | undefined {
   if (!message || locale === "pl") return message;
-  const exact = uiEn.serverMessages[message];
+  const exact = getUi(locale).serverMessages[message];
   if (exact) return exact;
   const stay = /^Minimalny pobyt: (.+)$/.exec(message);
-  if (stay) return `Minimum stay: ${stay[1]}`;
+  if (stay) return locale === "ru" ? `Минимальный срок: ${stay[1]}` : `Minimum stay: ${stay[1]}`;
   const min = /^Minimalny pobyt to (\d+) /.exec(message);
-  if (min) return ruleMessage({ kind: "min_nights", minNights: Number(min[1]) }, "en");
+  if (min) return ruleMessage({ kind: "min_nights", minNights: Number(min[1]) }, locale);
   const season = /^Rezerwacje przyjmujemy w sezonie od (\d+)\.(\d+) do (\d+)\.(\d+)$/.exec(message);
   if (season) {
     const md = (d: string, m: string) => `${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
-    return ruleMessage({ kind: "season", start: md(season[1], season[2]), end: md(season[3], season[4]) }, "en");
+    return ruleMessage({ kind: "season", start: md(season[1], season[2]), end: md(season[3], season[4]) }, locale);
   }
   return message;
 }
 
 export function localeFromForm(formData: FormData): Locale {
-  return formData.get("locale") === "en" ? "en" : "pl";
+  const locale = formData.get("locale");
+  return isLocale(locale) ? locale : "pl";
 }

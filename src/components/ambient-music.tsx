@@ -57,8 +57,8 @@ export function AmbientMusic({ locale }: { locale: Locale }) {
   }
 
   const label = playing
-    ? (en ? "Turn off promenade sounds" : "Wyłącz dźwięki bulwaru")
-    : (en ? "Play promenade sounds" : "Włącz dźwięki bulwaru");
+    ? (locale === "ru" ? "Выключить звуки набережной" : en ? "Turn off promenade sounds" : "Wyłącz dźwięki bulwaru")
+    : (locale === "ru" ? "Включить звуки набережной" : en ? "Play promenade sounds" : "Włącz dźwięki bulwaru");
 
   return (
     <div className="ambient-music">
@@ -75,7 +75,7 @@ export function AmbientMusic({ locale }: { locale: Locale }) {
         }}
       />
       <button type="button" className="hero-music" onClick={toggle}>{label}</button>
-      {failed && <span role="status">{en ? "The promenade audio is unavailable." : "Dźwięki bulwaru są chwilowo niedostępne."}</span>}
+      {failed && <span role="status">{locale === "ru" ? "Аудио набережной недоступно." : en ? "The promenade audio is unavailable." : "Dźwięki bulwaru są chwilowo niedostępne."}</span>}
     </div>
   );
 }

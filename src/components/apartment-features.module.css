@@ -98,3 +98,11 @@
 @media (min-width: 760px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.benefits { margin-top: 1.15rem; padding: 1rem; border-radius: .75rem; background: var(--brand-900); color: #fff7e7; }
+.benefits h4 { color: #f3d9a7; font-size: 1.12rem; margin: 0 0 .65rem; }
+.body .benefits ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.benefits li { border-left: 3px solid #d6b57a; padding-left: .75rem; }
+.benefits li strong { color: #f3d9a7; }
+.benefits li p { margin: .2rem 0 0; }
+.benefits .benefitNote { font-size: .86rem; opacity: .9; margin: .85rem 0 0; }

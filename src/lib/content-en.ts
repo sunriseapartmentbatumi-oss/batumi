@@ -42,8 +42,18 @@ export const contentEn: Content = {
     title: "Included in the price",
     paragraphs: [
       "Wi-Fi, electricity, water and air conditioning are included in the price, also for longer stays. We provide bed linen, towels and bathrobes for the number of guests stated in the booking. Preparing the apartment and cleaning after departure involve no extra charges.",
+      "Reception and security operate around the clock. Luggage storage is available, for example while waiting for the apartment to be prepared.",
       "Additional cleaning with disinfection and a change of bed linen, towels and bathrobes can be ordered and paid for at the reception. The current price is confirmed by the reception.",
     ],
+  },
+  guestBenefits: {
+    title: "Extra benefits for our guests",
+    items: [
+      { title: "10% off at SABABA restaurant", text: "The restaurant is right by the exit from the apartment building. Enjoy your discount during your stay." },
+      { title: "Direct contact with a private driver", text: "After your booking is confirmed and paid, the host will share the contact details of a trusted driver. Arrange a transfer or a trip around Georgia directly." },
+      { title: "Help planning your stay", text: "Make the most of our Batumi guide, travel tips and the host’s recommendations." },
+    ],
+    note: "Meals, transfers and excursions are not included in the rental price; pay the service provider directly.",
   },
   faq: {
     title: "FAQ – frequently asked questions",

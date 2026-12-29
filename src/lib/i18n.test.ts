@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getContent, routePath, switchLocation, switchPath, translateServerMessage } from "./i18n";
+import { getContent, getUi, routePath, switchLocation, switchPath, translateServerMessage } from "./i18n";
 import { buildGuestConfirmationEmail } from "./booking/guest-email";
 
 describe("i18n", () => {
@@ -30,6 +30,20 @@ describe("i18n", () => {
     for (const faq of [pl, en]) {
       expect(new Set(faq.items.map((item) => item.question)).size).toBe(faq.items.length);
       expect(faq.items.every((item) => item.question.length > 0 && item.answer.length > 0)).toBe(true);
+    }
+  });
+  it("udostępnia pełną wersję RU i przełącza trasy oraz daty", () => {
+    expect(routePath("home", "ru")).toBe("/ru");
+    expect(switchLocation("/en", "ru", "#atrakcje")).toBe("/ru#atrakcje");
+    expect(switchLocation("/ru/booking", "pl", "", "check_in=2027-01-04&check_out=2027-01-10&email=private")).toBe("/rezerwacja?check_in=2027-01-04&check_out=2027-01-10");
+    expect(getUi("ru").intlLocale).toBe("ru-RU");
+    expect(getContent("ru").faq.items).toHaveLength(getContent("pl").faq.items.length);
+    expect(getContent("ru").guide.items.map(i => i.id)).toEqual(getContent("pl").guide.items.map(i => i.id));
+    expect(translateServerMessage("Wybrany termin jest już zajęty.", "ru")).toBe("Выбранные даты уже заняты.");
+    for (const locale of ["pl", "en", "ru"] as const) {
+      expect(getContent(locale).guestBenefits.items).toHaveLength(3);
+      expect(getContent(locale).guestBenefits.items[0].title).toContain("SABABA");
+      expect(getContent(locale).guestBenefits.items[0].title).toContain("10%");
     }
   });
   it("mail dla gościa w EN escapuje dane i linkuje status EN", () => {

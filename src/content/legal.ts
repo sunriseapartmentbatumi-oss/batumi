@@ -1,3 +1,4 @@
+import { legalRu } from "./legal-ru";
 import { specialOfferSummary } from "@/lib/site";
 import { HOLD_HOURS } from "@/lib/booking/policy";
 
@@ -8,7 +9,7 @@ export const LEGAL_VERSION = "draft-2026-12-29";
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDoc = { title: string; draftBanner: string; sections: LegalSection[] };
 export type LegalKind = "terms" | "privacy";
-export type LegalLocale = "pl" | "en";
+export type LegalLocale = "pl" | "en" | "ru";
 
 const FILL_PL = "[DO UZUPEŁNIENIA]";
 const TBC_PL = "[DO POTWIERDZENIA]";
@@ -16,6 +17,7 @@ const FILL_EN = "[TO BE FILLED IN]";
 const TBC_EN = "[TO BE CONFIRMED]";
 
 export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
+  ru: legalRu,
   pl: {
     terms: {
       title: "Regulamin (projekt)",

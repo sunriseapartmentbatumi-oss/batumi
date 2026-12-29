@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { LEGAL, LEGAL_VERSION } from "./legal";
 
 describe("legal drafts", () => {
-  for (const locale of ["pl", "en"] as const) {
+  for (const locale of ["pl", "en", "ru"] as const) {
     for (const kind of ["terms", "privacy"] as const) {
       it(`${locale}/${kind}: oznaczony jako projekt, z sekcjami i bez numerów`, () => {
         const doc = LEGAL[locale][kind];
-        expect(doc.draftBanner).toMatch(/PROJEKT|DRAFT/);
+        expect(doc.draftBanner).toMatch(/PROJEKT|DRAFT|ПРОЕКТ/);
         expect(doc.sections.length).toBeGreaterThanOrEqual(7);
         const text = JSON.stringify(doc);
         expect(text).not.toMatch(/\+?\d[\d ]{8,}/);

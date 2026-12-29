@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { getUi, routePath, sectionPath, switchLocation, type Locale } from "@/lib/i18n";
+import { getUi, routePath, sectionPath, switchLocation, locales, type Locale } from "@/lib/i18n";
 
 function Flag({ lang }: { lang: string }) {
   return (
@@ -12,6 +12,12 @@ function Flag({ lang }: { lang: string }) {
         <>
           <rect width="24" height="8" fill="#fff" />
           <rect y="8" width="24" height="8" fill="#dc143c" />
+        </>
+      ) : lang === "ru" ? (
+        <>
+          <rect width="24" height="16" fill="#fff" />
+          <rect y="5.33" width="24" height="5.34" fill="#0039a6" />
+          <rect y="10.67" width="24" height="5.33" fill="#d52b1e" />
         </>
       ) : (
         <>
@@ -27,8 +33,10 @@ function Flag({ lang }: { lang: string }) {
 }
 
 function LanguageLink({ locale, pathname, hash, onClick, query = "" }: { locale: Locale; pathname: string; hash: string; onClick: () => void; query?: string }) {
-  const ui = getUi(locale).nav;
-  return <Link href={switchLocation(pathname, locale === "en" ? "pl" : "en", hash, query)} className="nav-lang" hrefLang={ui.switchLang} lang={ui.switchLang} aria-label={ui.switchAria} onClick={onClick}><Flag lang={ui.switchLang} />{ui.switchShort}</Link>;
+  const names = { pl: "Polski", en: "English", ru: "Русский" };
+  return <>{locales.filter((target) => target !== locale).map((target) => (
+    <Link key={target} href={switchLocation(pathname, target, hash, query)} className="nav-lang" hrefLang={target} lang={target} aria-label={names[target]} onClick={onClick}><Flag lang={target} />{target.toUpperCase()}</Link>
+  ))}</>;
 }
 function CurrentLanguageLink(props: Omit<Parameters<typeof LanguageLink>[0], "query">) {
   const params = useSearchParams();
@@ -190,7 +198,8 @@ export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo
   return (
     <nav ref={rootRef} className={`site-nav${scrolled ? " scrolled" : ""}`} aria-label={ui.nav.aria}>
       <div className="nav-inner">
-        <Link href={routePath("home", locale)} className="nav-brand" onClick={() => selectLink(routePath("home", locale))}>{ui.nav.brand}</Link>
+        <div className="nav-brand-group"><Link href={routePath("home", locale)} className="nav-brand" onClick={() => selectLink(routePath("home", locale))}><span>{ui.nav.brand}</span></Link>
+        <a className="nav-partner" href="https://gruzjadlaciebie.pl" target="_blank" rel="noopener noreferrer">{locale === "ru" ? "Партнёр" : "Partner"} GruzjadlaCiebie.pl</a></div>
         <div className="nav-utilities">
           <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined} onClick={() => selectLink(bookingHref)}>{ui.nav.cta}</Link>
           <Suspense fallback={<LanguageLink locale={locale} pathname={pathname} hash={hash} onClick={() => setOpen(false)} />}>

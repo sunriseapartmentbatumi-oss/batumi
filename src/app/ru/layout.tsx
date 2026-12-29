@@ -1,0 +1,25 @@
+import { siteUrl } from "@/lib/site-url";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { fontClass } from "@/components/fonts";
+import { SiteChrome } from "@/components/site-chrome";
+import { getUi } from "@/lib/i18n";
+import { siteConfig } from "@/lib/site";
+import "../globals.css";
+
+const isProd = process.env.VERCEL_ENV === "production";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
+  description: getUi("ru").meta.siteDescription,
+  robots: isProd ? { index: true, follow: true } : { index: false, follow: false },
+};
+
+export default function RootLayoutRu({ children }: { children: ReactNode }) {
+  return (
+    <html lang="ru" className={fontClass}>
+      <SiteChrome locale="ru">{children}</SiteChrome>
+    </html>
+  );
+}

@@ -46,7 +46,7 @@ function InsuranceBanner({ provider, locale, offset }: {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}>
       <a className={styles.offer} href={provider.url} target="_blank" rel="noopener noreferrer sponsored"
-        aria-label={en ? `Open ${provider.name} travel insurance calculator (new tab, in Polish)` : `Otwórz kalkulator ubezpieczenia turystycznego ${provider.name} (nowa karta)`}>
+        aria-label={locale === "ru" ? `Открыть калькулятор туристической страховки ${provider.name} (новая вкладка, на польском)` : en ? `Open ${provider.name} travel insurance calculator (new tab, in Polish)` : `Otwórz kalkulator ubezpieczenia turystycznego ${provider.name} (nowa karta)`}>
         <div className={`${styles.banner} ${styles[provider.tone]}`} aria-hidden="true">
           {items.map((src, i) => (
             <Image key={src} src={INSURANCE_IMAGE_BASE + src} alt="" fill unoptimized
@@ -56,30 +56,30 @@ function InsuranceBanner({ provider, locale, offset }: {
           ))}
         </div>
         <div className={`${styles.action} ${styles[provider.tone]}`}>
-          <span>{en ? `Explore ${provider.name} insurance` : `Sprawdź ofertę ${provider.name}`}</span>
+          <span>{locale === "ru" ? `Посмотреть предложение ${provider.name}` : en ? `Explore ${provider.name} insurance` : `Sprawdź ofertę ${provider.name}`}</span>
           <span aria-hidden="true">↗</span>
         </div>
       </a>
       <div className={styles.footer}>
         <span className={styles.caption}>
           {provider.affiliate
-            ? (en ? "Partner link · Polish calculator" : "Link partnerski · kalkulator")
-            : (en ? "External link · Polish calculator" : "Link zewnętrzny · kalkulator")}
+            ? (locale === "ru" ? "Партнёрская ссылка · калькулятор на польском" : en ? "Partner link · Polish calculator" : "Link partnerski · kalkulator")
+            : (locale === "ru" ? "Внешняя ссылка · калькулятор на польском" : en ? "External link · Polish calculator" : "Link zewnętrzny · kalkulator")}
         </span>
         <div className={styles.controls}>
           <div className={styles.dots} aria-hidden="true">
             {items.map((_, i) => <span key={i} className={i === index ? styles.active : undefined} />)}
           </div>
           <button type="button" onClick={() => go(-1)}
-            aria-label={en ? `${provider.name}: previous banner` : `${provider.name}: poprzedni baner`}>‹</button>
+            aria-label={locale === "ru" ? `${provider.name}: предыдущий баннер` : en ? `${provider.name}: previous banner` : `${provider.name}: poprzedni baner`}>‹</button>
           <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}
-            aria-label={en
+            aria-label={locale === "ru" ? `${provider.name}: ${paused ? "возобновить" : "приостановить"} автоматическую смену` : en
               ? `${provider.name}: ${paused ? "resume" : "pause"} automatic rotation`
               : `${provider.name}: ${paused ? "wznów" : "wstrzymaj"} automatyczną zmianę`}>
             {paused ? "▶" : "Ⅱ"}
           </button>
           <button type="button" onClick={() => go(1)}
-            aria-label={en ? `${provider.name}: next banner` : `${provider.name}: następny baner`}>›</button>
+            aria-label={locale === "ru" ? `${provider.name}: следующий баннер` : en ? `${provider.name}: next banner` : `${provider.name}: następny baner`}>›</button>
         </div>
       </div>
     </article>
@@ -90,11 +90,11 @@ export function InsuranceBanners({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
     <>
-      <div className={styles.grid} aria-label={en ? "Travel insurance calculators" : "Kalkulatory ubezpieczeń podróżnych"}>
+      <div className={styles.grid} aria-label={locale === "ru" ? "Калькуляторы туристического страхования" : en ? "Travel insurance calculators" : "Kalkulatory ubezpieczeń podróżnych"}>
         {insuranceProviders.map((provider, i) => <InsuranceBanner key={provider.name} provider={provider} locale={locale} offset={i} />)}
       </div>
       <p className={styles.note}>
-        {en
+        {locale === "ru" ? "Иллюстративные изображения. Полис приобретается самостоятельно на внешнем сайте страховщика. Перед покупкой проверьте покрытие в Грузии, лимиты и язык документа. Ссылки предоставлены хозяином апартамента." : en
           ? "Illustrative images. Policies are purchased independently on insurers’ external websites. Before purchase, check coverage for Georgia, the policy limits and the language of the document. Calculator links are provided by the apartment owner."
           : "Grafiki ilustracyjne. Polisę kupujesz samodzielnie w zewnętrznym serwisie ubezpieczyciela. Przed zakupem sprawdź zakres ochrony dla Gruzji, sumę ubezpieczenia oraz język dokumentu. Linki do kalkulatorów przekazał właściciel apartamentu."}
       </p>

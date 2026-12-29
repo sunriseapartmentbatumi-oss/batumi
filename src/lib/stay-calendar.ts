@@ -57,7 +57,7 @@ export function isCheckout(date: string, snapshot: AvailabilitySnapshot | null) 
   return Boolean(snapshot?.ranges.some(r => r.status !== "pending" && r.check_out === date));
 }
 
-type Holiday = { country: "PL" | "GE" | "GE-admin"; pl: string; en: string };
+type Holiday = { country: "PL" | "GE" | "GE-admin"; pl: string; en: string; ru: string };
 const PL_FIXED = [
   ["01-01", "Nowy Rok", "New Year's Day"], ["01-06", "Trzech Króli", "Epiphany"],
   ["05-01", "Święto Pracy", "Labour Day"], ["05-03", "Święto Konstytucji 3 Maja", "Constitution Day"],
@@ -93,8 +93,9 @@ export function easter(year: number, orthodox = false): string {
 }
 export function holidaysForYear(year: number) {
   const map: Record<string, Holiday[]> = {};
+  const ru: Record<string, string> = {"New Year's Day": "Новый год", "Epiphany": "Богоявление", "Labour Day": "День труда", "Constitution Day": "День Конституции", "Assumption Day": "Успение Богородицы", "All Saints' Day": "День всех святых", "Independence Day": "День независимости", "Christmas Eve": "Сочельник", "Christmas Day": "Рождество", "Second Day of Christmas": "Второй день Рождества", "New Year holiday": "Второй день Нового года", "Orthodox Christmas": "Православное Рождество", "Mother's Day": "День матери", "Women's Day": "Международный женский день", "National Unity Day": "День национального единства", "Victory Day": "День Победы", "St Andrew's Day and Day of Hope": "День святого Андрея и надежды", "Family Purity and Respect for Parents Day": "День семьи и уважения к родителям", "Mariamoba": "Мариамоба", "Mtskhetoba": "Мцхетоба", "St George's Day": "День святого Георгия", "Georgian public administration day off": "Выходной в госучреждениях Грузии", "Easter Sunday": "Пасха", "Easter Monday": "Пасхальный понедельник", "Pentecost": "Пятидесятница", "Corpus Christi": "Праздник Тела Христова", "Orthodox Good Friday": "Православная Великая пятница", "Orthodox Holy Saturday": "Православная Великая суббота", "Orthodox Easter": "Православная Пасха", "Day of Remembrance": "День поминовения усопших"};
   function add(date: string, country: Holiday["country"], pl: string, en: string) {
-    (map[date] ??= []).push({ country, pl, en });
+    (map[date] ??= []).push({ country, pl, en, ru: ru[en] ?? en });
   }
   for (const [md, pl, en] of PL_FIXED) add(year + "-" + md, "PL", pl, en);
   for (const [md, pl, en] of GE_FIXED) add(year + "-" + md, "GE", pl, en);
