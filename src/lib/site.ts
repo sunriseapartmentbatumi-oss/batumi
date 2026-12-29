@@ -8,6 +8,16 @@ export const siteConfig = {
 // Przybliżone powierzchnie do publikacji, potwierdzone przez właściciela.
 export const apartmentArea = { interiorM2: 41, balconyM2: 6 } as const;
 
+// Oficjalny kod osadzenia Google Maps (udostępnienie miejsca, 29.12.2026).
+// Pinezka oznacza hotel, nie zweryfikowany punkt drzwi wejściowych. Brak zdjęć Street View przy obiekcie według Google w dniu weryfikacji.
+// Po zweryfikowaniu rzeczywistej panoramy można wstawić oficjalny adres osadzenia (https://www.google.com/maps/embed?pb=...).
+export const neighbourhoodMap: { placeUrl: string; panoramaUrl: string | null; hotel: string; address: string } = {
+  placeUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2982.610026700018!2d41.592065399999996!3d41.6209439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x45eba165001ce225%3A0xceac14bdc23d591c!2sLa%20Quinta%20by%20Wyndham%20Batumi!5e0!3m2!1spl!2spl!4v1798581583754!5m2!1spl!2spl",
+  panoramaUrl: null,
+  hotel: "La Quinta by Wyndham Batumi",
+  address: "Adlia 1, Batumi",
+};
+
 export const stayHours = { checkIn: "14:00", checkOut: "11:00" } as const;
 
 const arrivalNote = `Standardowo zameldowanie od ${stayHours.checkIn}, a wymeldowanie do ${stayHours.checkOut} czasu lokalnego w Batumi. Gospodarz ustala godzinę zameldowania z gośćmi na podstawie planowanego przyjazdu i potwierdza ją w recepcji.`;
@@ -120,7 +130,8 @@ export const content = {
   area: {
     title: "Okolica",
     paragraphs: [
-      "W sąsiedztwie znajdziesz restauracje, kawiarnie i sklepy spożywcze. Możesz spróbować lokalnej kuchni na mieście albo kupić produkty do przygotowania w aneksie, także gruzińskie chinkali. Według gospodarza w okolicy są również pizzeria, sushi, winiarnia, owoce i warzywa, sklepy SPAR, drogeria oraz punkty usługowe.",
+      "Z Sunrise Apartment zacznij odkrywanie Batumi od Nowego Bulwaru. Wybierz się na spacer nad Morzem Czarnym, zatrzymaj na kawę lub odkryj smak gruzińskiej kuchni w okolicznych restauracjach.",
+      "Jeśli wolisz własne gotowanie, w sąsiedztwie znajdziesz sklepy spożywcze, w tym SPAR, oraz owoce i warzywa – możesz przygotować posiłek w aneksie, także gruzińskie chinkali. Według gospodarza w okolicy działają również pizzeria, sushi, winiarnia, drogeria i punkty usługowe.",
     ],
   },
   guide: {

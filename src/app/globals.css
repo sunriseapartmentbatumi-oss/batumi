@@ -779,3 +779,31 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .stay-day.pending.selected{background:#ffe0b6f5;box-shadow:inset 0 4px #b15b12,inset 0 0 0 2px #3b6b9b}
 .stay-cal-top { min-height:165px; box-sizing:border-box; padding:1rem 1.1rem; border-radius:14px; background:linear-gradient(90deg,#122839b8 0%,#12283936 65%,#12283978 100%),var(--season-photo) center 42% / cover; border:1px solid #ffffff50; }
 @media(max-width:780px){.stay-cal-top{min-height:180px;padding:.65rem;gap:.45rem}.stay-month-controls{gap:.65rem}.stay-controls{padding:.55rem .65rem}}
+
+/* Okolica – osobna karta, nawigacja w stałej ramie bez pełnego ekranu. */
+.neighbourhood-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 12px 30px #182b3a17; }
+.neighbourhood-copy { padding: clamp(1.15rem, 3.2vw, 2rem); }
+.neighbourhood-copy p { margin: 0 0 .85rem; max-width: 82ch; }
+.neighbourhood-copy p:last-child { margin-bottom: 0; font-weight: 600; }
+.neighbourhood-map { background: var(--tint-100); border-top: 1px solid var(--line); }
+.neighbourhood-map-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; background: var(--brand-900); color: white; padding: 1rem clamp(1rem, 2.7vw, 1.65rem); }
+.neighbourhood-map-bar > div:first-child { display: grid; gap: .15rem; line-height: 1.35; }
+.neighbourhood-map-label { font-size: .79rem; color: #e9c782; font-weight: 600; letter-spacing: .035em; }
+.neighbourhood-map-bar strong { font-size: clamp(1rem, 2.1vw, 1.3rem); }
+.neighbourhood-map-bar > div:first-child > span:last-child { font-size: .89rem; color: #fff; }
+.neighbourhood-map-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.neighbourhood-map-actions button { min-height: 44px; padding: .5rem .85rem; border-radius: 999px; background: transparent; color: #fff; border: 1px solid #ffffff80; font-weight: 600; }
+.neighbourhood-map-actions button[aria-pressed="true"], .neighbourhood-map-actions button:hover { background: #e9c782; color: var(--brand-900); border-color: #e9c782; }
+.neighbourhood-map-actions button:focus-visible { outline-color: #fff; }
+.neighbourhood-map-stage { position: relative; height: clamp(390px, 52vw, 600px); overflow: hidden; background: var(--tint-100); isolation: isolate; }
+.neighbourhood-map-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.neighbourhood-map-message { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: clamp(1rem, 4vw, 3rem); box-sizing: border-box; background: linear-gradient(135deg, #f8f5ef, #e5d7c1); }
+.neighbourhood-map-message h3 { margin: 0; max-width: 28ch; font-size: clamp(1.35rem, 3vw, 2rem); color: var(--brand-900); }
+.neighbourhood-map-message p { max-width: 49ch; line-height: 1.55; margin: .8rem 0 1.25rem; }
+.neighbourhood-primary, .neighbourhood-street-overlay { min-height: 48px; border-radius: 999px; padding: .7rem 1.3rem; font-weight: 700; background: var(--brand-900); color: #fff; }
+.neighbourhood-street-overlay { position: absolute; z-index: 1; bottom: 3rem; left: 50%; transform: translateX(-50%); box-shadow: 0 4px 16px #0005; }
+.neighbourhood-map-foot { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; justify-content: space-between; padding: .75rem clamp(1rem, 2.7vw, 1.65rem); }
+.neighbourhood-map-foot p { flex: 1 1 240px; margin: 0; line-height: 1.45; font-size: .9rem; }
+.neighbourhood-map-foot button { min-height: 44px; background: transparent; color: var(--brand-900); text-decoration: underline; }
+.neighbourhood-map-foot button:hover { background: #fff; }
+@media (max-width: 500px) { .neighbourhood-map-stage { height: 420px; } .neighbourhood-map-actions { width: 100%; } .neighbourhood-map-actions button { flex: 1; } }

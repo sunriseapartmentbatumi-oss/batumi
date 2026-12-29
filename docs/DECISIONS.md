@@ -124,6 +124,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D126 | **Rezerwacja w kalendarzu i rozróżnienie statusów:** usunąć osobną sekcję „Zapytaj o termin”, zachować przycisk w górnym menu, powiększyć przycisk „Zarezerwuj pobyt” w kalendarzu. Niepotwierdzona rezerwacja – pomarańczowy status po wysłaniu formularza; zajęte lub zablokowane noce – czerwone; wybór dat – niebieski. | Accepted (staging) | Robert 29.12.2026; bez blokowania przy samym kliknięciu dat, istniejąca blokada 48 h (D109), potwierdzenie w panelu gospodarza lub zwolnienie po wygaśnięciu, jeśli brak innych blokad. Odczyt statusu tylko po stronie serwera, bez PII, bez migracji i zmian reguł rezerwacji. Obie wersje PL/EN; bez zmian produkcji. |
 
+| D127 | **Okolica – osobna karta z dużą mapą i Street View w tej samej ramie:** zachować i uatrakcyjnić opis w PL/EN; osadzić mapę Google Maps z pinezką La Quinta by Wyndham Batumi przy Adlia 1. | Accepted (staging) | Robert 29.12.2026; oficjalny kod osadzenia pobrany z Map Google 29.12.2026. Google informuje „To miejsce nie ma zdjęć Street View”; położenie drzwi recepcji niezweryfikowane, brak pozorowanej panoramy. Przełącznik Street View pokazuje uczciwy komunikat do chwili udostępnienia zweryfikowanej panoramy (konfiguracja w site.ts), bez powiększania kafla; mapa uruchamiana po kliknięciu, z informacją o połączeniu z Google. Bez kont, kluczy, opłat i zmian produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
