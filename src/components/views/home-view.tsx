@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getContent, getUi, routePath, sectionPath, type Locale } from "@/lib/i18n";
+import { SpecialOffer } from "../special-offer";
 import { HeroSlider } from "../hero-slider";
 import { Gallery } from "../gallery";
 import { RoomTour } from "../room-tour";
@@ -29,6 +30,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const booking = routePath("booking", locale);
   return (
     <main>
+      <SpecialOffer locale={locale} />
       <HeroSlider locale={locale}>
         <div className="wrap">
           <h1>{c.hero.title}</h1>

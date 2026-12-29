@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { batumiDate, canSelectStay, holidaysForYear, isCheckout, monthCells, monthStart, seasonFor, shiftMonth, stayDayStatus, type AvailabilitySnapshot, type StaySelection } from "@/lib/stay-calendar";
 import { flightsForDay, ESKY_LINK } from "@/lib/flight-calendar";
-import { routePath, type Locale } from "@/lib/i18n";
+import { routePath, getUi, type Locale } from "@/lib/i18n";
+import { stayPriceText } from "@/lib/booking/offer";
+import { specialOffer } from "@/lib/site";
 import { ruleMessage, checkStayRules } from "@/lib/booking/rules";
 
 const LANGS = ["pl", "ru", "en", "tr"] as const;
@@ -110,7 +112,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
         <span><b className="holiday-ge">GE</b> {t("Święto w Gruzji","Georgian holiday")}</span>
         <span><b className="holiday-admin">GE*</b> {t("Wolne w administracji","Public administration day off")}</span>
       </div>
-      {snapshot && !snapshot.rules.seasonStart && !snapshot.rules.seasonEnd && <p className="stay-status-note" role="status">{t("Kalendarz nie ma skonfigurowanego zakresu sezonu. Potwierdź okres najmu z gospodarzem przed zakupem lotów.", "The calendar has no configured booking season. Verify the rental period with the host before buying flights.")}</p>}
+      {snapshot && !snapshot.rules.seasonStart && !snapshot.rules.seasonEnd && <p className="stay-status-note" role="status">{getUi(locale).booking.seasonNotConfigured}</p>}
       {snapshot?.statusDetailsAvailable === false && <p className="stay-status-note" role="status">{t("Nie można teraz rozróżnić statusów rezerwacji. Wszystkie zajęte terminy pozostają zablokowane.", "Booking status details are temporarily unavailable. All occupied dates remain blocked.")}</p>}
       <p className="stay-scroll-hint">{t("Przesuń kalendarz w bok, by zobaczyć wszystkie dni i godziny lotów.","Swipe the calendar to see all days and flight times.")}</p>
       <div className="stay-cal-scroll" tabIndex={0} role="region" aria-label={t("Kalendarz miesięczny", "Monthly calendar")}>
@@ -158,6 +160,8 @@ export function StayCalendar({ locale }: { locale: Locale }) {
         <div className="stay-selection">
           <strong>{selection.checkIn ? `${dateLabel(selection.checkIn)}${selection.checkOut ? " – " + dateLabel(selection.checkOut) : ""}` : t("Wybierz termin pobytu","Choose your stay")}</strong>
           <p role="status">{message || (ready ? t("Termin wybrany. Wyślij formularz, aby wstępnie zablokować pobyt.","Dates selected. Submit the booking form to place a provisional hold.") : selection.checkOut ? t("Dostępność wybranego terminu uległa zmianie lub jest niedostępna.","Availability changed or cannot be verified.") : selection.checkIn ? t("Wybierz dzień wyjazdu.","Select a checkout date.") : t("Kliknij datę przyjazdu i wyjazdu. Zajęte noce i niepotwierdzone rezerwacje nie mogą należeć do pobytu.","Select arrival and departure. Booked and provisionally held nights cannot be included."))}</p>
+          {ready && <p className="stay-promo-price" aria-live="polite">{stayPriceText(selection.checkIn, selection.checkOut, locale)}</p>}
+          {!selection.checkIn && <p>{t(`Minimum ${specialOffer.minimumNights} noclegi.`, `Minimum ${specialOffer.minimumNights} nights.`)}</p>}
           <div className="stay-actions">
             {ready || !selection.checkIn ? (
               <Link className="btn stay-booking-cta" href={ready ? `${routePath("booking", locale)}?check_in=${selection.checkIn}&check_out=${selection.checkOut}` : routePath("booking", locale)}>{t("Zarezerwuj pobyt","Book your stay")}</Link>

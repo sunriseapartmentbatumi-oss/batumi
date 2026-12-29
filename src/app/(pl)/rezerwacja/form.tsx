@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getUi, routePath, type Locale } from "@/lib/i18n";
 import { formatHold } from "@/lib/booking/status";
 import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/booking/guard";
+import { stayPriceText } from "@/lib/booking/offer";
 import { canAddGuest, checkRange } from "@/lib/booking/range";
 import { isIsoDate } from "@/lib/booking/availability";
 import type { DateRange } from "@/lib/booking/availability";
@@ -80,6 +81,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [], rules = DE
             <p>{ui.holdLead} {formatHold(sm.holdExpiresAt, locale)}{ui.holdTail}</p>
           </>
         )}
+        {sm && <p className="stay-promo-price">{stayPriceText(sm.check_in, sm.check_out, locale)}</p>}
         <p>{ui.priceTbc}</p>
         <p><Link className="btn" href={routePath("status", locale)}>{ui.checkStatus}</Link></p>
       </section>
@@ -105,6 +107,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [], rules = DE
       <fieldset className="form-step">
         <legend>{ui.datesTitle}</legend>
         <BookingCalendar locale={locale} today={today} unavailable={unavailable} rules={rules} checkIn={range.checkIn} checkOut={range.checkOut} onChange={changeDates} />
+        {rangeOk && <p className="stay-promo-price" aria-live="polite">{stayPriceText(range.checkIn, range.checkOut, locale)}</p>}
         <input type="hidden" name="check_in" value={range.checkIn} />
         <input type="hidden" name="check_out" value={range.checkOut} />
         {(fe("check_in") || fe("check_out")) && <small className="field-error" role="alert">{fe("check_in") ?? fe("check_out")}</small>}

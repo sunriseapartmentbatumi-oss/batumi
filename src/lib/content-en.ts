@@ -1,5 +1,5 @@
 import type { Content } from "@/lib/i18n";
-import { apartmentArea, stayHours } from "@/lib/site";
+import { apartmentArea, stayHours, specialOfferSummary } from "@/lib/site";
 
 const arrivalNote = `Standard check-in is from ${stayHours.checkIn} and check-out is by ${stayHours.checkOut}, Batumi local time. The host agrees a check-in time with you based on your planned arrival and confirms it with reception.`;
 
@@ -55,7 +55,7 @@ export const contentEn: Content = {
       { question: "Is parking available?", answer: "Parking in the area is free, but finding an available space may be difficult. We do not guarantee a parking space." },
       { question: "Are bed linen, towels and cleaning included?", answer: "Bed linen, towels, bathrobes, apartment preparation and cleaning after departure are included in the price. Additional cleaning during the stay can be ordered at reception for a fee." },
       { question: "How do I book a stay?", answer: "Choose dates in the calendar or select “Ask about availability” and send your request. The dates are provisionally held for 48 hours. Keep your reference number and check the booking status. The host confirms availability and terms; a request is not a confirmed booking." },
-      { question: "How much does a stay cost and how do I pay?", answer: "Agree the price, any fees and payment arrangements for your chosen dates with the host. Sending the form does not collect an online payment." },
+      { question: "How much does a stay cost and how do I pay?", answer: `${specialOfferSummary("en")} Agree the price for other dates, any fees and payment arrangements with the host. Sending the form does not collect an online payment.` },
       { question: "Can I work remotely?", answer: "Wi-Fi is included in your stay. If you need a specific connection speed, workspace or billing document for your company, contact the host before booking." },
       { question: "Are there facilities for small children?", answer: "You can request a travel cot and high chair when booking. The host will confirm availability and any fee." },
     ],

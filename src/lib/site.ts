@@ -1,5 +1,25 @@
 export const TBC = "[DO POTWIERDZENIA]";
 
+// D132: jednorazowa oferta potwierdzona przez właściciela 29.12.2026.
+export const specialOffer = {
+  nightlyUsd: 50,
+  minimumNights: 2,
+  from: "2026-12-29",
+  checkOutBy: "2027-04-25",
+} as const;
+
+export function specialOfferDeadline(locale: "pl" | "en"): string {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "pl-PL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(specialOffer.checkOutBy));
+}
+
+export function specialOfferSummary(locale: "pl" | "en"): string {
+  const { nightlyUsd, minimumNights } = specialOffer;
+  const deadline = specialOfferDeadline(locale);
+  return locale === "en"
+    ? `${nightlyUsd} USD per night for the entire apartment, for stays ending by ${deadline}. Minimum stay: ${minimumNights} nights.`
+    : `${nightlyUsd} USD za dobę za cały apartament, przy pobycie z wyjazdem najpóźniej ${deadline}. Minimum ${minimumNights} noclegi.`;
+}
+
 export const siteConfig = {
   name: "Sunrise Apartment Batumi",
   locale: "pl",
@@ -32,7 +52,7 @@ export const contact = {
   whatsappDisplay: "+48 531 321 921",
 } as const;
 
-// Treści strony (źródło: szkic redakcyjny 29.11.2026). Bez cen, regulaminu i obietnic kalendarza.
+// Treści strony (źródło: szkic redakcyjny 29.11.2026; oferta D132). Bez obietnic dostępności kalendarza.
 export const content = {
   arrivalNote,
   hero: {
@@ -84,7 +104,7 @@ export const content = {
       { question: "Czy dostępny jest parking?", answer: "Parkingi w okolicy są bezpłatne, jednak znalezienie wolnego miejsca może być trudne. Nie gwarantujemy miejsca parkingowego." },
       { question: "Czy pościel, ręczniki i sprzątanie są w cenie?", answer: "Pościel, ręczniki, szlafroki oraz przygotowanie apartamentu i sprzątanie po wyjeździe są wliczone w cenę. Dodatkowe sprzątanie w trakcie pobytu można zamówić odpłatnie w recepcji." },
       { question: "Jak zarezerwować pobyt?", answer: "Wybierz daty w kalendarzu lub „Zapytaj o termin” i wyślij zgłoszenie. Termin jest wstępnie blokowany na 48 godzin. Zachowaj numer zgłoszenia i sprawdzaj status rezerwacji. Gospodarz potwierdza dostępność i warunki; samo zgłoszenie nie jest potwierdzeniem pobytu." },
-      { question: "Ile kosztuje pobyt i jak zapłacić?", answer: "Cenę, ewentualne opłaty oraz warunki płatności uzgodnisz z gospodarzem dla wybranego terminu. Wysłanie formularza nie pobiera płatności online." },
+      { question: "Ile kosztuje pobyt i jak zapłacić?", answer: `${specialOfferSummary("pl")} Cenę pozostałych terminów, ewentualne opłaty i warunki płatności uzgodnisz z gospodarzem. Wysłanie formularza nie pobiera płatności online.` },
       { question: "Czy mogę pracować zdalnie?", answer: "Wi-Fi jest wliczone w cenę pobytu. Jeśli potrzebujesz określonej prędkości łącza, miejsca do pracy lub dokumentu rozliczeniowego dla firmy, skontaktuj się z gospodarzem przed rezerwacją." },
       { question: "Czy są udogodnienia dla małych dzieci?", answer: "Możesz zgłosić potrzebę łóżeczka turystycznego i krzesełka do karmienia podczas rezerwacji. Gospodarz potwierdzi ich dostępność i ewentualną opłatę." },
     ],
