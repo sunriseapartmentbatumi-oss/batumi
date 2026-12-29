@@ -95,6 +95,50 @@ export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo
     };
   }, []);
 
+  // Przy wejściu w kotwicę (np. po zmianie PL/EN), kalendarz i inne
+  // asynchroniczne sekcje powyżej mogą zmienić wysokość już po przewinięciu.
+  // Wyrównuj tylko podczas krótkiego rozruchu, nigdy po interakcji przewijającego gościa.
+  useEffect(() => {
+    if (!/^#[a-z0-9-]+$/.test(hash)) return;
+    let stopped = false;
+    let frame = 0;
+    const targetId = hash.slice(1);
+    const align = () => {
+      if (stopped || window.location.hash !== hash) return;
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+      if (Math.abs(target.getBoundingClientRect().top - margin) > 2) {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    };
+    const schedule = () => {
+      if (stopped) return;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(align);
+    };
+    const observer = new ResizeObserver(schedule);
+    const main = document.querySelector("main");
+    if (main) observer.observe(main);
+    if (rootRef.current) observer.observe(rootRef.current);
+    const stop = () => {
+      stopped = true;
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointerdown", stop);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+    window.addEventListener("pointerdown", stop, { passive: true });
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("keydown", stop);
+    const timer = window.setTimeout(stop, 6000);
+    schedule();
+    return () => { window.clearTimeout(timer); stop(); };
+  }, [pathname, hash]);
+
   function selectLink(href: string) {
     setOpen(false);
     const anchor = href.indexOf("#");
