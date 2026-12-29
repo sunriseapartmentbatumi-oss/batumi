@@ -10,9 +10,9 @@ const allianz: Plan[] = [
   { name: "Max", medical: 5000000, medicalMax: 5000000, accident: 150000, liability: 2000000, luggage: 20000, premium: 354 },
 ];
 const generali: Plan[] = [
-  { name: "Oszczędny", medical: 100000, medicalMax: 100000, accident: 15000, liability: "none", luggage: "none", premium: null },
-  { name: "Optymalny", medical: 300000, medicalMax: 300000, accident: 30000, liability: 100000, luggage: 500, premium: null },
-  { name: "Elastyczny", medical: { upTo: 5000000 }, medicalMax: 5000000, accident: "select", liability: { upTo: 2000000 }, luggage: "select", premium: null },
+  { name: "Oszczędny", medical: 100000, medicalMax: 100000, accident: 15000, liability: "none", luggage: "none", premium: 170 },
+  { name: "Optymalny", medical: 300000, medicalMax: 300000, accident: 30000, liability: 100000, luggage: 500, premium: 266 },
+  { name: "Elastyczny", medical: { upTo: 5000000 }, medicalMax: 5000000, accident: "select", liability: { upTo: 2000000 }, luggage: "select", premium: 526 },
 ];
 
 const providers = [
@@ -36,7 +36,7 @@ export function InsuranceComparison({ locale }: { locale: Locale }) {
       <header className={styles.intro}>
         <h3 id="insurance-comparison-heading">{en ? "Which travel insurance plan for Georgia?" : "Jaki wariant ubezpieczenia jadąc do Gruzji?"}</h3>
         <p>{en ? "Illustrative trip: Batumi, 12–18 April 2027 · 7 days · 2 adults and 1 child (birth years 1990, 1992, 2017) · leisure, no optional extensions." : "Przykładowy wyjazd: Batumi, 12–18.04.2027 · 7 dni · rodzina 2+1 (roczniki 1990, 1992, 2017) · wypoczynek, bez dodatkowych rozszerzeń."}</p>
-        <p className={styles.note}>{en ? "Comparison preview · sample Allianz premiums from 28 December 2026; Generali premiums pending. Amounts in PLN; coverage limits are per insured person, subject to the policy terms. Premiums cover the entire family." : "Porównanie robocze · przykładowe składki Allianz z 28.12.2026; składki Generali do uzupełnienia. Kwoty w PLN; limity ochrony na osobę, z zastrzeżeniem OWU. Składki za całą rodzinę."}</p>
+        <p className={styles.note}>{en ? "Comparison preview · sample Allianz premiums from 28 December 2026; Generali premiums supplied by the owner. Amounts in PLN; coverage limits are per insured person, subject to the policy terms. Premiums cover the entire family." : "Porównanie robocze · przykładowe składki Allianz z 28.12.2026; składki Generali przekazane przez właściciela. Kwoty w PLN; limity ochrony na osobę, z zastrzeżeniem OWU. Składki za całą rodzinę."}</p>
       </header>
       <section className={styles.settlement} aria-labelledby="insurance-settlement-heading" id="rozliczenie-leczenia">
         <h4 id="insurance-settlement-heading">{en ? "Who pays for treatment in Georgia?" : "Kto płaci za leczenie w Gruzji?"}</h4>
@@ -113,7 +113,7 @@ export function InsuranceComparison({ locale }: { locale: Locale }) {
           </article>
         ))}
       </div>
-      <p className={styles.note}>{en ? "The bars use the same scale (PLN 5 million); Generali Elastyczny shows the maximum selectable limit, not a quoted plan. The amounts are illustrative, not a binding quote or confirmation of compliance with Georgian entry rules. Check actual territorial coverage, full dates, health and accident cover and an English or Georgian policy document before purchase. Final premiums and purchase links are pending." : "Paski mają wspólną skalę (5 mln zł); Generali Elastyczny pokazuje maksymalną dostępną sumę, nie wyceniony wariant. Dane są orientacyjne, nie stanowią wiążącej oferty ani potwierdzenia zgodności z wymogami wjazdu. Przed zakupem sprawdź terytorium ochrony (Gruzja), cały okres pobytu, ochronę zdrowotną i NNW oraz dokument po angielsku lub gruzińsku. Ceny końcowe i linki zakupu w przygotowaniu."}</p>
+      <p className={styles.note}>{en ? "The bars use the same scale (PLN 5 million); Generali Elastyczny shows the maximum selectable limit, the coverage configuration for the supplied premium still needs confirmation. The amounts are illustrative, not a binding quote or confirmation of compliance with Georgian entry rules. Check actual territorial coverage, full dates, health and accident cover and an English or Georgian policy document before purchase. Premiums are illustrative; purchase links are being prepared." : "Paski mają wspólną skalę (5 mln zł); Generali Elastyczny pokazuje maksymalną dostępną sumę, konfiguracja ochrony dla podanej składki wymaga potwierdzenia. Dane są orientacyjne, nie stanowią wiążącej oferty ani potwierdzenia zgodności z wymogami wjazdu. Przed zakupem sprawdź terytorium ochrony (Gruzja), cały okres pobytu, ochronę zdrowotną i NNW oraz dokument po angielsku lub gruzińsku. Składki mają charakter orientacyjny; linki zakupu w przygotowaniu."}</p>
     </section>
   );
 }

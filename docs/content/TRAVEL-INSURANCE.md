@@ -70,3 +70,14 @@ Robert zwrócił uwagę na ważny aspekt praktyczny: według jego doświadczenia
 - [ ] Dodać dwie karty/linki z grafikami w tym samym panelu. Zakup dokonywany samodzielnie przez klienta na zewnętrznym serwisie, bez przekazywania danych z Sunrise i bez pobierania płatności przez Sunrise.
 - [ ] Ustalić charakter linków (informacyjne, partnerskie/afiliacyjne itd.) i ewentualne właściwe oznaczenia oraz wymagania dystrybucyjne przed publikacją. Nie wstawiać pustych linków ani niepotwierdzonych obietnic.
 - [ ] Sprawdzić aktualność wymogów, widok PL/EN na desktopie i telefonie, odsyłacze, dostępność klawiaturową oraz CI. Publikacja produkcyjna osobno po zgodzie Roberta/Konrada.
+
+## Link Generali przekazany przez Roberta
+
+- Robert przekazał jako poprawny adres: https://form.moje.generali.pl/ubezpieczenia-podrozne/zagraniczne/1795857 . Ten adres jest materiałem wejściowym do dalszej weryfikacji i przygotowania banera Generali.
+- Próba otwarcia narzędziem przeglądania nie powiodła się; nie potwierdzono działania kalkulatora, cen, zakresu ani języka dokumentu polisy.
+- Link zapisany w dokumentacji; aktywacja banera i publikacja pozostają zgodne z warunkami D111/D112 oraz powyższą listą weryfikacji.
+
+## Składki Generali przekazane przez Roberta
+
+- W kolejności wariantów porównania: Oszczędny 170 PLN, Optymalny 266 PLN, Elastyczny 526 PLN. Uzupełniono porównanie PL/EN na podstawie informacji właściciela.
+- Robert potwierdził: ceny za całą rodzinę 2+1 na 7 dni. Zatwierdził udostępnienie zaktualizowanego porównania na stronie testowej przez PR do staging. Dokładna konfiguracja zakresu wariantu Elastyczny nadal wymaga potwierdzenia; sama składka nie potwierdza maksymalnych limitów ochrony.
