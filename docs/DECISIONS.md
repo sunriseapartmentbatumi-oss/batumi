@@ -104,6 +104,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D116 | **Dopracowanie strony testowej po przeglądzie Roberta:** wyraźne zaproszenie „Zobacz apartament od środka” (PL/EN), wyrównanie wysokości kafla „Oficjalne informacje” na desktopie, mocniejszy nagłówek, pełna szerokość tekstów porównania i delikatny geometryczny ornament inspirowany Gruzją; bez zmian banerów Allianz i Generali. | Accepted (staging) | Robert 29.12.2026; zmiany wyłącznie warstwy prezentacji, bez modyfikacji danych ubezpieczeniowych, linków, rezerwacji i produkcji. |
 
+| D117 | **Cztery ilustrowane kafle w sekcji Apartament:** Przestrzeń do odpoczynku, Wyposażenie, W cenie pobytu oraz FAQ – najczęściej zadawane pytania. Po jednym statycznym szerokim obrazie w każdym kaflu; dwie kolumny na desktopie, jedna na telefonie, rozwijane odpowiedzi FAQ po polsku i angielsku. | Accepted (staging) | Robert 29.12.2026; [dokumentacja](content/APARTMENT-CARDS.md). Grafiki AI z wyraźnym oznaczeniem, odpowiedzi na podstawie istniejących potwierdzonych treści. Brak zmian oferty, cen, rezerwacji i produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

@@ -63,6 +63,18 @@ export const content = {
       "Dodatkowe sprzątanie z dezynfekcją oraz wymianą pościeli, ręczników i szlafroków można zamówić i opłacić w recepcji. Aktualną cenę potwierdza recepcja.",
     ],
   },
+  faq: {
+    title: "FAQ – najczęściej zadawane pytania",
+    items: [
+      { question: "Ile osób może zamieszkać w apartamencie?", answer: "Zapraszamy maksymalnie 3 dorosłych albo 2 dorosłych z 2 dzieci. Do dyspozycji jest duże łóżko i rozkładana kanapa." },
+      { question: "Jak daleko jest do plaży?", answer: "Morze i plaża znajdują się około 200 m od budynku w linii prostej. Odległość trasy pieszej może być inna." },
+      { question: "Czy mogę zameldować się w nocy?", answer: `Tak, recepcja działa całodobowo. Standardowe zameldowanie jest od ${stayHours.checkIn}, a wymeldowanie do ${stayHours.checkOut} czasu lokalnego. Uzgodnij godzinę przyjazdu z gospodarzem; przy odbiorze karty okaż oryginał paszportu.` },
+      { question: "Czy mogę przyjechać ze zwierzęciem?", answer: "Tak, zwierzęta do 10 kg są akceptowane bez dopłaty, zgodnie z zasadami budynku." },
+      { question: "Czy dostępny jest parking?", answer: "Parkingi w okolicy są bezpłatne, jednak znalezienie wolnego miejsca może być trudne. Nie gwarantujemy miejsca parkingowego." },
+      { question: "Czy pościel, ręczniki i sprzątanie są w cenie?", answer: "Pościel, ręczniki, szlafroki oraz przygotowanie apartamentu i sprzątanie po wyjeździe są wliczone w cenę. Dodatkowe sprzątanie w trakcie pobytu można zamówić odpłatnie w recepcji." },
+      { question: "Jak zarezerwować pobyt?", answer: "Wybierz „Zapytaj o termin” i wyślij zgłoszenie. Gospodarz potwierdzi dostępność oraz warunki pobytu. Samo wysłanie formularza nie oznacza potwierdzonej rezerwacji." },
+    ],
+  },
   rules: {
     title: "Zasady pobytu",
     sections: [
