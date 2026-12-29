@@ -126,6 +126,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D127 | **Okolica – osobna karta z dużą mapą i Street View w tej samej ramie:** zachować i uatrakcyjnić opis w PL/EN; osadzić mapę Google Maps z pinezką La Quinta by Wyndham Batumi przy Adlia 1. | Accepted (staging) | Robert 29.12.2026; oficjalny kod osadzenia pobrany z Map Google 29.12.2026. Google informuje „To miejsce nie ma zdjęć Street View”; położenie drzwi recepcji niezweryfikowane, brak pozorowanej panoramy. Przełącznik Street View pokazuje uczciwy komunikat do chwili udostępnienia zweryfikowanej panoramy (konfiguracja w site.ts), bez powiększania kafla; mapa uruchamiana po kliknięciu, z informacją o połączeniu z Google. Bez kont, kluczy, opłat i zmian produkcji. |
 
+| D128 | **Okolica – mapa od razu widoczna:** domyślnie wczytać mapę bez przycisku uruchamiania; zachować nawigację i wymiary kafla. | Accepted (staging) | Robert 29.12.2026; zmienia sposób wczytywania z D127. Lazy loading w chwili zbliżania się do sekcji, informacja o połączeniu z Google i możliwość wyłączenia mapy; przycisk Street View ukryty do chwili dostępności zweryfikowanej panoramy. Przed produkcją zweryfikować politykę prywatności i zgodę na usługi zewnętrzne (D049). PL/EN, bez zmian produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

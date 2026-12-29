@@ -6,7 +6,8 @@ import { neighbourhoodMap } from "@/lib/site";
 
 export function NeighbourhoodMap({ locale }: { locale: Locale }) {
   const ui = getUi(locale).neighbourhood;
-  const [loaded, setLoaded] = useState(false);
+  // Mapa widoczna domyślnie; gość nadal może ją wyłączyć.
+  const [loaded, setLoaded] = useState(true);
   const [view, setView] = useState<"map" | "street">("map");
   const panorama = neighbourhoodMap.panoramaUrl;
   const noPanorama = view === "street" && !panorama;
@@ -24,7 +25,7 @@ export function NeighbourhoodMap({ locale }: { locale: Locale }) {
           <strong>{neighbourhoodMap.hotel}</strong>
           <span>{neighbourhoodMap.address}</span>
         </div>
-        {loaded && (
+        {loaded && panorama && (
           <div className="neighbourhood-map-actions" role="group" aria-label={ui.mapTitle}>
             <button type="button" aria-pressed={view === "map"} onClick={openMap}>{ui.map}</button>
             <button type="button" aria-pressed={view === "street"} onClick={() => setView("street")}>{ui.street}</button>
@@ -61,7 +62,10 @@ export function NeighbourhoodMap({ locale }: { locale: Locale }) {
       </div>
       {loaded && (
         <div className="neighbourhood-map-foot">
-          <p>{panorama ? ui.mapHint : ui.mapHintUnavailable}</p>
+          <div className="neighbourhood-map-notes">
+            <p>{panorama ? ui.mapHint : ui.mapHintUnavailable}</p>
+            <p>{ui.privacy} <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">{ui.privacyLink}</a></p>
+          </div>
           <button type="button" onClick={() => { setLoaded(false); setView("map"); }}>{ui.close}</button>
         </div>
       )}

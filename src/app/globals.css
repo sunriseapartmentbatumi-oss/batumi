@@ -803,7 +803,9 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .neighbourhood-primary, .neighbourhood-street-overlay { min-height: 48px; border-radius: 999px; padding: .7rem 1.3rem; font-weight: 700; background: var(--brand-900); color: #fff; }
 .neighbourhood-street-overlay { position: absolute; z-index: 1; bottom: 3rem; left: 50%; transform: translateX(-50%); box-shadow: 0 4px 16px #0005; }
 .neighbourhood-map-foot { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; justify-content: space-between; padding: .75rem clamp(1rem, 2.7vw, 1.65rem); }
-.neighbourhood-map-foot p { flex: 1 1 240px; margin: 0; line-height: 1.45; font-size: .9rem; }
+.neighbourhood-map-notes { flex: 1 1 240px; min-width: 0; }
+.neighbourhood-map-foot p { margin: 0; line-height: 1.45; font-size: .9rem; }
+.neighbourhood-map-notes p + p { margin-top: .25rem; font-size: .8rem; }
 .neighbourhood-map-foot button { min-height: 44px; background: transparent; color: var(--brand-900); text-decoration: underline; }
 .neighbourhood-map-foot button:hover { background: #fff; }
 @media (max-width: 500px) { .neighbourhood-map-stage { height: 420px; } .neighbourhood-map-actions { width: 100%; } .neighbourhood-map-actions button { flex: 1; } }
