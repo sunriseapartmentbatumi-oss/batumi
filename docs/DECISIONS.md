@@ -114,6 +114,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D121 | **Większe odczyty zegara i temperatury, tarcza Księżyca do 144 px oraz ilustracje pór posiłków:** śniadanie, lunch, obiad, kolacja, spokojna noc — według lokalnej godziny w Batumi. | Accepted (staging) | Robert 29.12.2026; pory orientacyjne, ilustracje AI, bez sugerowania wliczonych posiłków lub godzin pracy restauracji. Ziemia zachowuje większą średnicę. [Dokumentacja](content/BATUMI-WEATHER.md). |
 
+| D122 | **Prognoza pogody na 3 kolejne pełne dni w kaflu pogody:** daty według czasu Batumi, miniatury w stylistyce D120, zakres temperatur z próbek modelu (min./maks.) oraz warunki dzienne. | Accepted (staging) | Robert 29.12.2026; to samo źródło MET Norway i pojedyncze pobranie danych, nie wymyślać brakujących wartości i nie przedstawiać próbek jako dokładnych ekstremów dobowych. [Dokumentacja](content/BATUMI-WEATHER.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
