@@ -45,7 +45,9 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
       </HeroSlider>
       <BatumiNow locale={locale} />
-      <TravelInsurance locale={locale} />
+      <p className="wrap insurance-jump">
+        <a href="#ubezpieczenie">{ui.home.insuranceNotice}</a>
+      </p>
 
       <Section id="apartament" title={ui.home.apartment}>
         <ApartmentFeatures locale={locale} />
@@ -94,6 +96,8 @@ export function HomeView({ locale }: { locale: Locale }) {
         <p>{c.cta.text}</p>
         <p><Link className="btn" href={booking}>{c.hero.cta}</Link></p>
       </Section>
+
+      <TravelInsurance locale={locale} />
     </main>
   );
 }
