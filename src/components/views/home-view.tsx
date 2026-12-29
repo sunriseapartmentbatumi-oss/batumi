@@ -7,7 +7,7 @@ import { RoomTour } from "../room-tour";
 import { BatumiNow } from "../batumi-now";
 import { TravelInsurance } from "../travel-insurance";
 import { ApartmentVideo } from "../apartment-video";
-import { ApartmentFeatures } from "../apartment-features";
+import { ApartmentFeatures, StayRules } from "../apartment-features";
 
 function Section({ id, title, children, alt }: { id: string; title: string; children: ReactNode; alt?: boolean }) {
   return (
@@ -66,14 +66,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="zasady" title={c.rules.title} alt>
-        <div className="grid2">
-          {c.rules.sections.map((s) => (
-            <div className="card" key={s.title}>
-              <h3>{s.title}</h3>
-              {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
-            </div>
-          ))}
-        </div>
+        <StayRules locale={locale} />
       </Section>
 
       <Section id="dojazd" title={c.directions.title}>
