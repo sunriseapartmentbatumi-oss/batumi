@@ -851,3 +851,32 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem 1.2rem; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .neighbourhood-external { color: #fff; font-size: .9rem; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
+
+/* D132: full-width offer strip above the hero, never covers the photographs. */
+.special-offer { color: #fff7e7; background: linear-gradient(110deg, #812b32 0%, #a63d38 44%, #742531 100%); border-block: 1px solid #d6aa59; box-shadow: inset 0 1px #fff3; }
+.special-offer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, .9fr) auto; align-items: center; gap: clamp(.85rem, 2vw, 2rem); padding-block: .8rem; }
+.special-offer-intro, .special-offer-rate, .special-offer-conditions { display: grid; gap: .25rem; line-height: 1.25; min-width: 0; }
+.special-offer-kicker { color: #ffe5ad; font-size: .79rem; letter-spacing: .16em; font-weight: 800; text-transform: uppercase; }
+.special-offer-intro strong { font-size: clamp(1.05rem, 1.6vw, 1.4rem); }
+.special-offer-rate { border-inline: 1px solid #ffe4ab70; padding-inline: clamp(.9rem, 2vw, 2rem); text-align: center; white-space: nowrap; }
+.special-offer-rate strong { font-size: clamp(2.2rem, 4vw, 3.2rem); color: #ffe4a8; font-weight: 800; letter-spacing: -.055em; line-height: .98; font-variant-numeric: tabular-nums; }
+.special-offer-rate strong span { font-size: .48em; letter-spacing: .07em; }
+.special-offer-rate > span, .special-offer-conditions > span { font-size: .82rem; }
+.special-offer-conditions strong { font-size: 1.02rem; }
+.special-offer-cta { min-height: 44px; box-sizing: border-box; display: inline-flex; gap: .55rem; align-items: center; justify-content: center; padding: .6rem 1rem; color: #412028; background: #ffe4a8; border: 1px solid #fff1c8; border-radius: 999px; font-size: .9rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.special-offer-cta:hover { background: #fff4d8; color: #412028; }
+.special-offer-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .special-offer-inner { grid-template-columns: minmax(0, 1fr) auto; gap: .7rem 1rem; }
+  .special-offer-rate { border: 0; padding: 0; text-align: right; }
+  .special-offer-conditions { grid-column: 1; }
+  .special-offer-cta { justify-self: end; }
+}
+@media (max-width: 420px) {
+  .special-offer-inner { padding-inline: .85rem; gap: .65rem .6rem; }
+  .special-offer-rate > span { white-space: normal; max-width: 130px; }
+  .special-offer-conditions > span { font-size: .75rem; }
+  .special-offer-cta { padding: .55rem .7rem; font-size: .82rem; }
+}
+.stay-promo-price { color: #233a30; background: #edf5e6; border: 1px solid #b7cba4; border-radius: 8px; padding: .6rem .8rem; margin: .65rem 0; font-weight: 700; font-size: .95rem; line-height: 1.4; }
+.booking-offer-note { background: #fff3d8; border: 1px solid #e1bb76; border-radius: 8px; color: #51311d; padding: .7rem .85rem; font-weight: 650; }

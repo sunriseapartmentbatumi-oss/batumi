@@ -72,6 +72,11 @@ describe("submitBooking", () => {
     expect(r.error).toMatch(/availability/i);
     expect(rpc).not.toHaveBeenCalledWith("create_pending_reservation", expect.anything());
   });
+  it("odrzuca jedną noc w publicznym formularzu, również gdy konfiguracji nie da się odczytać", async () => {
+    const r = await submitBooking({}, browserForm({ check_out: "2099-01-11" }));
+    expect(r.fieldErrors?.check_out).toBe("Minimalny pobyt to 2 noce");
+    expect(rpc).not.toHaveBeenCalledWith("create_pending_reservation", expect.anything());
+  });
   it("odrzuca przekroczony limit gości", async () => {
     const r = await submitBooking({}, browserForm({ adults: "3", children: "1" }));
     expect(r.fieldErrors?.adults).toMatch(/3 dorosłych/);

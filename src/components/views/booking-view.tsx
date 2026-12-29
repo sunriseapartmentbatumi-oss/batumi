@@ -6,6 +6,7 @@ import { showUnavailableRanges } from "@/lib/booking/visibility";
 import { loadBookingRules } from "@/lib/booking/rules-server";
 import { DEFAULT_RULES } from "@/lib/booking/rules";
 import { batumiDate, canSelectStay, type StaySelection } from "@/lib/stay-calendar";
+import { specialOfferSummary } from "@/lib/site";
 import { getContent, getUi, routePath, type Locale } from "@/lib/i18n";
 
 async function unavailable(): Promise<DateRange[] | null> {
@@ -47,6 +48,7 @@ export async function BookingView({ locale, requested }: { locale: Locale; reque
         )}
       </section>
       )}
+      <p className="booking-offer-note">{specialOfferSummary(locale)}</p>
       <p>{ui.notConfirmed}</p>
       {fetched !== null && !rules.seasonStart && !rules.seasonEnd && <p className="form-note">{ui.seasonNotConfigured}</p>}
       <p>{getContent(locale).arrivalNote}</p>
