@@ -5,7 +5,10 @@ export function CountryFlag({ country }: { country: string | null }) {
   if (c === "SA") return <span className="flag-emoji" aria-hidden="true">🇸🇦</span>;
   const crosses = [[5,4],[19,4],[5,12],[19,12]];
   return <svg className="country-flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true" focusable="false">
-    {c==="PL" ? <><rect width="24" height="16" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></> :
+    {c==="EU" ? <><rect width="24" height="16" fill="#003399"/>{Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return <path key={i} d="M0 -1.05 L.25 -.32 .99 -.32 .4 .12 .62 .85 0 .4 -.62 .85 -.4 .12 -.99 -.32 -.25 -.32Z" fill="#ffcc00" transform={`translate(${12+4.9*Math.sin(a)} ${8-4.9*Math.cos(a)})`}/>;})}</> :
+    c==="US" ? <><rect width="24" height="16" fill="#fff"/>{Array.from({length:7},(_,i)=><rect key={i} y={i*32/13} width="24" height={16/13} fill="#b31942"/>)}<rect width="10.8" height={112/13} fill="#0a3161"/>{Array.from({length:9},(_,i)=>Array.from({length:i%2?5:6},(_,j)=><path key={i+":"+j} d="M0 -.42 L.1 -.13 .4 -.13 .16 .05 .25 .34 0 .16 -.25 .34 -.16 .05 -.4 -.13 -.1 -.13Z" fill="white" transform={`translate(${.9+j*1.8+(i%2?.9:0)} ${.55+i*.94})`}/>))}</> :
+    c==="CH" ? <><rect width="24" height="16" fill="#da291c"/><path d="M10.5 3.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="#fff"/></> :
+    c==="PL" ? <><rect width="24" height="16" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></> :
     c==="GE" ? <><rect width="24" height="16" fill="#fff"/><path stroke="#d40000" strokeWidth="3" d="M12 0v16M0 8h24"/>{crosses.map(([x,y])=><path key={x+":"+y} stroke="#d40000" strokeWidth="1.25" d={`M${x-1.6} ${y}h3.2M${x} ${y-1.6}v3.2`}/>)}</> :
     c==="DE" ? <><rect width="24" height="16" fill="#ffce00"/><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/></> :
     c==="RU" ? <><rect width="24" height="16" fill="white"/><rect y="5.33" width="24" height="5.34" fill="#0039a6"/><rect y="10.67" width="24" height="5.33" fill="#d52b1e"/></> :
