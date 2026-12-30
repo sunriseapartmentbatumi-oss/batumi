@@ -291,3 +291,5 @@ To exercise these rights, contact the controller (details in section 1).
 **7. Cookies and analytics**
 
 The website uses no analytics or advertising cookies. Embedded third-party content (e.g. a Google map) may set its own cookies under its provider's rules.
+
+52. **Przypomnienia przed przyjazdem – zatwierdzenie harmonogramu (robocza D141).** Ustalenie ustne: gość dostaje przypomnienie 21 dni przed przyjazdem, a Ty (gospodarz) alert 14 dni przed przyjazdem (e-mail, opcjonalnie SMS). Wdrożono jako wartości domyślne (można je zmienić bez zmiany kodu zmiennymi `REMINDER_DAYS_BEFORE` / `HOST_ALERT_DAYS_BEFORE`). Mail przypomnienia jest po polsku, angielsku i rosyjsku (wg języka formularza; inne języki → angielski). Prosimy o decyzję: (a) czy 21/14 dni są ostateczne; (b) czy treść maila dla gościa jest poprawna (dojazd, recepcja, paszport); (c) czego ma dotyczyć alert dla gospodarza (obecnie: nadchodzący przyjazd gościa z numerem rezerwacji, bez danych kontaktowych; wcześniej padło „dokument” – jaki?); (d) czy potrzebne dodatkowe przypomnienia (np. dzień przed przyjazdem).

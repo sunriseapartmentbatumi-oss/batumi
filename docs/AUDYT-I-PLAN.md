@@ -85,6 +85,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 17d. ⏳ **Model cenowy (stała cena vs sezony/ceny zmienne) – „cennik 2027 – później”** – **czeka na Roberta** (pytanie 49) **Waluta rozliczeń: USD (D140, decyzja Konrada 30.12) – zamknięta;** zostają kwestie opłat/zaliczki.. **Ustalenie robocze (Konrad, 30.12):** na start produkcji obowiązuje wyłącznie oferta promocyjna 50 USD/noc (do 25.04.2027, D132); cennik 2027 pojawi się później – brak pełnego cennika **nie blokuje** startu produkcji (zdjęte z listy blokerów); regulamin nie podaje innych cen niż ta oferta. W kodzie cena jest `[DO POTWIERDZENIA]`, dlatego brak kwot rezerwacji, zaliczki i „Pozostało” w płatnościach do czasu decyzji. Informacja „50 USD/noc, 29.11.2026–5.05.2027” pochodzi z rozmowy, nie z decyzji (status bez zmian, D012–D014 Open).
 17e. ⏳ **Dodatkowe języki (UK, KA, ES, TR, AR, HE, DE) – „wersja podstawowa”** – **czeka na Roberta** (pytanie 50): pełne są tylko PL/EN/RU; w pozostałych ok. 100/128 pól treści i ok. 92/171 pól UI (formularz, FAQ, regulamin) jest po angielsku. Propozycja (nie decyzja): na start produkcji noindex, poza sitemap i hreflang; Robert wskazuje priorytety (np. DE, UK) i weryfikatora jakości tłumaczeń.
 17f. ⏳ **Regulamin i polityka prywatności – zasady domyślne do akceptacji (BLOKER produkcji)** – **czeka na Roberta** (pytanie 51): placeholdery zastąpiono zasadami domyślnymi (zaliczka 30%/3 dni, reszta 14 dni przed przyjazdem, anulowanie ≥14 dni ze zwrotem zaliczki – propozycje D012–D014 Open; reszta wg D108/D109 i ostrożnych sformułowań). Brakują dane administratora (nazwa, adres, NIP/numer rejestrowy, kontakt RODO) – jawny placeholder w tekście. Wymagana akceptacja Roberta i konsultacja z prawnikiem przed produkcją. Mail przypomnienia uzupełniony ze strony (dojazd/kontakt), bez zgadywania numerów.
+17g. ⏳ **Harmonogram przypomnień (21 dni gość / 14 dni gospodarz) – do zatwierdzenia przez Roberta** (pytanie 52, robocza D141): wdrożone w kodzie; czeka na ostateczną decyzję (terminy, treść maila, język, treść alertu).
 17. ⬜ Przewodnik: port/rejs, delfinarium, starówka, Zeda Chkhutuneti, Turcja – po materiałach i weryfikacji nazw/cen/godzin; bez niezweryfikowanych twierdzeń.
 18. ⬜ Spacer 360°/film – hosting do ustalenia (Konrad).
 19. ⬜ Odpowiedzi na `stage-0/pytania_do_wlasciciela.md` (część A) i uzupełnienie `rejestr_faktow.csv`/`site.ts`; Smart TV 46" do potwierdzenia.
@@ -117,13 +118,13 @@ Legenda: **Zdecydowane** = potwierdzone przez Roberta (źródło); **W kodzie** 
 | Zaliczka 30% w 3 dni, reszta 14 dni przed przyjazdem | Propozycja (D012 Open, pyt. 39) | Nie | Otwarte; `PAYMENTS-RESEARCH` to propozycja |
 | Anulowanie, zwroty 14 dni (zastępuje 30) | Propozycja (D013 Open, pyt. 38) | Nie | Otwarte; zależne od regulaminu/prawnika |
 | Last minute (pełna płatność w 24 h) | Propozycja (pyt. 39) | Nie | Otwarte |
-| Przypomnienia 21 dni (gość) / 14 dni (alert dla gospodarza o dokumencie) | Zaakceptowane ustnie 1.12, bez D; zależne od zaparkowanych kwestii prawnych | Nie. Działa tylko cron D083: mail do gościa `REMINDER_DAYS_BEFORE` dni (domyślnie 3) przed przyjazdem | Rozbieżność reguły z kodem – nie zmieniamy bez decyzji |
+| Przypomnienia 21 dni (gość) / 14 dni (alert dla gospodarza o dokumencie) | Zaakceptowane ustnie 1.12, bez D; zależne od zaparkowanych kwestii prawnych | Tak, jako robocza D141 (30.12): gość 21 dni, gospodarz 14 dni; do zatwierdzenia przez Roberta (pytanie 52) | Zgodne z ustaleniem ustnym; treść alertu dla gospodarza do uzgodnienia |
 | Płatności, wybór wariantu (pyt. 34–44) | Nie | Nie | Czeka na Roberta |
 | Przewodnik – rozbudowa (pyt. 45) | Nie | Zapowiedź „wkrótce” | Czeka na Roberta |
 | WhatsApp na stronie vs po potwierdzeniu (pyt. 46) | Nie | Numer publicznie na Kontakcie | Czeka na Roberta |
 | Regulamin i prywatność (pyt. 47) | Nie – projekt | Popup z draftami (`legal.ts`) | Wymaga Roberta i prawnika |
 
-Wykryte i poprawione niespójności: hold 24 h / 15 min w `PRODUCT.md`, `PAYMENTS-RESEARCH.md`, `DECISIONS.md` (D009 i wiersz śladu); numer „po D108” w `CLAUDE.md` (teraz D109). Do uzgodnienia z Robertem bez zmian w kodzie: reguła przypomnień 21/14 dni vs. kod (domyślnie 3 dni).
+Wykryte i poprawione niespójności: hold 24 h / 15 min w `PRODUCT.md`, `PAYMENTS-RESEARCH.md`, `DECISIONS.md` (D009 i wiersz śladu); numer „po D108” w `CLAUDE.md` (teraz D109). Do uzgodnienia z Robertem bez zmian w kodzie: reguła przypomnień 21/14 dni – wdrożona jako robocza D141 (30.12).
 
 ## 6. Nieścisłości wymagające decyzji (bez zmian w D)
 
