@@ -47,7 +47,7 @@ export type Reservation = {
   guest_email: string;
   guest_phone: string;
   guest_message: string | null;
-  guest_locale: "pl" | "en";
+  guest_locale: "pl" | "en" | "ru";
   currency: string;
   accommodation_amount_minor: number;
   cleaning_fee_minor: number;

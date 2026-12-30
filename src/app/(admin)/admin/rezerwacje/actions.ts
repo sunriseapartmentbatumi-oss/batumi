@@ -24,7 +24,7 @@ async function sendConfirmation(db: AdminDb, booking: ConfirmationRow) {
   if (booking.confirmation_email_sent_at === undefined || !guestEmailEnabled(process.env)) return "confirmation-inactive";
 
   try {
-    const locale = booking.guest_locale === "en" ? "en" : "pl";
+    const locale = booking.guest_locale === "pl" ? "pl" : "en"; // RU: mail potwierdzenia dostępny tylko PL/EN, RU dostaje EN
     const mail = buildGuestConfirmationEmail({
       reference: booking.reference, firstName: booking.guest_first_name,
       checkIn: booking.check_in, checkOut: booking.check_out, locale,
