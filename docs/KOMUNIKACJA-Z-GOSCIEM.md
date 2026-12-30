@@ -19,6 +19,8 @@ Statusy wdrożenia: **W KODZIE** – działa na staging; **PROPOZYCJA** – brak
 | Godzina cron (przypomnienia) | 06:00 UTC | `vercel.json` (`schedules.przypomnienia`) | automatycznie tylko Production (kod pomija Preview); Hobby: jitter do 15 min |
 | Waluta kwot | USD | `src/lib/currency.ts` (D140) | |
 
+**Obłożenie (H5):** noce potwierdzonych i zakończonych rezerwacji (`confirmed`, `completed`) przypadające w miesiącu ÷ liczba nocy w miesiącu. Noc zaczynająca się w dniu D należy do miesiąca dnia D; pobyt przez granicę miesięcy liczy się proporcjonalnie (np. 29.12–03.01 to 3 noce w grudniu i 2 w styczniu; wymeldowanie 1. dnia miesiąca nie daje nocy w tym miesiącu). Zapytania = rezerwacje utworzone w miesiącu (czas Batumi), ze statusem z chwili wysyłki. Duplikaty wyklucza znacznik w `app_events` (`cron_monthly_stats` + miesiąc) i `Idempotency-Key` Resend. Brak sumy wpłat (jeszcze bez płatności online).
+
 Wiadomości wychodzą do gościa tylko przy `GUEST_EMAIL_ENABLED=true` i `BOOKING_FROM_EMAIL` z własnej zweryfikowanej domeny (D077/D078, SETUP §6e).
 
 ## 2. Katalog wiadomości
@@ -45,6 +47,8 @@ Kolumny: ID · zdarzenie/wyzwalacz · odbiorca · kanał · timing · język · 
 |---|---|---|---|---|---|---|---|
 | H1 | Nowe zapytanie o termin | e-mail (`BOOKING_NOTIFY_EMAIL`) + SMS (`BOOKING_NOTIFY_SMS_TO`, Twilio) | od razu | PL | W KODZIE | `src/app/(pl)/rezerwacja/actions.ts`, `src/lib/booking/owner-sms.ts` | numer, daty, link do panelu; błędy kanałów logowane, nie blokują rezerwacji |
 | H2 | Zbliżający się przyjazd potwierdzonego gościa | e-mail + SMS (jak H1) | `HOST_ALERT_DAYS_BEFORE` dni przed przyjazdem; jednokrotnie (`host_alert_sent_at`); niezależnie od `GUEST_EMAIL_ENABLED` | PL | W KODZIE / DO ZATWIERDZENIA PRZEZ ROBERTA | `src/lib/booking/reminder.ts` (`runHostAlerts`) | numer, imię, termin, liczba osób; bez danych kontaktowych gościa. Zakres („dokument”?) – pyt. 52c |
+| H4 | Dzienny przegląd oczekujących rezerwacji | e-mail (`BOOKING_NOTIFY_EMAIL`) | schedule `oczekujace-rezerwacje`, 22:00 UTC (02:00 w Batumi); mail tylko gdy są `pending_payment` z trwającym holdem, inaczej nic | PL | W KODZIE / DO ZATWIERDZENIA PRZEZ ROBERTA | `src/app/api/cron/oczekujace-rezerwacje/route.ts`, `src/lib/booking/admin-reports.ts` | lista: numer, daty, blokada do, link do `/admin/rezerwacje/ID`; bez danych gości |
+| H5 | Statystyki miesięczne | e-mail (`BOOKING_NOTIFY_EMAIL`) | schedule `statystyki-miesieczne`, `0 18 28-31 * *` UTC; kod wysyła raz, ostatniego dnia miesiąca wg Asia/Tbilisi | PL | W KODZIE / DO ZATWIERDZENIA PRZEZ ROBERTA | `src/app/api/cron/statystyki-miesieczne/route.ts`, `src/lib/booking/admin-reports.ts` | zapytania (zgłoszenia utworzone w miesiącu), potwierdzone, wygasłe, anulowane, oczekujące, wskaźnik obłożenia; bez danych gości. Definicja obłożenia: niżej |
 | H3 | Powiadomienie o wpłacie / terminie wpłaty | e-mail/SMS | – | – | PROPOZYCJA | – | Brak |
 
 ## 3. Jak zmienić

@@ -12,13 +12,17 @@ export function serverClient() {
 export type EmailResult = { sent: boolean; reason: string };
 
 // Zwraca wynik (do diagnostyki); błąd e-maila nigdy nie blokuje rezerwacji, a szczegóły trafiają tylko do logów.
-export async function notifyByEmail(subject: string, text: string): Promise<EmailResult> {
+export async function notifyByEmail(subject: string, text: string, { idempotencyKey }: { idempotencyKey?: string } = {}): Promise<EmailResult> {
   const missing = ["RESEND_API_KEY", "BOOKING_NOTIFY_EMAIL", "BOOKING_FROM_EMAIL"].filter((k) => !process.env[k]);
   if (missing.length > 0) return { sent: false, reason: `Brak zmiennych: ${missing.join(", ")}` };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+        ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
+      },
       body: JSON.stringify({ from: process.env.BOOKING_FROM_EMAIL, to: process.env.BOOKING_NOTIFY_EMAIL, subject, text }),
       signal: AbortSignal.timeout(6000),
     });
