@@ -4,7 +4,7 @@ import { canTransition, idSchema } from "@/lib/admin/logic";
 import { STATUS_LABELS } from "@/lib/admin/reports";
 import { requireAdmin } from "@/lib/admin/session";
 import { guestEmailEnabled } from "@/lib/booking/guest-email";
-import { formatDate, formatDateTime } from "@/lib/format-datetime";
+import { formatDateTime } from "@/lib/format-datetime";
 import type { ReservationStatus } from "@/types/database";
 import { PaymentsSection } from "@/components/admin/payments-section";
 import type { ReservationPayment } from "@/types/database";
