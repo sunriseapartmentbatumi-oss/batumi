@@ -1,6 +1,7 @@
 import { photoAltRu, roomRu } from "@/lib/gallery-ru";
 import { photoAltEn, roomEn } from "@/lib/gallery-en";
-import type { Locale } from "@/lib/i18n";
+import { isExtraLocale, type Locale } from "@/lib/languages";
+import { getExtraPhotoAlt, getExtraRoom } from "@/lib/gallery-extra";
 import { apartmentArea } from "@/lib/site";
 
 // Manifest galerii. Aby dodać/podmienić zdjęcie: wrzuć opracowany plik do public/galeria-retusz/ (oryginały: public/galeria/) i dopisz wpis (kolejność = kolejność na stronie).
@@ -79,13 +80,15 @@ export const rooms: readonly Room[] = [
   },
 ];
 
-// Wersje zlokalizowane (PL = manifest, EN = nadpisanie opisów z gallery-en.ts).
+// Wersje zlokalizowane: polski manifest + opisy wszystkich języków.
 export function getGalleryPhotos(locale: Locale): readonly GalleryPhoto[] {
+  if (isExtraLocale(locale)) return galleryPhotos.map(p => ({ ...p, alt: getExtraPhotoAlt(locale, p.file) ?? p.alt }));
   if (locale === "ru") return galleryPhotos.map(p => ({ ...p, alt: photoAltRu[p.file] ?? p.alt }));
   return locale !== "pl" ? galleryPhotos.map((p) => ({ ...p, alt: photoAltEn[p.file] ?? p.alt })) : galleryPhotos;
 }
 
 export function getRooms(locale: Locale): readonly Room[] {
+  if (isExtraLocale(locale)) return rooms.map(r => ({ ...r, ...(getExtraRoom(locale, r.id) ?? {}) }));
   if (locale === "ru") return rooms.map(r => ({ ...r, ...(roomRu[r.id] ?? {}) }));
   return locale !== "pl" ? rooms.map((r) => ({ ...r, ...(roomEn[r.id] ?? {}) })) : rooms;
 }

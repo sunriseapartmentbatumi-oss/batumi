@@ -1,4 +1,4 @@
-import type { Locale as PublicLocale } from "@/lib/languages";
+import { languageInfo, type Locale as PublicLocale } from "@/lib/languages";
 import { nightsBetween } from "./availability";
 
 // Reguły rezerwacji z konfiguracji apartamentu (properties). Sezon to powtarzalny co roku zakres "MM-DD".
@@ -52,18 +52,48 @@ const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"
 export function formatMonthDay(md: string, locale: PublicLocale): string {
   const m = Number(md.slice(0, 2));
   const d = Number(md.slice(3));
-  return locale !== "pl" ? `${d} ${MONTHS_EN[m - 1]}` : `${d}.${String(m).padStart(2, "0")}`;
+  if (locale === "pl") return `${d}.${String(m).padStart(2, "0")}`;
+  if (locale === "en") return `${d} ${MONTHS_EN[m - 1]}`;
+  return new Intl.DateTimeFormat(languageInfo[locale].intl,{day:"numeric",month:"short",calendar:"gregory",timeZone:"UTC"}).format(new Date(Date.UTC(2024,m-1,d)));
 }
 
 function nightsPl(n: number): string {
   return n === 1 ? "1 noc" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} noce` : `${n} nocy`;
 }
 
-// Komunikat PL jest kanonicznym kluczem; tłumaczenie EN: translateServerMessage w i18n.ts (te same wzorce).
+// Komunikat PL jest kanonicznym kluczem; akcje serwerowe tłumaczą te same wzorce.
+const slavic = (n: number, one: string, few: string, many: string) =>
+  n % 100 >= 11 && n % 100 <= 14 ? many : n % 10 === 1 ? one : n % 10 >= 2 && n % 10 <= 4 ? few : many;
+
 export function ruleMessage(e: StayRuleError, locale: PublicLocale = "pl"): string {
-  if (locale === "ru") return e.kind === "min_nights" ? `Минимальный срок проживания — ${e.minNights} ноч.` : `Принимаем бронирования с ${formatMonthDay(e.start, "ru")} по ${formatMonthDay(e.end, "ru")}`;
-  if (e.kind === "min_nights") return locale !== "pl" ? `Minimum stay is ${e.minNights} ${e.minNights === 1 ? "night" : "nights"}` : `Minimalny pobyt to ${nightsPl(e.minNights)}`;
-  return locale !== "pl"
-    ? `We accept bookings in the season from ${formatMonthDay(e.start, "en")} to ${formatMonthDay(e.end, "en")}`
-    : `Rezerwacje przyjmujemy w sezonie od ${formatMonthDay(e.start, "pl")} do ${formatMonthDay(e.end, "pl")}`;
+  if (e.kind === "min_nights") {
+    const n = e.minNights;
+    const min: Record<PublicLocale,string> = {
+      pl: `Minimalny pobyt to ${nightsPl(n)}`,
+      en: `Minimum stay is ${n} ${n === 1 ? "night" : "nights"}`,
+      ru: `Минимальный срок проживания — ${n} ${slavic(n,"ночь","ночи","ночей")}`,
+      uk: `Мінімальний строк проживання — ${n} ${slavic(n,"ніч","ночі","ночей")}`,
+      ka: `მინიმალური განთავსების ვადაა ${n} ღამე`,
+      es: `La estancia mínima es de ${n} ${n === 1 ? "noche" : "noches"}`,
+      tr: `Asgari konaklama süresi ${n} gece`,
+      ar: `الحد الأدنى للإقامة: ${n === 1 ? "ليلة واحدة" : n === 2 ? "ليلتان" : `${n} ${n >= 3 && n <= 10 ? "ليالٍ" : "ليلة"}`}`,
+      he: `משך השהייה המזערי: ${n === 1 ? "לילה אחד" : `${n} לילות`}`,
+      de: `Mindestaufenthalt: ${n} ${n === 1 ? "Nacht" : "Nächte"}`,
+    };
+    return min[locale];
+  }
+  const a = formatMonthDay(e.start,locale), b = formatMonthDay(e.end,locale);
+  const season: Record<PublicLocale,string> = {
+    pl: `Rezerwacje przyjmujemy w sezonie od ${a} do ${b}`,
+    en: `We accept bookings in the season from ${a} to ${b}`,
+    ru: `Принимаем бронирования с ${a} по ${b}`,
+    uk: `Приймаємо бронювання в сезон з ${a} до ${b}`,
+    ka: `ჯავშნებს ვიღებთ სეზონზე ${a}-დან ${b}-მდე`,
+    es: `Aceptamos reservas en la temporada del ${a} al ${b}`,
+    tr: `Rezervasyonları ${a} – ${b} sezonunda kabul ediyoruz`,
+    ar: `نقبل الحجوزات في الموسم من ${a} إلى ${b}`,
+    he: `אנחנו מקבלים הזמנות בעונה שבין ${a} ל-${b}`,
+    de: `Wir nehmen Buchungen in der Saison vom ${a} bis zum ${b} an`,
+  };
+  return season[locale];
 }

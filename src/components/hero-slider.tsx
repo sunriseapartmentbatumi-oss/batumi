@@ -1,17 +1,17 @@
 "use client";
 
+import { visualText } from "@/lib/visual-translations";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { getHeroArt, heroControls, heroIsPaused, nextHeroIndex } from "@/lib/hero-art";
 import { AmbientMusic } from "./ambient-music";
-import { getUi, routePath, type Locale } from "@/lib/i18n";
+import { routePath, type Locale } from "@/lib/i18n";
 
 const INTERVAL_MS = 6000;
 
 export function HeroSlider({ children, locale }: { children: ReactNode; locale: Locale }) {
   const slides = getHeroArt(locale);
-  const ui = getUi(locale).hero;
   const [i, setI] = useState(0);
   const labels = heroControls[locale];
   // null respects the system preference until the visitor explicitly chooses playback.
@@ -89,10 +89,10 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
           </picture>
         ))}
       </div>
-      <div className="hero-caption" role="region" aria-label={locale === "ru" ? "Об апартаменте" : locale !== "pl" ? "About the apartment" : "O apartamencie"}><p className="hero-art-notice">{i === 0 ? (locale === "ru" ? "Иллюстрация ИИ · художественное видение будущего Батуми" : locale !== "pl" ? "AI illustration · artistic vision of future Batumi" : "Ilustracja AI · artystyczna wizja przyszłości Batumi") : (locale === "ru" ? "Иллюстрации ИИ Батуми · не вид из апартамента" : locale !== "pl" ? "AI illustrations of Batumi · not views from the apartment" : "Ilustracje AI Batumi · to nie widok z apartamentu")}</p>{children}</div>
+      <div className="hero-caption" role="region" aria-label={visualText(locale,"heroAbout")}><p className="hero-art-notice">{i === 0 ? (visualText(locale,"heroFuture")) : (visualText(locale,"heroOther"))}</p>{children}</div>
     </header>
     <div className="hero-toolbar">
-      <p className="hero-credit">{locale === "ru" ? "Художественные иллюстрации ИИ, вдохновлённые Батуми, — не документальные фотографии" : locale !== "pl" ? "Artistic AI illustrations inspired by Batumi — not documentary photographs" : "Artystyczne ilustracje AI inspirowane Batumi — nie fotografie dokumentalne"}{" · "}<Link href={routePath("photos", locale)}>{ui.attribution}</Link></p>
+      <p className="hero-credit">{visualText(locale,"heroCredit")}{" · "}<Link href={routePath("photos", locale)}>{visualText(locale,"heroAttribution")}</Link></p>
       <AmbientMusic locale={locale} />
       <div className="hero-controls" dir="ltr" onKeyDown={onArrowKey}>
         <button type="button" className="hero-arrow" aria-label={labels.prev} onClick={() => go(-1)}>‹</button>

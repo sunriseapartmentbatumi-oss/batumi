@@ -12,9 +12,9 @@ export function InternationalInfo({locale}:{locale:Locale}) {
     {t.topics.map(topic=><article className={styles.topic} key={topic.title}>
       <div className={styles.topicHeading}><span aria-hidden="true">{topic.icon}</span><h3>{topic.title}</h3></div>
       <p>{topic.body}</p>
-      <div className={styles.sources}><span>{t.source}: </span>{topic.sources.map(([label,href])=><a key={href} href={href} target="_blank" rel="noopener noreferrer" lang="en">{label} ↗</a>)}</div>
+      <div className={styles.sources}><span>{t.source}: </span>{topic.sources.map(([label,href])=><a key={href} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}</div>
     </article>)}
-    <article className={styles.emergency}><h3>{t.emergency}</h3><span dir="ltr">112</span><a href={t.emergencySource[1]} lang="en" target="_blank" rel="noopener noreferrer">{t.emergencySource[0]} ↗</a></article>
+    <article className={styles.emergency}><h3>{t.emergency}</h3><span dir="ltr">112</span><a href={t.emergencySource[1]} target="_blank" rel="noopener noreferrer">{t.emergencySource[0]} ↗</a></article>
    </div>
    <p className={styles.note}>{t.note}</p>
   </div>

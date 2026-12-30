@@ -74,9 +74,18 @@ export function createRateLimiter(max: number, windowMs: number) {
   };
 }
 
+const holdTimeSuffix: Record<PublicLocale,string> = { pl:" (czas Batumi)",en:" (Batumi time)",ru:" (время Батуми)",uk:" (час Батумі)",ka:" (ბათუმის დროით)",es:" (hora de Batumi)",tr:" (Batum saati)",ar:" (بتوقيت باتومي)",he:" (לפי שעון באטומי)",de:" (Ortszeit Batumi)" };
+
 export function formatHold(iso: string, locale: PublicLocale = "pl"): string {
   return (
     new Intl.DateTimeFormat(languageInfo[locale].intl, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tbilisi" }).format(new Date(iso)) +
-    (locale === "ru" ? " (время Батуми)" : locale !== "pl" ? " (Batumi time)" : " (czas Batumi)")
+    holdTimeSuffix[locale]
   );
+}
+
+// Daty pobytu są datami kalendarzowymi, nie chwilami w czasie: formatowanie UTC nie przesuwa dnia.
+export function formatStayDate(iso: string, locale: PublicLocale): string {
+  const date = new Date(iso+"T00:00:00Z");
+  if (!Number.isFinite(date.getTime())) return iso; // także odpowiedź antyspamowa bez poprawnej daty
+  return new Intl.DateTimeFormat(languageInfo[locale].intl,{ dateStyle:"medium", calendar:"gregory", timeZone:"UTC" }).format(date);
 }

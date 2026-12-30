@@ -1,5 +1,6 @@
 "use client";
 
+import { visualText } from "@/lib/visual-translations";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 
@@ -7,7 +8,6 @@ export function AmbientMusic({ locale }: { locale: Locale }) {
   const player = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  const en = (locale !== "pl" && locale !== "ru");
 
   const play = useCallback(async () => {
     const audio = player.current;
@@ -57,8 +57,8 @@ export function AmbientMusic({ locale }: { locale: Locale }) {
   }
 
   const label = playing
-    ? (locale === "ru" ? "Выключить звуки набережной" : en ? "Turn off promenade sounds" : "Wyłącz dźwięki bulwaru")
-    : (locale === "ru" ? "Включить звуки набережной" : en ? "Play promenade sounds" : "Włącz dźwięki bulwaru");
+    ? (visualText(locale,"audioOff"))
+    : (visualText(locale,"audioOn"));
 
   return (
     <div className="ambient-music">
@@ -75,7 +75,7 @@ export function AmbientMusic({ locale }: { locale: Locale }) {
         }}
       />
       <button type="button" className="hero-music" onClick={toggle}>{label}</button>
-      {failed && <span role="status">{locale === "ru" ? "Аудио набережной недоступно." : en ? "The promenade audio is unavailable." : "Dźwięki bulwaru są chwilowo niedostępne."}</span>}
+      {failed && <span role="status">{visualText(locale,"audioUnavailable")}</span>}
     </div>
   );
 }

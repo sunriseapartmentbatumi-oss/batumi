@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { getGalleryPhotos, getRooms } from "@/lib/gallery";
+import { roomPlanLabel } from "@/lib/gallery-extra";
 import { getUi, type Locale } from "@/lib/i18n";
 
 // Schemat poglądowy, bez skali; układ uproszczony [DO POTWIERDZENIA].
@@ -74,10 +75,11 @@ export function RoomTour({ locale }: { locale: Locale }) {
           {rooms.map((r) => {
             const p = plan[r.id];
             const active = r.id === room.id;
+            const label = roomPlanLabel(locale, r.id, r.name);
             return (
               <g key={r.id} tabIndex={0} role="button" aria-label={ui.show(r.name)} aria-pressed={active} className={active ? "plan-room plan-active" : "plan-room"} onClick={() => select(r.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), select(r.id))}>
                 <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="6" />
-                <text x={p.x + p.w / 2} y={p.y + p.h / 2} textAnchor="middle" dominantBaseline="middle">{r.name.split(" ")[0]}</text>
+                <text x={p.x + p.w / 2} y={p.y + p.h / 2} textAnchor="middle" dominantBaseline="middle" textLength={label.length * 6 > p.w - 8 ? p.w - 8 : undefined} lengthAdjust="spacingAndGlyphs">{label}</text>
               </g>
             );
           })}

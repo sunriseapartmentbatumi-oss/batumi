@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getUi, type Locale } from "@/lib/i18n";
 import { neighbourhoodMap } from "@/lib/site";
+import { tileText } from "@/lib/home-tile-copy";
 
 export function NeighbourhoodMap({ locale }: { locale: Locale }) {
   const ui = getUi(locale).neighbourhood;
@@ -23,7 +24,7 @@ export function NeighbourhoodMap({ locale }: { locale: Locale }) {
         <div>
           <span className="neighbourhood-map-label">{ui.addressLabel}</span>
           <strong>{neighbourhoodMap.hotel}</strong>
-          <span>{neighbourhoodMap.address}, {locale === "ru" ? "Грузия" : locale !== "pl" ? "Georgia" : "Gruzja"}</span>
+          <span>{neighbourhoodMap.address}, {tileText(locale, "country")}</span>
           <a className="neighbourhood-external" href={`${neighbourhoodMap.externalUrl}&hl=${locale}`} target="_blank" rel="noreferrer">{ui.openMaps} ↗</a>
         </div>
         {loaded && panorama && (
