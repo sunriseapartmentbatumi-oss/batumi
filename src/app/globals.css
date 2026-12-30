@@ -918,3 +918,12 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
 .stay-day { height:auto; min-width:0; }
 .stay-cal-grid { direction:ltr; }
 .stay-cal-grid .stay-day { text-align:start; }
+
+.not-found { text-align: center; padding-block: 2.5rem 4rem; }
+.not-found .shrug-art { width: min(100%, 22rem); height: auto; margin: 0 auto 1rem; display: block; }
+.not-found h1 { margin-bottom: .5rem; }
+.not-found-lead { font-size: 1.25rem; font-weight: 600; color: var(--brand-900); margin: 0 auto .5rem; }
+.not-found p { margin-inline: auto; max-width: var(--w-read); }
+.not-found-actions .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+.not-found-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.5rem; }
+.not-found h1 { border-bottom: 0; }
