@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { galleryPhotos, getGalleryPhotos, getRooms, rooms, galleryStep } from "@/lib/gallery";
+import { extraLocales } from "@/lib/languages";
+import { getExtraPhotoAlt, getExtraRoom, roomPlanLabel } from "@/lib/gallery-extra";
 
 describe("manifest galerii", () => {
   it("każdy wpis ma istniejący plik, alt i wymiary", () => {
@@ -21,6 +23,30 @@ describe("manifest galerii", () => {
       for (const f of r.photos) expect(files.has(f), `${r.id}: ${f}`).toBe(true);
       if (r.video) expect(existsSync(join(process.cwd(), "public/galeria", r.video)), r.video).toBe(true);
       if (r.panorama) expect(r.panorama.startsWith("https://")).toBe(true);
+    }
+  });
+
+  it("wszystkie dodatkowe języki zawierają pełny manifest bez angielskiego fallbacku", () => {
+    const english = getGalleryPhotos("en");
+    const englishRooms = getRooms("en");
+    for (const locale of extraLocales) {
+      expect(getGalleryPhotos(locale).length).toBe(galleryPhotos.length);
+      expect(getRooms(locale).length).toBe(rooms.length);
+      getGalleryPhotos(locale).forEach((photo, i) => {
+        expect(getExtraPhotoAlt(locale, photo.file), `${locale}: ${photo.file}`).toBe(photo.alt);
+        expect(photo.alt).not.toBe(english[i].alt);
+        expect(photo.alt).not.toBe(galleryPhotos[i].alt);
+        expect(photo.file).toBe(galleryPhotos[i].file);
+        expect(photo.width).toBe(galleryPhotos[i].width);
+        expect(photo.height).toBe(galleryPhotos[i].height);
+      });
+      getRooms(locale).forEach((room, i) => {
+        expect(getExtraRoom(locale, room.id), `${locale}: ${room.id}`).toEqual({ name: room.name, description: room.description });
+        expect(room.description).not.toBe(englishRooms[i].description);
+        expect(room.description).not.toBe(rooms[i].description);
+        expect(room.photos).toEqual(rooms[i].photos);
+        expect(roomPlanLabel(locale, room.id, "")).not.toBe("");
+      });
     }
   });
 
