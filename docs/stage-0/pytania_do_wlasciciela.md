@@ -12,7 +12,7 @@ Podział (D056): **Część A – Robert** (właściciel obiektu: oferta, ceny, 
 3. Widok z okien oraz rzeczywista odległość/trasa do morza i plaży – nic nie zakładamy (D031, F005–F008).
 4. Układ, łóżka i wyposażenie (F038, F012).
 5. Zasady odbioru kluczy (F018).
-6. Ceny (PLN) i okresy; opłaty dodatkowe; podatki lokalne (D008, D015, D016, D018, D047).
+6. Ceny (waluta: USD, D140) i okresy; opłaty dodatkowe; podatki lokalne (D008, D015, D016, D018, D047).
 7. Preferowany kanał sprzedaży: bezpośrednia rezerwacja online, formularz, WhatsApp, telefon, zewnętrzny silnik; jak dziś przyjmujesz rezerwacje (D037).
 8. Dane kontaktowe do publikacji: telefon, WhatsApp, e-mail, godziny odpowiedzi.
 9. Jurysdykcja regulaminu i polityki prywatności (PL/GE/UE) oraz kto jest administratorem danych (D049).
@@ -26,11 +26,11 @@ Podział (D056): **Część A – Robert** (właściciel obiektu: oferta, ceny, 
 15. Istniejące opinie gości i zgoda na ich użycie; brak fikcyjnych opinii.
 16. Doświadczenia lokalne do przewodnika (miejsca, które polecasz) – do zweryfikowania w źródłach.
 17. Retencja danych gości i zapytań (D022, D053) – decyzja biznesowa; technikę wdroży Konrad.
-18. Konto firmowe/rozliczenia płatności w PLN dla obiektu w Gruzji – informacje o podmiocie (D048, wspólnie z Konradem, patrz B2).
+18. Konto firmowe/rozliczenia płatności (waluta USD, D140; do sprawdzenia u operatora) dla obiektu w Gruzji – informacje o podmiocie (D048, wspólnie z Konradem, patrz B2).
 
 ## OPCJONALNE
 19. Inne wersje językowe (D045).
-20. Waluty informacyjne oprócz PLN (D046).
+20. Waluty informacyjne oprócz USD (D046, D140).
 21. Materiały marki (logo, kolory, ton komunikacji).
 22. Preferowany język i długość raportów PDF.
 
@@ -68,7 +68,7 @@ Uwagi: porównuj cenę odnowienia, nie pierwszego roku. Wybór domeny wpływa na
 
 ## BLOKUJE (przed Etapem 4)
 B1. Domena: posiadana czy do zakupu, rejestrator, DNS; zakup tylko po jawnym potwierdzeniu (D034, D050).
-B2. Operator płatności: Stripe vs Przelewy24 – kwestie techniczne (waluta PLN dla obiektu w Gruzji, wymagania konta, webhooki) – przed Fazą C (D011, D048).
+B2. Operator płatności: Stripe vs Przelewy24 – kwestie techniczne (waluta USD wg D140 dla obiektu w Gruzji – do sprawdzenia u operatora, wymagania konta, webhooki) – przed Fazą C (D011, D048).
 B3. Wdrożenie: jeden projekt Vercel: `main` = Production, `staging` = Preview z domeną `test-sunrise-batumi.vercel.app`, ochrona `main` (D068).
 
 ## WAŻNE
@@ -89,7 +89,7 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 34. **DO DECYZJI ROBERTA – czy w ogóle rozważamy wariant A płatności** (przelew IBAN/SWIFT, ręczne potwierdzenie)? Wymaga umowy i regulaminu pobytu oraz ręcznej wysyłki, a w panelu admina akcji „potwierdź przelew” i „wyślij umowę i regulamin” (`docs/PAYMENTS-RESEARCH.md` §3). ☐ tak ☐ nie ☐ tylko na początek. Decyzja: ____
 35. Gdzie mieszkasz i płacisz podatki oraz jaka jest forma prawna wynajmu (osoba fizyczna / działalność w Gruzji / PL / inna)? Od tego zależy dostępność bramek (`PAYMENTS-RESEARCH.md` §2).
 36. Jakie konta do wpłat masz lub możesz mieć (TBC, Bank of Georgia, Wise, inne) i w jakich walutach?
-37. W jakiej walucie płaci gość (USD / EUR / GEL / PLN) i kto ponosi koszt przewalutowania?
+37. Waluta płatności gościa: USD (D140); do rozstrzygnięcia: kto ponosi koszt przewalutowania?
 38. Polityka anulacji i los zaliczki: kiedy zaliczka przepada, kiedy jest zwracana (powiązane z D013; terminy: docs/KOMUNIKACJA-Z-GOSCIEM.md §1)?
 39. Czy zasady zaliczki i dopłaty (docs/KOMUNIKACJA-Z-GOSCIEM.md §1) dotyczą też rezerwacji last-minute? Jak wtedy płatność?
 40. Czy apartament jest/będzie też na Booking/Airbnb (synchronizacja iCal, pytanie 11)? Wpływa na blokady i podwójne rezerwacje.
@@ -107,7 +107,7 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
   - **A. Jedna stała cena przez cały rok.** Plus: najprostsze, jasne dla gości, najmniej pracy w kodzie. Minus: może nie odzwierciedlać popytu (sezon/święta), wyższy lub niższy przychód niż mógłby być.
   - **B. Dwa–trzy sezony (np. wysoki/niski) z jedną ceną na sezon.** Plus: kompromis, przewidywalne, umiarkowany nakład (tabela sezonów, D046/D048). Minus: trzeba ustalić granice sezonów i pilnować ich co rok.
   - **C. Ceny w pełni zmienne:** sezony plus święta i Sylwester, weekendy, rabaty za dłuższy pobyt, last minute (D014 Open). Plus: największy potencjał przychodu. Minus: największy nakład w kodzie i w obsłudze, trudniejsze do wytłumaczenia gościom, więcej reguł do testowania.
-  Pytania szczegółowe: (a) waluta cen: USD, PLN czy GEL (D012 Open); (b) cena za apartament czy za osobę; (c) opłata za dodatkowych gości (po przekroczeniu jakiej liczby); (d) sprzątanie i inne opłaty (powiązane z pytaniem 42); (e) minimalna liczba nocy – jedna dla całego roku czy per sezon; (f) czy 50 USD/noc dotyczy wyłącznie okresu 29.11.2026–5.05.2027, a co po nim. Odpowiedź: …
+  Pytania szczegółowe: (a) waluta cen: zamknięta – USD (D140); (b) cena za apartament czy za osobę; (c) opłata za dodatkowych gości (po przekroczeniu jakiej liczby); (d) sprzątanie i inne opłaty (powiązane z pytaniem 42); (e) minimalna liczba nocy – jedna dla całego roku czy per sezon; (f) czy 50 USD/noc dotyczy wyłącznie okresu 29.11.2026–5.05.2027, a co po nim. Odpowiedź: …
 
 50. **Dodatkowe języki (UK, KA, ES, TR, AR, HE, DE) – priorytety i jakość tłumaczeń.** Dziś pełne wersje mają tylko PL/EN/RU. Pozostałe siedem to „wersja podstawowa”: tłumaczone są głównie nagłówki, hero i wybrane teksty (ok. 100 z 128 pól treści i ok. 92 z 171 pól interfejsu zostaje po angielsku), w tym formularz rezerwacji, FAQ, regulamin i komunikaty. Gość może przełączyć język, ale większość tekstu zobaczy po angielsku. **Propozycja (do zatwierdzenia, nie decyzja):** na start produkcji zostawić te siedem języków jako noindex, poza sitemap i hreflang, aby Google nie indeksował niepełnych tłumaczeń. Pytania do Roberta: (a) które języki są dla Ciebie priorytetem (np. DE, UK) i czy je dopracować – pełne tłumaczenia wraz z formularzem, regulaminem i mailami – a dopiero potem włączyć indeksowanie; (b) kto weryfikuje jakość tłumaczeń (native speaker, znajomy, usługa płatna); (c) czy któryś z języków można w ogóle ukryć z przełącznika do czasu dopracowania. Bez nowej decyzji D – czeka na Roberta.
 

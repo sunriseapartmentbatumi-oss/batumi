@@ -48,9 +48,10 @@ BOOKING_FROM_EMAIL=
 GUEST_EMAIL_ENABLED=
 CRON_SECRET=
 REMINDER_DAYS_BEFORE=
+HOST_ALERT_DAYS_BEFORE=
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` i `RESEND_API_KEY` są server-only; `BOOKING_*` i `RESEND_API_KEY` razem włączają powiadomienie e-mail o rezerwacji (bez któregokolwiek jest pomijane; `docs/SETUP.md` §6e). `.env.local` nie trafia do Git. Preview (staging) i Production mają oddzielne wartości (osobne projekty Supabase). `GUEST_EMAIL_ENABLED` (maile do gości, domyślnie wyłączone), `CRON_SECRET` i `REMINDER_DAYS_BEFORE` dotyczą przypomnień o zameldowaniu (D082, D083; cron tylko Production). Zmienne płatności (operator – D011, Open) nie istnieją; dojdą z odpowiednimi decyzjami.
+`SUPABASE_SERVICE_ROLE_KEY` i `RESEND_API_KEY` są server-only; `BOOKING_*` i `RESEND_API_KEY` razem włączają powiadomienie e-mail o rezerwacji (bez któregokolwiek jest pomijane; `docs/SETUP.md` §6e). `.env.local` nie trafia do Git. Preview (staging) i Production mają oddzielne wartości (osobne projekty Supabase). `GUEST_EMAIL_ENABLED` (maile do gości, domyślnie wyłączone), `CRON_SECRET`, `REMINDER_DAYS_BEFORE` i `HOST_ALERT_DAYS_BEFORE` dotyczą harmonogramów Vercel (przypomnienia, wygasanie; D083, D141; automatycznie tylko Production; wartości domyślne: `docs/KOMUNIKACJA-Z-GOSCIEM.md`). Zmienne płatności (operator – D011, Open) nie istnieją; dojdą z odpowiednimi decyzjami.
 
 ## CI
 ```bash

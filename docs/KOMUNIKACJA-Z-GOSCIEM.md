@@ -74,4 +74,4 @@ Po każdej zmianie: zmień wartość w §1, zmień status w §2, a w innych doku
 
 - #76: alerty właściciela e-mail + SMS (H1), potwierdzenie gościa po ręcznym zatwierdzeniu (G2), blokada 48 h (D109).
 - #79: panel Płatności rejestruje zaliczkę/całość ręcznie i nie wysyła maili; terminy/kwoty zaliczki nie są wpisane w kod.
-- D083: cron przypomnień tylko Production; domyślne okno zmienione na wartość z §1 (D141 robocza).
+- D083: schedule przypomnień automatycznie tylko Production; domyślne okno zmienione na wartość z §1 (D141 robocza).
