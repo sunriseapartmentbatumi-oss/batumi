@@ -15,6 +15,7 @@ Statusy wdrożenia: **W KODZIE** – działa na staging; **PROPOZYCJA** – brak
 | Termin wpłaty zaliczki | **3 dni** od potwierdzenia | jw. | PROPOZYCJA |
 | Termin dopłaty reszty | **14 dni** przed przyjazdem | jw. | PROPOZYCJA |
 | Zwrot przy anulowaniu | do **14 dni** przed przyjazdem | jw. | PROPOZYCJA (D013 Open, pyt. 38) |
+| Wygasanie niepotwierdzonych (schedule `wygasanie-rezerwacji`) | co 2 godziny (`0 */2 * * *`) | `vercel.json` | zmienia status (najpóźniej ok. 2 h + jitter po upływie holdu) `pending_payment` → `expired` po holdzie (czas: wiersz hold); bez maila do gościa |
 | Godzina cron (przypomnienia) | 06:00 UTC | `vercel.json` (`schedules.przypomnienia`) | automatycznie tylko Production (kod pomija Preview); Hobby: jitter do 15 min |
 | Waluta kwot | USD | `src/lib/currency.ts` (D140) | |
 
@@ -30,7 +31,7 @@ Kolumny: ID · zdarzenie/wyzwalacz · odbiorca · kanał · timing · język · 
 |---|---|---|---|---|---|---|---|
 | G1 | Zgłoszenie rezerwacji przyjęte – oczekuje (potwierdzenie przyjęcia) | e-mail | od razu po zapisie rezerwacji `pending_payment`, w tle obok H1; błąd wysyłki nie cofa rezerwacji (`email_error`) | PL/EN/RU wg języka formularza (inne → EN) | W KODZIE (wymaga `GUEST_EMAIL_ENABLED`; DO ZATWIERDZENIA PRZEZ ROBERTA – treść) | `src/lib/booking/guest-email.ts` (`buildGuestReceivedEmail`), `src/app/(pl)/rezerwacja/actions.ts` | numer zgłoszenia, termin, goście, informacja że to prośba oczekująca na potwierdzenie, blokada terminu (czas: §1), że po potwierdzeniu przyjdzie mail ze szczegółami, link do statusu, kontakt. Klucz idempotencji Resend `booking-received/<id>` (bez nowej kolumny) |
 | G2 | Rezerwacja potwierdzona ręcznie przez właściciela | e-mail | w chwili potwierdzenia w `/admin` (jednokrotnie, `confirmation_email_sent_at`) | PL/EN wg `guest_locale` (RU → EN) | W KODZIE | `src/lib/booking/guest-email.ts`, `src/app/(admin)/admin/rezerwacje/actions.ts` | numer, daty, godziny zameldowania/wymeldowania, kontakt, link do statusu |
-| G3 | Anulowanie / wygaśnięcie blokady | e-mail | – | – | PROPOZYCJA | – | Brak szablonu; status widoczny na `/rezerwacja/status` |
+| G3 | Anulowanie / wygaśnięcie blokady | e-mail | – (wygaszanie co 2 h: wiersz w §1; mail tylko jako opcja, §4 pkt 6) | – | PROPOZYCJA | – | Brak szablonu; status widoczny na `/rezerwacja/status` |
 | G4 | Zaliczka – prośba o wpłatę | e-mail | po potwierdzeniu, termin wg §1 | – | PROPOZYCJA | – | Brak szablonu i flow płatności (D011 Open) |
 | G5 | Zaliczka – termin zbliża się / otrzymana | e-mail | wg §1 | – | PROPOZYCJA | – | Brak (panel Płatności rejestruje wpłaty ręcznie, bez maila) |
 | G6 | Pozostała kwota – prośba / termin / otrzymana | e-mail | wg §1 | – | PROPOZYCJA | – | Brak |
@@ -67,6 +68,7 @@ Po każdej zmianie: zmień wartość w §1, zmień status w §2, a w innych doku
 3. Zaliczka, terminy i zwroty (§1) – pyt. 38, 39, 51 (D012–D014 Open) i konsultacja z prawnikiem.
 4. Czy potrzebne maile G1, G3, G9 oraz maile o wpłatach G4–G6 (obecnie PROPOZYCJA, bez treści).
 5. Czy maile G2 i G7 mają być w dodatkowych językach (dziś PL/EN, G7 także RU; reszta EN).
+6. Czy gość ma dostać mail G3 o wygaśnięciu niepotwierdzonej rezerwacji (opcja; schedule wygasania zmienia dziś tylko status, nic nie wysyła). Do zatwierdzenia przed jakimkolwiek wdrożeniem.
 
 ## 5. Spójność z istniejącymi ustaleniami
 

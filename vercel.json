@@ -5,6 +5,11 @@
       "schedule": "0 6 * * *",
       "path": "/api/cron/przypomnienia",
       "requestMethod": "GET"
+    },
+    "wygasanie-rezerwacji": {
+      "schedule": "0 */2 * * *",
+      "path": "/api/cron/wygasanie-rezerwacji",
+      "requestMethod": "GET"
     }
   }
 }

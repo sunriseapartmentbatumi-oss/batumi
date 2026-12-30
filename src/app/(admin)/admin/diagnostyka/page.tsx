@@ -92,6 +92,7 @@ export default async function DiagnosticsPage() {
   const f7 = m.events ? funnel(m.events, 7 * DAY) : null;
   const f30 = m.events ? funnel(m.events, 30 * DAY) : null;
   const lastCron = m.events?.find((e) => e.kind === "cron_reminders");
+  const lastExpire = m.events?.find((e) => e.kind === "cron_expire");
   const errors = m.events ? recentErrors(m.events) : [];
   return (
     <main>
@@ -119,6 +120,13 @@ export default async function DiagnosticsPage() {
         lastCron ? (
           <p>Ostatnie uruchomienie: {formatDateTime(lastCron.created_at)} – <code>{JSON.stringify(lastCron.detail ?? {})}</code></p>
         ) : <p>Brak zapisanych uruchomień (cron działa tylko na Production i wymaga CRON_SECRET; wysyła tylko przy GUEST_EMAIL_ENABLED=true).</p>
+      ) : <p>Historia uruchomień wymaga tabeli <code>app_events</code>; sprawdź Vercel → Logs.</p>}
+
+      <h2>Wygasanie niepotwierdzonych rezerwacji (schedule)</h2>
+      {m.events ? (
+        lastExpire ? (
+          <p>Ostatnie uruchomienie: {formatDateTime(lastExpire.created_at)} – <code>{JSON.stringify(lastExpire.detail ?? {})}</code></p>
+        ) : <p>Brak zapisanych uruchomień (schedule działa automatycznie tylko na Production i wymaga CRON_SECRET; wygasanie leniwe działa nadal).</p>
       ) : <p>Historia uruchomień wymaga tabeli <code>app_events</code>; sprawdź Vercel → Logs.</p>}
 
       <h2>Metryki rezerwacji</h2>

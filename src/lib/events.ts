@@ -10,7 +10,8 @@ export type EventKind =
   | "admin_action_error"
   | "email_error"
   | "sms_error"
-  | "cron_reminders";
+  | "cron_reminders"
+  | "cron_expire";
 
 // Best effort: zapis do opcjonalnej tabeli app_events; brak tabeli lub błąd nigdy nie psuje akcji.
 // W `detail` wyłącznie dane techniczne (kody błędów, nazwy pól) – bez danych osobowych i sekretów.
