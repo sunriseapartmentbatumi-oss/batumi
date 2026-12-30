@@ -31,9 +31,9 @@
 .converter h3,.tips h3{margin:0 0 .8rem;font-size:1.25rem}
 .fields{display:grid;align-items:end;grid-template-columns:minmax(90px,1fr) minmax(100px,1.1fr) auto minmax(100px,1.1fr) minmax(120px,1.2fr);gap:.65rem}
 .fields label,.result{display:flex;flex-direction:column;gap:.35rem;font-size:.82rem;font-weight:600;min-width:0}
-.fields input,.fields select{width:100%;min-width:0;height:44px;padding:.45rem .55rem;border:1px solid #aeb9bb;background:white;color:#142b40;border-radius:7px;font:inherit;font-size:.9rem}
-.swap{height:44px;background:#142b40;font-size:1.15rem}
-.result output{min-height:44px;display:flex;align-items:center;padding:.5rem .65rem;font-size:1.1rem;background:#e6d9bb;border-radius:7px;font-weight:700;overflow-wrap:anywhere}
+.fields input,.fields select{box-sizing:border-box;width:100%;min-width:0;height:44px;padding:.45rem .55rem;border:1px solid #aeb9bb;background:white;color:#142b40;border-radius:7px;font:inherit;font-size:.9rem}
+.swap{box-sizing:border-box;height:44px;background:#142b40;font-size:1.15rem}
+.result output{box-sizing:border-box;min-height:44px;display:flex;align-items:center;padding:.5rem .65rem;font-size:1.1rem;background:#e6d9bb;border-radius:7px;font-weight:700;overflow-wrap:anywhere}
 .tips{margin-top:1.25rem;padding:1rem 1.2rem;background:#ffffff08;border-inline-start:3px solid #d5b16a;border-radius:6px}
 .tips h3{color:#f4d18c}
 .tips p{font-size:.92rem;margin:.5rem 0;line-height:1.5}
