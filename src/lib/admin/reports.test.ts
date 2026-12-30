@@ -48,3 +48,16 @@ describe("kalendarz", () => {
     expect(countByStatus([{ status: "confirmed" }, { status: "confirmed" }, { status: "expired" }]).confirmed).toBe(2);
   });
 });
+
+describe("countByStatus – status efektywny", () => {
+  const now = new Date("2026-12-30T10:00:00Z");
+  it("nie pomija wygasłych i liczy pending po holdzie jako wygasłe", () => {
+    const c = countByStatus([
+      { status: "expired", hold_expires_at: "2026-12-05T21:26:00Z" },
+      { status: "pending_payment", hold_expires_at: "2026-12-05T21:26:00Z" },
+      { status: "pending_payment", hold_expires_at: "2026-12-31T10:00:00Z" },
+      { status: "confirmed", hold_expires_at: null },
+    ], now);
+    expect(c).toEqual({ pending_payment: 1, confirmed: 1, cancelled: 0, expired: 2, completed: 0 });
+  });
+});

@@ -1,3 +1,5 @@
+import { expireStaleHolds } from "@/lib/admin/expire";
+import { effectiveStatus } from "@/lib/admin/logic";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { applyReservationFilters } from "@/lib/admin/query";
@@ -27,7 +29,7 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
   const today = todayInBatumi();
   const effective = withActiveWindow(f, today);
   const { db } = await requireAdmin();
-  await db.rpc("expire_stale_reservations").then(() => null, () => null);
+  await expireStaleHolds(db);
   const page = parsePage(sp.page);
   const [lo, hi] = pageRange(page);
   const baseColumns = "id,reference,status,check_in,check_out,nights_count,adults_count,children_count,guest_first_name,guest_last_name,hold_expires_at";
@@ -66,12 +68,12 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
       {(data ?? []).length === 0 ? <p className="admin-empty">Brak rezerwacji.</p> : (
         <ul className="res-list res-compact">
           {(data ?? []).map((r) => {
-            const st = r.status as ReservationStatus;
+            const st = effectiveStatus(r.status as ReservationStatus, r.hold_expires_at);
             const decide = st === "pending_payment";
             return (
               <li key={r.id} className={`card res-row${decide ? " res-needs-decision" : ""}`}>
                 <Link className="res-ref" href={`/admin/rezerwacje/${r.id}`}>{r.reference}</Link>
-                <span className={`badge badge-${st}`}>{STATUS_ICONS[st]} {STATUS_LABELS[st]}{decide && r.hold_expires_at ? ` do ${formatHoldShort(r.hold_expires_at)}` : ""}</span>
+                <span className={`badge badge-${st}`}>{STATUS_ICONS[st]} {STATUS_LABELS[st]}{decide && r.hold_expires_at ? ` do ${formatHoldShort(r.hold_expires_at)}` : ""}{st === "expired" && r.hold_expires_at ? ` (hold minął ${formatHoldShort(r.hold_expires_at)})` : ""}</span>
                 <span className="res-dates">{r.check_in} → {r.check_out} <span className="res-nights">({r.nights_count} n.)</span></span>
                 <span className="res-guest">{r.guest_first_name} {r.guest_last_name}</span>
                 <span className="res-pax">{r.adults_count + r.children_count} os.</span>

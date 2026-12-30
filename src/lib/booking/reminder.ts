@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { content, TBC } from "@/lib/site";
+import { contact, content, neighbourhoodMap } from "@/lib/site";
 import { escapeHtml } from "./guest-email";
 
 const TZ = "Asia/Tbilisi";
@@ -38,6 +38,9 @@ export type ReminderRow = {
   children_count: number;
 };
 
+const arrival = `${neighbourhoodMap.hotel}, ${neighbourhoodMap.address} (13. piętro). Kartę do apartamentu odbierasz w całodobowej recepcji po okazaniu oryginału paszportu; godzinę przyjazdu uzgodnij z gospodarzem.`;
+const contactLine = `${contact.email}, WhatsApp ${contact.whatsappDisplay}`;
+
 export function buildReminderEmail(r: ReminderRow, statusUrl: string | null): { subject: string; text: string; html: string } {
   const subject = `Przypomnienie o zameldowaniu – rezerwacja ${r.reference}`;
   const text = [
@@ -49,10 +52,10 @@ export function buildReminderEmail(r: ReminderRow, statusUrl: string | null): { 
     `Termin: ${r.check_in} – ${r.check_out}`,
     `Liczba osób: dorośli ${r.adults_count}, dzieci ${r.children_count}`,
     content.arrivalNote,
-    `Dojazd i odbiór kluczy: ${TBC}`,
+    `Dojazd i odbiór kluczy: ${arrival}`,
     ...(statusUrl ? ["", `Status rezerwacji (numer + Twój e-mail): ${statusUrl}`] : []),
     "",
-    `Kontakt: ${TBC}`,
+    `Kontakt: ${contactLine}`,
   ].join("\n");
   const e = escapeHtml;
   const html =
@@ -61,9 +64,9 @@ export function buildReminderEmail(r: ReminderRow, statusUrl: string | null): { 
     `<li>Termin: ${e(r.check_in)} – ${e(r.check_out)}</li>` +
     `<li>Liczba osób: dorośli ${r.adults_count}, dzieci ${r.children_count}</li>` +
     `<li>${e(content.arrivalNote)}</li>` +
-    `<li>Dojazd i odbiór kluczy: ${e(TBC)}</li></ul>` +
+    `<li>Dojazd i odbiór kluczy: ${e(arrival)}</li></ul>` +
     (statusUrl ? `<p><a href="${e(statusUrl)}">Sprawdź status rezerwacji</a> (numer + Twój e-mail)</p>` : "") +
-    `<p>Kontakt: ${e(TBC)}</p>`;
+    `<p>Kontakt: <a href="mailto:${e(contact.email)}">${e(contact.email)}</a> · <a href="https://wa.me/${e(contact.whatsappDigits)}">WhatsApp ${e(contact.whatsappDisplay)}</a></p>`;
   return { subject, text, html };
 }
 

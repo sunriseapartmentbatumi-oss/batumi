@@ -61,3 +61,9 @@ export function toDateRange(from: string, to: string): string {
 
 export const reservationStatusSchema = z.enum(["pending_payment", "confirmed", "cancelled", "expired", "completed"]);
 export const idSchema = z.string().uuid();
+
+// Hold, który minął, ale nie został jeszcze zapisany jako wygasły (np. przed migracją), liczymy jako wygasły.
+export function effectiveStatus(status: ReservationStatus, holdExpiresAt: string | null | undefined, now: Date = new Date()): ReservationStatus {
+  if (status === "pending_payment" && holdExpiresAt && Date.parse(holdExpiresAt) <= now.getTime()) return "expired";
+  return status;
+}

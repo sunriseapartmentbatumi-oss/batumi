@@ -1,6 +1,7 @@
+import { expireStaleHolds } from "@/lib/admin/expire";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { canTransition, idSchema } from "@/lib/admin/logic";
+import { canTransition, effectiveStatus, idSchema } from "@/lib/admin/logic";
 import { STATUS_LABELS } from "@/lib/admin/reports";
 import { requireAdmin } from "@/lib/admin/session";
 import { guestEmailEnabled } from "@/lib/booking/guest-email";
@@ -35,10 +36,10 @@ export default async function ReservationDetail({ params, searchParams }: {
   const { id } = await params;
   if (!idSchema.safeParse(id).success) notFound();
   const { db } = await requireAdmin();
-  await db.rpc("expire_stale_reservations").then(() => null, () => null);
+  await expireStaleHolds(db);
   const { data: r } = await db.from("reservations").select("*").eq("id", id).maybeSingle();
   if (!r) notFound();
-  const status = r.status as ReservationStatus;
+  const status = effectiveStatus(r.status as ReservationStatus, r.hold_expires_at);
   const paymentsReady = r.deposit_status !== undefined && r.balance_status !== undefined;
   const ledger: ReservationPayment[] = paymentsReady
     ? ((await db.from("reservation_payments").select("*").eq("reservation_id", id).order("paid_at", { ascending: true })).data ?? [])

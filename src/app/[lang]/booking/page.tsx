@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({params}:{params:Promise<{lang:string}>}) {
  const {lang} = await params;
  if (!isExtraLocale(lang)) return {};
- return { title:getUi(lang).meta.bookingTitle,robots:{index:false,follow:false} };
+ return { title:getUi(lang).meta.bookingTitle,description:getUi(lang).meta.bookingDescription,robots:{index:false,follow:false} };
 }
 export default async function Page({params,searchParams}:{params:Promise<{lang:string}>;searchParams:Promise<{check_in?:string|string[];check_out?:string|string[]}>}) {
  const {lang} = await params;
