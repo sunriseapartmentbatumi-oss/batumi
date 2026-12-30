@@ -1,3 +1,4 @@
+import { formatMoney } from "@/lib/currency";
 import { formatDate, formatDateTime } from "@/lib/format-datetime";
 import { availableOps, paymentTotals, PART_LABELS, PAYMENT_STATUS_LABELS, type PaymentPart } from "@/lib/payments/status";
 import type { PaymentStatus, Reservation, ReservationPayment } from "@/types/database";
@@ -10,7 +11,7 @@ export function PaymentsSection({ r, ledger, paymentsReady, action }: {
   paymentsReady: boolean;
   action: (formData: FormData) => void | Promise<void>;
 }) {
-  const money = (minor: number | null | undefined) => (minor == null ? "—" : `${(minor / 100).toFixed(2)} ${r.currency}`);
+  const money = (minor: number | null | undefined) => formatMoney(minor, r.currency);
   const ops = paymentsReady ? availableOps({ deposit_status: r.deposit_status as PaymentStatus, balance_status: r.balance_status as PaymentStatus }) : [];
   const priceKnown = r.total_amount_minor != null && r.total_amount_minor > 0;
   const totals = paymentTotals(ledger, priceKnown ? r.total_amount_minor : null);

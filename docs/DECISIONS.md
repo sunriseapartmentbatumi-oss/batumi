@@ -16,11 +16,11 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D005 | Supabase Storage | Accepted | Zdjęcia obiektu |
 | D006 | RLS | Accepted | Defense in depth dla danych Supabase |
 | D007 | PostgreSQL odpowiada za concurrency | Accepted | Double booking blokowany w DB |
-| D008 | Waluta MVP = PLN | Accepted | Jedna waluta na start |
+| D008 | Waluta MVP = PLN | Superseded | Jedna waluta na start. *Adnotacja 2026-12-30: zastąpiona przez D140 – waluta rozliczeń to USD.* |
 | D009 | Hold rezerwacji = 15 min | Accepted | Tymczasowa ochrona terminu podczas płatności. *Adnotacja 2026-12-03: obecny hold na staging to 24 h (decyzja Konrada: 15 min nie ma sensu bez płatności online); wartość produkcyjna do potwierdzenia przez Roberta.* *Adnotacja 2026-12-05: nowe zapytania bez płatności obejmuje D109.* *Adnotacja 2026-12-06: obowiązuje 48 h (D109, `HOLD_HOURS` w `src/lib/booking/policy.ts`); wcześniejsze 24 h (adnotacja z 2026-12-03) jest nieaktualne. 15 min dotyczyłoby wyłącznie przyszłej płatności online (D011 Open).* |
 | D010 | Resend | Accepted | E-mail transakcyjny |
 | D011 | Operator płatności: Stripe vs Przelewy24 | Open | Decyzja wymagana przed integracją płatności |
-| D012 | Pełna płatność vs zaliczka | Open | Wymaga reguły biznesowej. Adnotacja 2026-12-08: minimalna liczba nocy i sezon są konfigurowalne w panelu apartamentu (bez wpisanej wartości jako decyzji) |
+| D012 | Pełna płatność vs zaliczka | Open (waluta zamknięta w D140) | Wymaga reguły biznesowej. Adnotacja 2026-12-08: minimalna liczba nocy i sezon są konfigurowalne w panelu apartamentu (bez wpisanej wartości jako decyzji) |
 | D013 | Cancellation/refund policy | Open | Wymagane przed finalizacją payment flow |
 | D014 | Minimum stay | Open | Do decyzji; techniczny default `1` nie oznacza decyzji biznesowej |
 | D015 | Cleaning fee | Open | Do decyzji; techniczny default `0` nie aktywuje opłaty |
@@ -54,7 +54,7 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D043 | Analityka GA4 + Search Console, zdarzenia: telefon, WhatsApp, formularz, rozpoczęcie rezerwacji, potwierdzona rezerwacja; ładowanie po zgodzie cookies | Accepted | Włączenie po publikacji za zgodą i po polityce prywatności |
 | D044 | Macierz testów (≥3 szerokości, przeglądarki, bez JS), rollback, backup, monitoring, checklista po publikacji, 30/60/90 dni | Accepted | REQUIREMENTS §21 |
 | D045 | Język serwisu: polski; inne wersje językowe poza zakresem do osobnej decyzji | Accepted | |
-| D046 | Waluty informacyjne obok PLN (np. GEL/EUR/USD) | Open | D008 (PLN) obowiązuje dla cen dla gościa |
+| D046 | Waluty informacyjne obok waluty rozliczeń (np. GEL/EUR/PLN) | Open | Cena dla gościa jest w USD (D140; wcześniej D008/PLN). Kantor NBG (D137) jest informacyjny |
 | D047 | Podatki w Gruzji i podmiot prawny prowadzący wynajem | Open | Rozszerza D018; blokuje treści prawne i ostateczne twierdzenia cenowe |
 | D048 | Przydatność operatora płatności (Stripe vs Przelewy24) do rozliczeń w PLN dla obiektu w Gruzji | Open | Doprecyzowuje D011; blokuje płatności Faza C |
 | D049 | Jurysdykcja i podstawy prawne regulaminu i polityki prywatności (PL/GE/UE) | Open | Wymagane przed analityką i Fazą C |
@@ -149,6 +149,7 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D138 | **Informacje międzynarodowe** – osobny panel za Kantorem: gotówka, tytoń i alkohol, towary i żywność, dzieci i bezpieczeństwo na plaży/w mieście, broń i noże, lotnisko (w tym zapalniczki, e-papierosy, powerbanki), narkotyki i leki, 112. | Accepted (staging); Open (korekta językowa i ponowna weryfikacja przed produkcją) | Robert 30.12.2026. Przy każdym temacie odnośniki do Revenue Service, aktów Matsne, UE, IATA, lotniska Batumi, MSZ oraz WHO. Stan źródeł 30.12.2026, datowane informacje, odróżnienie zwolnienia podatkowego od zakazu i deklaracji od limitu wwozu. Nie ustalono ogólnokrajowego progu wieku samodzielnych spacerów po plaży/centrum; odpowiedzialność rodzica do pełnoletności, zalecenie stałej opieki w pobliżu wody, bez fikcyjnych progów. Ogólna informacja, nie indywidualna porada prawna; konieczna aktualizacja przy zmianie prawa. 10 języków, bez zmian bazy, danych gości, zasad rezerwacji i produkcji. |
 
 | D139 | **Główna karuzela we wszystkich dziesięciu językach:** automatyczna zmiana co 6 sekund niezależnie od położenia kursora i fokusu, ręczne zatrzymanie/wznowienie, strzałki, klawiatura i gesty dotykowe. | Accepted (staging) | Robert 30.12.2026 zgłosił nierotujące zdjęcia. Odtworzono zatrzymanie przy najechaniu na duży obraz w DE. Uwzględniamy ustawienie ograniczenia ruchu (z możliwością świadomego wznowienia), reset po zmianie języka, pełny czas nowego slajdu po nawigacji, lokalne etykiety sterowania i spójną kolejność strzałek w RTL. Bez zmiany ilustracji, dźwięku, rezerwacji i produkcji. |
+| D140 | **Waluta rozliczeń = USD** (decyzja Konrada 2026-12-30, Robert operuje w USD). Zamyka część walutową D012; zastępuje D008 (PLN). Domyślne `currency` w `properties` i `reservations` = `USD` (migracja `20261230120000_currency_usd`), jedno miejsce w kodzie: `src/lib/currency.ts`. Istniejące rezerwacje testowe w PLN nie są przeliczane. Poza zakresem: kantor/kalkulator NBG (D137), opisy trasy w GEL i porównanie ubezpieczeń (kwoty w PLN z oferty ubezpieczycieli). Zaliczka/termin/anulowanie (D012–D014) pozostają propozycjami. | Accepted | Zmiana D008 |
 
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
@@ -180,7 +181,7 @@ Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Tr
 | PDF: pierwsze polecenie (pytania, harmonogram, metodologia, narzędzia, zakres Etapu 0) | PROCESS §6; `stage-0/*` | D035 |
 | PDF: język polski | REQUIREMENTS §19 | D045 |
 | Repo: bezpośrednia rezerwacja online, hold (D009 → obecnie 48 h wg D109), exclusion constraint, webhook, panel admina, Resend | Bez zmian: REQUIREMENTS §2–§10, ARCHITECTURE, DATA-MODEL; Faza C | D001–D024, D026 |
-| Repo: PLN, operator płatności Open | REQUIREMENTS §6, §11 | D008, D011, D046, D048 |
+| Repo: USD (D140; wcześniej PLN), operator płatności Open | REQUIREMENTS §6, §11 | D008, D011, D046, D048 |
 | Repo: „merge do main = deployment produkcyjny” | README, ARCHITECTURE §8, PROCESS §7 | D033, D068 |
 | Repo: podstawowe SEO w MVP | rozszerzone do REQUIREMENTS §17–§19 | D039 |
 | Repo: poza MVP rozbudowany CMS | REQUIREMENTS §12 – treści w repozytorium | D040 |

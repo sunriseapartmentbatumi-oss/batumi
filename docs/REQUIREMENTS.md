@@ -38,7 +38,7 @@ Przepływ: wybór dat → dostępność → cena → dane i zgody → 24-godzinn
 Noc wyjazdu nie jest zajęta. Rezerwacji nie usuwa się fizycznie. Zmiana cennika nie zmienia historycznej ceny.
 
 ## 5. Cennik
-Wymagane: cena bazowa, ceny sezonowe, pełna cena przed płatnością, snapshot ceny, PLN. Niezatwierdzone reguły cenowe nie mogą zostać zaimplementowane tylko dlatego, że model danych ma przygotowane pola.
+Wymagane: cena bazowa, ceny sezonowe, pełna cena przed płatnością, snapshot ceny, waluta USD (D140). Niezatwierdzone reguły cenowe nie mogą zostać zaimplementowane tylko dlatego, że model danych ma przygotowane pola.
 
 ## 6. Płatności
 Operator: Open, Stripe albo Przelewy24. Tworzenie transakcji następuje po stronie serwera. Webhook ma zweryfikowany podpis i unikalny ID. Obsługa jest idempotentna. Powrót przeglądarki od operatora nie potwierdza płatności. W MVP zwroty mogą być wykonane ręcznie w panelu operatora.
@@ -73,7 +73,7 @@ Pełna lista pytań z priorytetami BLOKUJE/WAŻNE/OPCJONALNE: `stage-0/pytania_d
 Nie blokują scaffoldu ani podstawowej implementacji domeny, jeśli używane są bezpieczne wartości neutralne.
 
 ### Przed implementacją płatności
-- Stripe vs Przelewy24 oraz przydatność operatora do rozliczeń w PLN dla obiektu w Gruzji (D011, D048),
+- Stripe vs Przelewy24 oraz przydatność operatora do rozliczeń w USD dla obiektu w Gruzji (D011, D048),
 - pełna płatność vs zaliczka,
 - cancellation/refund rules.
 
