@@ -1,3 +1,5 @@
+import { isExtraLocale } from "@/lib/languages";
+import { extraText } from "@/lib/extra-translations";
 import Link from "next/link";
 import { serverClient } from "@/lib/booking/server";
 import { parseDateRanges, type DateRange } from "@/lib/booking/availability";
@@ -50,6 +52,7 @@ export async function BookingView({ locale, requested }: { locale: Locale; reque
       )}
       <p className="booking-offer-note">{specialOfferSummary(locale)}</p>
       <p>{ui.notConfirmed}</p>
+      {isExtraLocale(locale) && <p className="form-note">{extraText(locale,"mailEN","")}</p>}
       {locale === "ru" && <p className="form-note">Подтверждение бронирования по электронной почте будет на английском языке.</p>}
       {fetched !== null && !rules.seasonStart && !rules.seasonEnd && <p className="form-note">{ui.seasonNotConfigured}</p>}
       <p>{getContent(locale).arrivalNote}</p>

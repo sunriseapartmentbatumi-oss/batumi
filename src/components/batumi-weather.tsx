@@ -107,7 +107,7 @@ export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable,
   weather: Weather | null; unavailable: boolean; night: boolean; locale: Locale; today?: string;
 }) {
   const card = useRef<HTMLDivElement>(null);
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   const [visible, setVisible] = useState(false);
   const [reduceMotion, setReduceMotion] = useState<boolean | null>(null);
   const [motionOverride, setMotionOverride] = useState<boolean | null>(null);

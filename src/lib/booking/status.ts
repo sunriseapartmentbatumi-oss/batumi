@@ -1,3 +1,5 @@
+import { languageInfo } from "@/lib/languages";
+import type { Locale as PublicLocale } from "@/lib/languages";
 export type ReservationStatus = "pending_payment" | "confirmed" | "cancelled" | "expired" | "completed";
 
 export type StatusView = {
@@ -72,9 +74,9 @@ export function createRateLimiter(max: number, windowMs: number) {
   };
 }
 
-export function formatHold(iso: string, locale: "pl" | "en" | "ru" = "pl"): string {
+export function formatHold(iso: string, locale: PublicLocale = "pl"): string {
   return (
-    new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : locale === "en" ? "en-GB" : "pl-PL", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tbilisi" }).format(new Date(iso)) +
-    (locale === "ru" ? " (время Батуми)" : locale === "en" ? " (Batumi time)" : " (czas Batumi)")
+    new Intl.DateTimeFormat(languageInfo[locale].intl, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tbilisi" }).format(new Date(iso)) +
+    (locale === "ru" ? " (время Батуми)" : locale !== "pl" ? " (Batumi time)" : " (czas Batumi)")
   );
 }

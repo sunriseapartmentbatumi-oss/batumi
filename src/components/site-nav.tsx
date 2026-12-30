@@ -5,38 +5,24 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { getUi, routePath, sectionPath, switchLocation, locales, type Locale } from "@/lib/i18n";
 
-function Flag({ lang }: { lang: string }) {
-  return (
-    <svg className="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true" focusable="false">
-      {lang === "pl" ? (
-        <>
-          <rect width="24" height="8" fill="#fff" />
-          <rect y="8" width="24" height="8" fill="#dc143c" />
-        </>
-      ) : lang === "ru" ? (
-        <>
-          <rect width="24" height="16" fill="#fff" />
-          <rect y="5.33" width="24" height="5.34" fill="#0039a6" />
-          <rect y="10.67" width="24" height="5.33" fill="#d52b1e" />
-        </>
-      ) : (
-        <>
-          <rect width="24" height="16" fill="#012169" />
-          <path d="M0 0l24 16M24 0L0 16" stroke="#fff" strokeWidth="3" />
-          <path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" strokeWidth="1.2" />
-          <path d="M12 0v16M0 8h24" stroke="#fff" strokeWidth="5" />
-          <path d="M12 0v16M0 8h24" stroke="#c8102e" strokeWidth="3" />
-        </>
-      )}
-    </svg>
-  );
-}
+import { languageInfo } from "@/lib/languages";
+import { extraText } from "@/lib/extra-translations";
+import { CountryFlag } from "./country-flag";
 
 function LanguageLink({ locale, pathname, hash, onClick, query = "" }: { locale: Locale; pathname: string; hash: string; onClick: () => void; query?: string }) {
-  const names = { pl: "Polski", en: "English", ru: "Русский" };
-  return <>{locales.filter((target) => target !== locale).map((target) => (
-    <Link key={target} href={switchLocation(pathname, target, hash, query)} className="nav-lang" hrefLang={target} lang={target} aria-label={names[target]} onClick={onClick}><Flag lang={target} />{target.toUpperCase()}</Link>
-  ))}</>;
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) ref.current?.removeAttribute("open"); };
+    const key = (e: KeyboardEvent) => { if (e.key==="Escape" && ref.current?.open) {ref.current.open=false;ref.current.querySelector("summary")?.focus();} };
+    document.addEventListener("pointerdown",close);document.addEventListener("keydown",key);
+    return () => {document.removeEventListener("pointerdown",close);document.removeEventListener("keydown",key);};
+  },[]);
+  return <details className="nav-language-picker" ref={ref}>
+    <summary className="nav-lang" aria-label={extraText(locale,"language",locale==="pl"?"Język":locale==="ru"?"Язык":"Language")}><CountryFlag country={languageInfo[locale].country}/><span lang={locale}>{languageInfo[locale].name}</span><span aria-hidden="true">⌄</span></summary>
+    <div className="nav-language-menu">
+      {locales.map(target=><Link className="nav-language-option" key={target} href={switchLocation(pathname,target,hash,query)} hrefLang={target} lang={target} aria-current={target===locale?"true":undefined} onClick={()=>{if(ref.current)ref.current.open=false;onClick();}}><CountryFlag country={languageInfo[target].country}/><span dir="auto">{languageInfo[target].name}</span>{target===locale&&<span aria-hidden="true">✓</span>}</Link>)}
+    </div>
+  </details>;
 }
 function CurrentLanguageLink(props: Omit<Parameters<typeof LanguageLink>[0], "query">) {
   const params = useSearchParams();
@@ -199,12 +185,13 @@ export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo
     <nav ref={rootRef} className={`site-nav${scrolled ? " scrolled" : ""}`} aria-label={ui.nav.aria}>
       <div className="nav-inner">
         <div className="nav-brand-group"><Link href={routePath("home", locale)} className="nav-brand" onClick={() => selectLink(routePath("home", locale))}><span>{ui.nav.brand}</span></Link>
-        <a className="nav-partner" href="https://gruzjadlaciebie.pl" target="_blank" rel="noopener noreferrer">{locale === "ru" ? "Партнёр" : "Partner"} GruzjadlaCiebie.pl</a></div>
+        <a className="nav-partner" href="https://gruzjadlaciebie.pl" target="_blank" rel="noopener noreferrer">{extraText(locale,"partner",locale === "ru" ? "Партнёр" : "Partner")} GruzjadlaCiebie.pl</a></div>
         <div className="nav-utilities">
-          <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined} onClick={() => selectLink(bookingHref)}>{ui.nav.cta}</Link>
+          
           <Suspense fallback={<LanguageLink locale={locale} pathname={pathname} hash={hash} onClick={() => setOpen(false)} />}>
             <CurrentLanguageLink locale={locale} pathname={pathname} hash={hash} onClick={() => setOpen(false)} />
           </Suspense>
+          <Link href={bookingHref} className="nav-cta" aria-current={pathname === bookingHref ? "page" : undefined} onClick={() => selectLink(bookingHref)}>{ui.nav.cta}</Link>
         </div>
         <button
           ref={toggleRef}

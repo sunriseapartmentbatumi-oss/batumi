@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getContent, getUi, routePath, switchLocation, switchPath, translateServerMessage } from "./i18n";
+import { extraLocales, languageInfo } from "./languages";
 import { buildGuestConfirmationEmail } from "./booking/guest-email";
 
 describe("i18n", () => {
@@ -45,6 +46,17 @@ describe("i18n", () => {
       expect(getContent(locale).guestBenefits.items[0].title).toContain("SABABA");
       expect(getContent(locale).guestBenefits.items[0].title).toContain("10%");
     }
+  });
+  it("obsługuje dziewięć języków i zachowuje daty oraz kotwice nowych języków", () => {
+    for(const l of extraLocales) {
+      expect(routePath("home",l)).toBe("/"+l);
+      expect(switchLocation("/en/guide",l)).toBe("/"+l+"/guide");
+      expect(switchLocation("/rezerwacja",l,"","check_in=2027-01-04&check_out=2027-01-10&email=private")).toBe("/"+l+"/booking?check_in=2027-01-04&check_out=2027-01-10");
+      expect(switchLocation("/"+l,"pl","#kalendarz")).toBe("/#kalendarz");
+      expect(getUi(l).nav.cta).not.toBe(getUi("en").nav.cta);
+      expect(getContent(l).hero.text).not.toBe(getContent("en").hero.text);
+    }
+    expect(languageInfo.ar.dir).toBe("rtl");expect(languageInfo.he.dir).toBe("rtl");
   });
   it("mail dla gościa w EN escapuje dane i linkuje status EN", () => {
     const m = buildGuestConfirmationEmail({

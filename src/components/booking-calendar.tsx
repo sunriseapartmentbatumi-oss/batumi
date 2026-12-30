@@ -1,4 +1,5 @@
 "use client";
+import { languageInfo } from "@/lib/languages";
 import { useMemo, useState } from "react";
 import type { DateRange } from "@/lib/booking/availability";
 import { addDays, checkRange, isNightBlocked } from "@/lib/booking/range";
@@ -28,7 +29,7 @@ export function BookingCalendar({ locale, today, unavailable, rules = DEFAULT_RU
   const ui = getUi(locale).form;
   const [month, setMonth] = useState(() => monthStart(checkIn || today));
   const [message, setMessage] = useState("");
-  const tag = locale === "ru" ? "ru-RU" : locale === "en" ? "en-GB" : "pl-PL";
+  const tag = languageInfo[locale].intl;
   const monthLabel = new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.parse(month)));
   const weekdays = useMemo(() => {
     const fmt = new Intl.DateTimeFormat(tag, { weekday: "short", timeZone: "UTC" });

@@ -82,12 +82,12 @@ export const rooms: readonly Room[] = [
 // Wersje zlokalizowane (PL = manifest, EN = nadpisanie opisów z gallery-en.ts).
 export function getGalleryPhotos(locale: Locale): readonly GalleryPhoto[] {
   if (locale === "ru") return galleryPhotos.map(p => ({ ...p, alt: photoAltRu[p.file] ?? p.alt }));
-  return locale === "en" ? galleryPhotos.map((p) => ({ ...p, alt: photoAltEn[p.file] ?? p.alt })) : galleryPhotos;
+  return locale !== "pl" ? galleryPhotos.map((p) => ({ ...p, alt: photoAltEn[p.file] ?? p.alt })) : galleryPhotos;
 }
 
 export function getRooms(locale: Locale): readonly Room[] {
   if (locale === "ru") return rooms.map(r => ({ ...r, ...(roomRu[r.id] ?? {}) }));
-  return locale === "en" ? rooms.map((r) => ({ ...r, ...(roomEn[r.id] ?? {}) })) : rooms;
+  return locale !== "pl" ? rooms.map((r) => ({ ...r, ...(roomEn[r.id] ?? {}) })) : rooms;
 }
 
 // Wspólna nawigacja galerii i powiększenia – cykliczna, bez wychodzenia poza manifest.

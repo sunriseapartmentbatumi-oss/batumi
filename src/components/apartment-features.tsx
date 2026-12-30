@@ -25,7 +25,7 @@ function FeatureCard({ id, title, image, imageHeight = 720, alt, children }: {
 
 export function ApartmentFeatures({ locale }: { locale: Locale }) {
   const c = getContent(locale);
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   return (
     <>
       <div className={styles.grid}>
@@ -69,7 +69,7 @@ export function ApartmentFeatures({ locale }: { locale: Locale }) {
 
 export function StayRules({ locale }: { locale: Locale }) {
   const { rules } = getContent(locale);
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   const [family, arrival] = rules.sections;
   return (
     <>
@@ -92,7 +92,7 @@ export function StayRules({ locale }: { locale: Locale }) {
 
 export function TravelDirections({ locale }: { locale: Locale }) {
   const { directions } = getContent(locale);
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   const [kutaisi, istanbul] = directions.sections;
   return (
     <>

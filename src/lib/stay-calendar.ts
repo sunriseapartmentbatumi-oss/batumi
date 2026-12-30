@@ -1,3 +1,4 @@
+import { additionalHolidays2027, type Holiday } from "@/lib/holiday-data";
 import { addDays, checkRange, isNightBlocked } from "@/lib/booking/range";
 import { isIsoDate, type DateRange } from "@/lib/booking/availability";
 export { isIsoDate } from "@/lib/booking/availability";
@@ -57,7 +58,6 @@ export function isCheckout(date: string, snapshot: AvailabilitySnapshot | null) 
   return Boolean(snapshot?.ranges.some(r => r.status !== "pending" && r.check_out === date));
 }
 
-type Holiday = { country: "PL" | "GE" | "GE-admin"; pl: string; en: string; ru: string };
 const PL_FIXED = [
   ["01-01", "Nowy Rok", "New Year's Day"], ["01-06", "Trzech Króli", "Epiphany"],
   ["05-01", "Święto Pracy", "Labour Day"], ["05-03", "Święto Konstytucji 3 Maja", "Constitution Day"],
@@ -109,5 +109,6 @@ export function holidaysForYear(year: number) {
   add(addDays(ge, -1), "GE", "Prawosławna Wielka Sobota", "Orthodox Holy Saturday");
   add(ge, "GE", "Prawosławna Wielkanoc", "Orthodox Easter");
   add(addDays(ge, 1), "GE", "Wspomnienie zmarłych", "Day of Remembrance");
+  if (year === 2027) for (const [date, entries] of Object.entries(additionalHolidays2027())) (map[date] ??= []).push(...entries);
   return map;
 }

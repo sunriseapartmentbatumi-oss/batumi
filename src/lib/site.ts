@@ -1,3 +1,6 @@
+import { extraText } from "@/lib/extra-translations";
+import { languageInfo, isExtraLocale } from "@/lib/languages";
+import type { Locale as PublicLocale } from "@/lib/languages";
 export const TBC = "[DO POTWIERDZENIA]";
 
 // D132: jednorazowa oferta potwierdzona przez właściciela 29.12.2026.
@@ -8,15 +11,16 @@ export const specialOffer = {
   checkOutBy: "2027-04-25",
 } as const;
 
-export function specialOfferDeadline(locale: "pl" | "en" | "ru"): string {
-  return new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : locale === "en" ? "en-GB" : "pl-PL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(specialOffer.checkOutBy));
+export function specialOfferDeadline(locale: PublicLocale): string {
+  return new Intl.DateTimeFormat(languageInfo[locale].intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(specialOffer.checkOutBy));
 }
 
-export function specialOfferSummary(locale: "pl" | "en" | "ru"): string {
+export function specialOfferSummary(locale: PublicLocale): string {
   const { nightlyUsd, minimumNights } = specialOffer;
   const deadline = specialOfferDeadline(locale);
+  if (isExtraLocale(locale)) return `${nightlyUsd} USD · ${extraText(locale,"perNight","")} · ${extraText(locale,"until","")} ${deadline} · ${extraText(locale,"min","")}`;
   if (locale === "ru") return `${nightlyUsd} USD за ночь за весь апартамент, при выезде не позднее ${deadline}. Минимум: ${minimumNights} ночи.`;
-  return locale === "en"
+  return locale !== "pl"
     ? `${nightlyUsd} USD per night for the entire apartment, for stays ending by ${deadline}. Minimum stay: ${minimumNights} nights.`
     : `${nightlyUsd} USD za dobę za cały apartament, przy pobycie z wyjazdem najpóźniej ${deadline}. Minimum ${minimumNights} noclegi.`;
 }

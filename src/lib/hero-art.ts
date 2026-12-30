@@ -15,7 +15,7 @@ export function getHeroArt(locale: Locale) {
     file: `${file}.webp`,
     width: 1672,
     height: 941,
-    alt: locale === "ru" ? ru[index] : locale === "en" ? en : pl,
+    alt: locale === "ru" ? ru[index] : locale !== "pl" ? en : pl,
     portrait: portrait && `${portrait}.webp`,
   }));
 }

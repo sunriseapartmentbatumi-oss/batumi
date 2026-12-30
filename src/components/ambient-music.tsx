@@ -7,7 +7,7 @@ export function AmbientMusic({ locale }: { locale: Locale }) {
   const player = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
 
   const play = useCallback(async () => {
     const audio = player.current;

@@ -10,7 +10,7 @@ const sources = {
 };
 
 export function TravelInsurance({ locale }: { locale: Locale }) {
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   return (
     <section className="travel-insurance wrap" id="ubezpieczenie" aria-labelledby="insurance-heading">
       <div className="travel-insurance-panel">

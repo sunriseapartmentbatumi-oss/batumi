@@ -11,7 +11,7 @@ function InsuranceBanner({ provider, locale, offset }: {
   locale: Locale;
   offset: number;
 }) {
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   const items = provider.images;
   const [index, setIndex] = useState(offset);
   const [paused, setPaused] = useState(false);
@@ -87,7 +87,7 @@ function InsuranceBanner({ provider, locale, offset }: {
 }
 
 export function InsuranceBanners({ locale }: { locale: Locale }) {
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   return (
     <>
       <div className={styles.grid} aria-label={locale === "ru" ? "Калькуляторы туристического страхования" : en ? "Travel insurance calculators" : "Kalkulatory ubezpieczeń podróżnych"}>

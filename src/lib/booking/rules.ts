@@ -1,3 +1,4 @@
+import type { Locale as PublicLocale } from "@/lib/languages";
 import { nightsBetween } from "./availability";
 
 // Reguły rezerwacji z konfiguracji apartamentu (properties). Sezon to powtarzalny co roku zakres "MM-DD".
@@ -48,10 +49,10 @@ export function checkStayRules(checkIn: string, checkOut: string, rules: Booking
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export function formatMonthDay(md: string, locale: "pl" | "en" | "ru"): string {
+export function formatMonthDay(md: string, locale: PublicLocale): string {
   const m = Number(md.slice(0, 2));
   const d = Number(md.slice(3));
-  return locale === "en" ? `${d} ${MONTHS_EN[m - 1]}` : `${d}.${String(m).padStart(2, "0")}`;
+  return locale !== "pl" ? `${d} ${MONTHS_EN[m - 1]}` : `${d}.${String(m).padStart(2, "0")}`;
 }
 
 function nightsPl(n: number): string {
@@ -59,10 +60,10 @@ function nightsPl(n: number): string {
 }
 
 // Komunikat PL jest kanonicznym kluczem; tłumaczenie EN: translateServerMessage w i18n.ts (te same wzorce).
-export function ruleMessage(e: StayRuleError, locale: "pl" | "en" | "ru" = "pl"): string {
+export function ruleMessage(e: StayRuleError, locale: PublicLocale = "pl"): string {
   if (locale === "ru") return e.kind === "min_nights" ? `Минимальный срок проживания — ${e.minNights} ноч.` : `Принимаем бронирования с ${formatMonthDay(e.start, "ru")} по ${formatMonthDay(e.end, "ru")}`;
-  if (e.kind === "min_nights") return locale === "en" ? `Minimum stay is ${e.minNights} ${e.minNights === 1 ? "night" : "nights"}` : `Minimalny pobyt to ${nightsPl(e.minNights)}`;
-  return locale === "en"
+  if (e.kind === "min_nights") return locale !== "pl" ? `Minimum stay is ${e.minNights} ${e.minNights === 1 ? "night" : "nights"}` : `Minimalny pobyt to ${nightsPl(e.minNights)}`;
+  return locale !== "pl"
     ? `We accept bookings in the season from ${formatMonthDay(e.start, "en")} to ${formatMonthDay(e.end, "en")}`
     : `Rezerwacje przyjmujemy w sezonie od ${formatMonthDay(e.start, "pl")} do ${formatMonthDay(e.end, "pl")}`;
 }
