@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sunrise Apartment Batumi">
+  <rect width="64" height="64" rx="14" fill="#182b3a"/>
+  <path d="M16 40a16 16 0 0 1 32 0z" fill="#c5a36a"/>
+  <g stroke="#c5a36a" stroke-width="3.2" stroke-linecap="round">
+    <path d="M32 11v6M14.5 19l4 4M49.5 19l-4 4M7 33h5M52 33h5"/>
+  </g>
+  <g fill="none" stroke="#faf7f1" stroke-width="3.6" stroke-linecap="round">
+    <path d="M9 46q5.75-5.5 11.5 0t11.5 0 11.5 0 11.5 0"/>
+    <path d="M9 55q5.75-5.5 11.5 0t11.5 0 11.5 0 11.5 0" opacity=".55"/>
+  </g>
+</svg>

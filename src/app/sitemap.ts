@@ -2,7 +2,7 @@ import { siteUrl } from "@/lib/site-url";
 import type { MetadataRoute } from "next";
 import { routePath, type Route, type Locale } from "@/lib/i18n";
 
-const routes: Route[] = ["home", "guide", "contact", "booking"];
+const routes: Route[] = ["home", "guide", "contact", "booking", "photos"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();

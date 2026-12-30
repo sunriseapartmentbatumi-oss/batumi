@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { HomeView } from "@/components/views/home-view";
-import { alternates } from "@/lib/i18n";
+import { getUi, pageMetadata } from "@/lib/i18n";
 
-export const metadata: Metadata = { alternates: alternates("home", "en") };
+export const metadata: Metadata = pageMetadata("home", "en", undefined, getUi("en").meta.siteDescription);
 
 export default function HomePageEn() {
   return <HomeView locale="en" />;

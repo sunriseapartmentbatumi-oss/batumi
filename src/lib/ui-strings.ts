@@ -1,6 +1,7 @@
 // Teksty interfejsu (menu, formularze, komunikaty) w obu językach. Treści stron: site.ts (PL) i content-en.ts (EN).
 // Dodając klucz, dopisz go w uiPl i uiEn – typ uiEn wymusza komplet.
 import { apartmentArea } from "@/lib/site";
+import { HOLD_HOURS } from "@/lib/booking/policy";
 
 
 export const uiPl = {
@@ -32,15 +33,16 @@ export const uiPl = {
   },
   footer: { credits: "Źródła i licencje zdjęć" },
   meta: {
-    siteDescription: `Prywatny apartament w Batumi, ok. ${apartmentArea.interiorM2} m² i balkon ok. ${apartmentArea.balconyM2} m². Widok na Kaukaz z 13. piętra. Zapytaj o termin.`,
+    siteDescription: `Apartament w Batumi nad morzem: ok. ${apartmentArea.interiorM2} m² i balkon, widok z 13. piętra, okolice Adlia. Wynajem krótkoterminowy i rezerwacja bezpośrednia online.`,
     guideTitle: "Przewodnik",
-    guideDescription: "Co robić w Batumi – rekomendacje gospodarza.",
+    guideDescription: "Przewodnik po Batumi od gospodarza apartamentu nad morzem: co zobaczyć, gdzie zjeść i jak zaplanować pobyt. Sprawdź i zarezerwuj bezpośrednio.",
     contactTitle: "Kontakt",
-    contactDescription: "Kontakt w sprawie pobytu w Sunrise Apartment Batumi.",
+    contactDescription: "Kontakt w sprawie wynajmu apartamentu w Batumi nad morzem: e-mail i WhatsApp gospodarza. Zapytaj o wolny termin i zarezerwuj pobyt bezpośrednio.",
     bookingTitle: "Rezerwacja",
-    bookingDescription: "Zarezerwuj termin w apartamencie w Batumi.",
+    bookingDescription: `Rezerwacja bezpośrednia apartamentu w Batumi nad morzem: wybierz daty, wyślij zapytanie, a termin zablokujemy na ${HOLD_HOURS} godzin do potwierdzenia.`,
     statusTitle: "Status rezerwacji",
     photosTitle: "Źródła i licencje zdjęć",
+    photosDescription: "Źródła i licencje zdjęć na stronie apartamentu w Batumi nad morzem: autorzy, rodzaje licencji oraz odnośniki do materiałów oryginalnych i wizualizacji.",
   },
   home: { apartment: "Apartament", tour: "Spacer po pokojach", seeGuide: "Zobacz przewodnik po Batumi →", insuranceNotice: "Ważne przed podróżą: obowiązkowe ubezpieczenie do Gruzji" },
   neighbourhood: {
@@ -233,15 +235,16 @@ export const uiEn: typeof uiPl = {
   },
   footer: { credits: "Photo sources and licences" },
   meta: {
-    siteDescription: `Private apartment in Batumi, about ${apartmentArea.interiorM2} m² with a balcony of about ${apartmentArea.balconyM2} m². Caucasus views from the 13th floor. Ask about availability.`,
+    siteDescription: `Apartment in Batumi by the sea: about ${apartmentArea.interiorM2} m² plus a balcony, views from the 13th floor near Adlia. Short-term rental with direct online booking.`,
     guideTitle: "Guide",
-    guideDescription: "What to do in Batumi – the host's recommendations.",
+    guideDescription: "A Batumi guide from the host of a seaside apartment: what to see, where to eat and how to plan your stay. Explore it and book directly with us.",
     contactTitle: "Contact",
-    contactDescription: "Get in touch about a stay at Sunrise Apartment Batumi.",
+    contactDescription: "Contact the host of a seaside apartment for rent in Batumi by e-mail or WhatsApp. Ask about available dates and book your stay directly, without intermediaries.",
     bookingTitle: "Booking",
-    bookingDescription: "Book a stay in the apartment in Batumi.",
+    bookingDescription: `Book a seaside apartment in Batumi directly: choose your dates, send a request and we hold the dates for ${HOLD_HOURS} hours until the host confirms them.`,
     statusTitle: "Booking status",
     photosTitle: "Photo sources and licences",
+    photosDescription: "Sources and licences of the photos used on the Batumi seaside apartment website: authors, licence types and links to the original materials.",
   },
   home: { apartment: "Apartment", tour: "Room-by-room tour", seeGuide: "See the guide to Batumi →", insuranceNotice: "Before you travel: mandatory travel insurance for Georgia" },
   neighbourhood: {

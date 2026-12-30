@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { PhotosView } from "@/components/views/photos-view";
-import { alternates, getUi } from "@/lib/i18n";
+import { getUi, pageMetadata } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: getUi("en").meta.photosTitle,
-  alternates: alternates("photos", "en"),
-};
+export const metadata: Metadata = pageMetadata("photos", "en", getUi("en").meta.photosTitle, getUi("en").meta.photosDescription);
 
 export default function PhotoCreditsPageEn() {
   return <PhotosView locale="en" />;

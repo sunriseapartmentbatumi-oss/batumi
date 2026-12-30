@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { apartmentArea, content as contentPl } from "@/lib/site";
+import { apartmentArea, siteConfig, content as contentPl } from "@/lib/site";
 import { contentRu } from "@/lib/content-ru";
 import { uiRu } from "@/lib/ui-ru";
 import { contentEn } from "@/lib/content-en";
@@ -42,7 +42,7 @@ export function getUi(locale: Locale) {
     nav:{...u.nav,home:x("home",u.nav.home),apartment:x("apartment",u.nav.apartment),guide:x("guide",u.nav.guide),now:x("now",u.nav.now),tour:x("walkthrough",u.nav.tour),video:x("video",u.nav.video),calendar:x("calendar",u.nav.calendar),directions:x("directions",u.nav.directions),gallery:x("gallery",u.nav.gallery),rules:x("rules",u.nav.rules),area:x("area",u.nav.area),insurance:x("insurance",u.nav.insurance),contact:x("contact",u.nav.contact),cta:x("ask",u.nav.cta),aria:x("menu",u.nav.aria),open:x("open",u.nav.open),close:x("close",u.nav.close)},
     home:{...u.home,apartment:x("apartment",u.home.apartment),tour:x("walkthrough",u.home.tour),seeGuide:x("guideLink",u.home.seeGuide),insuranceNotice:x("insuranceNotice",u.home.insuranceNotice)},
     footer:{credits:x("credits",u.footer.credits)},
-    meta:{...u.meta,guideTitle:x("guide",u.meta.guideTitle),contactTitle:x("contact",u.meta.contactTitle),bookingTitle:x("booking",u.meta.bookingTitle),statusTitle:x("status",u.meta.statusTitle),photosTitle:x("credits",u.meta.photosTitle)},
+    meta:{...u.meta,siteDescription:x("siteDescription",u.meta.siteDescription),guideDescription:x("siteDescription",u.meta.guideDescription),contactDescription:x("siteDescription",u.meta.contactDescription),bookingDescription:x("siteDescription",u.meta.bookingDescription),photosDescription:x("siteDescription",u.meta.photosDescription),guideTitle:x("guide",u.meta.guideTitle),contactTitle:x("contact",u.meta.contactTitle),bookingTitle:x("booking",u.meta.bookingTitle),statusTitle:x("status",u.meta.statusTitle),photosTitle:x("credits",u.meta.photosTitle)},
     booking:{...u.booking,title:x("booking",u.booking.title),availabilityUnavailable:x("noAvailability",u.booking.availabilityUnavailable),seasonNotConfigured:x("season",u.booking.seasonNotConfigured),notConfirmed:x("confirmation",u.booking.notConfirmed),checkStatus:x("checkStatus",u.booking.checkStatus),backHome:x("back",u.booking.backHome)},
     contact:{...u.contact,title:x("contact",u.contact.title)}, photos:{...u.photos,title:x("credits",u.photos.title)},
     form:{...u.form,checkStatus:x("checkStatus",u.form.checkStatus),statusPending:x("pending",u.form.statusPending),checkIn:x("arrival",u.form.checkIn),checkOut:x("departure",u.form.checkOut),adultsLabel:x("adults",u.form.adultsLabel),childrenLabel:x("children",u.form.childrenLabel),firstName:x("name",u.form.firstName),lastName:x("surname",u.form.lastName),email:x("email",u.form.email),phone:x("phone",u.form.phone),message:x("message",u.form.message),termsPre:x("accept",u.form.termsPre),termsLink:x("terms",u.form.termsLink),privacyPre:x("read",u.form.privacyPre),privacyLink:x("privacy",u.form.privacyLink),legalClose:x("close",u.form.legalClose),submit:x("send",u.form.submit),sending:x("sending",u.form.sending),datesTitle:x("dates",u.form.datesTitle),guestsTitle:x("guests",u.form.guestsTitle),contactTitle:x("details",u.form.contactTitle),calPrev:x("previous",u.form.calPrev),calNext:x("next",u.form.calNext),calHint:x("select",u.form.calHint),calClear:x("clear",u.form.calClear),legendFree:x("free",u.form.legendFree),legendTaken:x("taken",u.form.legendTaken),legendSelected:x("selected",u.form.legendSelected)},
@@ -91,6 +91,19 @@ export function switchLocation(pathname: string, to: Locale, hash = "", query = 
     if (isIsoDate(start) && isIsoDate(end) && start < end) return target + "?" + new URLSearchParams({ check_in: start, check_out: end });
   }
   return target;
+}
+
+export function pageMetadata(route: Route, locale: FullLocale, title: string | undefined, description: string): Metadata {
+  const url = routePath(route, locale);
+  const shownTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+  const images = [{ url: "/og-default.png", width: 1200, height: 630, alt: siteConfig.name }];
+  return {
+    ...(title ? { title } : {}),
+    description,
+    alternates: alternates(route, locale),
+    openGraph: { type: "website", siteName: siteConfig.name, locale: getUi(locale).intlLocale.replace("-", "_"), title: shownTitle, description, url, images },
+    twitter: { card: "summary_large_image", title: shownTitle, description, images: images.map((i) => i.url) },
+  };
 }
 
 export function alternates(route: Route, locale: Locale): Metadata["alternates"] {
