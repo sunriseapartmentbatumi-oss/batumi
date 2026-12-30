@@ -109,9 +109,9 @@ export const EarthGlobe = memo(function EarthGlobe({ locale }: { locale: Locale 
 
 // Ilustracja na podstawie rzutu przekazanego przez właściciela, nie dokumentacja techniczna.
 const planCaption: Record<Locale, string> = {
-  pl: "Wizualizacja poglądowa", en: "Illustrative rendering", ru: "Иллюстративная визуализация",
-  uk: "Ілюстративна візуалізація", ka: "საილუსტრაციო ვიზუალიზაცია", es: "Visualización ilustrativa",
-  tr: "Temsili görselleştirme", ar: "تصوّر توضيحي", he: "המחשה להדגמה", de: "Illustrative Darstellung",
+  pl: "Wizualizacja AI · poglądowa", en: "AI illustration · not to scale", ru: "Иллюстрация ИИ · не в масштабе",
+  uk: "Ілюстрація ШІ · не в масштабі", ka: "AI ილუსტრაცია · არა მასშტაბში", es: "Ilustración IA · sin escala",
+  tr: "Yapay zekâ görseli · ölçeksiz", ar: "رسم بالذكاء الاصطناعي · غير مقيّس", he: "המחשת AI · לא בקנה מידה", de: "KI-Illustration · nicht maßstabsgetreu",
 };
 
 export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: Locale }) {
