@@ -34,7 +34,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <main>
       <SpecialOffer locale={locale} />
-      <HeroSlider locale={locale}>
+      <HeroSlider key={locale} locale={locale}>
         <div className="wrap">
           <h1>{c.hero.title}</h1>
           <p className="lead">{c.hero.text}</p>
