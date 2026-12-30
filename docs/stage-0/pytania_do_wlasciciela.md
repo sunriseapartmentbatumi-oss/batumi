@@ -174,6 +174,8 @@ Dane kontaktowe znajdują się na stronie Kontakt.
 
 W formularzu rezerwacji: imię, nazwisko, adres e-mail, numer telefonu, treść wiadomości, wybrane daty pobytu, liczba gości oraz informacja o zaakceptowaniu regulaminu i polityki prywatności (wraz z wersją i czasem zgody).
 
+W formularzu opinii: ocena, treść, wybrany pseudonim (opcjonalny), język i czas zgłoszenia. Opinie oczekują na moderację; publikujemy ocenę, treść, pseudonim i datę publikacji po akceptacji. Nie podawaj nazwisk ani danych kontaktowych. Dla ochrony przed nadużyciami używamy osobnych liczników z technicznym identyfikatorem zmienianym codziennie, bez zapisu surowego IP w bazie opinii; starsze liczniki usuwamy przy kolejnej próbie wysłania.
+
 Podstawowe dane techniczne żądania (np. adres IP) są wykorzystywane wyłącznie do ograniczania nadużyć formularza, np. zbyt wielu zgłoszeń w krótkim czasie.
 
 **3. Cele i podstawy przetwarzania**
@@ -181,6 +183,8 @@ Podstawowe dane techniczne żądania (np. adres IP) są wykorzystywane wyłączn
 Obsługa zapytania o rezerwację i kontakt z gościem (art. 6 ust. 1 lit. b RODO).
 
 Wykonanie obowiązków prawnych, np. rachunkowych (art. 6 ust. 1 lit. c RODO) – jeśli dotyczy.
+
+Przyjmowanie, moderowanie i publikowanie opinii na podstawie potwierdzenia autora w formularzu; wniosek o usunięcie opinii można zgłosić przez dane kontaktowe administratora.
 
 Zabezpieczenie serwisu i dochodzenie roszczeń (art. 6 ust. 1 lit. f RODO).
 
@@ -262,6 +266,8 @@ Contact details are on the Contact page.
 
 In the booking form: first name, last name, e-mail address, phone number, message, selected stay dates, number of guests, and your acceptance of the terms and privacy policy (with the version and time of consent).
 
+The review form collects a rating, text, chosen nickname (optional), language and submission time. Reviews await moderation; the rating, text, nickname and publication date are made public after approval. Do not include surnames or contact details. Separate abuse-prevention counters use a daily changing technical identifier, without storing raw IP addresses in the review database; older counters are deleted on the next submission attempt.
+
 Basic technical request data (e.g. IP address) is used only to limit abuse of the form, such as too many submissions in a short time.
 
 **3. Purposes and legal bases**
@@ -269,6 +275,8 @@ Basic technical request data (e.g. IP address) is used only to limit abuse of th
 Handling the booking request and contacting the guest (Art. 6(1)(b) GDPR).
 
 Meeting legal obligations, e.g. accounting (Art. 6(1)(c) GDPR) – where applicable.
+
+Receiving, moderating and publishing reviews based on the author’s acknowledgement in the form; a request to remove a review can be made through the controller’s contact details.
 
 Securing the website and establishing or defending claims (Art. 6(1)(f) GDPR).
 

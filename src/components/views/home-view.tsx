@@ -10,6 +10,7 @@ import { BatumiNow } from "../batumi-now";
 import { TravelInsurance } from "../travel-insurance";
 import { ExchangePanels } from "../exchange-panels";
 import { InternationalInfo } from "../international-info";
+import { ApartmentReviews } from "../apartment-reviews";
 import { ApartmentVideo } from "../apartment-video";
 import { ApartmentFeatures, StayRules, TravelDirections } from "../apartment-features";
 import { StayCalendar } from "../stay-calendar";
@@ -103,6 +104,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <TravelInsurance locale={locale} />
       <ExchangePanels locale={locale} />
       <InternationalInfo locale={locale} />
+      <ApartmentReviews locale={locale} />
     </main>
   );
 }
