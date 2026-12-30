@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { localizedInsuranceText } from "@/lib/insurance-copy";
 import { insuranceProviders, INSURANCE_IMAGE_BASE, INSURANCE_ROTATION_MS } from "@/lib/insurance-banners";
 import styles from "./insurance-banners.module.css";
 
@@ -11,7 +12,6 @@ function InsuranceBanner({ provider, locale, offset }: {
   locale: Locale;
   offset: number;
 }) {
-  const en = (locale !== "pl" && locale !== "ru");
   const items = provider.images;
   const [index, setIndex] = useState(offset);
   const [paused, setPaused] = useState(false);
@@ -46,7 +46,7 @@ function InsuranceBanner({ provider, locale, offset }: {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}>
       <a className={styles.offer} href={provider.url} target="_blank" rel="noopener noreferrer sponsored"
-        aria-label={locale === "ru" ? `Открыть калькулятор туристической страховки ${provider.name} (новая вкладка, на польском)` : en ? `Open ${provider.name} travel insurance calculator (new tab, in Polish)` : `Otwórz kalkulator ubezpieczenia turystycznego ${provider.name} (nowa karta)`}>
+        aria-label={localizedInsuranceText(locale, "openCalculator", {name: provider.name})}>
         <div className={`${styles.banner} ${styles[provider.tone]}`} aria-hidden="true">
           {items.map((src, i) => (
             <Image key={src} src={INSURANCE_IMAGE_BASE + src} alt="" fill unoptimized
@@ -56,30 +56,28 @@ function InsuranceBanner({ provider, locale, offset }: {
           ))}
         </div>
         <div className={`${styles.action} ${styles[provider.tone]}`}>
-          <span>{locale === "ru" ? `Посмотреть предложение ${provider.name}` : en ? `Explore ${provider.name} insurance` : `Sprawdź ofertę ${provider.name}`}</span>
+          <span>{localizedInsuranceText(locale, "exploreInsurance", {name: provider.name})}</span>
           <span aria-hidden="true">↗</span>
         </div>
       </a>
       <div className={styles.footer}>
         <span className={styles.caption}>
           {provider.affiliate
-            ? (locale === "ru" ? "Партнёрская ссылка · калькулятор на польском" : en ? "Partner link · Polish calculator" : "Link partnerski · kalkulator")
-            : (locale === "ru" ? "Внешняя ссылка · калькулятор на польском" : en ? "External link · Polish calculator" : "Link zewnętrzny · kalkulator")}
+            ? (localizedInsuranceText(locale, "partnerLink"))
+            : (localizedInsuranceText(locale, "externalLink"))}
         </span>
         <div className={styles.controls}>
           <div className={styles.dots} aria-hidden="true">
             {items.map((_, i) => <span key={i} className={i === index ? styles.active : undefined} />)}
           </div>
           <button type="button" onClick={() => go(-1)}
-            aria-label={locale === "ru" ? `${provider.name}: предыдущий баннер` : en ? `${provider.name}: previous banner` : `${provider.name}: poprzedni baner`}>‹</button>
+            aria-label={localizedInsuranceText(locale, "previousBanner", {name: provider.name})}>‹</button>
           <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}
-            aria-label={locale === "ru" ? `${provider.name}: ${paused ? "возобновить" : "приостановить"} автоматическую смену` : en
-              ? `${provider.name}: ${paused ? "resume" : "pause"} automatic rotation`
-              : `${provider.name}: ${paused ? "wznów" : "wstrzymaj"} automatyczną zmianę`}>
+            aria-label={localizedInsuranceText(locale, "rotation", {name: provider.name, rotation: localizedInsuranceText(locale, paused ? "resume" : "pause")})}>
             {paused ? "▶" : "Ⅱ"}
           </button>
           <button type="button" onClick={() => go(1)}
-            aria-label={locale === "ru" ? `${provider.name}: следующий баннер` : en ? `${provider.name}: next banner` : `${provider.name}: następny baner`}>›</button>
+            aria-label={localizedInsuranceText(locale, "nextBanner", {name: provider.name})}>›</button>
         </div>
       </div>
     </article>
@@ -87,16 +85,13 @@ function InsuranceBanner({ provider, locale, offset }: {
 }
 
 export function InsuranceBanners({ locale }: { locale: Locale }) {
-  const en = (locale !== "pl" && locale !== "ru");
   return (
     <>
-      <div className={styles.grid} aria-label={locale === "ru" ? "Калькуляторы туристического страхования" : en ? "Travel insurance calculators" : "Kalkulatory ubezpieczeń podróżnych"}>
+      <div className={styles.grid} aria-label={localizedInsuranceText(locale, "calculatorGroup")}>
         {insuranceProviders.map((provider, i) => <InsuranceBanner key={provider.name} provider={provider} locale={locale} offset={i} />)}
       </div>
       <p className={styles.note}>
-        {locale === "ru" ? "Иллюстративные изображения. Полис приобретается самостоятельно на внешнем сайте страховщика. Перед покупкой проверьте покрытие в Грузии, лимиты и язык документа. Ссылки предоставлены хозяином апартамента." : en
-          ? "Illustrative images. Policies are purchased independently on insurers’ external websites. Before purchase, check coverage for Georgia, the policy limits and the language of the document. Calculator links are provided by the apartment owner."
-          : "Grafiki ilustracyjne. Polisę kupujesz samodzielnie w zewnętrznym serwisie ubezpieczyciela. Przed zakupem sprawdź zakres ochrony dla Gruzji, sumę ubezpieczenia oraz język dokumentu. Linki do kalkulatorów przekazał właściciel apartamentu."}
+        {localizedInsuranceText(locale, "bannerNote")}
       </p>
     </>
   );
