@@ -100,9 +100,10 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 45. Czy rozbudowujemy Przewodnik o kolejne rekomendacje? Jakie (wycieczki z kierowcą, wyjazd do Turcji, inne) i kto dostarcza szczegóły (nazwy, ceny, godziny) oraz zdjęcia? Do czasu odpowiedzi na stronie jest zapowiedź „wkrótce". Odpowiedź: …
 46. Czy podawać numer WhatsApp bezpośrednio na stronie (PL/EN), czy dopiero w mailu potwierdzającym rezerwację? Stan dziś: numer jest publicznie na stronie Kontakt (`contact-view.tsx`, dane w `src/lib/site.ts`) jako link wa.me; w dokumentach go nie powielamy. Plusy publikacji: łatwy kontakt, wyższa konwersja zapytań. Minusy: spam i boty, prywatność (czy to numer prywatny, czy dedykowany do wynajmu), RODO i zasada, by nie publikować numerów prywatnych bez zgody właściciela. Opcje: (a) zostaje na stronie; (b) osobny numer/konto WhatsApp Business do wynajmu; (c) tylko formularz i mail, numer po potwierdzeniu rezerwacji. Odpowiedź: …
 
-47. Zatwierdzenie draftów regulaminu i polityki prywatności (popup w formularzu rezerwacji; źródło treści: `src/content/legal.ts`, wersja zgód `draft-2026-12-29`). **PROJEKT – to nie jest porada prawna; wymaga weryfikacji prawnika i Twojej akceptacji.** Prosimy o: (a) akceptację lub poprawki treści poniżej, (b) dane administratora/wynajmującego (pola `[DO UZUPEŁNIENIA]`), (c) decyzje oznaczone `[DO POTWIERDZENIA]` (cena, zaliczka, anulacje, godziny, kaucja, okres przechowywania danych, cookies). Odpowiedź: …
+47. Zatwierdzenie draftów regulaminu i polityki prywatności (popup w formularzu rezerwacji; źródło treści: `src/content/legal.ts`, wersja zgód `draft-2026-12-29`; **od 30.12 zastąpione pytaniem 51 – placeholdery zamienione na zasady domyślne**). **PROJEKT – to nie jest porada prawna; wymaga weryfikacji prawnika i Twojej akceptacji.** Prosimy o: (a) akceptację lub poprawki treści poniżej, (b) dane administratora/wynajmującego (pola `[DO UZUPEŁNIENIA]`), (c) decyzje oznaczone `[DO POTWIERDZENIA]` (cena, zaliczka, anulacje, godziny, kaucja, okres przechowywania danych, cookies). Odpowiedź: …
 48. **Konto SMS do alertów o rezerwacjach (zadanie dla Roberta).** Prosimy o: (a) założenie konta w usłudze wysyłki SMS – domyślnie Twilio (z niego korzysta obecny kod, SETUP §6e); alternatywa, np. SMSAPI, jest możliwa, ale wtedy Konrad zleca przepięcie kodu; (b) doładowanie konta (orientacyjnie ok. 20 USD; płaci się za każdy wysłany SMS, bez abonamentu; ewentualny numer nadawcy to orientacyjnie ok. 1–2 USD miesięcznie – **kwoty do potwierdzenia w cenniku Twilio**); (c) podanie numeru telefonu, na który mają przychodzić alerty o rezerwacjach (numer przekaż Konradowi prywatnie, nie wpisujemy go do dokumentów ani repozytorium). **Nie wysyłaj nikomu publicznie Auth Tokena** (ani w czacie grupowym, mailu otwartym, ani w repozytorium) – Konrad podepnie dane (Account SID, Auth Token, nadawca/Messaging Service) w Vercel (Preview i Production) według `docs/SETUP.md` §6e/§6d. Wymogi dla nadawcy SMS w Polsce (rejestracja, alfanumeryczny nadawca, numer lokalny): **do sprawdzenia w Twilio**. D034: bez Twojej zgody nic nie zakładamy ani nie doładowujemy. Odpowiedź: …
 49. **Model cenowy: stała cena czy ceny zmienne?** Decyduje Robert; poniżej opcje bez rekomendacji. Kontekst: z rozmowy 1.12 znamy „50 USD/noc, tylko okres 29.11.2026–5.05.2027” oraz sezon 25.10–5.05 (to informacje z rozmowy, nie decyzje; status bez zmian – D012–D014 Open). W kodzie cena jest dziś `[DO POTWIERDZENIA]`, więc od niej zależą kwoty rezerwacji, zaliczki i „Pozostało” w płatnościach. **Aktualizacja 29.12.2026 (D132):** Robert zatwierdził ofertę 50 USD za dobę za cały apartament do 25.04.2027, minimum 2 noclegi i kalendarz całoroczny. Pozostałe ceny i sezon do ustalenia do 31.03.2027; rozliczeń i płatności nie zmieniono.
+  **Ustalenie robocze (Konrad, 30.12):** na start produkcji obowiązuje tylko oferta promocyjna 50 USD/noc (do 25.04.2027, D132); cennik 2027 dojdzie później i nie blokuje startu produkcji. Pytanie pozostaje otwarte jako „cennik 2027 – później”; regulamin nie wpisuje innych cen.
   - **A. Jedna stała cena przez cały rok.** Plus: najprostsze, jasne dla gości, najmniej pracy w kodzie. Minus: może nie odzwierciedlać popytu (sezon/święta), wyższy lub niższy przychód niż mógłby być.
   - **B. Dwa–trzy sezony (np. wysoki/niski) z jedną ceną na sezon.** Plus: kompromis, przewidywalne, umiarkowany nakład (tabela sezonów, D046/D048). Minus: trzeba ustalić granice sezonów i pilnować ich co rok.
   - **C. Ceny w pełni zmienne:** sezony plus święta i Sylwester, weekendy, rabaty za dłuższy pobyt, last minute (D014 Open). Plus: największy potencjał przychodu. Minus: największy nakład w kodzie i w obsłudze, trudniejsze do wytłumaczenia gościom, więcej reguł do testowania.
@@ -110,21 +111,22 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 
 50. **Dodatkowe języki (UK, KA, ES, TR, AR, HE, DE) – priorytety i jakość tłumaczeń.** Dziś pełne wersje mają tylko PL/EN/RU. Pozostałe siedem to „wersja podstawowa”: tłumaczone są głównie nagłówki, hero i wybrane teksty (ok. 100 z 128 pól treści i ok. 92 z 171 pól interfejsu zostaje po angielsku), w tym formularz rezerwacji, FAQ, regulamin i komunikaty. Gość może przełączyć język, ale większość tekstu zobaczy po angielsku. **Propozycja (do zatwierdzenia, nie decyzja):** na start produkcji zostawić te siedem języków jako noindex, poza sitemap i hreflang, aby Google nie indeksował niepełnych tłumaczeń. Pytania do Roberta: (a) które języki są dla Ciebie priorytetem (np. DE, UK) i czy je dopracować – pełne tłumaczenia wraz z formularzem, regulaminem i mailami – a dopiero potem włączyć indeksowanie; (b) kto weryfikuje jakość tłumaczeń (native speaker, znajomy, usługa płatna); (c) czy któryś z języków można w ogóle ukryć z przełącznika do czasu dopracowania. Bez nowej decyzji D – czeka na Roberta.
 
-Pełna treść draftów (PL i EN):
 
-#### Regulamin (projekt) [PL]
+51. **Regulamin i polityka prywatności – zatwierdzenie zasad domyślnych (BLOKER produkcji, konsultacja z prawnikiem).** Tekst na stronie (okno w formularzu) ma dziś brzmienie gotowego dokumentu, ale to **wersja robocza do Twojej akceptacji i weryfikacji prawnika** (wersja zgód `draft-2026-12-30`; nie jest poradą prawną). Zamiast placeholderów wpisano zasady domyślne – prosimy o akceptację lub zmianę każdej: (1) zaliczka 30% w ciągu 3 dni od potwierdzenia, reszta najpóźniej 14 dni przed przyjazdem (propozycja, D012 Open); (2) anulowanie ≥14 dni przed przyjazdem – zaliczka zwracana, później – może przepaść; wyjątki indywidualnie (propozycja, D013 Open); (3) zameldowanie od 14:00, wymeldowanie do 11:00, limit gości 3 dorosłych albo 2+2 dzieci (D108); (4) blokada terminu 48 h, ręczne potwierdzenie (D109); (5) odpowiedzialność, prawo właściwe (prawo miejsca świadczenia usługi, Gruzja; nie pozbawia konsumentów z UE bezwzględnie obowiązujących praw), polubowne rozwiązywanie sporów; (6) retencja danych – „okres niezbędny” bez konkretnej liczby lat; (7) transfer poza EOG – zabezpieczenia wg RODO (standardowe klauzule); (8) cookies – brak analityki i reklam, możliwe cookies osadzonej mapy Google; (9) zwierzęta, kaucja i wyposażenie dodatkowe – „potwierdzane indywidualnie”. **Brakujące dane administratora, których nie wolno zgadywać:** imię i nazwisko lub nazwa wynajmującego, adres, NIP/numer rejestrowy (jeśli dotyczy), e-mail i kontakt w sprawach danych osobowych – w tekście zostały jako `[UZUPEŁNIĆ: dane administratora]`. Prosimy też o decyzję, czy przed uruchomieniem produkcji zlecamy konsultację prawną. Odpowiedź: …
 
-> PROJEKT – do zatwierdzenia przez właściciela. Treść wymaga weryfikacji prawnej i nie jest poradą prawną.
+Pełna treść (PL i EN; wersja robocza do zatwierdzenia):
+
+#### Regulamin [PL]
 
 **1. Postanowienia ogólne**
 
-Serwis dotyczy krótkoterminowego wynajmu jednego apartamentu w Batumi (Gruzja).
+Serwis dotyczy krótkoterminowego wynajmu jednego apartamentu w Batumi (Gruzja): ok. 41 m² + 6 m² (wnętrze + balkon).
 
-Wynajmujący: [DO UZUPEŁNIENIA] (imię i nazwisko lub nazwa, adres, dane kontaktowe).
+Wynajmujący: [UZUPEŁNIĆ: dane administratora] (imię i nazwisko lub nazwa, adres, dane kontaktowe).
 
 **2. Zapytanie o rezerwację i blokada terminu**
 
-Wysłanie formularza jest zapytaniem o rezerwację, a nie potwierdzoną rezerwacją. Wynajmujący potwierdza dostępność i warunki.
+Wysłanie formularza jest zapytaniem o rezerwację, a nie potwierdzoną rezerwacją. Wynajmujący potwierdza dostępność i warunki ręcznie.
 
 Po wysłaniu formularza termin jest tymczasowo blokowany na 48 godzin. Jeśli w tym czasie zapytanie nie zostanie potwierdzone, blokada wygasa.
 
@@ -132,40 +134,47 @@ Po wysłaniu formularza termin jest tymczasowo blokowany na 48 godzin. Jeśli w 
 
 50 USD za dobę za cały apartament, przy pobycie z wyjazdem najpóźniej 25 kwietnia 2027. Minimum 2 noclegi.
 
-Ceny pozostałych terminów, opłaty dodatkowe, zaliczka i terminy płatności: [DO POTWIERDZENIA]. Płatność online nie jest obecnie dostępna.
+Cena pobytu w pozostałych terminach oraz ewentualne opłaty dodatkowe są podawane w potwierdzeniu rezerwacji, przed jej opłaceniem.
+
+Zasady domyślne: po potwierdzeniu rezerwacji wpłacana jest zaliczka w wysokości 30% ceny pobytu w ciągu 3 dni, a pozostała kwota najpóźniej 14 dni przed przyjazdem. Sposób płatności i walutę wynajmujący wskazuje w potwierdzeniu. Płatność online przez stronę nie jest obecnie dostępna.
 
 **4. Anulowanie rezerwacji**
 
-Zasady anulowania i los zaliczki: [DO POTWIERDZENIA].
+Zasady domyślne: anulowanie co najmniej 14 dni przed przyjazdem – zaliczka podlega zwrotowi. W przypadku późniejszego anulowania zaliczka może nie zostać zwrócona. Wynajmujący może uwzględnić okoliczności szczególne indywidualnie.
+
+Rezerwację można anulować, kontaktując się z wynajmującym (dane na stronie Kontakt).
 
 **5. Zasady pobytu**
 
 Apartament może zajmować najwyżej 3 dorosłych albo 2 dorosłych i 2 dzieci.
 
-Godziny zameldowania i wymeldowania, zasady domowe, kaucja: [DO POTWIERDZENIA].
+Zameldowanie standardowo od 14:00, wymeldowanie do 11:00 czasu lokalnego w Batumi; godzinę przyjazdu należy uzgodnić z wynajmującym.
+
+Gość zobowiązuje się korzystać z apartamentu zgodnie z jego przeznaczeniem, dbać o wyposażenie i uwzględniać zasady budynku oraz sąsiadów. Zasady dotyczące zwierząt, kaucji i dodatkowego wyposażenia (np. łóżeczko) są potwierdzane indywidualnie przed przyjazdem.
 
 **6. Odpowiedzialność i prawo właściwe**
 
-Zakres odpowiedzialności, prawo właściwe i sposób rozstrzygania sporów: [DO POTWIERDZENIA].
+Wynajmujący odpowiada za należyte wykonanie usługi najmu w zakresie przewidzianym przepisami. Gość odpowiada za szkody wyrządzone w apartamencie z jego winy.
+
+Do umowy najmu stosuje się w zakresie dopuszczalnym prawo państwa, w którym świadczona jest usługa (Gruzja). Postanowienie to nie pozbawia konsumentów z Unii Europejskiej ochrony wynikającej z bezwzględnie obowiązujących przepisów państwa ich zamieszkania.
+
+Spory strony starają się rozwiązać polubownie; w razie potrzeby rozstrzyga właściwy sąd zgodnie z obowiązującymi przepisami.
 
 **7. Kontakt**
 
 Dane kontaktowe znajdują się na stronie Kontakt.
 
-
-#### Polityka prywatności (projekt) [PL]
-
-> PROJEKT – do zatwierdzenia przez właściciela. Treść wymaga weryfikacji prawnej i nie jest poradą prawną.
+#### Polityka prywatności [PL]
 
 **1. Administrator danych**
 
-[DO UZUPEŁNIENIA] (imię i nazwisko lub nazwa, adres, kontakt w sprawach danych osobowych).
+[UZUPEŁNIĆ: dane administratora] (imię i nazwisko lub nazwa, adres, kontakt w sprawach danych osobowych).
 
 **2. Jakie dane zbieramy**
 
 W formularzu rezerwacji: imię, nazwisko, adres e-mail, numer telefonu, treść wiadomości, wybrane daty pobytu, liczba gości oraz informacja o zaakceptowaniu regulaminu i polityki prywatności (wraz z wersją i czasem zgody).
 
-Dane techniczne służące ochronie formularza przed nadużyciami: [DO POTWIERDZENIA].
+Podstawowe dane techniczne żądania (np. adres IP) są wykorzystywane wyłącznie do ograniczania nadużyć formularza, np. zbyt wielu zgłoszeń w krótkim czasie.
 
 **3. Cele i podstawy przetwarzania**
 
@@ -177,13 +186,13 @@ Zabezpieczenie serwisu i dochodzenie roszczeń (art. 6 ust. 1 lit. f RODO).
 
 **4. Odbiorcy danych**
 
-Dane są przetwarzane przez dostawców usług technicznych: Supabase (baza danych), Vercel (hosting) i Resend (powiadomienia e-mail).
+Dane są przetwarzane przez dostawców usług technicznych: Supabase (baza danych), Vercel (hosting), Resend (powiadomienia e-mail) oraz Twilio (powiadomienia SMS dla wynajmującego).
 
-Przekazywanie danych poza Europejski Obszar Gospodarczy i zabezpieczenia: [DO POTWIERDZENIA].
+Jeżeli dostawcy przetwarzają dane poza Europejskim Obszarem Gospodarczym, odbywa się to z zastosowaniem zabezpieczeń przewidzianych w RODO, takich jak standardowe klauzule umowne.
 
 **5. Okres przechowywania**
 
-Okres przechowywania danych rezerwacji: [DO POTWIERDZENIA].
+Dane rezerwacji przechowujemy przez okres niezbędny do obsługi rezerwacji, rozliczeń i ewentualnego dochodzenia lub obrony roszczeń, a następnie usuwamy je lub anonimizujemy.
 
 **6. Prawa osoby, której dane dotyczą**
 
@@ -193,22 +202,19 @@ Aby skorzystać z tych praw, skontaktuj się z administratorem (dane w pkt 1).
 
 **7. Pliki cookies i analityka**
 
-Obecnie serwis nie korzysta z analityki; zasady cookies: [DO POTWIERDZENIA].
+Serwis nie używa analityki ani cookies reklamowych. Osadzone treści zewnętrzne (np. mapa Google) mogą ustawiać własne pliki cookies zgodnie z zasadami ich dostawców.
 
-
-#### Terms and conditions (draft) [EN]
-
-> DRAFT – to be approved by the owner. The text needs legal review and is not legal advice.
+#### Terms and conditions [EN]
 
 **1. General**
 
-This website concerns the short-term rental of a single apartment in Batumi (Georgia).
+This website concerns the short-term rental of a single apartment in Batumi (Georgia): about 41 m² + 6 m² (interior + balcony).
 
-Host: [TO BE FILLED IN] (name, address, contact details).
+Host: [TO BE FILLED IN: controller details] (name, address, contact details).
 
 **2. Booking request and date hold**
 
-Submitting the form is a booking request, not a confirmed booking. The host confirms availability and conditions.
+Submitting the form is a booking request, not a confirmed booking. The host confirms availability and conditions manually.
 
 After you submit the form, the dates are provisionally held for 48 hours. If the request is not confirmed within that time, the hold expires.
 
@@ -216,40 +222,47 @@ After you submit the form, the dates are provisionally held for 48 hours. If the
 
 50 USD per night for the entire apartment, for stays ending by 25 April 2027. Minimum stay: 2 nights.
 
-Prices for other dates, additional fees, deposit and payment deadlines: [TO BE CONFIRMED]. Online payment is not currently available.
+The price for other dates and any additional fees are stated in the booking confirmation, before payment.
+
+Default rules: after the booking is confirmed, a deposit of 30% of the stay price is paid within 3 days, and the remainder no later than 14 days before arrival. The host states the payment method and currency in the confirmation. Online payment through the website is not currently available.
 
 **4. Cancellation**
 
-Cancellation rules and the fate of the deposit: [TO BE CONFIRMED].
+Default rules: if you cancel at least 14 days before arrival, the deposit is refunded. For later cancellations the deposit may not be refunded. The host may consider special circumstances individually.
+
+To cancel, contact the host (details on the Contact page).
 
 **5. Rules of stay**
 
 The apartment may be occupied by at most 3 adults, or 2 adults and 2 children.
 
-Check-in and check-out times, house rules, security deposit: [TO BE CONFIRMED].
+Check-in is normally from 14:00 and check-out by 11:00 local time in Batumi; please agree your arrival time with the host.
+
+Guests agree to use the apartment as intended, take care of its equipment and respect the building rules and neighbours. Rules on pets, a security deposit and extra equipment (e.g. a travel cot) are confirmed individually before arrival.
 
 **6. Liability and governing law**
 
-Scope of liability, governing law and dispute resolution: [TO BE CONFIRMED].
+The host is responsible for the proper performance of the rental service to the extent provided by law. The guest is responsible for damage to the apartment caused by their fault.
+
+To the extent permitted, the rental agreement is governed by the law of the country where the service is provided (Georgia). This does not deprive consumers in the European Union of the protection given by mandatory provisions of the law of their country of residence.
+
+The parties will try to resolve disputes amicably; if necessary, the competent court decides in accordance with applicable law.
 
 **7. Contact**
 
 Contact details are on the Contact page.
 
-
-#### Privacy policy (draft) [EN]
-
-> DRAFT – to be approved by the owner. The text needs legal review and is not legal advice.
+#### Privacy policy [EN]
 
 **1. Data controller**
 
-[TO BE FILLED IN] (name, address, contact for personal data matters).
+[TO BE FILLED IN: controller details] (name, address, contact for personal data matters).
 
 **2. Data we collect**
 
 In the booking form: first name, last name, e-mail address, phone number, message, selected stay dates, number of guests, and your acceptance of the terms and privacy policy (with the version and time of consent).
 
-Technical data used to protect the form against abuse: [TO BE CONFIRMED].
+Basic technical request data (e.g. IP address) is used only to limit abuse of the form, such as too many submissions in a short time.
 
 **3. Purposes and legal bases**
 
@@ -261,13 +274,13 @@ Securing the website and establishing or defending claims (Art. 6(1)(f) GDPR).
 
 **4. Recipients**
 
-Data is processed by technical service providers: Supabase (database), Vercel (hosting) and Resend (e-mail notifications).
+Data is processed by technical service providers: Supabase (database), Vercel (hosting), Resend (e-mail notifications) and Twilio (SMS notifications to the host).
 
-Transfers outside the European Economic Area and safeguards: [TO BE CONFIRMED].
+Where providers process data outside the European Economic Area, this is done with the safeguards provided for in the GDPR, such as standard contractual clauses.
 
 **5. Retention**
 
-Retention period for booking data: [TO BE CONFIRMED].
+We keep booking data for as long as necessary to handle the booking, for accounting and to establish or defend claims, and then delete or anonymise it.
 
 **6. Your rights**
 
@@ -277,4 +290,4 @@ To exercise these rights, contact the controller (details in section 1).
 
 **7. Cookies and analytics**
 
-The website currently uses no analytics; cookie rules: [TO BE CONFIRMED].
+The website uses no analytics or advertising cookies. Embedded third-party content (e.g. a Google map) may set its own cookies under its provider's rules.
