@@ -27,7 +27,7 @@ export function LegalDialog({ kind, locale, label, closeLabel }: { kind: LegalKi
           <button type="button" className="legal-close" onClick={() => ref.current?.close()}>{closeLabel}</button>
         </div>
         <div className="legal-body" lang={baseLocale(locale)} dir="ltr" tabIndex={0}>
-          <p className="legal-draft"><strong>{doc.draftBanner}</strong></p>
+          {doc.draftBanner && <p className="legal-draft"><strong>{doc.draftBanner}</strong></p>}
           {doc.sections.map((s) => (
             <section key={s.heading}>
               <h3>{s.heading}</h3>
