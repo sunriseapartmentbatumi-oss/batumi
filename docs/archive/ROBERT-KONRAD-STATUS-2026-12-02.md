@@ -73,4 +73,4 @@ Do publicznego repo trafiają zredagowane wymagania i dokumentacja techniczna. S
 2. Uzgodnić poprawkę metrażu **40,41 m²** w kodzie i dokumentacji oraz rozstrzygnąć numerację decyzji.
 3. Przejrzeć film, ustalić hosting i sprawdzić materiały do panoramy 360°.
 4. Odebrać od Roberta multimedia i uzupełnić przewodnik po sprawdzeniu nazw, tras i cen.
-5. Doprecyzować bramkę USD, testy reguł rezerwacji i przegląd prawny. Migracje dodawać jako nowe pliki i stosować ręcznie.
+5. Doprecyzować bramkę USD, testy reguł rezerwacji i przegląd prawny. Migracje dodawać jako nowe pliki i stosować ręcznie. [Nieaktualne od 2026-12-30: migracje są automatyczne, D072.]

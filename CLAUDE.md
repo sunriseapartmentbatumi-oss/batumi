@@ -13,7 +13,7 @@ Role: **Robert** – właściciel obiektu, decyzje biznesowe, dane oferty, zgoda
 3. Nie aktywuj reguł biznesowych oznaczonych `Open` w `docs/DECISIONS.md` (neutralne domyślne: min. pobyt 1, opłaty 0, brak cen).
 4. **D033/D034:** agent nigdy sam nie publikuje na produkcję, nie zakłada kont, nie kupuje domen, nie wydaje pieniędzy, nie pisze do gości. Publikacja = merge `staging` → `main`, tylko po jawnym potwierdzeniu Roberta lub Konrada w rozmowie. Agent nie merguje PR-ów ręcznie; PR-y do `staging` scala automatycznie GitHub po zielonym CI (job `automerge`), do `main` nigdy.
 5. Sekrety nigdy w repo (D057); `.env.local` lokalnie. `SUPABASE_SERVICE_ROLE_KEY` tylko serwer. PII gości nie trafia do logów.
-6. Przepływ: nowa gałąź od `staging` → PR do `staging` (D068, D075). Zmiany schematu = **nowy** plik w `supabase/migrations` (nie edytuj istniejących); migracje stosuje człowiek ręcznie (D072).
+6. Przepływ: nowa gałąź od `staging` → PR do `staging` (D068, D075). Zmiany schematu = **nowy** plik w `supabase/migrations` (nie edytuj istniejących); migracje stosują się automatycznie przez integrację Supabase z GitHubem (staging przy merge do `staging`, produkcja przy merge do `main`; D072, adnotacja 2026-12-30).
 7. Przed PR: `npm run lint && npm run typecheck && npm run test && npm run build`.
 8. Zmiana decyzji/architektury = aktualizacja `docs/DECISIONS.md` (nowe decyzje dostają kolejne wolne ID po ostatnim w pliku, obecnie po D109; bez rezerwacji D084–D107 – decyzja Konrada 2026-12-03; istniejących decyzji nie przepisuj, zmiany tylko adnotacją z datą).
 

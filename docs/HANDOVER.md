@@ -17,7 +17,7 @@ Wklej Claude odpowiedzi przy numerach pytań (np. „6. Cena: … USD za noc”)
 1. Claude pracuje na gałęzi od `staging` i otwiera PR do `staging` (D075).
 2. Poczekaj na zielone CI, sprawdź efekt na `https://test.sunriseapartmentbatumi.pl` (pomocniczo `test-sunrise-batumi.vercel.app`).
 3. PR do `staging` scala się automatycznie po zielonym CI (§6c, D075); `main`/produkcja – merge wyłącznie człowiek (Ty lub Konrad) po Twojej zgodzie (D033).
-4. Zmiany schematu bazy: Claude dodaje nowy plik migracji; Ty/Konrad wklejacie go w Supabase → SQL Editor (najpierw staging) – `docs/SETUP.md` §6a.
+4. Zmiany schematu bazy: Claude dodaje nowy plik migracji; po merge stosuje się automatycznie (Preview przy `staging`, produkcja przy `main`) – nic nie wklejasz ręcznie, `docs/SETUP.md` §6a.
 
 ## 5. Zatwierdzanie publikacji (produkcja)
 Publikacja = PR `staging` → `main`. Powiedz wprost w rozmowie z Claude: „Zatwierdzam publikację na produkcję (Robert)” i zmerguj PR w GitHub. Claude sam nigdy nie merguje ani nie publikuje (D033). Własna domena, płatne plany i konta – tylko po Twojej zgodzie (D034).

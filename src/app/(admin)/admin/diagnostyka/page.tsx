@@ -162,7 +162,7 @@ export default async function DiagnosticsPage() {
           </tbody>
         </table></div>
       ) : (
-        <p>❌ Brak dziennika zdarzeń (tabela <code>app_events</code>). Jest opcjonalna: wklej migrację <code>20261125100000_app_events.sql</code> w SQL Editor (docs/SETUP.md). Bez niej błędy są tylko w Vercel → Logs (szukaj [db-error], [validation-error], [action-error], [bot-blocked]).</p>
+        <p>❌ Brak dziennika zdarzeń (tabela <code>app_events</code>). Jest opcjonalna: sprawdź, czy migracja <code>20261125100000_app_events.sql</code> zastosowała się automatycznie (Supabase → Database → Migrations, docs/SETUP.md §6a). Bez niej błędy są tylko w Vercel → Logs (szukaj [db-error], [validation-error], [action-error], [bot-blocked]).</p>
       )}
 
       {m.events && (
