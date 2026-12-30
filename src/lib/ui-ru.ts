@@ -1,4 +1,5 @@
 import { apartmentArea } from "@/lib/site";
+import { HOLD_HOURS } from "@/lib/booking/policy";
 import type { uiPl } from "@/lib/ui-strings";
 
 export const uiRu: typeof uiPl = {
@@ -12,11 +13,11 @@ export const uiRu: typeof uiPl = {
   },
   footer: { credits: "Источники и лицензии фотографий" },
   meta: {
-    siteDescription: `Частный апартамент в Батуми, около ${apartmentArea.interiorM2} м² и балкон около ${apartmentArea.balconyM2} м². Вид на Кавказ с 13-го этажа. Узнайте доступные даты.`,
-    guideTitle: "Путеводитель", guideDescription: "Что посмотреть в Батуми — рекомендации хозяина.",
-    contactTitle: "Контакты", contactDescription: "Связь по вопросам проживания в Sunrise Apartment Batumi.",
-    bookingTitle: "Бронирование", bookingDescription: "Забронируйте проживание в апартаменте в Батуми.",
-    statusTitle: "Статус бронирования", photosTitle: "Источники и лицензии фотографий",
+    siteDescription: `Апартамент в Батуми у моря: около ${apartmentArea.interiorM2} м² и балкон, вид с 13-го этажа, район Адлия. Краткосрочная аренда и прямое бронирование онлайн у хозяина.`,
+    guideTitle: "Путеводитель", guideDescription: "Путеводитель по Батуми от хозяина апартамента у моря: что посмотреть, где поесть и как спланировать отдых. Изучите и бронируйте напрямую у хозяина.",
+    contactTitle: "Контакты", contactDescription: "Связь с хозяином апартамента у моря в Батуми по e-mail или WhatsApp. Узнайте свободные даты и забронируйте проживание напрямую у хозяина — без посредников.",
+    bookingTitle: "Бронирование", bookingDescription: `Прямое бронирование апартамента у моря в Батуми: выберите даты и отправьте запрос — мы удержим даты на ${HOLD_HOURS} часов до подтверждения хозяином апартамента.`,
+    statusTitle: "Статус бронирования", photosTitle: "Источники и лицензии фотографий", photosDescription: "Источники и лицензии фотографий на сайте апартамента у моря в Батуми: авторы, типы лицензий и ссылки на оригинальные материалы и визуализации.",
   },
   home: { apartment: "Апартамент", tour: "Фототур по комнатам", seeGuide: "Путеводитель по Батуми →", insuranceNotice: "Важно перед поездкой: обязательное страхование для въезда в Грузию" },
   neighbourhood: {
