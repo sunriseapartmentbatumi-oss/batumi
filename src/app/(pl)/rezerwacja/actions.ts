@@ -2,7 +2,9 @@
 import { batumiDate } from "@/lib/stay-calendar";
 import { siteUrl } from "@/lib/site-url";
 import { bookingSchema, makeReference } from "@/lib/booking/validation";
-import { notifyByEmail, serverClient } from "@/lib/booking/server";
+import { notifyByEmail, sendGuestEmail, serverClient } from "@/lib/booking/server";
+import { buildGuestReceivedEmail, guestEmailEnabled } from "@/lib/booking/guest-email";
+import { contact } from "@/lib/site";
 import { notifyOwnerBySms } from "@/lib/booking/owner-sms";
 import { loadBookingRules } from "@/lib/booking/rules-server";
 import { DEFAULT_RULES } from "@/lib/booking/rules";
@@ -15,7 +17,7 @@ import { botVerdict, clientIp } from "@/lib/booking/guard";
 import { createRateLimiter } from "@/lib/booking/status";
 import { recordEvent } from "@/lib/events";
 import { formatHold } from "@/lib/booking/status";
-import { localeFromForm, translateServerMessage } from "@/lib/i18n";
+import { localeFromForm, routePath, translateServerMessage } from "@/lib/i18n";
 
 export type BookingState = {
   ok?: boolean;
@@ -127,19 +129,45 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
   }
   await recordEvent("booking_success", "submitBooking");
   const detail = typeof created.data === "string" ? `\nOtwórz zgłoszenie w panelu: ${siteUrl()}/admin/rezerwacje/${created.data}` : "";
-  const [mail, sms] = await Promise.all([
+  const [mail, sms, guestMail] = await Promise.all([
     notifyByEmail(
       `Nowe zapytanie o rezerwację ${reference}`,
       `Numer zgłoszenia: ${reference}\n${v.first_name} ${v.last_name}, ${v.email}, ${v.phone}\n${v.check_in} – ${v.check_out}, dorośli: ${v.adults}, dzieci: ${v.children}\nBlokada do ${formatHold(holdExpiresAt)}.${detail}`,
     ),
     notifyOwnerBySms(`Sunrise Batumi: nowe zapytanie ${reference}, ${v.check_in} - ${v.check_out}. Otworz e-mail lub panel rezerwacji.`),
+    sendReceivedEmail({
+      id: typeof created.data === "string" ? created.data : null, reference, firstName: v.first_name, email: v.email,
+      checkIn: v.check_in, checkOut: v.check_out, adults: v.adults, children: v.children, locale: guestLocale,
+    }),
   ]);
+  if (guestMail && !guestMail.sent) {
+    console.error("[email-error]", JSON.stringify({ operation: "sendReceivedEmail", reason: guestMail.reason }));
+    await recordEvent("email_error", "sendReceivedEmail", { reason: guestMail.reason });
+  }
   if (!mail.sent && !mail.reason.startsWith("Brak zmiennych")) await recordEvent("email_error", "notifyByEmail", { reason: mail.reason });
   if (sms && !sms.sent) {
     console.error("[sms-error]", JSON.stringify({ operation: "notifyOwnerBySms", reason: sms.reason }));
     await recordEvent("sms_error", "notifyOwnerBySms", { reason: sms.reason });
   }
   return { ok: true, reference, summary: { check_in: v.check_in, check_out: v.check_out, adults: v.adults, children: v.children, holdExpiresAt } };
+}
+
+// Błąd wysyłki nie cofa rezerwacji. Klucz idempotencji chroni przed dublem przy ponowieniu.
+async function sendReceivedEmail(i: {
+  id: string | null; reference: string; firstName: string; email: string; checkIn: string; checkOut: string;
+  adults: number; children: number; locale: "pl" | "en" | "ru";
+}) {
+  if (!guestEmailEnabled(process.env)) return null;
+  try {
+    const mail = buildGuestReceivedEmail({
+      reference: i.reference, firstName: i.firstName, checkIn: i.checkIn, checkOut: i.checkOut,
+      adults: i.adults, children: i.children, holdHours: HOLD_HOURS, locale: i.locale,
+      statusUrl: `${siteUrl()}${routePath("status", i.locale)}`,
+    });
+    return await sendGuestEmail(i.email, mail, { replyTo: contact.email, idempotencyKey: `booking-received/${i.id ?? i.reference}` });
+  } catch (e) {
+    return { sent: false as const, reason: e instanceof Error ? e.message : "exception" };
+  }
 }
 
 function localize(state: BookingState, formData: FormData): BookingState {

@@ -28,7 +28,7 @@ Kolumny: ID · zdarzenie/wyzwalacz · odbiorca · kanał · timing · język · 
 
 | ID | Wyzwalacz | Kanał | Timing | Język | Status | Plik | Treść/szablon |
 |---|---|---|---|---|---|---|---|
-| G1 | Zapytanie złożone – oczekuje (potwierdzenie przyjęcia) | e-mail | od razu | – | PROPOZYCJA | – | Brak. Dziś gość widzi tylko ekran po wysłaniu i `/rezerwacja/status`; mail nie jest wysyłany |
+| G1 | Zgłoszenie rezerwacji przyjęte – oczekuje (potwierdzenie przyjęcia) | e-mail | od razu po zapisie rezerwacji `pending_payment`, w tle obok H1; błąd wysyłki nie cofa rezerwacji (`email_error`) | PL/EN/RU wg języka formularza (inne → EN) | W KODZIE (wymaga `GUEST_EMAIL_ENABLED`; DO ZATWIERDZENIA PRZEZ ROBERTA – treść) | `src/lib/booking/guest-email.ts` (`buildGuestReceivedEmail`), `src/app/(pl)/rezerwacja/actions.ts` | numer zgłoszenia, termin, goście, informacja że to prośba oczekująca na potwierdzenie, blokada terminu (czas: §1), że po potwierdzeniu przyjdzie mail ze szczegółami, link do statusu, kontakt. Klucz idempotencji Resend `booking-received/<id>` (bez nowej kolumny) |
 | G2 | Rezerwacja potwierdzona ręcznie przez właściciela | e-mail | w chwili potwierdzenia w `/admin` (jednokrotnie, `confirmation_email_sent_at`) | PL/EN wg `guest_locale` (RU → EN) | W KODZIE | `src/lib/booking/guest-email.ts`, `src/app/(admin)/admin/rezerwacje/actions.ts` | numer, daty, godziny zameldowania/wymeldowania, kontakt, link do statusu |
 | G3 | Anulowanie / wygaśnięcie blokady | e-mail | – | – | PROPOZYCJA | – | Brak szablonu; status widoczny na `/rezerwacja/status` |
 | G4 | Zaliczka – prośba o wpłatę | e-mail | po potwierdzeniu, termin wg §1 | – | PROPOZYCJA | – | Brak szablonu i flow płatności (D011 Open) |
