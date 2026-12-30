@@ -4,7 +4,7 @@ import { canTransition, idSchema } from "@/lib/admin/logic";
 import { STATUS_LABELS } from "@/lib/admin/reports";
 import { requireAdmin } from "@/lib/admin/session";
 import { guestEmailEnabled } from "@/lib/booking/guest-email";
-import { formatHold } from "@/lib/booking/status";
+import { formatDateTime } from "@/lib/format-datetime";
 import type { ReservationStatus } from "@/types/database";
 import { PaymentsSection } from "@/components/admin/payments-section";
 import type { ReservationPayment } from "@/types/database";
@@ -54,13 +54,13 @@ export default async function ReservationDetail({ params, searchParams }: {
     ["E-mail", r.guest_email],
     ["Telefon", r.guest_phone],
     ["Wiadomość", r.guest_message ?? "—"],
-    ["Zgody (wersje regulaminu / polityki)", `${r.terms_version} / ${r.privacy_version}; zaakceptowano: ${r.terms_accepted_at}`],
-    ["Blokada terminu do", r.hold_expires_at ? formatHold(r.hold_expires_at) : "—"],
-    ["Utworzono", r.created_at],
-    ["Potwierdzono", r.confirmed_at ?? "—"],
-    ["E-mail potwierdzający", r.confirmation_email_sent_at ? formatHold(r.confirmation_email_sent_at) : status === "confirmed" ? (canSendConfirmation ? "Do wysłania" : "Wysyłka nieaktywna") : "—"],
-    ["Anulowano", r.cancelled_at ?? "—"],
-    ["Zakończono", r.completed_at ?? "—"],
+    ["Zgody (wersje regulaminu / polityki)", `${r.terms_version} / ${r.privacy_version}; zaakceptowano: ${formatDateTime(r.terms_accepted_at)}`],
+    ["Blokada terminu do", formatDateTime(r.hold_expires_at)],
+    ["Utworzono", formatDateTime(r.created_at)],
+    ["Potwierdzono", formatDateTime(r.confirmed_at)],
+    ["E-mail potwierdzający", r.confirmation_email_sent_at ? formatDateTime(r.confirmation_email_sent_at) : status === "confirmed" ? (canSendConfirmation ? "Do wysłania" : "Wysyłka nieaktywna") : "—"],
+    ["Anulowano", formatDateTime(r.cancelled_at)],
+    ["Zakończono", formatDateTime(r.completed_at)],
   ];
   return (
     <main>

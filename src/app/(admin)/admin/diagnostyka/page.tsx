@@ -2,6 +2,7 @@ import { serverClient } from "@/lib/booking/server";
 import { adminHint, classifyDbError } from "@/lib/diagnostics";
 import { requireAdmin } from "@/lib/admin/session";
 import { countSince, funnel, recentErrors, type EventRow } from "@/lib/metrics";
+import { formatDateTime } from "@/lib/format-datetime";
 import { TestEmailButton } from "./test-email";
 
 export const dynamic = "force-dynamic";
@@ -116,7 +117,7 @@ export default async function DiagnosticsPage() {
       <h2>Przypomnienia o zameldowaniu (cron)</h2>
       {m.events ? (
         lastCron ? (
-          <p>Ostatnie uruchomienie: {new Date(lastCron.created_at).toLocaleString("pl-PL", { timeZone: "Asia/Tbilisi" })} – <code>{JSON.stringify(lastCron.detail ?? {})}</code></p>
+          <p>Ostatnie uruchomienie: {formatDateTime(lastCron.created_at)} – <code>{JSON.stringify(lastCron.detail ?? {})}</code></p>
         ) : <p>Brak zapisanych uruchomień (cron działa tylko na Production i wymaga CRON_SECRET; wysyła tylko przy GUEST_EMAIL_ENABLED=true).</p>
       ) : <p>Historia uruchomień wymaga tabeli <code>app_events</code>; sprawdź Vercel → Logs.</p>}
 
@@ -146,7 +147,7 @@ export default async function DiagnosticsPage() {
           {errors.length === 0 ? <p>Brak błędów w ostatnich 30 dniach.</p> : (
             <ul>
               {errors.map((e, i) => (
-                <li key={i}>{new Date(e.created_at).toLocaleString("pl-PL", { timeZone: "Asia/Tbilisi" })} – <strong>{e.kind}</strong> ({e.operation}) <code>{JSON.stringify(e.detail ?? {})}</code></li>
+                <li key={i}>{formatDateTime(e.created_at)} – <strong>{e.kind}</strong> ({e.operation}) <code>{JSON.stringify(e.detail ?? {})}</code></li>
               ))}
             </ul>
           )}
