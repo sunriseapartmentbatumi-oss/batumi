@@ -9,6 +9,6 @@ describe("admin bar", () => {
     expect(isActive("/admin/blokady", "/admin/rezerwacje")).toBe(false);
   });
   it("zawiera wszystkie pozycje nawigacji", () => {
-    expect(adminLinks.map((l) => l.label)).toEqual(["Panel", "Rezerwacje", "Kalendarz", "Blokady", "Apartament", "Kopia danych", "Diagnostyka"]);
+    expect(adminLinks.map((l) => l.label)).toEqual(["Panel", "Rezerwacje", "Kalendarz", "Blokady", "Apartament", "Opinie", "Kopia danych", "Diagnostyka"]);
   });
 });
