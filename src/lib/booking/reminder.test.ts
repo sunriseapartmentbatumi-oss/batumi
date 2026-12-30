@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildReminderEmail, isCronAuthorized, localDate, parseReminderDays, reminderWindow, runReminders, type ReminderRow } from "./reminder";
+import { buildHostAlert, buildReminderEmail, isCronAuthorized, localDate, parseHostAlertDays, parseReminderDays, reminderWindow, runHostAlerts, runReminders, type ReminderRow } from "./reminder";
 
 describe("autoryzacja crona", () => {
   it("wymaga poprawnego Bearer", () => {
@@ -12,11 +12,14 @@ describe("autoryzacja crona", () => {
 });
 
 describe("okno przypomnień", () => {
-  it("domyślnie 3 dni, poprawne wartości i czas Batumi", () => {
-    expect(parseReminderDays(undefined)).toBe(3);
+  it("domyślnie 21 dni (gość) i 14 dni (gospodarz), poprawne wartości i czas Batumi", () => {
+    expect(parseReminderDays(undefined)).toBe(21);
+    expect(parseHostAlertDays(undefined)).toBe(14);
+    expect(parseHostAlertDays("7")).toBe(7);
     expect(parseReminderDays("5")).toBe(5);
-    expect(parseReminderDays("0")).toBe(3);
-    expect(parseReminderDays("abc")).toBe(3);
+    expect(parseReminderDays("0")).toBe(21);
+    expect(parseReminderDays("abc")).toBe(21);
+    expect(parseReminderDays("61")).toBe(21);
     // 21:00 UTC = 01:00 następnego dnia w Batumi (UTC+4)
     const now = new Date("2099-03-01T21:00:00Z");
     expect(localDate(now)).toBe("2099-03-02");
@@ -24,7 +27,7 @@ describe("okno przypomnień", () => {
   });
 });
 
-const row: ReminderRow = { id: "1", reference: "BAT-ABCD2345", guest_first_name: "<b>Jan</b>", guest_email: "jan@example.com", check_in: "2099-03-04", check_out: "2099-03-06", adults_count: 2, children_count: 0 };
+const row: ReminderRow = { id: "1", reference: "BAT-ABCD2345", guest_first_name: "<b>Jan</b>", guest_email: "jan@example.com", check_in: "2099-03-04", check_out: "2099-03-06", adults_count: 2, children_count: 0, guest_locale: "pl" };
 
 describe("szablon przypomnienia", () => {
   it("zawiera dane, markery i escapuje HTML", () => {
@@ -48,6 +51,33 @@ function fakeDb(rows: ReminderRow[], updates: string[]) {
   };
   return { from: () => q };
 }
+
+describe("język maila przypomnienia", () => {
+  it("PL/EN/RU wg guest_locale, inne i brak → EN", () => {
+    expect(buildReminderEmail({ ...row, guest_locale: "pl" }, null).subject).toContain("Przypomnienie");
+    expect(buildReminderEmail({ ...row, guest_locale: "en" }, null).subject).toContain("reminder");
+    expect(buildReminderEmail({ ...row, guest_locale: "ru" }, null).subject).toContain("Напоминание");
+    expect(buildReminderEmail({ ...row, guest_locale: "de" }, null).subject).toContain("reminder");
+    expect(buildReminderEmail({ ...row, guest_locale: null }, null).subject).toContain("reminder");
+  });
+});
+
+describe("runHostAlerts", () => {
+  const opts = { now: new Date("2099-03-01T06:00:00Z"), days: 14 };
+  it("alert bez danych kontaktowych gościa, znacznik tylko po sukcesie", () => {
+    const m = buildHostAlert(row, 14);
+    expect(m.text).toContain("BAT-ABCD2345");
+    expect(m.text + m.sms).not.toContain("jan@example.com");
+  });
+  it("oznacza tylko wysłane", async () => {
+    const updates: string[] = [];
+    const rows = [{ ...row, id: "a" }, { ...row, id: "b" }];
+    const notify = vi.fn(async () => notify.mock.calls.length === 1);
+    const r = await runHostAlerts(fakeDb(rows, updates), notify, opts);
+    expect(r).toEqual({ due: 2, sent: 1, failed: 1 });
+    expect(updates).toEqual(["a"]);
+  });
+});
 
 describe("runReminders", () => {
   const opts = { now: new Date("2099-03-01T06:00:00Z"), days: 3, statusUrl: null };

@@ -113,8 +113,10 @@ async function handle(_prev: BookingState, formData: FormData): Promise<BookingS
     p_privacy_version: LEGAL_VERSION,
     p_hold_minutes: HOLD_MINUTES,
   };
-  // Kolumna gościa obsługuje PL/EN; rosyjski interfejs korzysta z maila EN (bez migracji).
-  let created = await db.rpc("create_pending_reservation", { ...args, p_guest_locale: locale === "pl" ? "pl" : "en" });
+  // RU wymaga migracji 20261230130000; przed nią (naruszenie CHECK) zapisujemy EN.
+  const guestLocale = locale === "pl" ? "pl" : locale === "ru" ? "ru" : "en";
+  let created = await db.rpc("create_pending_reservation", { ...args, p_guest_locale: guestLocale });
+  if (created.error?.code === "23514" && guestLocale === "ru") created = await db.rpc("create_pending_reservation", { ...args, p_guest_locale: "en" });
   // Przed zastosowaniem migracji działa dotychczasowe API. Ponawiamy tylko przy braku nowego podpisu.
   if (created.error?.code === "PGRST202") created = await db.rpc("create_pending_reservation", args);
   const { error } = created;
