@@ -26,7 +26,7 @@ Czas na zaliczkę, jej wysokość i termin dopłaty pozostają propozycjami dla 
 | Stripe | Gruzji nie ma na liście krajów obsługiwanych (`stripe.com/global`, sprawdzone 2026-12-03: brak Georgia). Możliwy tylko przez podmiot w kraju obsługiwanym (np. UE) | ✅ lista; ⚠️ szczegóły podmiotu UE |
 | PayPal | W Gruzji raczej tylko wysyłanie płatności, brak odbierania; źródła niezgodne | ⚠️ |
 | Revolut (Business/płatności online) | Niedostępny dla podmiotu z Gruzji | ⚠️ |
-| Polskie bramki (Przelewy24, PayU, Tpay) | Wymagają podmiotu zarejestrowanego w PL (KYC, konto PLN) | ⚠️ (do potwierdzenia u dostawcy) |
+| Polskie bramki (Przelewy24, PayU, Tpay) | Wymagają podmiotu zarejestrowanego w PL (KYC, konto PLN; rozliczenia w USD wg D140 to dodatkowy punkt do sprawdzenia u dostawcy) | ⚠️ (do potwierdzenia u dostawcy) |
 | Flitt (TBC) | Gruzińska bramka kartowa | ⚠️ dostępność, prowizje, wymagania, waluty |
 | Bank of Georgia – iPay | Gruzińska bramka kartowa | ⚠️ jw. |
 | Payze | Gruzińska bramka/agregator | ⚠️ jw. |

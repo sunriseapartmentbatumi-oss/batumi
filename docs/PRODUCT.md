@@ -50,7 +50,7 @@ Podział na fazy: elementy publicznej strony niezwiązane z kalendarzem i płatn
 Termin jest niedostępny, jeśli koliduje z potwierdzoną rezerwacją, aktywną rezerwacją oczekującą na płatność albo blokadą administratora. Dostępność jest ponownie sprawdzana transakcyjnie po stronie serwera przed utworzeniem blokady.
 
 ### Cennik
-MVP obsługuje podstawową cenę za noc, ceny sezonowe, zatwierdzone opłaty obowiązkowe i snapshot ceny rezerwacji. Waluta początkowa: PLN. Rabaty, podatki, dopłaty, zaliczka i inne reguły są aktywowane dopiero po formalnej decyzji w `DECISIONS.md` i zmianie `REQUIREMENTS.md`.
+MVP obsługuje podstawową cenę za noc, ceny sezonowe, zatwierdzone opłaty obowiązkowe i snapshot ceny rezerwacji. Waluta rozliczeń: USD (D140). Rabaty, podatki, dopłaty, zaliczka i inne reguły są aktywowane dopiero po formalnej decyzji w `DECISIONS.md` i zmianie `REQUIREMENTS.md`.
 
 ### Rezerwacja i płatność
 1. Wybór terminu i liczby osób.
