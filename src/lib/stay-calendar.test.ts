@@ -81,6 +81,14 @@ describe("kalendarz pobytu", () => {
     expect(h["2027-03-09"].find(x=>x.country==="AE")?.kind).toBe("indicative");
     expect(holidaysForYear(2028)["2028-10-12"]).toBeUndefined();
   });
+  it("rozróżnia dziewięć ogólnokrajowych i jedenaście regionalnych świąt Niemiec w 2027", () => {
+    const h = holidaysForYear(2027);
+    const de = Object.values(h).flat().filter(x => x.country === "DE");
+    expect(de.filter(x => !x.kind)).toHaveLength(9);
+    expect(de.filter(x => x.kind === "regional")).toHaveLength(11);
+    expect(h["2027-10-03"].find(x=>x.country==="DE")?.native).toBe("Tag der Deutschen Einheit");
+    expect(h["2027-11-17"].find(x=>x.country==="DE")?.kind).toBe("regional");
+  });
   it("rozkłady uwzględniają wyjątki i lokalne godziny", () => {
     expect(flightsForDay("2027-01-05").find(x=>x.route==="KTW-KUT")?.arrival).toBe("12:10");
     expect(flightsForDay("2027-01-14").some(x=>x.route==="KTW-KUT")).toBe(false);

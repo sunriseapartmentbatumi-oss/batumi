@@ -1,7 +1,7 @@
 import type { Locale } from "./languages";
 import { languageInfo } from "./languages";
 
-export const holidayCountries = ["PL","GE","GB","RU","UA","ES","TR","IL","SA","AE"] as const;
+export const holidayCountries = ["PL","GE","GB","RU","UA","ES","TR","IL","SA","AE","DE"] as const;
 export type HolidayCountry = typeof holidayCountries[number];
 export type Holiday = {country:HolidayCountry|"GE-admin";pl:string;en:string;ru:string;native?:string;kind?:"regional"|"observed"|"half-day"|"indicative"|"observance"};
 export const holidaySources: Record<HolidayCountry,string> = {
@@ -14,12 +14,13 @@ export const holidaySources: Record<HolidayCountry,string> = {
  TR:"https://istanbulftreah.saglik.gov.tr/TR-1652483/2027-saglik-takvimi.html",
  IL:"https://www.gov.il/BlobFolder/policy/calendar_2027/he/calendar_2027.pdf",
  SA:"https://www.hrsd.gov.sa/sites/default/files/2025-12/awareness-guide-on-the-rights-and-duties-of-employers-and-workers.pdf",
- AE:"https://u.ae/information-and-services/public-holidays-and-religious-affairs/public-holidays"
+ AE:"https://u.ae/information-and-services/public-holidays-and-religious-affairs/public-holidays",
+ DE:"https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314"
 };
 export function countryForHoliday(h:Holiday):HolidayCountry {return h.country==="GE-admin"?"GE":h.country;}
 export function holidayName(h:Holiday,locale:Locale) {
  const name=locale==="pl"?h.pl:locale==="ru"?h.ru:h.native&&(languageInfo[locale].country===countryForHoliday(h)||(locale==="ar"&&(h.country==="SA"||h.country==="AE")))?h.native:h.en;
- const suffix=h.kind?({regional:["regionalne","regional","региональный"],observed:["dzień zastępczy","substitute day","перенос"],"half-day":["pół dnia","half day","полдня"],indicative:["orientacyjnie","estimated","ориентировочно"],observance:["obchody","observance","памятная дата"]}[h.kind][locale==="pl"?0:locale==="ru"?2:1]):"";
+ const suffix=h.kind && locale==="de" ? ({regional:"regional",observed:"Ersatzfeiertag","half-day":"halber Tag",indicative:"voraussichtlich",observance:"Gedenktag"}[h.kind]) : h.kind?({regional:["regionalne","regional","региональный"],observed:["dzień zastępczy","substitute day","перенос"],"half-day":["pół dnia","half day","полдня"],indicative:["orientacyjnie","estimated","ориентировочно"],observance:["obchody","observance","памятная дата"]}[h.kind][locale==="pl"?0:locale==="ru"?2:1]):"";
  return name+(suffix?" ("+suffix+")":"");
 }
 export function holidaysForFilter(holidays: readonly Holiday[],filter:HolidayCountry|"all"|"none") {return holidays.filter(h=>filter==="all"||countryForHoliday(h)===filter);}
@@ -34,6 +35,30 @@ export function additionalHolidays2027():Record<string,Holiday[]> {
    for(const date of md.split(" ")) (result["2027-"+date]??=[]).push({country,pl,en,ru:country==="RU"?(native??en):en,native,kind});
   }
  }
+ // Bundesbank: Feiertagskalender 2027; Feiertagsgesetz Brandenburg (§2)
+ // ergänzt Ostersonntag/Pfingstsonntag, Stadt Augsburg: Hohes Friedensfest.
+ rows("DE",[
+ ["01-01","Nowy Rok","New Year's Day","Neujahr"],
+ ["03-26","Wielki Piątek","Good Friday","Karfreitag"],
+ ["03-29","Poniedziałek Wielkanocny","Easter Monday","Ostermontag"],
+ ["05-01","Święto Pracy","Labour Day","Tag der Arbeit"],
+ ["05-06","Wniebowstąpienie Pańskie","Ascension Day","Christi Himmelfahrt"],
+ ["05-17","Poniedziałek Zielonoświątkowy","Whit Monday","Pfingstmontag"],
+ ["10-03","Dzień Jedności Niemiec","German Unity Day","Tag der Deutschen Einheit"],
+ ["12-25","Boże Narodzenie","Christmas Day","1. Weihnachtsfeiertag"],
+ ["12-26","Drugi dzień Bożego Narodzenia","Boxing Day","2. Weihnachtsfeiertag"],
+ ["01-06","Trzech Króli (Badenia-Wirtembergia, Bawaria, Saksonia-Anhalt)","Epiphany (Baden-Württemberg, Bavaria, Saxony-Anhalt)","Heilige Drei Könige (Baden-Württemberg, Bayern, Sachsen-Anhalt)","regional"],
+ ["03-08","Dzień Kobiet (Berlin, Meklemburgia-Pomorze Przednie)","International Women's Day (Berlin, Mecklenburg-Western Pomerania)","Internationaler Frauentag (Berlin, Mecklenburg-Vorpommern)","regional"],
+ ["03-28","Wielkanoc (Brandenburgia)","Easter Sunday (Brandenburg)","Ostersonntag (Brandenburg)","regional"],
+ ["05-16","Zielone Świątki (Brandenburgia)","Whit Sunday (Brandenburg)","Pfingstsonntag (Brandenburg)","regional"],
+ ["05-27","Boże Ciało (wybrane landy i gminy)","Corpus Christi (selected states and municipalities)","Fronleichnam (ausgewählte Länder und Gemeinden)","regional"],
+ ["08-08","Święto Pokoju (Augsburg)","Peace Festival (Augsburg)","Hohes Friedensfest (Augsburg)","regional"],
+ ["08-15","Wniebowzięcie NMP (Saara i wybrane gminy Bawarii)","Assumption (Saarland and some Bavarian municipalities)","Mariä Himmelfahrt (Saarland und einige Gemeinden in Bayern)","regional"],
+ ["09-20","Światowy Dzień Dziecka (Turyngia)","World Children's Day (Thuringia)","Weltkindertag (Thüringen)","regional"],
+ ["10-31","Święto Reformacji (wybrane landy)","Reformation Day (selected states)","Reformationstag (ausgewählte Bundesländer)","regional"],
+ ["11-01","Wszystkich Świętych (wybrane landy)","All Saints' Day (selected states)","Allerheiligen (ausgewählte Bundesländer)","regional"],
+ ["11-17","Dzień Pokuty i Modlitwy (Saksonia)","Day of Repentance and Prayer (Saxony)","Buß- und Bettag (Sachsen)","regional"],
+ ]);
  rows("GB",[
  ["01-01","Nowy Rok","New Year's Day"],
  ["01-04","Wolne za 2 stycznia (Szkocja)","2 January substitute (Scotland)",undefined,"regional"],
