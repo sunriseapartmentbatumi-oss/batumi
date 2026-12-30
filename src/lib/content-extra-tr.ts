@@ -8,7 +8,7 @@ export const tr: ContentCopy = {
     "3 yetişkin veya 2 yetişkin ve 2 çocuk",
   ],
   space: [
-    "Yaklaşık {area} m² iç mekâna yaklaşık {balcony} m² balkon da dahildir. 200 × 220 cm yatak bulunan uyku alanı, hareketli dikey ahşap çıtalı bölmeyle oturma alanından ayrılabilir. Açılır kanepe bir yetişkin veya en fazla iki çocuk için uygundur.",
+    "Yaklaşık {area} m² iç mekâna yaklaşık {balcony} m² büyüklüğünde bir balkon da eşlik eder. 200 × 220 cm yatak bulunan uyku alanı, hareketli dikey ahşap çıtalı bölmeyle oturma alanından ayrılabilir. Açılır kanepe bir yetişkin veya en fazla iki çocuk için uygundur.",
     "Balkondan Kafkas Dağları, görüş iyi olduğunda karlı zirveleri de görülebilir. Manzara Batum'un gelişen yapılaşmasını da kapsar; çevrede inşaat çalışmaları sürmektedir.",
     "Deniz ve plaj binadan kuş uçuşu yaklaşık 200 m uzaklıktadır.",
   ],
