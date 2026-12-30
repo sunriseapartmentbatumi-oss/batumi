@@ -15,7 +15,7 @@ Statusy wdrożenia: **W KODZIE** – działa na staging; **PROPOZYCJA** – brak
 | Termin wpłaty zaliczki | **3 dni** od potwierdzenia | jw. | PROPOZYCJA |
 | Termin dopłaty reszty | **14 dni** przed przyjazdem | jw. | PROPOZYCJA |
 | Zwrot przy anulowaniu | do **14 dni** przed przyjazdem | jw. | PROPOZYCJA (D013 Open, pyt. 38) |
-| Godzina cron (przypomnienia) | 06:00 UTC | `vercel.json` | tylko Production; Hobby: 1×/dzień |
+| Godzina cron (przypomnienia) | 06:00 UTC | `vercel.json` (`schedules.przypomnienia`) | automatycznie tylko Production (kod pomija Preview); Hobby: jitter do 15 min |
 | Waluta kwot | USD | `src/lib/currency.ts` (D140) | |
 
 Wiadomości wychodzą do gościa tylko przy `GUEST_EMAIL_ENABLED=true` i `BOOKING_FROM_EMAIL` z własnej zweryfikowanej domeny (D077/D078, SETUP §6e).
