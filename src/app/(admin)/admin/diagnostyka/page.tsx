@@ -93,6 +93,8 @@ export default async function DiagnosticsPage() {
   const f30 = m.events ? funnel(m.events, 30 * DAY) : null;
   const lastCron = m.events?.find((e) => e.kind === "cron_reminders");
   const lastExpire = m.events?.find((e) => e.kind === "cron_expire");
+  const lastMonthly = m.events?.find((e) => e.kind === "cron_monthly_stats");
+  const lastDigest = m.events?.find((e) => e.kind === "cron_pending_digest");
   const errors = m.events ? recentErrors(m.events) : [];
   return (
     <main>
@@ -127,6 +129,20 @@ export default async function DiagnosticsPage() {
         lastExpire ? (
           <p>Ostatnie uruchomienie: {formatDateTime(lastExpire.created_at)} – <code>{JSON.stringify(lastExpire.detail ?? {})}</code></p>
         ) : <p>Brak zapisanych uruchomień (schedule działa automatycznie tylko na Production i wymaga CRON_SECRET; wygasanie leniwe działa nadal).</p>
+      ) : <p>Historia uruchomień wymaga tabeli <code>app_events</code>; sprawdź Vercel → Logs.</p>}
+
+      <h2>Statystyki miesięczne dla administratora (schedule)</h2>
+      {m.events ? (
+        lastMonthly ? (
+          <p>Ostatnia wysyłka: {formatDateTime(lastMonthly.created_at)} – <code>{JSON.stringify(lastMonthly.detail ?? {})}</code></p>
+        ) : <p>Brak zapisanych wysyłek (mail idzie ostatniego dnia miesiąca, tylko Production; wymaga CRON_SECRET, RESEND_API_KEY, BOOKING_NOTIFY_EMAIL i BOOKING_FROM_EMAIL).</p>
+      ) : <p>Historia uruchomień wymaga tabeli <code>app_events</code>; sprawdź Vercel → Logs.</p>}
+
+      <h2>Oczekujące rezerwacje – dzienny mail dla administratora (schedule)</h2>
+      {m.events ? (
+        lastDigest ? (
+          <p>Ostatnie uruchomienie: {formatDateTime(lastDigest.created_at)} – <code>{JSON.stringify(lastDigest.detail ?? {})}</code></p>
+        ) : <p>Brak zapisanych uruchomień (schedule działa automatycznie tylko na Production; mail idzie tylko, gdy są oczekujące rezerwacje).</p>
       ) : <p>Historia uruchomień wymaga tabeli <code>app_events</code>; sprawdź Vercel → Logs.</p>}
 
       <h2>Metryki rezerwacji</h2>
