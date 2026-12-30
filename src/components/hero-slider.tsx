@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
-import { getHeroArt } from "@/lib/hero-art";
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { getHeroArt, heroControls, heroIsPaused, nextHeroIndex } from "@/lib/hero-art";
 import { AmbientMusic } from "./ambient-music";
 import { getUi, routePath, type Locale } from "@/lib/i18n";
 
@@ -13,41 +13,47 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
   const slides = getHeroArt(locale);
   const ui = getUi(locale).hero;
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [manualPause, setManualPause] = useState(false);
+  const labels = heroControls[locale];
+  // null respects the system preference until the visitor explicitly chooses playback.
+  const [manualPause, setManualPause] = useState<boolean | null>(null);
   const [reduced, setReduced] = useState(true);
   const [touchX, setTouchX] = useState<number | null>(null);
   const n = slides.length;
+  const isPaused = heroIsPaused(manualPause, reduced);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
     const on = () => setReduced(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", on);
+      return () => mq.removeEventListener("change", on);
+    }
+    // Older Safari uses the legacy MediaQueryList API.
+    mq.addListener(on);
+    return () => mq.removeListener(on);
   }, []);
 
   useEffect(() => {
-    if (paused || manualPause || reduced || n < 2) return;
-    const t = setInterval(() => setI((v) => (v + 1) % n), INTERVAL_MS);
-    return () => clearInterval(t);
-  }, [paused, manualPause, reduced, n]);
+    if (isPaused || n < 2) return;
+    // Give each newly selected slide a full interval, including manual navigation.
+    const t = setTimeout(() => setI((v) => nextHeroIndex(v, 1, n)), INTERVAL_MS);
+    return () => clearTimeout(t);
+  }, [isPaused, i, n]);
 
-  const go = (d: number) => setI((v) => (v + d + n) % n);
+  const go = (d: number) => setI((v) => nextHeroIndex(v, d, n));
+  const onArrowKey = (e: KeyboardEvent) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    go(e.key === "ArrowLeft" ? -1 : 1);
+  };
 
   return (
     <>
     <header
       className="hero hero-slider"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") go(-1);
-        if (e.key === "ArrowRight") go(1);
-      }}
       onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+      onTouchCancel={() => setTouchX(null)}
       onTouchEnd={(e) => {
         if (touchX === null) return;
         const dx = e.changedTouches[0].clientX - touchX;
@@ -55,10 +61,10 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
         setTouchX(null);
       }}
       role="region"
-      aria-roledescription={ui.roleDescription}
-      aria-label={ui.label}
+      aria-roledescription={labels.role}
+      aria-label={labels.label}
     >
-      <div className="hero-slides" aria-live={paused || reduced ? "polite" : "off"}>
+      <div className="hero-slides" aria-live={isPaused ? "polite" : "off"}>
         {slides.map((p, idx) => (
           <picture key={p.file}>
             {p.portrait && (
@@ -88,22 +94,22 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
     <div className="hero-toolbar">
       <p className="hero-credit">{locale === "ru" ? "Художественные иллюстрации ИИ, вдохновлённые Батуми, — не документальные фотографии" : locale !== "pl" ? "Artistic AI illustrations inspired by Batumi — not documentary photographs" : "Artystyczne ilustracje AI inspirowane Batumi — nie fotografie dokumentalne"}{" · "}<Link href={routePath("photos", locale)}>{ui.attribution}</Link></p>
       <AmbientMusic locale={locale} />
-      <div className="hero-controls">
-        <button type="button" className="hero-arrow" aria-label={ui.prev} onClick={() => go(-1)}>‹</button>
-        <button type="button" className="hero-pause" aria-pressed={manualPause} onClick={() => setManualPause((value) => !value)}>{manualPause ? (locale === "ru" ? "Возобновить слайды" : locale !== "pl" ? "Play slides" : "Wznów slajdy") : (locale === "ru" ? "Приостановить слайды" : locale !== "pl" ? "Pause slides" : "Zatrzymaj slajdy")}</button>
+      <div className="hero-controls" dir="ltr" onKeyDown={onArrowKey}>
+        <button type="button" className="hero-arrow" aria-label={labels.prev} onClick={() => go(-1)}>‹</button>
+        <button type="button" dir="auto" className="hero-pause" onClick={() => setManualPause(!isPaused)}>{isPaused ? labels.play : labels.pause}</button>
         <div className="hero-dots">
           {slides.map((p, idx) => (
             <button
               key={p.file}
               type="button"
               className="hero-dot"
-              aria-label={ui.dot(idx + 1, n)}
+              aria-label={`${labels.slide} ${idx + 1}/${n}`}
               aria-current={idx === i ? "true" : undefined}
               onClick={() => setI(idx)}
             />
           ))}
         </div>
-        <button type="button" className="hero-arrow" aria-label={ui.next} onClick={() => go(1)}>›</button>
+        <button type="button" className="hero-arrow" aria-label={labels.next} onClick={() => go(1)}>›</button>
       </div>
     </div>
     </>
