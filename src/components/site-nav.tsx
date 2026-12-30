@@ -8,6 +8,8 @@ import { getUi, routePath, sectionPath, switchLocation, locales, type Locale } f
 import { languageInfo } from "@/lib/languages";
 import { extraText } from "@/lib/extra-translations";
 import { CountryFlag } from "./country-flag";
+import { getExchangeUi } from "@/lib/exchange-ui";
+import { getInternationalInfo } from "@/lib/international-info";
 
 function LanguageLink({ locale, pathname, hash, onClick, query = "" }: { locale: Locale; pathname: string; hash: string; onClick: () => void; query?: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -45,6 +47,8 @@ export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo
     { href: sectionPath("okolica", locale), label: ui.nav.area },
     { href: sectionPath("atrakcje", locale), label: ui.nav.guide },
     { href: sectionPath("ubezpieczenie", locale), label: ui.nav.insurance },
+    { href: sectionPath("kantor", locale), label: getExchangeUi(locale).title },
+    { href: sectionPath("informacje-miedzynarodowe", locale), label: getInternationalInfo(locale).title },
     { href: routePath("contact", locale), label: ui.nav.contact },
   ];
   const bookingHref = routePath("booking", locale);
