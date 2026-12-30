@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CountryFlag } from "./country-flag";
 import { holidayCountries, holidaySources, holidaysForFilter, holidayName, countryForHoliday, type HolidayCountry } from "@/lib/holiday-data";
 import { languageInfo } from "@/lib/languages";
-import { extraText, type ExtraText } from "@/lib/extra-translations";
+import { stayText, seasonName, minimumStay, flightCount } from "@/lib/stay-copy";
 import Link from "next/link";
 import { batumiDate, canSelectStay, holidaysForYear, isCheckout, monthCells, monthStart, seasonFor, shiftMonth, stayDayStatus, type AvailabilitySnapshot, type StaySelection } from "@/lib/stay-calendar";
 import { flightsForDay, ESKY_LINK } from "@/lib/flight-calendar";
@@ -12,15 +12,11 @@ import { stayPriceText } from "@/lib/booking/offer";
 import { specialOffer } from "@/lib/site";
 import { ruleMessage, checkStayRules } from "@/lib/booking/rules";
 
-const LANGS = ["pl", "ru", "en", "tr"] as const;
 const DAYS = Array.from({length: 7}, (_, i) => new Date(Date.UTC(2024, 0, i+1)));
 const EMPTY = { checkIn: "", checkOut: "" };
-const SEASONS = { winter: ["Zima", "Winter", "Зима"], spring: ["Wiosna", "Spring", "Весна"], summer: ["Lato", "Summer", "Лето"], autumn: ["Jesień", "Autumn", "Осень"] };
 
 export function StayCalendar({ locale }: { locale: Locale }) {
-  const en = (locale !== "pl" && locale !== "ru");
-  const t = (pl: string, english: string, ru: string) => locale === "ru" ? ru : en ? english : pl;
-  const x = (k: ExtraText, v: string) => extraText(locale,k,v);
+  const t = (pl: string, english: Parameters<typeof stayText>[2], ru: string) => stayText(locale,pl,english,ru);
   const [holidayFilter, setHolidayFilter] = useState<HolidayCountry|"all"|"none">("all");
   const names = new Intl.DisplayNames([languageInfo[locale].intl],{type:"region"});
   const [snapshot, setSnapshot] = useState<AvailabilitySnapshot | null>(null);
@@ -64,9 +60,9 @@ export function StayCalendar({ locale }: { locale: Locale }) {
   const firstAllowed = today ? monthStart(today) : current;
   const ready = Boolean(snapshot && selection.checkIn && selection.checkOut && canSelectStay(selection.checkIn, selection.checkOut, snapshot));
   const statuses = {
-    free: x("free",t("Wolny", "Available", "Свободно")), taken: x("taken",t("Zajęty / blokada", "Booked / blocked", "Занято / заблокировано")),
-    pending: x("pending",t("Rezerwacja niepotwierdzona", "Awaiting confirmation", "Ожидает подтверждения")), past: x("past",t("Minął", "Past", "Прошедшая дата")),
-    "off-season": x("offSeason",t("Poza sezonem", "Outside season", "Вне сезона")), unknown: x("unknown",t("Brak danych", "Unknown", "Нет данных")),
+    free: t("Wolny", "Available", "Свободно"), taken: t("Zajęty / blokada", "Booked / blocked", "Занято / заблокировано"),
+    pending: t("Rezerwacja niepotwierdzona", "Awaiting confirmation", "Ожидает подтверждения"), past: t("Minął", "Past", "Прошедшая дата"),
+    "off-season": t("Poza sezonem", "Outside season", "Вне сезона"), unknown: t("Brak danych", "Unknown", "Нет данных"),
   };
   function choose(date: string) {
     setFocus(date);
@@ -91,40 +87,40 @@ export function StayCalendar({ locale }: { locale: Locale }) {
   }
   const focusedFlights = focus ? flightsForDay(focus) : [];
   const countFlights = cells.reduce((n, d) => n + (d ? flightsForDay(d).length : 0), 0);
-  if (!month) return <p role="status">{x("loading",t("Wczytuję kalendarz…","Loading calendar…", "Загрузка календаря…"))}</p>;
+  if (!month) return <p role="status">{t("Wczytuję kalendarz…","Loading calendar…", "Загрузка календаря…")}</p>;
   return (
     <div className={`stay-calendar stay-season-${season}`}>
       <div className="stay-cal-top">
         <div>
-          <span className="stay-season-label">{SEASONS[season][locale === "ru" ? 2 : en ? 1 : 0]} · Batumi</span>
+          <span className="stay-season-label">{seasonName(locale,season)} · Batumi</span>
           <div className="stay-month-controls">
-            <button type="button" aria-label={x("previous",t("Poprzedni miesiąc","Previous month", "Предыдущий месяц"))} disabled={current <= firstAllowed} onClick={() => navigate(-1)}>‹</button>
+            <button type="button" aria-label={t("Poprzedni miesiąc","Previous month", "Предыдущий месяц")} disabled={current <= firstAllowed} onClick={() => navigate(-1)}>‹</button>
             <h3 aria-live="polite">{monthLabel}</h3>
-            <button type="button" aria-label={x("next",t("Następny miesiąc","Next month", "Следующий месяц"))} disabled={current >= "2099-12-01"} onClick={() => navigate(1)}>›</button>
+            <button type="button" aria-label={t("Następny miesiąc","Next month", "Следующий месяц")} disabled={current >= "2099-12-01"} onClick={() => navigate(1)}>›</button>
           </div>
-          <button type="button" className="stay-current" onClick={() => {setMonth(firstAllowed);setFocus("");}}>{x("current",t("Bieżący miesiąc","Current month", "Текущий месяц"))}</button>
+          <button type="button" className="stay-current" onClick={() => {setMonth(firstAllowed);setFocus("");}}>{t("Bieżący miesiąc","Current month", "Текущий месяц")}</button>
         </div>
         <div className="stay-controls">
-          <label><input type="checkbox" checked={showFlights} onChange={e => setShowFlights(e.target.checked)} /> {x("flights",t("Pokaż loty z Polski","Show flights from Poland", "Показать рейсы из Польши"))}</label>
-          <label className="stay-holiday-filter"><span>{x("holidayFilter",t("Święta – wybierz kraj","Holidays – choose country","Праздники – выберите страну"))}</span>
+          <label><input type="checkbox" checked={showFlights} onChange={e => setShowFlights(e.target.checked)} /> {t("Pokaż loty z Polski","Show flights from Poland", "Показать рейсы из Польши")}</label>
+          <label className="stay-holiday-filter"><span>{t("Święta – wybierz kraj","Holidays – choose country","Праздники – выберите страну")}</span>
             <select value={holidayFilter} onChange={e=>setHolidayFilter(e.target.value as HolidayCountry|"all"|"none")}>
-              <option value="all">{x("allCountries",t("Wszystkie kraje","All countries","Все страны"))}</option>
+              <option value="all">{t("Wszystkie kraje","All countries","Все страны")}</option>
               {holidayCountries.map(c=><option key={c} value={c}>{names.of(c)} ({c})</option>)}
-              <option value="none">{x("hideHolidays",t("Ukryj święta","Hide holidays","Скрыть праздники"))}</option>
+              <option value="none">{t("Ukryj święta","Hide holidays","Скрыть праздники")}</option>
             </select>
           </label>
           <span role="status">{snapshot ? t("Dostępność na żywo · co 30 s","Live availability · every 30 s", "Доступность онлайн · каждые 30 с") : loadError ? t("Brak połączenia z bazą dostępności","Availability service unavailable", "Сервис доступности недоступен") : t("Sprawdzam dostępność…","Checking availability…", "Проверка доступности…")}</span>
         </div>
       </div>
       <div className="stay-cal-legend">
-        <span><i className="stay-swatch free" />{x("free",t("Wolna noc","Available night", "Свободная ночь"))}</span>
-        <span><i className="stay-swatch pending" />{x("pending",t("Rezerwacja niepotwierdzona","Awaiting confirmation", "Ожидает подтверждения"))}</span>
-        <span><i className="stay-swatch taken" />{x("taken",t("Zajęta noc / blokada","Booked / blocked night", "Занятая / заблокированная ночь"))}</span>
+        <span><i className="stay-swatch free" />{t("Wolna noc","Available night", "Свободная ночь")}</span>
+        <span><i className="stay-swatch pending" />{t("Rezerwacja niepotwierdzona","Awaiting confirmation", "Ожидает подтверждения")}</span>
+        <span><i className="stay-swatch taken" />{t("Zajęta noc / blokada","Booked / blocked night", "Занятая / заблокированная ночь")}</span>
         <span><i className="stay-swatch off-season" />{t("Poza sezonem / minione","Outside season / past", "Вне сезона / прошедшие")}</span>
-        <span><i className="stay-swatch selected" />{x("selected",t("Twój termin","Your dates", "Ваши даты"))}</span>
-        <span><CountryFlag country="PL"/> {x("holidayPL",t("Święto w Polsce","Polish holiday", "Праздник в Польше"))}</span>
-        <span><CountryFlag country="GE"/> {x("holidayGE",t("Święto w Gruzji","Georgian holiday", "Праздник в Грузии"))}</span>
-        <span><CountryFlag country="GE"/> <b>GE*</b> {x("holidayAdmin",t("Wolne w administracji","Public administration day off", "Выходной в госучреждениях"))}</span>
+        <span><i className="stay-swatch selected" />{t("Twój termin","Your dates", "Ваши даты")}</span>
+        <span><CountryFlag country="PL"/> {t("Święto w Polsce","Polish holiday", "Праздник в Польше")}</span>
+        <span><CountryFlag country="GE"/> {t("Święto w Gruzji","Georgian holiday", "Праздник в Грузии")}</span>
+        <span><CountryFlag country="GE"/> <b>GE*</b> {t("Wolne w administracji","Public administration day off", "Выходной в госучреждениях")}</span>
       </div>
       {snapshot && !snapshot.rules.seasonStart && !snapshot.rules.seasonEnd && <p className="stay-status-note" role="status">{getUi(locale).booking.seasonNotConfigured}</p>}
       {snapshot?.statusDetailsAvailable === false && <p className="stay-status-note" role="status">{t("Nie można teraz rozróżnić statusów rezerwacji. Wszystkie zajęte terminy pozostają zablokowane.", "Booking status details are temporarily unavailable. All occupied dates remain blocked.", "Подробные статусы бронирования временно недоступны. Все занятые даты остаются заблокированными.")}</p>}
@@ -133,7 +129,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
         <div className="stay-cal-grid" role="group" aria-label={monthLabel}>
           {DAYS.map((day, i) => (
             <div className={`stay-weekday ${i >= 5 ? "weekend" : ""}`} key={i}>
-              {[...new Set([locale,...LANGS])].map(lang => <span lang={lang} key={lang}>{new Intl.DateTimeFormat(lang, { weekday:"long",timeZone:"UTC" }).format(day)}</span>)}
+              <span lang={locale}>{new Intl.DateTimeFormat(languageInfo[locale].intl, { weekday:"long",timeZone:"UTC" }).format(day)}</span>
             </div>
           ))}
           {cells.map((date,i) => {
@@ -156,10 +152,10 @@ export function StayCalendar({ locale }: { locale: Locale }) {
                 aria-pressed={selected} aria-current={date === today ? "date" : undefined} onClick={() => choose(date)}>
                 <span className="stay-day-top">
                   <strong className={`stay-date-number ${holidayClass}`}>{Number(date.slice(8))}</strong>
-                  {date === today && <span className="stay-today">{x("today",t("dziś","today", "сегодня"))}</span>}
+                  {date === today && <span className="stay-today">{t("dziś","today", "сегодня")}</span>}
                   
                 </span>
-                <span className="stay-night-label">{status === "pending" ? (ending ? t("Twój wyjazd / oczekuje","Your checkout / pending", "Ваш выезд / ожидает") : x("pending",t("Oczekuje","Pending", "Ожидает"))) : status === "taken" ? (ending ? t("Twój wyjazd / zajęte","Your checkout / booked", "Ваш выезд / занято") : x("taken",t("Zajęte","Booked", "Занято"))) : ending ? t("Twój wyjazd","Your checkout", "Ваш выезд") : status === "free" ? checkout ? t("Wyjazd / wolna noc","Checkout / free night", "Выезд / свободная ночь") : x("free",t("Wolne","Free", "Свободно")) : statuses[status]}</span>
+                <span className="stay-night-label">{status === "pending" ? (ending ? t("Twój wyjazd / oczekuje","Your checkout / pending", "Ваш выезд / ожидает") : t("Oczekuje","Pending", "Ожидает")) : status === "taken" ? (ending ? t("Twój wyjazd / zajęte","Your checkout / booked", "Ваш выезд / занято") : t("Zajęte","Booked", "Занято")) : ending ? t("Twój wyjazd","Your checkout", "Ваш выезд") : status === "free" ? checkout ? t("Wyjazd / wolna noc","Checkout / free night", "Выезд / свободная ночь") : t("Wolne","Free", "Свободно") : statuses[status]}</span>
                 {dayHolidays.map(h=><span className="stay-holiday-name" key={h.country+h.en}><CountryFlag country={h.country}/><span><b>{h.country === "GE-admin" ? "GE*" : h.country}</b> {holidayName(h,locale)}</span></span>)}
                 {flights.map(f => <span className="stay-flight" key={f.number + f.departure}>
                   <strong>{f.route}</strong>
@@ -172,17 +168,17 @@ export function StayCalendar({ locale }: { locale: Locale }) {
       </div>
       <div className="stay-cal-bottom">
         <div className="stay-selection">
-          <strong>{selection.checkIn ? `${dateLabel(selection.checkIn)}${selection.checkOut ? " – " + dateLabel(selection.checkOut) : ""}` : x("select",t("Wybierz termin pobytu","Choose your stay", "Выберите даты проживания"))}</strong>
+          <strong>{selection.checkIn ? `${dateLabel(selection.checkIn)}${selection.checkOut ? " – " + dateLabel(selection.checkOut) : ""}` : t("Wybierz termin pobytu","Choose your stay", "Выберите даты проживания")}</strong>
           <p role="status">{message || (ready ? t("Termin wybrany. Wyślij formularz, aby wstępnie zablokować pobyt.","Dates selected. Submit the booking form to place a provisional hold.", "Даты выбраны. Отправьте форму, чтобы временно заблокировать период.") : selection.checkOut ? t("Dostępność wybranego terminu uległa zmianie lub jest niedostępna.","Availability changed or cannot be verified.", "Доступность изменилась или её невозможно проверить.") : selection.checkIn ? t("Wybierz dzień wyjazdu.","Select a checkout date.", "Выберите дату выезда.") : t("Kliknij datę przyjazdu i wyjazdu. Zajęte noce i niepotwierdzone rezerwacje nie mogą należeć do pobytu.","Select arrival and departure. Booked and provisionally held nights cannot be included.", "Выберите заезд и выезд. Занятые и временно заблокированные ночи нельзя включить в период."))}</p>
           {ready && <p className="stay-promo-price" aria-live="polite">{stayPriceText(selection.checkIn, selection.checkOut, locale)}</p>}
-          {!selection.checkIn && <p>{t(`Minimum ${specialOffer.minimumNights} noclegi.`, `Minimum ${specialOffer.minimumNights} nights.`, `Минимум ${specialOffer.minimumNights} ночи.`)}</p>}
+          {!selection.checkIn && <p>{minimumStay(locale,specialOffer.minimumNights)}</p>}
           <div className="stay-actions">
             {ready || !selection.checkIn ? (
-              <Link className="btn stay-booking-cta" href={ready ? `${routePath("booking", locale)}?check_in=${selection.checkIn}&check_out=${selection.checkOut}` : routePath("booking", locale)}>{x("book",t("Zarezerwuj pobyt","Book your stay", "Забронировать проживание"))}</Link>
+              <Link className="btn stay-booking-cta" href={ready ? `${routePath("booking", locale)}?check_in=${selection.checkIn}&check_out=${selection.checkOut}` : routePath("booking", locale)}>{t("Zarezerwuj pobyt","Book your stay", "Забронировать проживание")}</Link>
             ) : (
-              <button type="button" className="btn stay-booking-cta" disabled>{x("book",t("Zarezerwuj pobyt","Book your stay", "Забронировать проживание"))}</button>
+              <button type="button" className="btn stay-booking-cta" disabled>{t("Zarezerwuj pobyt","Book your stay", "Забронировать проживание")}</button>
             )}
-            {selection.checkIn && <button type="button" className="stay-clear" onClick={() => {setSelection(EMPTY);setMessage("");}}>{x("clear",t("Wyczyść wybór","Clear dates", "Очистить даты"))}</button>}
+            {selection.checkIn && <button type="button" className="stay-clear" onClick={() => {setSelection(EMPTY);setMessage("");}}>{t("Wyczyść wybór","Clear dates", "Очистить даты")}</button>}
           </div>
         </div>
         <div className="stay-details">
@@ -190,7 +186,7 @@ export function StayCalendar({ locale }: { locale: Locale }) {
           {focus && holidaysForFilter(holidays[focus] || [],holidayFilter).map(h => <p key={h.country+h.pl}><CountryFlag country={countryForHoliday(h)}/> {names.of(countryForHoliday(h))} · {holidayName(h,locale)}</p>)}
           {focus && showFlights && focusedFlights.map(f => <p key={f.number+f.departure}><a href={f.source} target="_blank" rel="noreferrer">{f.route} · {f.number}</a> <strong>{f.departure}–{f.arrival}{f.nextDay ? " (+1)" : ""}</strong></p>)}
           {focus && showFlights && !focusedFlights.length && <p>{t("Brak potwierdzonego wpisu w rozkładzie na ten dzień.","No verified schedule entry for this date.", "Нет проверенной записи расписания на эту дату.")}</p>}
-          {!focus && <p>{countFlights ? t(`${countFlights} wpisów lotów bezpośrednich w tym miesiącu.`,`${countFlights} scheduled direct-flight entries this month.`, `${countFlights} записей прямых рейсов в этом месяце.`) : t("Brak zweryfikowanego rozkładu dla tego miesiąca.","No verified schedule for this month.", "Нет проверенного расписания на этот месяц.")}</p>}
+          {!focus && <p>{countFlights ? flightCount(locale,countFlights) : t("Brak zweryfikowanego rozkładu dla tego miesiąca.","No verified schedule for this month.", "Нет проверенного расписания на этот месяц.")}</p>}
           <a href={ESKY_LINK} target="_blank" rel="noreferrer">{t("Sprawdź aktualne loty w eSky","Check current flights on eSky", "Проверить актуальные рейсы на eSky")} ↗</a>
         </div>
       </div>

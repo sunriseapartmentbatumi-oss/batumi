@@ -1,5 +1,5 @@
-import { extraText } from "@/lib/extra-translations";
-import { languageInfo, isExtraLocale } from "@/lib/languages";
+import { offerSummary } from "@/lib/stay-copy";
+import { languageInfo } from "@/lib/languages";
 import type { Locale as PublicLocale } from "@/lib/languages";
 export const TBC = "[DO POTWIERDZENIA]";
 
@@ -18,11 +18,7 @@ export function specialOfferDeadline(locale: PublicLocale): string {
 export function specialOfferSummary(locale: PublicLocale): string {
   const { nightlyUsd, minimumNights } = specialOffer;
   const deadline = specialOfferDeadline(locale);
-  if (isExtraLocale(locale)) return `${nightlyUsd} USD · ${extraText(locale,"perNight","")} · ${extraText(locale,"until","")} ${deadline} · ${extraText(locale,"min","")}`;
-  if (locale === "ru") return `${nightlyUsd} USD за ночь за весь апартамент, при выезде не позднее ${deadline}. Минимум: ${minimumNights} ночи.`;
-  return locale !== "pl"
-    ? `${nightlyUsd} USD per night for the entire apartment, for stays ending by ${deadline}. Minimum stay: ${minimumNights} nights.`
-    : `${nightlyUsd} USD za dobę za cały apartament, przy pobycie z wyjazdem najpóźniej ${deadline}. Minimum ${minimumNights} noclegi.`;
+  return offerSummary(locale,nightlyUsd,minimumNights,deadline);
 }
 
 export const siteConfig = {
