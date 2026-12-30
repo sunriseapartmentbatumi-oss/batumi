@@ -7,7 +7,7 @@
       "requestMethod": "GET"
     },
     "wygasanie-rezerwacji": {
-      "schedule": "0 * * * *",
+      "schedule": "0 */2 * * *",
       "path": "/api/cron/wygasanie-rezerwacji",
       "requestMethod": "GET"
     }

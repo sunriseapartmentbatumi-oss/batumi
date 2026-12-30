@@ -163,7 +163,7 @@ Ulepszenia panelu (pulpit, filtry, szczegóły, CSV, kalendarz) nie wymagają no
 - Treść maila zawiera standardowe godziny pobytu i informację o uzgodnieniu zameldowania (D108). Dojazd, odbiór kluczy i kontakt w szablonie nadal wymagają uzupełnienia.
 
 ### Schedule wygasania niepotwierdzonych rezerwacji (D063)
-- **Co robi:** co godzinę (`vercel.json` → `schedules.wygasanie-rezerwacji`, `GET`, `/api/cron/wygasanie-rezerwacji`, jitter do 15 min na Hobby) wywołuje przez `service_role` funkcję `expire_stale_reservations()` (`pending_payment` po `hold_expires_at` → `expired`). Bez nowej migracji i bez rozszerzania uprawnień. Zapisuje zdarzenie `cron_expire` (widoczne w `/admin/diagnostyka`). **Nie wysyła maili ani SMS.**
+- **Co robi:** co 2 godziny (`0 */2 * * *`; `vercel.json` → `schedules.wygasanie-rezerwacji`, `GET`, `/api/cron/wygasanie-rezerwacji`, jitter do 15 min na Hobby; status zmieni się najpóźniej ok. 2 h + jitter po upływie holdu 48 h) wywołuje przez `service_role` funkcję `expire_stale_reservations()` (`pending_payment` po `hold_expires_at` → `expired`). Bez nowej migracji i bez rozszerzania uprawnień. Zapisuje zdarzenie `cron_expire` (widoczne w `/admin/diagnostyka`). **Nie wysyła maili ani SMS.**
 - **Zabezpieczenia:** ten sam `CRON_SECRET` (Bearer) i pominięcie automatycznego wywołania poza `VERCEL_ENV=production` (jak §6g). Leniwe wygasanie (panel admina, RPC rezerwacji/dostępności) zostaje jako zabezpieczenie; UI i tak pokazuje „Wygasła” wg statusu efektywnego.
 - **Ręcznie na stagingu:** `curl -H "Authorization: Bearer <CRON_SECRET>" <adres>/api/cron/wygasanie-rezerwacji` (zwraca `{expired: N}`).
 
