@@ -27,7 +27,7 @@
 - Przedziały porównywane bez iterowania po każdej nocy. Wyjazd na granicy zajętej nocy lub sezonu dozwolony, ale nie rozpoczęcie pobytu na końcu sezonu; etykieta dostępności dla czytników ekranu wyjaśnia ten wyjątek.
 - Przełącznik języka zachowuje sekcję i poprawne daty; daty zmienione w formularzu są zapisywane w URL. Inne niezapisane pola formularza (w tym dane osobowe i liczba gości) nie są przenoszone.
 - Stara lista blokad na stagingu pomija minione zakresy. Wyświetla się komunikat, gdy poprzednio wybrane daty nie są dostępne. Ostrzeżenie przy braku ustawionego sezonu, bez modyfikacji reguł biznesowych.
-- Uzupełnienie FAQ PL/EN (koszt/płatność, potrzeby pracy zdalnej, dzieci, 48 h wstępnej blokady, sprawdzanie statusu). Stopka: status rezerwacji i kontakt. Informacja o cenie w języku gościa zamiast technicznego placeholdera.
+- Uzupełnienie FAQ PL/EN (koszt/płatność, potrzeby pracy zdalnej, dzieci, wstępnej blokady terminu, sprawdzanie statusu). Stopka: status rezerwacji i kontakt. Informacja o cenie w języku gościa zamiast technicznego placeholdera.
 - W nagłówku jawnie oznaczono artystyczną wizję przyszłości Batumi i inne ilustracje AI; zachowano slajdy, dźwięk i układ. Doprecyzowano opis spaceru fotograficznego.
 - Mapa: odnośnik do tego samego hotelu w Google Maps zawsze widoczny, adres z krajem, próba dostosowania języka ramki do PL/EN, uczciwa informacja o braku Street View. Mapa nadal wczytuje się bez kliknięcia i pozostaje w ramie.
 - Testy regresji dla parsowania zakresów, nieistniejącej daty, awarii RPC oraz zmiany języka; istniejące testy blokady 48 h, statusów, sezonu i limitu gości zachowane.

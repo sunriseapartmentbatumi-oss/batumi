@@ -3,7 +3,7 @@
 ## Stan na 5 grudnia 2026 r.
 
 - **Środowisko testowe.** Ostatnia wersja funkcjonalna to `a2b6b8f`. Vercel wdrożył ją pomyślnie, a kontrole PR #74 przeszły. Na stronie głównej są glob otwierający spacer fotograficzny, animowana pogoda, zegar z fazą Księżyca, dźwięki Bulwaru Batumi i ilustracja „I ❤️ BATUMI”. Na telefonie zdjęcie jest nad opisem, a menu ma ikonę otwierania i zamyka się po kliknięciu poza nim. Galeria zachowuje proporcje zdjęć. [Strona testowa](https://test.sunriseapartmentbatumi.pl/) · [PR #44](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/44) · [PR #63](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/63) · [PR #71](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/71) · [PR #72](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/72) · [Kontrole PR #74](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/74/checks)
-- **Formularz rezerwacji.** Nowe zapytanie blokuje termin na 48 godzin. Potwierdzenie terminu w panelu uruchamia wysyłkę wiadomości do gościa w skonfigurowanym środowisku. Formularz ma wybór dat i gości oraz okna z projektami regulaminu i polityki prywatności. Płatności są na etapie wyboru modelu. [Formularz testowy](https://test.sunriseapartmentbatumi.pl/rezerwacja) · [PR #60](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/60) · [PR #62](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/62)
+- **Formularz rezerwacji.** Nowe zapytanie blokuje termin (czas: [KOMUNIKACJA](KOMUNIKACJA-Z-GOSCIEM.md)). Potwierdzenie terminu w panelu uruchamia wysyłkę wiadomości do gościa w skonfigurowanym środowisku. Formularz ma wybór dat i gości oraz okna z projektami regulaminu i polityki prywatności. Płatności są na etapie wyboru modelu. [Formularz testowy](https://test.sunriseapartmentbatumi.pl/rezerwacja) · [PR #60](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/60) · [PR #62](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/62)
 - **Panel administracyjny.** Ma własną nawigację, czytelniejszą diagnostykę, kalendarz z paskami pobytów i listę rezerwacji z domyślnym widokiem aktywnych pobytów oraz paginacją. Konto testowe jest potrzebne do odbioru widoków po zalogowaniu i przejścia całej ścieżki rezerwacji. [Panel testowy](https://test.sunriseapartmentbatumi.pl/admin) · [PR #68](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/68) · [PR #73](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/73) · [PR #74](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/74)
 - **Produkcja.** Domena `sunriseapartmentbatumi.pl` działa i pokazuje wcześniejszą wersję serwisu. Ostatnie scalenie na `main` (`53f1ad9`) dotyczyło dokumentacji. Wdrożenie zmian ze `staging` wymaga osobnej decyzji po odbiorze. [Strona produkcyjna](https://sunriseapartmentbatumi.pl/) · [PR #58](https://github.com/sunriseapartmentbatumi-oss/batumi/pull/58)
 
@@ -16,7 +16,7 @@ Limit gości i standardowe godziny pobytu są już zatwierdzone. Apartament przy
 | Nr | Sprawa | Stan lub decyzja potrzebna od Roberta |
 |---|---|---|
 | 1 | Metraż oferty | **Zatwierdzone 5 grudnia.** Około 41 m² powierzchni wewnętrznej i balkon około 6 m². [Rejestr faktów F010](stage-0/rejestr_faktow.csv) |
-| 2 | Blokada terminu | **Zatwierdzone 5 grudnia.** Nowe zapytanie blokuje termin na 48 godzin. Robert otrzymuje alerty i ręcznie potwierdza rezerwację w panelu. [Pytanie 41](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
+| 2 | Blokada terminu | **Zatwierdzone 5 grudnia.** Nowe zapytanie blokuje termin (czas: [KOMUNIKACJA](KOMUNIKACJA-Z-GOSCIEM.md)). Robert otrzymuje alerty i ręcznie potwierdza rezerwację w panelu. [Pytanie 41](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
 | 3 | Regulamin i prywatność | Zgłoś poprawki do projektów i potwierdź skierowanie ich do weryfikacji prawnej. Ustal, kto występuje jako wynajmujący i administrator danych oraz jakie zasady pobytu dotyczą zwierząt. Dane do projektu należy przekazać prywatnie. [Projekty w formularzu](https://test.sunriseapartmentbatumi.pl/rezerwacja) |
 | 4 | Ceny i zasady rozliczeń | Potwierdź lub skoryguj propozycję minimum 2 nocy, cen w USD i pobytu bez kaucji. Do ustalenia są ceny sezonowe, zaliczka, zasady dla rezerwacji last minute, anulowania i zwrotów. [Pytania 37–42](stage-0/pytania_do_wlasciciela.md#do-decyzji-roberta) |
 | 5 | Sposób płatności | Wybierz, czy opracowujemy ręczny przelew na start, badamy gruzińską bramkę, czy pozostajemy przy zapytaniach bez płatności przez stronę. Analiza opisuje także wariant z podmiotem w UE. [Warianty płatności](PAYMENTS-RESEARCH.md#3-warianty) |
@@ -61,8 +61,8 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 
 ### P1 – reguły biznesowe Roberta (wszystkie ⛔ do czasu decyzji; nie aktywować Open)
 7. Sezon i ceny (USD), min. 2 noce (D014) → potrzebne: tabela sezonów, waluta (D046/D048).
-8. ✅ Blokada nowego zapytania trwa 48 godzin (D109). Alert SMS i e-mail potwierdzający dla gościa wymagają konfiguracji opisanej w [SETUP](SETUP.md#6e-powiadomienia-e-mail-i-sms).
-9. Zaliczka 30% / pełna płatność (D012), anulacje i zwroty 14 dni (D013), brak kaucji – zależne od regulaminu i prawnika (D047/D049).
+8. ✅ Blokada nowego zapytania (D109; czas w [KOMUNIKACJA](KOMUNIKACJA-Z-GOSCIEM.md)). Alert SMS i e-mail potwierdzający dla gościa wymagają konfiguracji opisanej w [SETUP](SETUP.md#6e-powiadomienia-e-mail-i-sms).
+9. Zaliczka / pełna płatność (D012), anulacje i zwroty (D013; wartości w [KOMUNIKACJA](KOMUNIKACJA-Z-GOSCIEM.md)), brak kaucji – zależne od regulaminu i prawnika (D047/D049).
 10. Nowe pola formularza (np. godzina przyjazdu) – wymagają migracji (nowy plik) i decyzji.
 11. Płatności (D011/D048, TBC/Przelewy24) – Faza C, zależne od 7–9; webhook jako źródło prawdy, idempotencja.
 11c. ✅ **Min. noce i sezon w konfiguracji apartamentu** (`/admin/apartament`, migracja `20261208130000`, SETUP §6j): wartości ustawiane w panelu, domyślnie brak sezonu; podwójna walidacja (serwer + RPC), blokady terminów niezależne. Sezon 25.10–5.05 i min. 2 noce nadal `[DO POTWIERDZENIA]` – nie są wpisane w kod ani dane.
@@ -84,8 +84,8 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 17c. ⏳ **Konto SMS (Twilio lub alternatywa) i doładowanie** – **czeka na Roberta** (pytanie 48): założenie konta, doładowanie (ok. 20 USD, do potwierdzenia w cenniku), numer odbiorcy alertów (przekazany Konradowi prywatnie). Robert nie wysyła Auth Tokena publicznie; Konrad podepnie dane w Vercel wg SETUP §6e. Wymogi nadawcy w Polsce: do sprawdzenia w Twilio. Do tego czasu alerty SMS pozostają nieaktywne.
 17d. ⏳ **Model cenowy (stała cena vs sezony/ceny zmienne) – „cennik 2027 – później”** – **czeka na Roberta** (pytanie 49) **Waluta rozliczeń: USD (D140, decyzja Konrada 30.12) – zamknięta;** zostają kwestie opłat/zaliczki.. **Ustalenie robocze (Konrad, 30.12):** na start produkcji obowiązuje wyłącznie oferta promocyjna 50 USD/noc (do 25.04.2027, D132); cennik 2027 pojawi się później – brak pełnego cennika **nie blokuje** startu produkcji (zdjęte z listy blokerów); regulamin nie podaje innych cen niż ta oferta. W kodzie cena jest `[DO POTWIERDZENIA]`, dlatego brak kwot rezerwacji, zaliczki i „Pozostało” w płatnościach do czasu decyzji. Informacja „50 USD/noc, 29.11.2026–5.05.2027” pochodzi z rozmowy, nie z decyzji (status bez zmian, D012–D014 Open).
 17e. ⏳ **Dodatkowe języki (UK, KA, ES, TR, AR, HE, DE) – „wersja podstawowa”** – **czeka na Roberta** (pytanie 50): pełne są tylko PL/EN/RU; w pozostałych ok. 100/128 pól treści i ok. 92/171 pól UI (formularz, FAQ, regulamin) jest po angielsku. Propozycja (nie decyzja): na start produkcji noindex, poza sitemap i hreflang; Robert wskazuje priorytety (np. DE, UK) i weryfikatora jakości tłumaczeń.
-17f. ⏳ **Regulamin i polityka prywatności – zasady domyślne do akceptacji (BLOKER produkcji)** – **czeka na Roberta** (pytanie 51): placeholdery zastąpiono zasadami domyślnymi (zaliczka 30%/3 dni, reszta 14 dni przed przyjazdem, anulowanie ≥14 dni ze zwrotem zaliczki – propozycje D012–D014 Open; reszta wg D108/D109 i ostrożnych sformułowań). Brakują dane administratora (nazwa, adres, NIP/numer rejestrowy, kontakt RODO) – jawny placeholder w tekście. Wymagana akceptacja Roberta i konsultacja z prawnikiem przed produkcją. Mail przypomnienia uzupełniony ze strony (dojazd/kontakt), bez zgadywania numerów.
-17g. ⏳ **Harmonogram przypomnień (21 dni gość / 14 dni gospodarz) – do zatwierdzenia przez Roberta** (pytanie 52, robocza D141): wdrożone w kodzie; czeka na ostateczną decyzję (terminy, treść maila, język, treść alertu).
+17f. ⏳ **Regulamin i polityka prywatności – zasady domyślne do akceptacji (BLOKER produkcji)** – **czeka na Roberta** (pytanie 51): placeholdery zastąpiono zasadami domyślnymi (zaliczka, termin dopłaty i anulowanie – wartości w [KOMUNIKACJA](KOMUNIKACJA-Z-GOSCIEM.md) §1; dotychczas: anulowanie ze zwrotem zaliczki – propozycje D012–D014 Open; reszta wg D108/D109 i ostrożnych sformułowań). Brakują dane administratora (nazwa, adres, NIP/numer rejestrowy, kontakt RODO) – jawny placeholder w tekście. Wymagana akceptacja Roberta i konsultacja z prawnikiem przed produkcją. Mail przypomnienia uzupełniony ze strony (dojazd/kontakt), bez zgadywania numerów.
+17g. ⏳ **Harmonogram przypomnień (gość / gospodarz; wartości w [KOMUNIKACJA](KOMUNIKACJA-Z-GOSCIEM.md)) – do zatwierdzenia przez Roberta** (pytanie 52, robocza D141): wdrożone w kodzie; czeka na ostateczną decyzję (terminy, treść maila, język, treść alertu).
 17. ⬜ Przewodnik: port/rejs, delfinarium, starówka, Zeda Chkhutuneti, Turcja – po materiałach i weryfikacji nazw/cen/godzin; bez niezweryfikowanych twierdzeń.
 18. ⬜ Spacer 360°/film – hosting do ustalenia (Konrad).
 19. ⬜ Odpowiedzi na `stage-0/pytania_do_wlasciciela.md` (część A) i uzupełnienie `rejestr_faktow.csv`/`site.ts`; Smart TV 46" do potwierdzenia.
@@ -107,7 +107,7 @@ Legenda: **Zdecydowane** = potwierdzone przez Roberta (źródło); **W kodzie** 
 
 | Reguła | Zdecydowane? (źródło) | W kodzie? | Uwagi |
 |---|---|---|---|
-| Blokada nowego zapytania 48 h | Tak – D109, pytanie 41 (5.12) | Tak – `HOLD_HOURS = 48` (`policy.ts`), formularz i projekt regulaminu | Starsze 24 h (status 1.12, D009, PRODUCT) nieaktualne – poprawione |
+| Blokada nowego zapytania | Tak – D109, pytanie 41 (5.12) | Tak – `HOLD_HOURS` (`policy.ts`), formularz i projekt regulaminu | Starsze 24 h (status 1.12, D009, PRODUCT) nieaktualne – poprawione |
 | Ręczne potwierdzenie przez Roberta w panelu | Tak – D109 | Tak – akcja „Potwierdź” w `/admin` | Mail do gościa po potwierdzeniu zależy od `GUEST_EMAIL_ENABLED`, domeny i migracji (SETUP §6e) |
 | Alert e-mail + SMS dla właściciela | Tak – D109 | Tak, jeśli skonfigurowano Resend/Twilio | Konfiguracja po stronie Konrada |
 | Limit gości, 14:00/11:00 | Tak – D108 | Tak | – |
@@ -115,16 +115,16 @@ Legenda: **Zdecydowane** = potwierdzone przez Roberta (źródło); **W kodzie** 
 | Sezon 25.10 – wymeldowanie 5.05 | Rozmowa 1.12 (`PROJECT-STATUS-2026-12-01`, gałąź docs) – nie jako D | Nie | Otwarte (tabela sezonów, D046/D048) |
 | Cena 50 USD/noc | Rozmowa 1.12; tylko okres 29.11.2026–05.05.2027 | Nie (brak cen) | Otwarte; nie rozszerzać na kolejne sezony |
 | Min. 2 noce, USD, brak kaucji | Propozycja (D014 Open, pyt. 37–42) | Nie (min. pobyt 1) | Otwarte, czeka na Roberta |
-| Zaliczka 30% w 3 dni, reszta 14 dni przed przyjazdem | Propozycja (D012 Open, pyt. 39) | Nie | Otwarte; `PAYMENTS-RESEARCH` to propozycja |
-| Anulowanie, zwroty 14 dni (zastępuje 30) | Propozycja (D013 Open, pyt. 38) | Nie | Otwarte; zależne od regulaminu/prawnika |
-| Last minute (pełna płatność w 24 h) | Propozycja (pyt. 39) | Nie | Otwarte |
-| Przypomnienia 21 dni (gość) / 14 dni (alert dla gospodarza o dokumencie) | Zaakceptowane ustnie 1.12, bez D; zależne od zaparkowanych kwestii prawnych | Tak, jako robocza D141 (30.12): gość 21 dni, gospodarz 14 dni; do zatwierdzenia przez Roberta (pytanie 52) | Zgodne z ustaleniem ustnym; treść alertu dla gospodarza do uzgodnienia |
+| Zaliczka, termin zaliczki i dopłaty (wartości: KOMUNIKACJA) | Propozycja (D012 Open, pyt. 39) | Nie | Otwarte; `PAYMENTS-RESEARCH` to propozycja |
+| Anulowanie i zwroty (wartość: KOMUNIKACJA) | Propozycja (D013 Open, pyt. 38) | Nie | Otwarte; zależne od regulaminu/prawnika |
+| Last minute (pełna płatność, termin: KOMUNIKACJA) | Propozycja (pyt. 39) | Nie | Otwarte |
+| Przypomnienia dla gościa i alert dla gospodarza (dni: KOMUNIKACJA) | Zaakceptowane ustnie 1.12, bez D; zależne od zaparkowanych kwestii prawnych | Tak, jako robocza D141 (30.12); do zatwierdzenia przez Roberta (pytanie 52) | Zgodne z ustaleniem ustnym; treść alertu dla gospodarza do uzgodnienia |
 | Płatności, wybór wariantu (pyt. 34–44) | Nie | Nie | Czeka na Roberta |
 | Przewodnik – rozbudowa (pyt. 45) | Nie | Zapowiedź „wkrótce” | Czeka na Roberta |
 | WhatsApp na stronie vs po potwierdzeniu (pyt. 46) | Nie | Numer publicznie na Kontakcie | Czeka na Roberta |
 | Regulamin i prywatność (pyt. 47) | Nie – projekt | Popup z draftami (`legal.ts`) | Wymaga Roberta i prawnika |
 
-Wykryte i poprawione niespójności: hold 24 h / 15 min w `PRODUCT.md`, `PAYMENTS-RESEARCH.md`, `DECISIONS.md` (D009 i wiersz śladu); numer „po D108” w `CLAUDE.md` (teraz D109). Do uzgodnienia z Robertem bez zmian w kodzie: reguła przypomnień 21/14 dni – wdrożona jako robocza D141 (30.12).
+Wykryte i poprawione niespójności: hold 24 h / 15 min w `PRODUCT.md`, `PAYMENTS-RESEARCH.md`, `DECISIONS.md` (D009 i wiersz śladu); numer „po D108” w `CLAUDE.md` (teraz D109). Do uzgodnienia z Robertem bez zmian w kodzie: reguła przypomnień – wdrożona jako robocza D141 (30.12).
 
 ## 6. Nieścisłości wymagające decyzji (bez zmian w D)
 
