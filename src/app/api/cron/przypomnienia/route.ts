@@ -8,10 +8,16 @@ import { notifyOwnerBySms } from "@/lib/booking/owner-sms";
 
 export const dynamic = "force-dynamic";
 
-// Vercel Cron wysyła Authorization: Bearer $CRON_SECRET (tylko wdrożenie Production).
+// Vercel Schedules (ścieżka + GET) wysyłają Authorization: Bearer $CRON_SECRET, user-agent vercel-cron/1.0.
+// Automatyczne uruchomienie poza Production (Preview/staging) jest pomijane, by nie wysyłać realnych wiadomości;
+// ręczne wywołanie z Bearerem (bez user-agenta vercel-cron) działa wszędzie.
 export async function GET(req: Request) {
   if (!isCronAuthorized(req.headers.get("authorization"), process.env.CRON_SECRET)) {
     return new NextResponse("Unauthorized", { status: 401 });
+  }
+  const scheduled = (req.headers.get("user-agent") ?? "").startsWith("vercel-cron");
+  if (scheduled && process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+    return NextResponse.json({ skipped: "non_production_schedule" });
   }
   const db = serverClient();
   if (!db) return NextResponse.json({ error: "config" }, { status: 500 });
