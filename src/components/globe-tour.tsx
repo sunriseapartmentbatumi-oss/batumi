@@ -119,6 +119,9 @@ export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: L
   const linkRef = useRef<HTMLAnchorElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const reduceMotion = useMotionPreference();
+  const [playOverride, setPlayOverride] = useState<boolean | null>(null);
+  const playing = playOverride ?? reduceMotion === false;
 
   function openTour(event: MouseEvent<HTMLAnchorElement>) {
     const dialog = dialogRef.current;
@@ -131,13 +134,24 @@ export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: L
   return (
     <div className="now-apartment-tour">
       <a ref={linkRef} href="#pokoje" className="globe-tour-link" aria-haspopup="dialog" onClick={openTour}>
-        <span className="apartment-plan-stage" aria-hidden="true">
+        <span className={playing && !dialogOpen ? "apartment-plan-stage plan-playing" : "apartment-plan-stage"} aria-hidden="true">
           <Image className="apartment-plan-image" src="/apartment-tour/architectural-plan.webp" alt="" width={640} height={640} sizes="(max-width: 960px) 260px, 220px" />
         </span>
         <span className="globe-link-label">{visualText(locale,"openTour")}</span>
         <span className="apartment-tour-note">{planCaption[locale]}</span>
         <span className="apartment-tour-arrow" aria-hidden="true">↗</span>
       </a>
+      {reduceMotion !== null && (
+        <button
+          className="globe-motion apartment-plan-motion"
+          type="button"
+          aria-label={visualText(locale, playing ? "pausePlan" : "playPlan")}
+          title={visualText(locale, playing ? "pausePlan" : "playPlan")}
+          onClick={() => setPlayOverride(!playing)}
+        >
+          <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />
+        </button>
+      )}
 
       <dialog
         ref={dialogRef}

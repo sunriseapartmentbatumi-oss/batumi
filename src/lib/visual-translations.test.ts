@@ -13,6 +13,9 @@ import { minimumStay, flightCount, seasonName } from "./stay-copy";
 describe("complete localization of visual tiles and calendar", () => {
   it.each(locales)("contains translated UI, weather labels and captions for %s", locale => {
     expect(visualText(locale,"time")).toBeTruthy();
+    expect(visualText(locale,"pausePlan")).toBeTruthy();
+    expect(visualText(locale,"playPlan")).toBeTruthy();
+    expect(visualText(locale,"pausePlan")).not.toBe(visualText(locale,"playPlan"));
     for (const phase of Array.from({length:8},(_,i)=>i)) expect(lunarName(locale,phase)).toBeTruthy();
     for (const meal of Object.keys(mealLabels) as (keyof typeof mealLabels)[]) expect(mealName(locale,meal)).toBeTruthy();
     for (const condition of Object.keys(weatherLabels) as (keyof typeof weatherLabels)[]) {
@@ -23,6 +26,8 @@ describe("complete localization of visual tiles and calendar", () => {
     expect(getHeroArt(locale).every(slide=>slide.alt.length>0)).toBe(true);
     if(locale!=="en") {
       expect(visualText(locale,"time")).not.toBe(visualText("en","time"));
+      expect(visualText(locale,"pausePlan")).not.toBe(visualText("en","pausePlan"));
+      expect(visualText(locale,"playPlan")).not.toBe(visualText("en","playPlan"));
       expect(getHeroArt(locale).map(slide=>slide.alt)).not.toEqual(getHeroArt("en").map(slide=>slide.alt));
     }
   });
