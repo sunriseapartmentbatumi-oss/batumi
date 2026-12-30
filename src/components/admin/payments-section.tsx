@@ -1,4 +1,4 @@
-import { formatHold } from "@/lib/booking/status";
+import { formatDate, formatDateTime } from "@/lib/format-datetime";
 import { availableOps, paymentTotals, PART_LABELS, PAYMENT_STATUS_LABELS, type PaymentPart } from "@/lib/payments/status";
 import type { PaymentStatus, Reservation, ReservationPayment } from "@/types/database";
 
@@ -32,8 +32,8 @@ export function PaymentsSection({ r, ledger, paymentsReady, action }: {
                     <header><h3>{PART_LABELS[part]}</h3><span className={`badge badge-pay-${st}`}><span aria-hidden="true">{PAY_ICON[st]} </span>{PAYMENT_STATUS_LABELS[st]}</span></header>
                     <dl>
                       <div><dt>Kwota</dt><dd>{money(amt)}</dd></div>
-                      <div><dt>Termin</dt><dd>{due ? formatHold(due) : "—"}</dd></div>
-                      <div><dt>Data wpłaty</dt><dd>{paidAt ? formatHold(paidAt) : "—"}</dd></div>
+                      <div><dt>Termin</dt><dd>{formatDateTime(due)}</dd></div>
+                      <div><dt>Data wpłaty</dt><dd>{formatDate(paidAt)}</dd></div>
                     </dl>
                   </article>
                 );
@@ -73,7 +73,7 @@ export function PaymentsSection({ r, ledger, paymentsReady, action }: {
                   <tbody>
                     {ledger.map((p) => (
                       <tr key={p.id}>
-                        <td>{p.paid_at.slice(0, 10)}</td>
+                        <td>{formatDate(p.paid_at)}</td>
                         <td>{PART_LABELS[p.part]} · {p.direction === "refund" ? "zwrot" : "wpłata"}</td>
                         <td>{p.direction === "refund" ? "−" : ""}{money(p.amount_minor)}</td>
                         <td>{p.method ?? "—"}</td>
