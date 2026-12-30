@@ -11,7 +11,7 @@ Nie zakładamy dostępu do GitHub Copilot ani do wcześniejszych sesji – cał�
 `CLAUDE.md` → `README.md` → `docs/DECISIONS.md` (co ustalone, co `Open`) → `docs/stage-0/pytania_do_wlasciciela.md` (Twoja część A).
 
 ## 3. Odpowiedzi na listę pytań
-Wklej Claude odpowiedzi przy numerach pytań (np. „6. Cena: … PLN za noc”). Poproś: „Zaktualizuj `rejestr_faktow.csv` (status potwierdzone, źródło, data), `src/lib/site.ts` i `docs/DECISIONS.md`, zrób PR do `staging`.” Dane faktów podawaj sam – Claude ma nie zgadywać; brak odpowiedzi zostaje `[DO POTWIERDZENIA]`.
+Wklej Claude odpowiedzi przy numerach pytań (np. „6. Cena: … USD za noc”). Poproś: „Zaktualizuj `rejestr_faktow.csv` (status potwierdzone, źródło, data), `src/lib/site.ts` i `docs/DECISIONS.md`, zrób PR do `staging`.” Dane faktów podawaj sam – Claude ma nie zgadywać; brak odpowiedzi zostaje `[DO POTWIERDZENIA]`.
 
 ## 4. Zmiany krok po kroku
 1. Claude pracuje na gałęzi od `staging` i otwiera PR do `staging` (D075).
@@ -27,7 +27,7 @@ Gość widzi potwierdzenie z numerem rezerwacji i może sprawdzić status na `/r
 W panelu `/admin`: pulpit (liczniki, najbliższe przyjazdy/wyjazdy), Rezerwacje (filtry, szczegóły, „Pobierz CSV”), Kalendarz (rezerwacje i blokady).
 
 ## 6. Powiadomienia e-mail
-Przypomnienia o zameldowaniu: dzienny cron dla potwierdzonych rezerwacji (SETUP §6g; wymaga migracji `reminder_sent_at`, `CRON_SECRET` i włączonych maili do gości). Kopia danych: `/admin/kopia` (procedura w `docs/SETUP.md` §6f). Panel wysyła potwierdzenie gościowi po ręcznej akceptacji rezerwacji, jeśli skonfigurowano zweryfikowaną domenę nadawcy i zastosowano migrację. Nowe zapytanie uruchamia alerty e-mail i SMS do właściciela zgodnie z konfiguracją (SETUP §6e).
+Przypomnienia o zameldowaniu: dzienny schedule Vercel dla potwierdzonych rezerwacji (parametry: KOMUNIKACJA-Z-GOSCIEM) (SETUP §6g; wymaga migracji `reminder_sent_at`, `CRON_SECRET` i włączonych maili do gości). Kopia danych: `/admin/kopia` (procedura w `docs/SETUP.md` §6f). Gość dostaje mail „zgłoszenie przyjęte” od razu po zapisie zgłoszenia (G1) i mail potwierdzający po ręcznej akceptacji w panelu (G2) – oba tylko gdy skonfigurowano zweryfikowaną domenę nadawcy i zastosowano migrację. Nowe zapytanie uruchamia alerty e-mail i SMS do właściciela zgodnie z konfiguracją (SETUP §6e).
 
 Nowa rezerwacja wysyła mail do właściciela przez Resend (konfiguracja: `docs/SETUP.md` §6e). Na razie dochodzi tylko na adres konta Resend; maile do gości wymagają własnej domeny (pytanie 23). Jeśli maila nie ma: spam, zakładka Emails w Resend, `/admin/diagnostyka`.
 

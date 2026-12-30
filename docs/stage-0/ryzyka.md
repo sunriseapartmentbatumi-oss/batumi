@@ -11,7 +11,7 @@ Skala: prawdopodobieństwo i wpływ N/Ś/W. Wartości wstępne, do przeglądu na
 | R05 | Przypadkowa publikacja produkcyjna (merge do `main`) | Ś | W | Ochrona `main` (PR, recenzent, CI); zmiany najpierw na `staging`; merge do `main` tylko po potwierdzeniu (D033, D068); do tego czasu `noindex` | Konrad |
 | R06 | Wydatki lub zakup domeny bez zgody | N | W | Zakaz bez zgody (D034) | właściciel |
 | R07 | Niezgodność prawna: podatki w Gruzji, podmiot, RODO/prywatność, regulamin | W | W | Konsultacja prawno-podatkowa (D047, D049) | właściciel |
-| R08 | Operator płatności nie obsługuje PLN dla obiektu w Gruzji | Ś | W | Weryfikacja przed Fazą C (D048) | właściciel / wykonawca |
+| R08 | Operator płatności nie obsługuje USD (D140) dla obiektu w Gruzji | Ś | W | Weryfikacja przed Fazą C (D048) | właściciel / wykonawca |
 | R09 | Brak danych od właściciela opóźnia etapy | W | Ś | Lista pytań BLOKUJE; bramki | właściciel |
 | R10 | Prawa do zdjęć i treści | Ś | Ś | Potwierdzenie praw (D052) | właściciel |
 | R11 | Sezonowość i wolumeny SEO niepewne; brak gwarancji pozycji | W | Ś | Metryki tylko z narzędziem/datą; plan 30/60/90 | wykonawca |

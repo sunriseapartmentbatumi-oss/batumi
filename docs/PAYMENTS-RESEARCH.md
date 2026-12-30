@@ -42,7 +42,7 @@ Gość dostaje dane do przelewu, właściciel ręcznie potwierdza wpłatę. Wyma
 - statusy `hold` / `deposit_paid` / `confirmed` / `balance_paid` / `expired`;
 - pola `hold_expires_at`, `deposit_due_at`, `balance_due_at`, `deposit_amount`, `currency`;
 - nowe maile Resend (zapytanie przyjęte, akceptacja + dane do przelewu, potwierdzenie wpłaty, przypomnienia o reszcie) – wymagają własnej domeny nadawcy (D077/D078);
-- cron wygaszania holdów i przypomnień (dziś jedyny cron: przypomnienia o zameldowaniu, D083);
+- harmonogramy (dziś dwa Vercel Schedules: przypomnienia D083 i wygasanie holdów co 2 h, D063);
 - migracja (nowy plik; D072) – dopiero po decyzji.
 Zalety: brak prowizji bramki, brak integracji. Wady: praca ręczna, ryzyko opóźnień, błędy przy dopasowaniu wpłat, konieczność umowy.
 
