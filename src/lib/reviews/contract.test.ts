@@ -18,6 +18,11 @@ describe("formularz opinii", () => {
     }
     expect(reviewSchema.safeParse({...sample,name:"x@example.org"}).success).toBe(false);
   });
+  it("nie myli dat pobytu z numerem telefonu", () => {
+    for (const text of ["Pobyt rozpoczął się 2027-01-04", "Pobyt był w dniu 04.01.2027", "Pobyt 04.01.2027; telefon +48 123-456-789"]) {
+      expect(reviewSchema.safeParse({...sample,text}).success).toBe(!text.includes("telefon"));
+    }
+  });
   it("akceptuje język gościa, niezależnie od języka strony", () => {
     expect(reviewSchema.safeParse({...sample, locale:"ar", text:"نص اختبار تقني فقط"}).success).toBe(true);
   });

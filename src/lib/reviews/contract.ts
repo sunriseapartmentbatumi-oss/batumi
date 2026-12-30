@@ -7,7 +7,10 @@ export const REVIEW_NAME_MAX = 40;
 
 // Opinie są tekstem, nie kanałem kontaktu ani miejscem na adresy i reklamy.
 export function containsContact(value: string) {
-  return /(?:https?:\/\/|www\.|[^\s@]+@[^\s@]+\.[^\s@]+|(?:\+?\d[\s().-]*){8,})/iu.test(value);
+  if (/(?:https?:\/\/|www\.|[^\s@]+@[^\s@]+\.[^\s@]+)/iu.test(value)) return true;
+  // Daty pobytu nie są numerami telefonu.
+  const withoutDates = value.replace(/\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})\b/g, " ");
+  return /(?:\+?\d[\s().-]*){8,}/u.test(withoutDates);
 }
 
 const clean = (value: string) => !containsContact(value) && !/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(value);
