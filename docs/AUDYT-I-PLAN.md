@@ -45,7 +45,7 @@ Punkt wyjścia audytu z 3 grudnia: `staging` po PR #1–#49. Audyt obejmował le
 | 11 | `DECISIONS.md` | dawny plan numeracji D084–D107 | lokalne D077–D100 Roberta nie zostały wgrane | **rozstrzygnięte** (Konrad, 2026-12-03): rezerwacja zniesiona, nowe D = kolejne wolne ID po D108 |
 | 12 | `README.md` stan | „blokada terminu bez płatności” | + kalendarz zakresu, limit gości, ukrycie „Zajęte terminy” na Production (VERCEL_ENV) | ogólnie zgodne |
 
-Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview, `vercel.json` (obecnie `schedules`: przypomnienia 06:00 UTC, wygasanie co 2 h), migracje (5 plików, stosowane ręcznie), brak zdjęć Commons (HANDOVER), ilustracje AI, `get_unavailable_ranges` bez zmian SQL.
+Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview, `vercel.json` (obecnie `schedules`: przypomnienia 06:00 UTC, wygasanie co 2 h), migracje (stosowane automatycznie przez integrację Supabase), brak zdjęć Commons (HANDOVER), ilustracje AI, `get_unavailable_ranges` bez zmian SQL.
 
 ## 2. Plan kolejnych kroków
 
@@ -53,7 +53,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 
 ### P0 – przed publikacją produkcyjną
 1. ✅ Metraż oferty potwierdzony przez Roberta i ujednolicony w treściach PL/EN.
-2. ⬜ Migracje na produkcji (kolejno, D072) – Konrad, ręcznie. Potwierdzenia e-mail wymagają migracji `20261205110000`.
+2. ⬜ Migracje na produkcji – stosują się automatycznie przy merge `staging` → `main` (D072, bez ręcznego SQL); po release sprawdzić listę w Supabase → Migrations. Potwierdzenia e-mail wymagają migracji `20261205110000`.
 3. ⬜ Zmienne środowiskowe Production (w tym `CRON_SECRET`; `GUEST_EMAIL_ENABLED` dopiero z własną domeną nadawcy) – Konrad.
 4. ⬜ Ochrona gałęzi (D076) i potwierdzenie ustawień – Konrad.
 5. ⛔ Promocja `staging` → `main` – tylko po jawnej zgodzie Roberta/Konrada (D033/D034).
@@ -66,7 +66,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 10. Nowe pola formularza (np. godzina przyjazdu) – wymagają migracji (nowy plik) i decyzji.
 11. Płatności (D011/D048, TBC/Przelewy24) – Faza C, zależne od 7–9; webhook jako źródło prawdy, idempotencja.
 11c. ✅ **Min. noce i sezon w konfiguracji apartamentu** (`/admin/apartament`, migracja `20261208130000`, SETUP §6j): wartości ustawiane w panelu, domyślnie brak sezonu; podwójna walidacja (serwer + RPC), blokady terminów niezależne. Sezon 25.10–5.05 i min. 2 noce nadal `[DO POTWIERDZENIA]` – nie są wpisane w kod ani dane.
-11b. 🟡 **DB pod płatności przygotowana** (migracja `20261208120000`, do zastosowania ręcznie przez Konrada, najpierw staging): osobne statusy zaliczki i całości, księga wpłat, ręczne oznaczanie w panelu. Bez bramki i bez reguł biznesowych (kwoty NULL).
+11b. 🟡 **DB pod płatności przygotowana** (migracja `20261208120000`, stosowana automatycznie): osobne statusy zaliczki i całości, księga wpłat, ręczne oznaczanie w panelu. Bez bramki i bez reguł biznesowych (kwoty NULL).
 11a. ⛔ **Płatności – research i wybór wariantu** (`docs/PAYMENTS-RESEARCH.md`): przepływ request-to-book, dostawcy (Stripe nie obsługuje Gruzji; bramki gruzińskie Flitt/BoG iPay/Payze do weryfikacji), warianty A/B/C. Wariant A (przelew + umowa + ręczna wysyłka) to opcja do decyzji Roberta, nie domyślny MVP; wymagałby w adminie akcji „potwierdź przelew” i „wyślij umowę i regulamin”. **Czeka na decyzję Roberta** (pytania 34–44).
 12. Przypomnienia: 🟡 kod i schedule są (D141 robocza, pyt. 52); włączenie maili dla gości zależy od domeny nadawcy (D077/D078).
 

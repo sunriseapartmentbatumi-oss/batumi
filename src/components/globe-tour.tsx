@@ -1,37 +1,42 @@
 "use client";
 
+import Image from "next/image";
 import { memo, useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { createGlobeRenderer, GLOBE_ROTATION_MS, GLOBE_SIZE } from "@/lib/earth-globe";
-import { getUi, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
+import { visualText } from "@/lib/visual-translations";
 import { RoomTour } from "./room-tour";
 
 const FRAME_INTERVAL = 1000 / 24;
 const EARTH_SOURCE = "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/";
 
-export const GlobeTour = memo(function GlobeTour({ locale }: { locale: Locale }) {
-  const ui = getUi(locale).tourGlobe;
-  const titleId = useId();
-  const linkRef = useRef<HTMLAnchorElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+function useMotionPreference() {
+  const [reduceMotion, setReduceMotion] = useState<boolean | null>(null);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(preference.matches);
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, []);
+  return reduceMotion;
+}
+
+export const EarthGlobe = memo(function EarthGlobe({ locale }: { locale: Locale }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<ReturnType<typeof createGlobeRenderer> | null>(null);
   const elapsed = useRef(0);
-  const [dialogOpen, setDialogOpen] = useState(false);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [reduceMotion, setReduceMotion] = useState<boolean | null>(null);
+  const reduceMotion = useMotionPreference();
   const [playOverride, setPlayOverride] = useState<boolean | null>(null);
   const [hasFrame, setHasFrame] = useState(false);
   const [available, setAvailable] = useState(true);
   const playing = playOverride ?? reduceMotion === false;
 
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setReduceMotion(preference.matches);
     const syncVisibility = () => setPageVisible(!document.hidden);
-    syncMotion();
     syncVisibility();
-    preference.addEventListener("change", syncMotion);
     document.addEventListener("visibilitychange", syncVisibility);
 
     const observer = typeof IntersectionObserver === "undefined"
@@ -41,14 +46,13 @@ export const GlobeTour = memo(function GlobeTour({ locale }: { locale: Locale })
     else setInView(true);
     return () => {
       observer?.disconnect();
-      preference.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", syncVisibility);
     };
   }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !available || !playing || !inView || !pageVisible || dialogOpen) return;
+    if (!canvas || !available || !playing || !inView || !pageVisible) return;
 
     let active = true;
     let request = 0;
@@ -78,7 +82,46 @@ export const GlobeTour = memo(function GlobeTour({ locale }: { locale: Locale })
       cancelAnimationFrame(request);
       if (started !== undefined) elapsed.current = (elapsed.current + performance.now() - started) % GLOBE_ROTATION_MS;
     };
-  }, [available, playing, inView, pageVisible, dialogOpen]);
+  }, [available, playing, inView, pageVisible]);
+
+  return (
+    <div className="clock-earth">
+      <span className="globe-disc" aria-hidden="true">
+        <canvas ref={canvasRef} width={GLOBE_SIZE} height={GLOBE_SIZE} className={hasFrame ? "globe-live" : undefined} />
+      </span>
+      <div className="clock-earth-controls">
+        <small className="globe-credit">{visualText(locale,"earthCredit")} <a href={EARTH_SOURCE}>NASA</a></small>
+        {available && reduceMotion !== null && (
+          <button
+            className="globe-motion"
+            type="button"
+            aria-label={playing ? visualText(locale,"pauseEarth") : visualText(locale,"playEarth")}
+            title={playing ? visualText(locale,"pauseEarth") : visualText(locale,"playEarth")}
+            onClick={() => setPlayOverride(!playing)}
+          >
+            <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+});
+
+// Ilustracja na podstawie rzutu przekazanego przez właściciela, nie dokumentacja techniczna.
+const planCaption: Record<Locale, string> = {
+  pl: "Wizualizacja AI · poglądowa", en: "AI illustration · not to scale", ru: "Иллюстрация ИИ · не в масштабе",
+  uk: "Ілюстрація ШІ · не в масштабі", ka: "AI ილუსტრაცია · არა მასშტაბში", es: "Ilustración IA · sin escala",
+  tr: "Yapay zekâ görseli · ölçeksiz", ar: "رسم بالذكاء الاصطناعي · غير مقيّس", he: "המחשת AI · לא בקנה מידה", de: "KI-Illustration · nicht maßstabsgetreu",
+};
+
+export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: Locale }) {
+  const titleId = useId();
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const reduceMotion = useMotionPreference();
+  const [playOverride, setPlayOverride] = useState<boolean | null>(null);
+  const playing = playOverride ?? reduceMotion === false;
 
   function openTour(event: MouseEvent<HTMLAnchorElement>) {
     const dialog = dialogRef.current;
@@ -89,25 +132,26 @@ export const GlobeTour = memo(function GlobeTour({ locale }: { locale: Locale })
   }
 
   return (
-    <div className="now-globe">
+    <div className="now-apartment-tour">
       <a ref={linkRef} href="#pokoje" className="globe-tour-link" aria-haspopup="dialog" onClick={openTour}>
-        <span className="globe-disc" aria-hidden="true">
-          <canvas ref={canvasRef} width={GLOBE_SIZE} height={GLOBE_SIZE} className={hasFrame ? "globe-live" : undefined} />
+        <span className={playing && !dialogOpen ? "apartment-plan-stage plan-playing" : "apartment-plan-stage"} aria-hidden="true">
+          <Image className="apartment-plan-image" src="/apartment-tour/architectural-plan.webp" alt="" width={640} height={640} sizes="(max-width: 960px) 260px, 220px" />
         </span>
-        <span className="globe-link-label">{ui.open}</span>
+        <span className="globe-link-label">{visualText(locale,"openTour")}</span>
+        <span className="apartment-tour-note">{planCaption[locale]}</span>
+        <span className="apartment-tour-arrow" aria-hidden="true">↗</span>
       </a>
-      {available && reduceMotion !== null && (
+      {reduceMotion !== null && (
         <button
-          className="globe-motion"
+          className="globe-motion apartment-plan-motion"
           type="button"
-          aria-label={playing ? ui.pause : ui.play}
-          title={playing ? ui.pause : ui.play}
+          aria-label={visualText(locale, playing ? "pausePlan" : "playPlan")}
+          title={visualText(locale, playing ? "pausePlan" : "playPlan")}
           onClick={() => setPlayOverride(!playing)}
         >
           <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />
         </button>
       )}
-      <small className="globe-credit">{ui.credit} <a href={EARTH_SOURCE}>NASA</a></small>
 
       <dialog
         ref={dialogRef}
@@ -119,8 +163,8 @@ export const GlobeTour = memo(function GlobeTour({ locale }: { locale: Locale })
         }}
       >
         <header className="globe-dialog-header">
-          <h2 id={titleId}>{ui.title}</h2>
-          <button type="button" className="globe-dialog-close" onClick={() => dialogRef.current?.close()} aria-label={ui.close} autoFocus>×</button>
+          <h2 id={titleId}>{visualText(locale,"tourTitle")}</h2>
+          <button type="button" className="globe-dialog-close" onClick={() => dialogRef.current?.close()} aria-label={visualText(locale,"closeTour")} autoFocus>×</button>
         </header>
         {dialogOpen && <RoomTour locale={locale} />}
       </dialog>

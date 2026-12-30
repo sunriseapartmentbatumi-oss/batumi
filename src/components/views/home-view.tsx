@@ -1,4 +1,4 @@
-import { extraText } from "@/lib/extra-translations";
+import { tileText } from "@/lib/home-tile-copy";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getContent, getUi, routePath, sectionPath, type Locale } from "@/lib/i18n";
@@ -10,6 +10,7 @@ import { BatumiNow } from "../batumi-now";
 import { TravelInsurance } from "../travel-insurance";
 import { ExchangePanels } from "../exchange-panels";
 import { InternationalInfo } from "../international-info";
+import { ApartmentReviews } from "../apartment-reviews";
 import { ApartmentVideo } from "../apartment-video";
 import { ApartmentFeatures, StayRules, TravelDirections } from "../apartment-features";
 import { StayCalendar } from "../stay-calendar";
@@ -61,14 +62,14 @@ export function HomeView({ locale }: { locale: Locale }) {
         <ApartmentFeatures locale={locale} />
       </Section>
 
-      <Section id="pokoje" title={extraText(locale,"walkthrough",locale === "ru" ? "Фототур" : locale !== "pl" ? "Photo walkthrough" : "Spacer fotograficzny")} alt>
-        <p className="section-note">{locale === "ru" ? "Познакомьтесь с апартаментом по фотографиям на основе оригиналов хозяина, в том числе обработанным ИИ. Выберите комнату и просмотрите фотографии." : locale !== "pl" ? "Explore the apartment through photos based on the owner’s originals, including AI retouching. Select a room and browse its photos." : "Poznaj apartament na zdjęciach opartych na oryginałach właściciela, w tym retuszowanych z użyciem AI. Wybierz pomieszczenie i przeglądaj jego ujęcia."}</p>
+      <Section id="pokoje" title={tileText(locale, "walkthroughTitle")} alt>
+        <p className="section-note">{tileText(locale, "walkthroughNote")}</p>
         <RoomTour locale={locale} />
       </Section>
 
       <ApartmentVideo locale={locale} />
 
-      <Section id="kalendarz" title={extraText(locale,"calendar",locale === "ru" ? "Календарь проживания и рейсов" : locale !== "pl" ? "Availability & travel calendar" : "Kalendarz pobytu i lotów")}>
+      <Section id="kalendarz" title={tileText(locale, "calendarTitle")}>
         <StayCalendar locale={locale} />
       </Section>
 
@@ -77,7 +78,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="galeria" title={c.gallery.title}>
-        <p className="section-note">{locale === "ru" ? "Фотографии апартамента обработаны ИИ: свет, цвет и перспектива. Мелкие детали могут отличаться от оригиналов." : locale !== "pl" ? "Apartment photographs enhanced with AI retouching of light, colour and perspective. Fine details may differ from the originals." : "Zdjęcia apartamentu opracowane z użyciem AI: światło, kolor i perspektywa. Drobne detale mogą odbiegać od oryginałów."}</p>
+        <p className="section-note">{tileText(locale, "galleryNote")}</p>
         <Gallery locale={locale} />
       </Section>
 
@@ -103,6 +104,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <TravelInsurance locale={locale} />
       <ExchangePanels locale={locale} />
       <InternationalInfo locale={locale} />
+      <ApartmentReviews locale={locale} />
     </main>
   );
 }

@@ -112,7 +112,7 @@ B8. Dostęp do narzędzi SEO (wolumeny, trudność) lub decyzja, że metryki poz
 50. **Dodatkowe języki (UK, KA, ES, TR, AR, HE, DE) – priorytety i jakość tłumaczeń.** Dziś pełne wersje mają tylko PL/EN/RU. Pozostałe siedem to „wersja podstawowa”: tłumaczone są głównie nagłówki, hero i wybrane teksty (ok. 100 z 128 pól treści i ok. 92 z 171 pól interfejsu zostaje po angielsku), w tym formularz rezerwacji, FAQ, regulamin i komunikaty. Gość może przełączyć język, ale większość tekstu zobaczy po angielsku. **Propozycja (do zatwierdzenia, nie decyzja):** na start produkcji zostawić te siedem języków jako noindex, poza sitemap i hreflang, aby Google nie indeksował niepełnych tłumaczeń. Pytania do Roberta: (a) które języki są dla Ciebie priorytetem (np. DE, UK) i czy je dopracować – pełne tłumaczenia wraz z formularzem, regulaminem i mailami – a dopiero potem włączyć indeksowanie; (b) kto weryfikuje jakość tłumaczeń (native speaker, znajomy, usługa płatna); (c) czy któryś z języków można w ogóle ukryć z przełącznika do czasu dopracowania. Bez nowej decyzji D – czeka na Roberta.
 
 
-51. **Regulamin i polityka prywatności – zatwierdzenie zasad domyślnych (BLOKER produkcji, konsultacja z prawnikiem).** Tekst na stronie (okno w formularzu) ma dziś brzmienie gotowego dokumentu, ale to **wersja robocza do Twojej akceptacji i weryfikacji prawnika** (wersja zgód `draft-2026-12-30`; nie jest poradą prawną). Zamiast placeholderów wpisano zasady domyślne – prosimy o akceptację lub zmianę każdej: (1) zaliczka i termin dopłaty – wartości w docs/KOMUNIKACJA-Z-GOSCIEM.md §1 (propozycja, D012 Open); (2) anulowanie i zwrot zaliczki wg KOMUNIKACJA §1; wyjątki indywidualnie (propozycja, D013 Open); (3) zameldowanie od 14:00, wymeldowanie do 11:00, limit gości 3 dorosłych albo 2+2 dzieci (D108); (4) blokada terminu (czas: KOMUNIKACJA §1), ręczne potwierdzenie (D109); (5) odpowiedzialność, prawo właściwe (prawo miejsca świadczenia usługi, Gruzja; nie pozbawia konsumentów z UE bezwzględnie obowiązujących praw), polubowne rozwiązywanie sporów; (6) retencja danych – „okres niezbędny” bez konkretnej liczby lat; (7) transfer poza EOG – zabezpieczenia wg RODO (standardowe klauzule); (8) cookies – brak analityki i reklam, możliwe cookies osadzonej mapy Google; (9) zwierzęta, kaucja i wyposażenie dodatkowe – „potwierdzane indywidualnie”. **Brakujące dane administratora, których nie wolno zgadywać:** imię i nazwisko lub nazwa wynajmującego, adres, NIP/numer rejestrowy (jeśli dotyczy), e-mail i kontakt w sprawach danych osobowych – w tekście zostały jako `[UZUPEŁNIĆ: dane administratora]`. Prosimy też o decyzję, czy przed uruchomieniem produkcji zlecamy konsultację prawną. Odpowiedź: …
+51. **Regulamin i polityka prywatności – zatwierdzenie zasad domyślnych (BLOKER produkcji, konsultacja z prawnikiem).** Tekst na stronie (okno w formularzu) ma dziś brzmienie gotowego dokumentu, ale to **wersja robocza do Twojej akceptacji i weryfikacji prawnika** (wersja zgód `draft-2026-12-30.2`; nie jest poradą prawną). Zamiast placeholderów wpisano zasady domyślne – prosimy o akceptację lub zmianę każdej: (1) zaliczka i termin dopłaty – wartości w docs/KOMUNIKACJA-Z-GOSCIEM.md §1 (propozycja, D012 Open); (2) anulowanie i zwrot zaliczki wg KOMUNIKACJA §1; wyjątki indywidualnie (propozycja, D013 Open); (3) zameldowanie od 14:00, wymeldowanie do 11:00, limit gości 3 dorosłych albo 2+2 dzieci (D108); (4) blokada terminu (czas: KOMUNIKACJA §1), ręczne potwierdzenie (D109); (5) odpowiedzialność, prawo właściwe (prawo miejsca świadczenia usługi, Gruzja; nie pozbawia konsumentów z UE bezwzględnie obowiązujących praw), polubowne rozwiązywanie sporów; (6) retencja danych – „okres niezbędny” bez konkretnej liczby lat; (7) transfer poza EOG – zabezpieczenia wg RODO (standardowe klauzule); (8) cookies – brak analityki i reklam, możliwe cookies osadzonej mapy Google; (9) zwierzęta, kaucja i wyposażenie dodatkowe – „potwierdzane indywidualnie”. **Brakujące dane administratora, których nie wolno zgadywać:** imię i nazwisko lub nazwa wynajmującego, adres, NIP/numer rejestrowy (jeśli dotyczy), e-mail i kontakt w sprawach danych osobowych – w tekście zostały jako `[UZUPEŁNIĆ: dane administratora]`. Prosimy też o decyzję, czy przed uruchomieniem produkcji zlecamy konsultację prawną. Odpowiedź: …
 
 Pełna treść (PL i EN; wersja robocza do zatwierdzenia):
 
@@ -168,11 +168,13 @@ Dane kontaktowe znajdują się na stronie Kontakt.
 
 **1. Administrator danych**
 
-[UZUPEŁNIĆ: dane administratora] (imię i nazwisko lub nazwa, adres, kontakt w sprawach danych osobowych).
+Administrator danych: Robert Ogłaza, Adlia Street, No. 1, Batumi, sunriseapartmentbatumi@gmail.com (Gruzja).
 
 **2. Jakie dane zbieramy**
 
 W formularzu rezerwacji: imię, nazwisko, adres e-mail, numer telefonu, treść wiadomości, wybrane daty pobytu, liczba gości oraz informacja o zaakceptowaniu regulaminu i polityki prywatności (wraz z wersją i czasem zgody).
+
+W formularzu opinii: ocena, treść, wybrany pseudonim (opcjonalny), język i czas zgłoszenia. Opinie oczekują na moderację; publikujemy ocenę, treść, pseudonim i datę publikacji po akceptacji. Nie podawaj nazwisk ani danych kontaktowych. Dla ochrony przed nadużyciami używamy osobnych liczników z technicznym identyfikatorem zmienianym codziennie, bez zapisu surowego IP w bazie opinii; starsze liczniki usuwamy przy kolejnej próbie wysłania.
 
 Podstawowe dane techniczne żądania (np. adres IP) są wykorzystywane wyłącznie do ograniczania nadużyć formularza, np. zbyt wielu zgłoszeń w krótkim czasie.
 
@@ -181,6 +183,8 @@ Podstawowe dane techniczne żądania (np. adres IP) są wykorzystywane wyłączn
 Obsługa zapytania o rezerwację i kontakt z gościem (art. 6 ust. 1 lit. b RODO).
 
 Wykonanie obowiązków prawnych, np. rachunkowych (art. 6 ust. 1 lit. c RODO) – jeśli dotyczy.
+
+Przyjmowanie, moderowanie i publikowanie opinii na podstawie potwierdzenia autora w formularzu; wniosek o usunięcie opinii można zgłosić przez dane kontaktowe administratora.
 
 Zabezpieczenie serwisu i dochodzenie roszczeń (art. 6 ust. 1 lit. f RODO).
 
@@ -193,6 +197,7 @@ Jeżeli dostawcy przetwarzają dane poza Europejskim Obszarem Gospodarczym, odby
 **5. Okres przechowywania**
 
 Dane rezerwacji przechowujemy przez okres niezbędny do obsługi rezerwacji, rozliczeń i ewentualnego dochodzenia lub obrony roszczeń, a następnie usuwamy je lub anonimizujemy.
+- Opinie oczekujące i odrzucone przechowujemy do 30 dni od zgłoszenia, a opublikowane do 24 miesięcy od dnia publikacji (UTC), chyba że autor wcześniej cofnie zgodę. Aby cofnąć zgodę i poprosić o usunięcie opinii, skontaktuj się z administratorem. Po upływie terminu opinia nie jest publicznie dostępna; dane usuwa codzienny proces retencji.
 
 **6. Prawa osoby, której dane dotyczą**
 
@@ -256,11 +261,13 @@ Contact details are on the Contact page.
 
 **1. Data controller**
 
-[TO BE FILLED IN: controller details] (name, address, contact for personal data matters).
+Data controller: Robert Ogłaza, Adlia Street, No. 1, Batumi, sunriseapartmentbatumi@gmail.com (Georgia).
 
 **2. Data we collect**
 
 In the booking form: first name, last name, e-mail address, phone number, message, selected stay dates, number of guests, and your acceptance of the terms and privacy policy (with the version and time of consent).
+
+The review form collects a rating, text, chosen nickname (optional), language and submission time. Reviews await moderation; the rating, text, nickname and publication date are made public after approval. Do not include surnames or contact details. Separate abuse-prevention counters use a daily changing technical identifier, without storing raw IP addresses in the review database; older counters are deleted on the next submission attempt.
 
 Basic technical request data (e.g. IP address) is used only to limit abuse of the form, such as too many submissions in a short time.
 
@@ -269,6 +276,8 @@ Basic technical request data (e.g. IP address) is used only to limit abuse of th
 Handling the booking request and contacting the guest (Art. 6(1)(b) GDPR).
 
 Meeting legal obligations, e.g. accounting (Art. 6(1)(c) GDPR) – where applicable.
+
+Receiving, moderating and publishing reviews based on the author’s acknowledgement in the form; a request to remove a review can be made through the controller’s contact details.
 
 Securing the website and establishing or defending claims (Art. 6(1)(f) GDPR).
 
@@ -281,6 +290,7 @@ Where providers process data outside the European Economic Area, this is done wi
 **5. Retention**
 
 We keep booking data for as long as necessary to handle the booking, for accounting and to establish or defend claims, and then delete or anonymise it.
+- Pending and rejected reviews are kept for up to 30 days from submission, and published reviews for up to 24 months from the publication date (UTC), unless the author withdraws consent earlier. To withdraw consent and request erasure, contact the controller. After expiry the review is no longer publicly available; a daily retention process deletes the data.
 
 **6. Your rights**
 
@@ -293,3 +303,6 @@ To exercise these rights, contact the controller (details in section 1).
 The website uses no analytics or advertising cookies. Embedded third-party content (e.g. a Google map) may set its own cookies under its provider's rules.
 
 52. **Przypomnienia przed przyjazdem – zatwierdzenie harmonogramu (robocza D141).** Ustalenie ustne: gość dostaje przypomnienie, a Ty (gospodarz) alert przed przyjazdem (e-mail, opcjonalnie SMS). Liczby dni i sposób zmiany: docs/KOMUNIKACJA-Z-GOSCIEM.md §1 i §3. Mail przypomnienia jest po polsku, angielsku i rosyjsku (wg języka formularza; inne języki → angielski). Prosimy o decyzję: (a) czy terminy z KOMUNIKACJA §1 są ostateczne; (b) czy treść maila dla gościa jest poprawna (dojazd, recepcja, paszport); (c) czego ma dotyczyć alert dla gospodarza (obecnie: nadchodzący przyjazd gościa z numerem rezerwacji, bez danych kontaktowych; wcześniej padło „dokument” – jaki?); (d) czy potrzebne dodatkowe przypomnienia (np. dzień przed przyjazdem).
+
+
+**Aktualizacja 30.12.2026 (D147):** Robert zatwierdził dane administratora do polityki prywatności i retencję opinii: 30 dni od zgłoszenia dla oczekujących i odrzuconych, 24 miesiące od publikacji dla opublikowanych lub wcześniejsze wycofanie zgody. Pozostałe warunki regulaminu, dane wynajmującego i retencja rezerwacji nadal wymagają odrębnego potwierdzenia.

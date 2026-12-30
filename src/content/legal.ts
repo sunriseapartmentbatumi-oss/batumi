@@ -1,4 +1,7 @@
 import { legalRu } from "./legal-ru";
+import { legalExtra } from "./legal-extra";
+import { locales, type Locale } from "@/lib/languages";
+import { reviewPrivacy } from "./review-privacy";
 import { apartmentArea, specialOfferSummary, stayHours } from "@/lib/site";
 import { HOLD_HOURS } from "@/lib/booking/policy";
 
@@ -7,12 +10,12 @@ import { HOLD_HOURS } from "@/lib/booking/policy";
 // zasady płatności i anulowania to propozycje domyślne (D012–D014 Open), nie decyzje. Treść dla gościa celowo nie ma banera
 // „projekt”; jawne placeholdery zostają tylko tam, gdzie brakuje danych identyfikujących administratora.
 // To nie jest porada prawna.
-export const LEGAL_VERSION = "draft-2026-12-30";
+export const LEGAL_VERSION = "draft-2026-12-30.2";
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDoc = { title: string; draftBanner?: string; sections: LegalSection[] };
 export type LegalKind = "terms" | "privacy";
-export type LegalLocale = "pl" | "en" | "ru";
+export type LegalLocale = Locale;
 
 export const CONTROLLER_PLACEHOLDER = {
   pl: "[UZUPEŁNIĆ: dane administratora]",
@@ -22,7 +25,8 @@ export const CONTROLLER_PLACEHOLDER = {
 
 const AREA = `${apartmentArea.interiorM2} m² + ${apartmentArea.balconyM2} m²`;
 
-export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
+const LEGAL_BASE: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
+  ...legalExtra,
   ru: legalRu,
   pl: {
     terms: {
@@ -64,11 +68,13 @@ export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
         { heading: "1. Administrator danych", paragraphs: [`${CONTROLLER_PLACEHOLDER.pl} (imię i nazwisko lub nazwa, adres, kontakt w sprawach danych osobowych).`] },
         { heading: "2. Jakie dane zbieramy", paragraphs: [
           "W formularzu rezerwacji: imię, nazwisko, adres e-mail, numer telefonu, treść wiadomości, wybrane daty pobytu, liczba gości oraz informacja o zaakceptowaniu regulaminu i polityki prywatności (wraz z wersją i czasem zgody).",
+          "W formularzu opinii: ocena, treść, wybrany pseudonim (opcjonalny), język i czas zgłoszenia. Opinie oczekują na moderację; publikujemy ocenę, treść, pseudonim i datę publikacji po akceptacji. Nie podawaj nazwisk ani danych kontaktowych. Dla ochrony przed nadużyciami używamy osobnych liczników z technicznym identyfikatorem zmienianym codziennie, bez zapisu surowego IP w bazie opinii; starsze liczniki usuwamy przy kolejnej próbie wysłania.",
           "Podstawowe dane techniczne żądania (np. adres IP) są wykorzystywane wyłącznie do ograniczania nadużyć formularza, np. zbyt wielu zgłoszeń w krótkim czasie.",
         ] },
         { heading: "3. Cele i podstawy przetwarzania", paragraphs: [
           "Obsługa zapytania o rezerwację i kontakt z gościem (art. 6 ust. 1 lit. b RODO).",
           "Wykonanie obowiązków prawnych, np. rachunkowych (art. 6 ust. 1 lit. c RODO) – jeśli dotyczy.",
+          "Przyjmowanie, moderowanie i publikowanie opinii na podstawie potwierdzenia autora w formularzu; wniosek o usunięcie opinii można zgłosić przez dane kontaktowe administratora.",
           "Zabezpieczenie serwisu i dochodzenie roszczeń (art. 6 ust. 1 lit. f RODO).",
         ] },
         { heading: "4. Odbiorcy danych", paragraphs: [
@@ -124,11 +130,13 @@ export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
         { heading: "1. Data controller", paragraphs: [`${CONTROLLER_PLACEHOLDER.en} (name, address, contact for personal data matters).`] },
         { heading: "2. Data we collect", paragraphs: [
           "In the booking form: first name, last name, e-mail address, phone number, message, selected stay dates, number of guests, and your acceptance of the terms and privacy policy (with the version and time of consent).",
+          "The review form collects a rating, text, chosen nickname (optional), language and submission time. Reviews await moderation; the rating, text, nickname and publication date are made public after approval. Do not include surnames or contact details. Separate abuse-prevention counters use a daily changing technical identifier, without storing raw IP addresses in the review database; older counters are deleted on the next submission attempt.",
           "Basic technical request data (e.g. IP address) is used only to limit abuse of the form, such as too many submissions in a short time.",
         ] },
         { heading: "3. Purposes and legal bases", paragraphs: [
           "Handling the booking request and contacting the guest (Art. 6(1)(b) GDPR).",
           "Meeting legal obligations, e.g. accounting (Art. 6(1)(c) GDPR) – where applicable.",
+          "Receiving, moderating and publishing reviews based on the author’s acknowledgement in the form; a request to remove a review can be made through the controller’s contact details.",
           "Securing the website and establishing or defending claims (Art. 6(1)(f) GDPR).",
         ] },
         { heading: "4. Recipients", paragraphs: [
@@ -145,3 +153,15 @@ export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
     },
   },
 };
+
+// Tylko polityka prywatności: dane wynajmującego w regulaminie wymagają odrębnej akceptacji.
+export const LEGAL = Object.fromEntries(locales.map(locale => {
+  const base = LEGAL_BASE[locale];
+  const copy = reviewPrivacy[locale];
+  return [locale, {
+    ...base,
+    privacy: {...base.privacy, sections: base.privacy.sections.map((section, index) =>
+      index === 0 ? {...section, paragraphs: [copy.controller]} :
+      index === 4 ? {...section, paragraphs: [...section.paragraphs, copy.retention]} : section)},
+  }];
+})) as Record<LegalLocale, Record<LegalKind, LegalDoc>>;

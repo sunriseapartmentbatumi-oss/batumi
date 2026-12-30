@@ -1,7 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { checkStatus, type StatusState } from "./actions";
-import { formatHold } from "@/lib/booking/status";
+import { formatHold, formatStayDate } from "@/lib/booking/status";
 import { getUi, type Locale } from "@/lib/i18n";
 
 const initial: StatusState = {};
@@ -24,7 +24,7 @@ export function StatusForm({ locale = "pl" }: { locale?: Locale }) {
         <section role="status" aria-live="polite">
           <h2>{ui.reservation} {v.reference}</h2>
           <p>{ui.statusLead} <strong>{labels[v.status] ?? v.label}</strong></p>
-          <p>{ui.dates} {v.check_in} – {v.check_out}; {ui.adults}: {v.adults}, {ui.children}: {v.children}</p>
+          <p>{ui.dates} {formatStayDate(v.check_in, locale)} – {formatStayDate(v.check_out, locale)}; {ui.adults}: {v.adults}, {ui.children}: {v.children}</p>
           {v.holdExpiresAt && <p>{ui.holdLead} {formatHold(v.holdExpiresAt, locale)}.</p>}
         </section>
       )}

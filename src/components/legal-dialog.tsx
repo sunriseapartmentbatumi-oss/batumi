@@ -1,5 +1,5 @@
 "use client";
-import { baseLocale, type Locale } from "@/lib/languages";
+import { languageInfo, type Locale } from "@/lib/languages";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LEGAL, type LegalKind } from "@/content/legal";
@@ -9,7 +9,7 @@ import { LEGAL, type LegalKind } from "@/content/legal";
 export function LegalDialog({ kind, locale, label, closeLabel }: { kind: LegalKind; locale: Locale; label: string; closeLabel: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const doc = LEGAL[baseLocale(locale)][kind];
+  const doc = LEGAL[locale][kind];
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   return (
@@ -19,6 +19,7 @@ export function LegalDialog({ kind, locale, label, closeLabel }: { kind: LegalKi
       <dialog
         ref={ref}
         className="legal-dialog"
+        lang={locale} dir={languageInfo[locale].dir}
         aria-labelledby={titleId}
         onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}
       >
@@ -26,7 +27,7 @@ export function LegalDialog({ kind, locale, label, closeLabel }: { kind: LegalKi
           <h2 id={titleId}>{doc.title}</h2>
           <button type="button" className="legal-close" onClick={() => ref.current?.close()}>{closeLabel}</button>
         </div>
-        <div className="legal-body" lang={baseLocale(locale)} dir="ltr" tabIndex={0}>
+        <div className="legal-body" lang={locale} dir={languageInfo[locale].dir} tabIndex={0}>
           {doc.draftBanner && <p className="legal-draft"><strong>{doc.draftBanner}</strong></p>}
           {doc.sections.map((s) => (
             <section key={s.heading}>
