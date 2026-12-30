@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { BatumiWeather } from "./batumi-weather";
 import { getWeatherPresentation, type Weather } from "@/lib/weather-art";
-import { GlobeTour } from "./globe-tour";
+import { ApartmentTour, EarthGlobe } from "./globe-tour";
 import { batumiDateKey } from "@/lib/weather-forecast";
 import { BATUMI_TIME_ZONE, mealLabels, mealPeriod, moonIlluminationPolygon, type MealPeriod } from "@/lib/batumi-time";
 
@@ -104,12 +104,13 @@ export function BatumiNow({ locale }: { locale: Locale }) {
             <time className="now-clock" dateTime={now?.toISOString()}>{now ? timeFormat.format(now) : "—:—:—"}</time>
             <p>{now ? new Intl.DateTimeFormat(language, { timeZone: zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now) : (locale === "ru" ? "Загрузка даты…" : en ? "Loading date…" : "Wczytywanie daty…")}</p>
             <small>{locale === "ru" ? "Грузия · местное время (UTC+4)" : en ? "Georgia · local time (UTC+4)" : "Gruzja · czas lokalny (UTC+4)"}</small>
+            {sky ? <MoonPhase moon={sky.moon} locale={locale} en={en} /> : <div className="now-moon-placeholder" aria-hidden="true" />}
           </div>
-          {sky ? <MoonPhase moon={sky.moon} locale={locale} en={en} /> : <div className="now-moon-placeholder" aria-hidden="true" />}
+          <EarthGlobe locale={locale} />
         </div>
         {sky ? <MealIllustration period={sky.meal} locale={locale} en={en} /> : <div className="now-meal now-meal-pending" aria-hidden="true" />}
       </div>
-      <GlobeTour locale={locale} />
+      <ApartmentTour locale={locale} />
       <BatumiWeather today={sky?.date} weather={currentWeather} unavailable={unavailable || Boolean(stale)} night={night} locale={locale} />
     </section>
   );
