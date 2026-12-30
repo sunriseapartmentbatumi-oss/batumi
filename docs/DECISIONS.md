@@ -157,6 +157,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D144 | **Pełna lokalizacja wszystkich dziesięciu wersji publicznych serwisu** (PL, EN, RU, UK, KA, ES, TR, AR, HE, DE), nie tylko tytułów: sekcje, kafle, formularze i komunikaty interfejsu w wybranym języku. | Accepted (zakres staging) | Robert 30.12.2026. Zachować źródła, marki, oryginalne grafiki z tłumaczeniami tekstu obok, dane i ceny oraz mechanikę rezerwacji. Treść prawna pozostaje robocza do zatwierdzenia, nowe wersje nadal noindex do korekty językowej. Nie zmieniamy języka panelu gospodarza ani języka już istniejących opinii gości. Rzeczywista wysyłka e-mail w nowych językach poza zakresem. Bez produkcji. |
 
+| D145 | **Zastąpić animowany sześcian wizualizacją mieszkania na przycisku „Zobacz apartament od środka”.** | Accepted (zakres staging) | Robert 30.12.2026; wybrano trzeci z dostarczonych rzutów właściciela, przygotowano ilustrację AI w kolorystyce granat–kość słoniowa–złoto; nie jest to zweryfikowany rzut techniczny ani obietnica wyposażenia. Kafel między czasem i pogodą zachowuje działanie istniejącego spaceru i dostępność; D142 w zakresie globu i Księżyca bez zmian. Bez produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
