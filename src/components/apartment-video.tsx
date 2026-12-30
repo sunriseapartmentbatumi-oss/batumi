@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 export function ApartmentVideo({ locale }: { locale: Locale }) {
   const src = process.env.APARTMENT_TOUR_VIDEO_URL;
   if (!src || !/^https:\/\//.test(src)) return null;
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   return <section id="film" className="band" aria-labelledby="film-h">
     <div className="wrap">
       <h2 id="film-h">{locale === "ru" ? "Видео апартамента" : en ? "Apartment video" : "Film z apartamentu"}</h2>

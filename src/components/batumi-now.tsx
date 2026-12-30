@@ -53,7 +53,7 @@ function MealIllustration({ period, locale, en }: { period: MealPeriod; locale: 
 }
 
 export function BatumiNow({ locale }: { locale: Locale }) {
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   const language = locale === "ru" ? "ru-RU" : en ? "en-GB" : "pl-PL";
   const [now, setNow] = useState<Date | null>(null);
   const [weather, setWeather] = useState<Weather | null>(null);

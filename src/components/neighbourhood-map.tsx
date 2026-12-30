@@ -23,7 +23,7 @@ export function NeighbourhoodMap({ locale }: { locale: Locale }) {
         <div>
           <span className="neighbourhood-map-label">{ui.addressLabel}</span>
           <strong>{neighbourhoodMap.hotel}</strong>
-          <span>{neighbourhoodMap.address}, {locale === "ru" ? "Грузия" : locale === "en" ? "Georgia" : "Gruzja"}</span>
+          <span>{neighbourhoodMap.address}, {locale === "ru" ? "Грузия" : locale !== "pl" ? "Georgia" : "Gruzja"}</span>
           <a className="neighbourhood-external" href={`${neighbourhoodMap.externalUrl}&hl=${locale}`} target="_blank" rel="noreferrer">{ui.openMaps} ↗</a>
         </div>
         {loaded && panorama && (

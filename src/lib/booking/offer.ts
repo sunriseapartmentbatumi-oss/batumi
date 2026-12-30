@@ -1,3 +1,4 @@
+import type { Locale as PublicLocale } from "@/lib/languages";
 import { specialOffer } from "@/lib/site";
 import { isIsoDate, nightsBetween } from "./availability";
 
@@ -9,12 +10,12 @@ export function specialOfferQuote(checkIn: string, checkOut: string) {
   return { nights, nightlyUsd: specialOffer.nightlyUsd, totalUsd: nights * specialOffer.nightlyUsd };
 }
 
-export function stayPriceText(checkIn: string, checkOut: string, locale: "pl" | "en" | "ru"): string {
+export function stayPriceText(checkIn: string, checkOut: string, locale: PublicLocale): string {
   const quote = specialOfferQuote(checkIn, checkOut);
-  if (!quote) return locale === "ru" ? "Цена на эти даты: согласуйте с хозяином." : locale === "en" ? "Price for these dates: confirm with the host." : "Cena dla tego terminu: do uzgodnienia z gospodarzem.";
+  if (!quote) return locale === "ru" ? "Цена на эти даты: согласуйте с хозяином." : locale !== "pl" ? "Price for these dates: confirm with the host." : "Cena dla tego terminu: do uzgodnienia z gospodarzem.";
   const { nights, nightlyUsd, totalUsd } = quote;
   if (locale === "ru") return `Аренда всего апартамента: ${totalUsd} USD (${nights} × ${nightlyUsd} USD за ночь).`;
-  return locale === "en"
+  return locale !== "pl"
     ? `Apartment rental: ${totalUsd} USD (${nights} nights × ${nightlyUsd} USD).`
     : `Wynajem całego apartamentu: ${totalUsd} USD (${nights} × ${nightlyUsd} USD za dobę).`;
 }

@@ -83,14 +83,14 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
           </picture>
         ))}
       </div>
-      <div className="hero-caption" role="region" aria-label={locale === "ru" ? "Об апартаменте" : locale === "en" ? "About the apartment" : "O apartamencie"}><p className="hero-art-notice">{i === 0 ? (locale === "ru" ? "Иллюстрация ИИ · художественное видение будущего Батуми" : locale === "en" ? "AI illustration · artistic vision of future Batumi" : "Ilustracja AI · artystyczna wizja przyszłości Batumi") : (locale === "ru" ? "Иллюстрации ИИ Батуми · не вид из апартамента" : locale === "en" ? "AI illustrations of Batumi · not views from the apartment" : "Ilustracje AI Batumi · to nie widok z apartamentu")}</p>{children}</div>
+      <div className="hero-caption" role="region" aria-label={locale === "ru" ? "Об апартаменте" : locale !== "pl" ? "About the apartment" : "O apartamencie"}><p className="hero-art-notice">{i === 0 ? (locale === "ru" ? "Иллюстрация ИИ · художественное видение будущего Батуми" : locale !== "pl" ? "AI illustration · artistic vision of future Batumi" : "Ilustracja AI · artystyczna wizja przyszłości Batumi") : (locale === "ru" ? "Иллюстрации ИИ Батуми · не вид из апартамента" : locale !== "pl" ? "AI illustrations of Batumi · not views from the apartment" : "Ilustracje AI Batumi · to nie widok z apartamentu")}</p>{children}</div>
     </header>
     <div className="hero-toolbar">
-      <p className="hero-credit">{locale === "ru" ? "Художественные иллюстрации ИИ, вдохновлённые Батуми, — не документальные фотографии" : locale === "en" ? "Artistic AI illustrations inspired by Batumi — not documentary photographs" : "Artystyczne ilustracje AI inspirowane Batumi — nie fotografie dokumentalne"}{" · "}<Link href={routePath("photos", locale)}>{ui.attribution}</Link></p>
+      <p className="hero-credit">{locale === "ru" ? "Художественные иллюстрации ИИ, вдохновлённые Батуми, — не документальные фотографии" : locale !== "pl" ? "Artistic AI illustrations inspired by Batumi — not documentary photographs" : "Artystyczne ilustracje AI inspirowane Batumi — nie fotografie dokumentalne"}{" · "}<Link href={routePath("photos", locale)}>{ui.attribution}</Link></p>
       <AmbientMusic locale={locale} />
       <div className="hero-controls">
         <button type="button" className="hero-arrow" aria-label={ui.prev} onClick={() => go(-1)}>‹</button>
-        <button type="button" className="hero-pause" aria-pressed={manualPause} onClick={() => setManualPause((value) => !value)}>{manualPause ? (locale === "ru" ? "Возобновить слайды" : locale === "en" ? "Play slides" : "Wznów slajdy") : (locale === "ru" ? "Приостановить слайды" : locale === "en" ? "Pause slides" : "Zatrzymaj slajdy")}</button>
+        <button type="button" className="hero-pause" aria-pressed={manualPause} onClick={() => setManualPause((value) => !value)}>{manualPause ? (locale === "ru" ? "Возобновить слайды" : locale !== "pl" ? "Play slides" : "Wznów slajdy") : (locale === "ru" ? "Приостановить слайды" : locale !== "pl" ? "Pause slides" : "Zatrzymaj slajdy")}</button>
         <div className="hero-dots">
           {slides.map((p, idx) => (
             <button

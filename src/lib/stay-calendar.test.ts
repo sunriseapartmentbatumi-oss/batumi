@@ -61,12 +61,25 @@ describe("kalendarz pobytu", () => {
     const h = holidaysForYear(2027);
     expect(h["2027-05-27"][0].pl).toBe("Boże Ciało");
     expect(h["2027-04-30"][0].country).toBe("GE");
-    expect(h["2027-01-01"].map(x=>x.country)).toEqual(["PL","GE"]);
-    expect(h["2027-01-06"].map(x=>x.country)).toEqual(["PL","GE-admin"]);
+    expect(h["2027-01-01"].filter(x=>x.country==="PL"||x.country==="GE").map(x=>x.country)).toEqual(["PL","GE"]);
+    expect(h["2027-01-06"].filter(x=>x.country==="PL"||x.country==="GE-admin").map(x=>x.country)).toEqual(["PL","GE-admin"]);
     expect(h["2027-12-24"][0].country).toBe("PL");
     expect(h["2027-05-17"][0].country).toBe("GE");
     expect(Object.values(h).flat().filter(x=>x.country==="PL")).toHaveLength(14);
     expect(Object.values(h).flat().filter(x=>x.country==="GE")).toHaveLength(18);
+  });
+  it("oznacza święta wszystkich krajów, także ruchome, bez wpływu na dostępność", () => {
+    const h=holidaysForYear(2027);
+    expect(h["2027-10-12"].some(x=>x.country==="ES")).toBe(true);
+    expect(h["2027-05-12"].some(x=>x.country==="IL")).toBe(true);
+    expect(h["2027-08-24"].find(x=>x.country==="UA")?.kind).toBe("observance");
+    expect(h["2027-05-19"].filter(x=>x.country==="TR")).toHaveLength(2);
+    expect(h["2027-11-05"].find(x=>x.country==="RU")?.kind).toBe("observed");
+    expect(h["2027-12-27"].some(x=>x.country==="GB")).toBe(true);
+    expect(h["2027-02-22"].some(x=>x.country==="SA")).toBe(true);
+    expect(h["2027-12-02"].some(x=>x.country==="AE")).toBe(true);
+    expect(h["2027-03-09"].find(x=>x.country==="AE")?.kind).toBe("indicative");
+    expect(holidaysForYear(2028)["2028-10-12"]).toBeUndefined();
   });
   it("rozkłady uwzględniają wyjątki i lokalne godziny", () => {
     expect(flightsForDay("2027-01-05").find(x=>x.route==="KTW-KUT")?.arrival).toBe("12:10");

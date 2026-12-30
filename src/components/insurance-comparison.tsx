@@ -23,7 +23,7 @@ const providers = [
 ] as const;
 
 export function InsuranceComparison({ locale }: { locale: Locale }) {
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   const format = (n: number) => new Intl.NumberFormat(locale === "ru" ? "ru-RU" : en ? "en-GB" : "pl-PL", { maximumFractionDigits: 2 }).format(n) + (locale === "ru" ? " PLN" : en ? " PLN" : " zł");
   const limit = (v: Limit): string => {
     if (typeof v === "number") return format(v);

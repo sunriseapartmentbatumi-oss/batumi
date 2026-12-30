@@ -886,3 +886,35 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
 .nav-partner { font-size: clamp(.88rem, 1.65vw, 1.18rem); color: #f3d9a7; text-decoration: none; line-height: 1.25; }
 .nav-partner:hover, .nav-partner:focus-visible { text-decoration: underline; }
 @media (max-width: 759px) { .nav-brand-group { display: grid; gap: .15rem; } .nav-utilities { gap: .35rem; } .nav-utilities .nav-lang { padding-inline: .5rem; } .nav-utilities .nav-cta { white-space: normal; text-align: center; } }
+
+/* Wielojęzyczna nawigacja: przycisk rezerwacji zawsze ostatni od prawej. */
+.nav-inner { direction:ltr; grid-template-columns:minmax(0,1fr) auto auto; }
+.nav-utilities { grid-column:3; gap:.55rem; }
+.nav-toggle { grid-column:2; }
+.nav-language-picker { position:relative; }
+.nav-language-picker summary { cursor:pointer; list-style:none; }
+.nav-language-picker summary::-webkit-details-marker { display:none; }
+.nav-language-menu { position:absolute; top:calc(100% + .4rem); right:0; z-index:20; background:var(--brand-900); border:1px solid #ffffff50; border-radius:12px; box-shadow:0 12px 28px #0005; min-width:190px; max-height:65dvh; overflow:auto; padding:.3rem; }
+.nav-language-option { display:flex; align-items:center; gap:.65rem; color:white; padding:.65rem .75rem; border-radius:8px; text-decoration:none; min-height:40px; }
+.nav-language-option:hover,.nav-language-option:focus-visible,.nav-language-option[aria-current] { background:#ffffff22; color:white; }
+.nav-language-option span:last-child:not([dir]) { margin-left:auto; }
+.country-flag { flex:none; border-radius:2px; box-shadow:0 0 0 1px #8884; vertical-align:middle; }
+.locale-notice { margin:.6rem auto; max-width:1100px; padding:.65rem 1rem; background:#fff8e6; border-inline-start:3px solid #bf8d3b; color:#634c29; font-size:.85rem; }
+[dir="rtl"] .stay-cal-grid,[dir="rtl"] .stay-month-controls,[dir="rtl"] .cal-grid { direction:ltr; }
+[dir="rtl"] .nav-cta { direction:rtl; }
+@media(max-width:560px) {
+  .nav-inner { grid-template-columns:minmax(0,1fr) auto; }
+  .nav-toggle { grid-column:2; grid-row:1; }
+  .nav-utilities { grid-column:1/-1; grid-row:2; justify-content:space-between; }
+  .nav-utilities .nav-cta { flex:0 1 auto; margin-left:auto; }
+  .nav-language-menu { left:0; right:auto; }
+}
+.stay-holiday-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; font-weight:700; }
+.stay-holiday-filter select { max-width:100%; min-height:40px; padding:.35rem .7rem; border:1px solid #53667c; border-radius:8px; color:#172f48; background:white; }
+.stay-holiday-name { display:flex; align-items:flex-start; gap:.3rem; padding:.15rem .25rem; border-radius:4px; background:#fff9; line-height:1.2; text-align:start; }
+.stay-holiday-name .country-flag { width:17px; height:12px; margin-top:.12rem; }
+.stay-holiday-name b { font-size:.65rem; }
+.stay-holiday-name span { min-width:0; overflow-wrap:anywhere; }
+.stay-day { height:auto; min-width:0; }
+.stay-cal-grid { direction:ltr; }
+.stay-cal-grid .stay-day { text-align:start; }

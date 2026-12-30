@@ -8,7 +8,7 @@ import { getUi, type Locale } from "@/lib/i18n";
 export function Gallery({ locale }: { locale: Locale }) {
   const photos = getGalleryPhotos(locale);
   const ui = getUi(locale).gallery;
-  const en = locale === "en";
+  const en = (locale !== "pl" && locale !== "ru");
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
