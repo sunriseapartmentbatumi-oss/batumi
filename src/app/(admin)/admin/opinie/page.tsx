@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/session";
 import { reviewStatuses, type ReviewStatus } from "@/lib/reviews/contract";
-import { deleteRejectedReview, moderateReview } from "./actions";
+import { deleteRejectedReview } from "./actions";
+import { ReviewModerationControls } from "./moderation-controls";
 
 export const dynamic = "force-dynamic";
 const labels: Record<ReviewStatus, string> = { pending: "Oczekujące", published: "Opublikowane", rejected: "Odrzucone" };
@@ -40,13 +41,7 @@ export default async function ReviewsAdminPage({ searchParams }: {searchParams: 
             <h2 dir="auto">{item.display_name || "Anonim"}</h2>
             <p><strong>{item.rating}/5</strong> · {item.locale.toUpperCase()} · <time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString("pl-PL",{timeZone:"Asia/Tbilisi"})}</time> (Batumi)</p>
             <p dir="auto" style={{whiteSpace:"pre-wrap"}}>{item.body}</p>
-            <form action={moderateReview} style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"0.5rem"}}>
-              <input type="hidden" name="id" value={item.id} />
-              <input type="hidden" name="from" value={item.status} />
-              {item.status !== "published" && <button name="to" value="published" type="submit">Opublikuj</button>}
-              {item.status !== "rejected" && <button className="btn-ghost" name="to" value="rejected" type="submit">{item.status === "published" ? "Wycofaj i odrzuć" : "Odrzuć"}</button>}
-              {item.status !== "pending" && <button className="btn-ghost" name="to" value="pending" type="submit">Przenieś do oczekujących</button>}
-            </form>
+            <ReviewModerationControls id={item.id} status={item.status} />
             {item.status === "rejected" && <form action={deleteRejectedReview} style={{marginTop:"1rem"}}>
               <input type="hidden" name="id" value={item.id} />
               <label style={{display:"flex",alignItems:"center",gap:".4rem"}}><input type="checkbox" name="confirm" value="yes" required /> Potwierdzam trwałe usunięcie opinii</label>
