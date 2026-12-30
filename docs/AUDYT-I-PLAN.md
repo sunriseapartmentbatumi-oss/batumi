@@ -45,7 +45,7 @@ Punkt wyjścia audytu z 3 grudnia: `staging` po PR #1–#49. Audyt obejmował le
 | 11 | `DECISIONS.md` | dawny plan numeracji D084–D107 | lokalne D077–D100 Roberta nie zostały wgrane | **rozstrzygnięte** (Konrad, 2026-12-03): rezerwacja zniesiona, nowe D = kolejne wolne ID po D108 |
 | 12 | `README.md` stan | „blokada terminu bez płatności” | + kalendarz zakresu, limit gości, ukrycie „Zajęte terminy” na Production (VERCEL_ENV) | ogólnie zgodne |
 
-Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview, `vercel.json` cron 06:00, migracje (5 plików, stosowane ręcznie), brak zdjęć Commons (HANDOVER), ilustracje AI, `get_unavailable_ranges` bez zmian SQL.
+Zgodne z kodem (sprawdzone): jeden projekt Vercel, `main`=prod/`staging`=preview, `vercel.json` (obecnie `schedules`: przypomnienia 06:00 UTC, wygasanie co 2 h), migracje (5 plików, stosowane ręcznie), brak zdjęć Commons (HANDOVER), ilustracje AI, `get_unavailable_ranges` bez zmian SQL.
 
 ## 2. Plan kolejnych kroków
 
@@ -68,7 +68,7 @@ Legenda: ✅ zrobione · 🟡 częściowe · ⬜ niezrobione · ⛔ zablokowane 
 11c. ✅ **Min. noce i sezon w konfiguracji apartamentu** (`/admin/apartament`, migracja `20261208130000`, SETUP §6j): wartości ustawiane w panelu, domyślnie brak sezonu; podwójna walidacja (serwer + RPC), blokady terminów niezależne. Sezon 25.10–5.05 i min. 2 noce nadal `[DO POTWIERDZENIA]` – nie są wpisane w kod ani dane.
 11b. 🟡 **DB pod płatności przygotowana** (migracja `20261208120000`, do zastosowania ręcznie przez Konrada, najpierw staging): osobne statusy zaliczki i całości, księga wpłat, ręczne oznaczanie w panelu. Bez bramki i bez reguł biznesowych (kwoty NULL).
 11a. ⛔ **Płatności – research i wybór wariantu** (`docs/PAYMENTS-RESEARCH.md`): przepływ request-to-book, dostawcy (Stripe nie obsługuje Gruzji; bramki gruzińskie Flitt/BoG iPay/Payze do weryfikacji), warianty A/B/C. Wariant A (przelew + umowa + ręczna wysyłka) to opcja do decyzji Roberta, nie domyślny MVP; wymagałby w adminie akcji „potwierdź przelew” i „wyślij umowę i regulamin”. **Czeka na decyzję Roberta** (pytania 34–44).
-12. Przypomnienia: 🟡 kod i cron są; włączenie maili dla gości zależy od domeny nadawcy (D077/D078).
+12. Przypomnienia: 🟡 kod i schedule są (D141 robocza, pyt. 52); włączenie maili dla gości zależy od domeny nadawcy (D077/D078).
 
 ### P2 – jakość
 13. 🟡 **102 testy jednostkowe i integracyjne** obejmują m.in. logikę rezerwacji, dokumenty prawne, listę rezerwacji i układ kalendarza administracyjnego. Do wykonania pozostaje pełna próba formularza, zapisu i obsługi rezerwacji w zalogowanym panelu.
@@ -113,7 +113,7 @@ Legenda: **Zdecydowane** = potwierdzone przez Roberta (źródło); **W kodzie** 
 | Limit gości, 14:00/11:00 | Tak – D108 | Tak | – |
 | Metraż ok. 41 m² + balkon ok. 6 m² | Tak – 5.12, F010, pyt. 32 | Tak – `apartmentArea` w `site.ts` | Brak rozbieżności 41/42 w kodzie ani docs (archiwum 2.12 zawiera stare wartości – migawka) |
 | Sezon 25.10 – wymeldowanie 5.05 | Rozmowa 1.12 (`PROJECT-STATUS-2026-12-01`, gałąź docs) – nie jako D | Nie | Otwarte (tabela sezonów, D046/D048) |
-| Cena 50 USD/noc | Rozmowa 1.12; tylko okres 29.11.2026–05.05.2027 | Nie (brak cen) | Otwarte; nie rozszerzać na kolejne sezony |
+| Cena 50 USD/noc | Rozmowa 1.12, D132; oferta do 25.04.2027 (sezon rezerwacji 25.10–5.05 to osobna reguła) | Nie (brak cen) | Otwarte; nie rozszerzać na kolejne sezony |
 | Min. 2 noce, USD, brak kaucji | Propozycja (D014 Open, pyt. 37–42) | Nie (min. pobyt 1) | Otwarte, czeka na Roberta |
 | Zaliczka, termin zaliczki i dopłaty (wartości: KOMUNIKACJA) | Propozycja (D012 Open, pyt. 39) | Nie | Otwarte; `PAYMENTS-RESEARCH` to propozycja |
 | Anulowanie i zwroty (wartość: KOMUNIKACJA) | Propozycja (D013 Open, pyt. 38) | Nie | Otwarte; zależne od regulaminu/prawnika |
