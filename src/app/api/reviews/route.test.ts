@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const rpc = vi.fn(), from = vi.fn(), select = vi.fn(), eq = vi.fn(), order = vi.fn(), limit = vi.fn();
+const rpc = vi.fn(), from = vi.fn(), select = vi.fn(), eq = vi.fn(), gt = vi.fn(), order = vi.fn(), limit = vi.fn();
 vi.mock("@/lib/booking/server", () => ({serverClient: () => ({rpc,from})}));
 import { GET, POST } from "./route";
 
@@ -14,7 +14,8 @@ beforeEach(() => {
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "unit-test-key");
   from.mockReturnValue({select});
   select.mockReturnValue({eq});
-  eq.mockReturnValue({order});
+  eq.mockReturnValue({gt});
+  gt.mockReturnValue({order});
   order.mockReturnValue({order,limit});
 });
 afterEach(() => vi.unstubAllEnvs());
@@ -26,6 +27,7 @@ describe("API opinii (mock bazy)", () => {
     expect(result.status).toBe(200);
     expect(await result.json()).toEqual({reviews:[]});
     expect(eq).toHaveBeenCalledWith("status","published");
+    expect(gt).toHaveBeenCalledWith("retention_expires_at",expect.any(String));
     expect(select).toHaveBeenCalledWith("id,display_name,rating,body,locale,published_on");
   });
   it("odróżnia niedostępność od pustej listy", async () => {

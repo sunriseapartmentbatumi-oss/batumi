@@ -1,6 +1,7 @@
 import { legalRu } from "./legal-ru";
 import { legalExtra } from "./legal-extra";
-import type { Locale } from "@/lib/languages";
+import { locales, type Locale } from "@/lib/languages";
+import { reviewPrivacy } from "./review-privacy";
 import { apartmentArea, specialOfferSummary, stayHours } from "@/lib/site";
 import { HOLD_HOURS } from "@/lib/booking/policy";
 
@@ -9,7 +10,7 @@ import { HOLD_HOURS } from "@/lib/booking/policy";
 // zasady płatności i anulowania to propozycje domyślne (D012–D014 Open), nie decyzje. Treść dla gościa celowo nie ma banera
 // „projekt”; jawne placeholdery zostają tylko tam, gdzie brakuje danych identyfikujących administratora.
 // To nie jest porada prawna.
-export const LEGAL_VERSION = "draft-2026-12-30";
+export const LEGAL_VERSION = "draft-2026-12-30.2";
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDoc = { title: string; draftBanner?: string; sections: LegalSection[] };
@@ -24,7 +25,7 @@ export const CONTROLLER_PLACEHOLDER = {
 
 const AREA = `${apartmentArea.interiorM2} m² + ${apartmentArea.balconyM2} m²`;
 
-export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
+const LEGAL_BASE: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
   ...legalExtra,
   ru: legalRu,
   pl: {
@@ -152,3 +153,15 @@ export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
     },
   },
 };
+
+// Tylko polityka prywatności: dane wynajmującego w regulaminie wymagają odrębnej akceptacji.
+export const LEGAL = Object.fromEntries(locales.map(locale => {
+  const base = LEGAL_BASE[locale];
+  const copy = reviewPrivacy[locale];
+  return [locale, {
+    ...base,
+    privacy: {...base.privacy, sections: base.privacy.sections.map((section, index) =>
+      index === 0 ? {...section, paragraphs: [copy.controller]} :
+      index === 4 ? {...section, paragraphs: [...section.paragraphs, copy.retention]} : section)},
+  }];
+})) as Record<LegalLocale, Record<LegalKind, LegalDoc>>;

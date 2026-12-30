@@ -17,7 +17,7 @@ export async function moderateReview(form: FormData) {
   const { data, error } = await db.from("apartment_reviews").update({
     status: to.data,
     published_on: to.data === "published" ? new Date().toISOString().slice(0,10) : null,
-  }).eq("id", id.data).eq("status", from.data).select("id").maybeSingle();
+  }).eq("id", id.data).eq("status", from.data).gt("retention_expires_at", new Date().toISOString()).select("id").maybeSingle();
   if (error || !data) return back(from.data, "error");
   return back(from.data, "saved");
 }

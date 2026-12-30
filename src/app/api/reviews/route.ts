@@ -14,7 +14,7 @@ export async function GET() {
   try {
     const result = await db.from("apartment_reviews")
       .select("id,display_name,rating,body,locale,published_on")
-      .eq("status", "published").order("published_on", { ascending: false }).order("created_at", { ascending: false }).limit(50);
+      .eq("status", "published").gt("retention_expires_at", new Date().toISOString()).order("published_on", { ascending: false }).order("created_at", { ascending: false }).limit(50);
     const parsed = publicReviewsSchema.safeParse(result.data);
     if (result.error || !parsed.success) return error("unavailable", 503);
     return NextResponse.json({ reviews: parsed.data }, { headers });

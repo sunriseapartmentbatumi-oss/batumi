@@ -20,6 +20,11 @@
       "schedule": "0 22 * * *",
       "path": "/api/cron/oczekujace-rezerwacje",
       "requestMethod": "GET"
+    },
+    "retencja-opinii": {
+      "schedule": "0 4 * * *",
+      "path": "/api/cron/retencja-opinii",
+      "requestMethod": "GET"
     }
   }
 }
