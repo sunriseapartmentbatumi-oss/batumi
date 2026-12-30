@@ -45,7 +45,7 @@ External
 | Payment orchestration | Next.js server |
 | Payment source of truth | zweryfikowany webhook |
 | E-mail | Resend |
-| Hold expiration | leniwie w PostgreSQL (`hold_expires_at`, bez crona – D063) |
+| Hold expiration | leniwie w PostgreSQL (`hold_expires_at`, D063) + godzinowy schedule porządkujący |
 | Zdjęcia | Supabase Storage (publikowane: next/image, WebP/AVIF, srcset) |
 | Treści strony i przewodnika | pliki MDX/TS w repozytorium z frontmatter (data aktualizacji, źródła, status faktów) – D040 |
 | Metadane SEO, sitemap, robots, canonical, breadcrumbs, OG | Next.js Metadata API / route handlers |
@@ -69,7 +69,7 @@ Przeglądarka jest niezaufana. Nie wykonuje krytycznych mutacji bez walidacji se
 9. Resend wysyła potwierdzenia.
 
 ## 6. Wygasanie hold
-Wygasanie hold bez crona (D063); jedyny cron to dzienne przypomnienia o zameldowaniu (D083). Każdy hold ma `hold_expires_at`; rezerwacja `pending_payment` z `hold_expires_at` w przeszłości jest traktowana jako wygasła. Idempotentna funkcja PostgreSQL zmienia przeterminowane `PENDING_PAYMENT` na `EXPIRED` i zapisuje zdarzenie; jest wywoływana leniwie: przy odczycie dostępności/rezerwacji, przy zapisie oraz przed utworzeniem nowej rezerwacji. Implementacja musi być bezpieczna wobec równoległego webhooka płatności. Przy wzroście ruchu można dodać harmonogram (Vercel Pro, GitHub Actions schedule lub pg_cron).
+Wygasanie hold: leniwe (D063) oraz godzinowy Vercel Schedule `wygasanie-rezerwacji` (`/api/cron/wygasanie-rezerwacji`, `expire_stale_reservations` przez service_role, zdarzenie `cron_expire`); drugi schedule to dzienne przypomnienia (D083). Każdy hold ma `hold_expires_at`; rezerwacja `pending_payment` z `hold_expires_at` w przeszłości jest traktowana jako wygasła. Idempotentna funkcja PostgreSQL zmienia przeterminowane `PENDING_PAYMENT` na `EXPIRED` i zapisuje zdarzenie; jest wywoływana leniwie: przy odczycie dostępności/rezerwacji, przy zapisie oraz przed utworzeniem nowej rezerwacji. Implementacja musi być bezpieczna wobec równoległego webhooka płatności. Przy wzroście ruchu można dodać harmonogram (Vercel Pro, GitHub Actions schedule lub pg_cron).
 
 Stan implementacji: `expire_stale_reservations()` jest wywoływana przed utworzeniem rezerwacji i w liście rezerwacji admina; `get_unavailable_ranges()` ignoruje przeterminowane holdy bez zmiany danych. RPC `create_pending_reservation(..., p_hold_minutes)` (czas blokady: [KOMUNIKACJA-Z-GOSCIEM](KOMUNIKACJA-Z-GOSCIEM.md) §1, D109) działa w jednej transakcji i polega na constraincie `reservations_no_active_overlap`.
 
