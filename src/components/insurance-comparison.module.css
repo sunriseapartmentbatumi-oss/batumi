@@ -1,0 +1,76 @@
+/* Granatowe tło porównania w palecie Sunrise; kolorystyka kart ubezpieczycieli pozostaje odrębna. */
+.section {
+  margin-top: 1.15rem;
+  padding: clamp(.85rem, 2.8vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+  background: var(--brand-900);
+  color: #fff7e7;
+}
+.section p { max-width: none; }
+.intro, .settlement, .section > .note {
+  min-width: 0;
+  padding: clamp(.95rem, 2vw, 1.25rem);
+  border: 1px solid #d8c8ae55;
+  border-radius: 12px;
+  background: #22394b;
+  box-shadow: 0 2px 8px #101f2e33;
+}
+.intro { display: grid; gap: .55rem; margin-bottom: 1.2rem; }
+.intro h3 { margin: 0; color: #f3d9a7; font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.25; }
+.intro p, .note { margin: 0; line-height: 1.55; }
+.note { font-size: .86rem; }
+.providers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.provider { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; color: var(--text); display: flex; flex-direction: column; box-shadow: 0 3px 10px #182b3a14; }
+.blue { --accent: #075198; --tint: #eaf3fa; }
+.red { --accent: #a71f32; --tint: #fbeef0; }
+.brand { padding: .8rem 1rem; background: var(--accent); color: #fff; }
+.brand h4, .brand p { margin: 0; color: #fff; }
+.brand h4 { font-size: 1.4rem; }
+.brand p { font-size: .84rem; }
+.plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; padding: .75rem; align-content: start; flex: 1; background: var(--tint); }
+.plan { display: flex; flex-direction: column; gap: .6rem; padding: .75rem; border: 1px solid var(--line); border-radius: 9px; background: #fff; min-width: 0; }
+.plan h5, .common h5 { margin: 0; color: var(--accent); font-size: 1rem; }
+.price, .medical { display: grid; gap: .15rem; }
+.price strong { color: var(--accent); font-size: 1.3rem; line-height: 1.2; }
+.price span, .price small, .medical span { font-size: .82rem; }
+.medical strong { color: var(--accent); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.track { height: 7px; background: var(--tint); border-radius: 8px; overflow: hidden; margin-top: .2rem; }
+.bar { height: 100%; background: var(--accent); border-radius: 8px; }
+.limits { margin: 0; font-size: .83rem; }
+.limits div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; border-top: 1px solid var(--line); padding: .38rem 0; }
+.limits dt { flex: 1; min-width: 0; }
+.limits dd { margin: 0; text-align: right; font-weight: 650; max-width: 56%; overflow-wrap: anywhere; }
+.common { padding: .75rem 1rem 1rem; display: grid; gap: .55rem; }
+.common a { color: var(--accent); font-size: .82rem; text-decoration: underline; overflow-wrap: anywhere; }
+.common a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (min-width: 600px) and (max-width: 899px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans > .plan:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Wspólna skala wizualna: pasek w szerokim kaflu ma długość toru zwykłego kafla. */
+  .plans > .plan:last-child:nth-child(odd) .track { width: calc((100% - .65rem - 1.5rem - 2px) / 2); }
+}
+@media (min-width: 900px) { .providers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans > .plan:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Wspólna skala wizualna: pasek w szerokim kaflu ma długość toru zwykłego kafla. */
+  .plans > .plan:last-child:nth-child(odd) .track { width: calc((100% - .65rem - 1.5rem - 2px) / 2); }
+}
+
+.settlement { display: grid; gap: .75rem; margin-bottom: 1.25rem; }
+.settlement > h4 { margin: 0; color: #f3d9a7; font-size: clamp(1.15rem, 2.5vw, 1.4rem); }
+.settlement p { margin: 0; line-height: 1.5; }
+.settlementGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.settlementCard { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--tint); color: var(--text); display: flex; flex-direction: column; box-shadow: 0 2px 8px #182b3a0d; }
+.settlementCard h5 { margin: 0; padding: .65rem .9rem; background: var(--accent); color: #fff; font-size: 1.15rem; }
+.settlementCard dl { margin: 0; padding: .8rem .9rem 0; flex: 1; }
+.settlementCard dl div { margin-bottom: .65rem; }
+.settlementCard dt { color: var(--accent); font-weight: 700; font-size: .92rem; }
+.settlementCard dd { margin: .15rem 0 0; font-size: .89rem; line-height: 1.45; }
+.settlementCard a { margin: 0 .9rem .8rem; color: var(--accent); font-size: .81rem; text-decoration: underline; overflow-wrap: anywhere; }
+.settlementAdvice { border: 1px solid var(--line); border-left: 4px solid #a87b30; border-radius: 8px; padding: .85rem 1rem; display: grid; gap: .4rem; background: #fcf8ee; color: var(--text); }
+.settlementAdvice a { text-decoration: underline; }
+.settlementCard a:focus-visible, .settlementAdvice a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (min-width: 900px) { .settlementGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

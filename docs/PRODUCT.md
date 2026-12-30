@@ -10,7 +10,7 @@ Gość bez konta może poznać ofertę, sprawdzić termin i pełną cenę, zarez
 |---|---|
 | A – serwis treściowo-SEO | Strona oferty, lokalizacji, galerii, FAQ, kontaktu i przewodnik po Batumi; SEO, dostępność, wydajność |
 | B – kontakt i pomiar | Telefon, WhatsApp, formularz, GA4/Search Console ze zgodą cookies, publikacja po zgodzie właściciela |
-| C – rezerwacje bezpośrednie | Kalendarz, cennik, blokada terminu (obecnie 48 h, D109; przy płatności online hold do ustalenia), płatność online, panel administratora (zakres MVP poniżej) |
+| C – rezerwacje bezpośrednie | Kalendarz, cennik, blokada terminu (czas: [KOMUNIKACJA-Z-GOSCIEM](KOMUNIKACJA-Z-GOSCIEM.md), D109; przy płatności online hold do ustalenia), płatność online, panel administratora (zakres MVP poniżej) |
 
 Wszystko w jednej aplikacji Next.js. Do uruchomienia Fazy C ścieżką sprzedaży jest telefon/WhatsApp/formularz (D038); ostateczny kanał sprzedaży to decyzja otwarta (D037).
 
@@ -50,13 +50,13 @@ Podział na fazy: elementy publicznej strony niezwiązane z kalendarzem i płatn
 Termin jest niedostępny, jeśli koliduje z potwierdzoną rezerwacją, aktywną rezerwacją oczekującą na płatność albo blokadą administratora. Dostępność jest ponownie sprawdzana transakcyjnie po stronie serwera przed utworzeniem blokady.
 
 ### Cennik
-MVP obsługuje podstawową cenę za noc, ceny sezonowe, zatwierdzone opłaty obowiązkowe i snapshot ceny rezerwacji. Waluta początkowa: PLN. Rabaty, podatki, dopłaty, zaliczka i inne reguły są aktywowane dopiero po formalnej decyzji w `DECISIONS.md` i zmianie `REQUIREMENTS.md`.
+MVP obsługuje podstawową cenę za noc, ceny sezonowe, zatwierdzone opłaty obowiązkowe i snapshot ceny rezerwacji. Waluta rozliczeń: USD (D140). Rabaty, podatki, dopłaty, zaliczka i inne reguły są aktywowane dopiero po formalnej decyzji w `DECISIONS.md` i zmianie `REQUIREMENTS.md`.
 
 ### Rezerwacja i płatność
 1. Wybór terminu i liczby osób.
 2. Sprawdzenie dostępności i ceny.
 3. Dane gościa i wymagane zgody.
-4. Tymczasowa blokada na 48 godzin (D109).
+4. Tymczasowa blokada terminu (D109; czas: [KOMUNIKACJA-Z-GOSCIEM](KOMUNIKACJA-Z-GOSCIEM.md) §1).
 5. Płatność przez operatora.
 6. Zweryfikowany webhook potwierdza płatność.
 7. Rezerwacja otrzymuje `CONFIRMED`.

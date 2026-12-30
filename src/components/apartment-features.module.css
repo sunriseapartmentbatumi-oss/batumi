@@ -1,0 +1,108 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(24, 43, 58, .08);
+  scroll-margin-top: 5rem;
+}
+.banner {
+  position: relative;
+  background: var(--brand-900);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.banner h3 {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: clamp(2.4rem, 5vw, 3.7rem) clamp(1rem, 2.5vw, 1.35rem) .9rem;
+  background: linear-gradient(transparent, rgba(24, 43, 58, .83) 53%, rgba(24, 43, 58, .96));
+  color: #fff;
+  text-shadow: 0 1px 3px #10202f;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.body {
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  flex: 1;
+  min-width: 0;
+}
+.body p {
+  max-width: none;
+  margin: 0 0 .85rem;
+}
+.body p:last-child { margin-bottom: 0; }
+.body ul {
+  margin: 0 0 .85rem;
+  padding-left: 1.25rem;
+}
+.body li { margin-bottom: .3rem; }
+.body li::marker { color: #a47737; }
+.faq {
+  display: grid;
+  gap: .5rem;
+}
+.faq details {
+  border: 1px solid #e0d4c0;
+  border-radius: 8px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  cursor: pointer;
+  padding: .65rem .85rem;
+  font-size: .95rem;
+  line-height: 1.35;
+  color: var(--brand-900);
+  font-weight: 650;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  color: #765423;
+  font-size: 1.35rem;
+  font-weight: 500;
+  flex: 0 0 auto;
+}
+.faq details[open] summary::after { content: "−"; }
+.faq summary:hover { background: #f7f1e7; }
+.faq summary:focus-visible { outline: 2px solid var(--brand-900); outline-offset: -2px; border-radius: 7px; }
+.faq details[open] summary { background: #f4ede2; }
+.faq details p { margin: 0; padding: .65rem .85rem .85rem; font-size: .92rem; }
+.note {
+  margin: .85rem 0 0;
+  max-width: none;
+  color: var(--brand-700);
+  font-size: .82rem;
+}
+@media (min-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.benefits { margin-top: 1.15rem; padding: 1rem; border-radius: .75rem; background: var(--brand-900); color: #fff7e7; }
+.benefits h4 { color: #f3d9a7; font-size: 1.12rem; margin: 0 0 .65rem; }
+.body .benefits ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.benefits li { border-left: 3px solid #d6b57a; padding-left: .75rem; }
+.benefits li strong { color: #f3d9a7; }
+.benefits li p { margin: .2rem 0 0; }
+.benefits .benefitNote { font-size: .86rem; opacity: .9; margin: .85rem 0 0; }

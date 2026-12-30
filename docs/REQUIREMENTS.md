@@ -38,7 +38,7 @@ Przepływ: wybór dat → dostępność → cena → dane i zgody → 24-godzinn
 Noc wyjazdu nie jest zajęta. Rezerwacji nie usuwa się fizycznie. Zmiana cennika nie zmienia historycznej ceny.
 
 ## 5. Cennik
-Wymagane: cena bazowa, ceny sezonowe, pełna cena przed płatnością, snapshot ceny, PLN. Niezatwierdzone reguły cenowe nie mogą zostać zaimplementowane tylko dlatego, że model danych ma przygotowane pola.
+Wymagane: cena bazowa, ceny sezonowe, pełna cena przed płatnością, snapshot ceny, waluta USD (D140). Niezatwierdzone reguły cenowe nie mogą zostać zaimplementowane tylko dlatego, że model danych ma przygotowane pola.
 
 ## 6. Płatności
 Operator: Open, Stripe albo Przelewy24. Tworzenie transakcji następuje po stronie serwera. Webhook ma zweryfikowany podpis i unikalny ID. Obsługa jest idempotentna. Powrót przeglądarki od operatora nie potwierdza płatności. W MVP zwroty mogą być wykonane ręcznie w panelu operatora.
@@ -73,7 +73,7 @@ Pełna lista pytań z priorytetami BLOKUJE/WAŻNE/OPCJONALNE: `stage-0/pytania_d
 Nie blokują scaffoldu ani podstawowej implementacji domeny, jeśli używane są bezpieczne wartości neutralne.
 
 ### Przed implementacją płatności
-- Stripe vs Przelewy24 oraz przydatność operatora do rozliczeń w PLN dla obiektu w Gruzji (D011, D048),
+- Stripe vs Przelewy24 oraz przydatność operatora do rozliczeń w USD dla obiektu w Gruzji (D011, D048),
 - pełna płatność vs zaliczka,
 - cancellation/refund rules.
 
@@ -134,6 +134,8 @@ Szczegóły i szablony: `SEO-CONTENT.md`.
 - **Treści dla gości:** co obejmuje cena, odbiór kluczy, transfer, parking, internet, wyposażenie, sprzątanie, anulacja, płatność, język obsługi – z `[DO POTWIERDZENIA]` do czasu danych właściciela. Reguły biznesowe z `DECISIONS.md` oznaczone `Open` nie są prezentowane jako obowiązujące.
 - **Przewodnik:** atrakcje, plaże, promenada, komunikacja, restauracje, aktywności rodzinne, sezonowość, wycieczki po Adżarii, praktyczne kwestie podróży; ceny/godziny/warunki z oficjalnych stron i data aktualizacji.
 - **Treści w repozytorium (D040):** pliki MDX/TS z frontmatter (data aktualizacji, źródła); bez CMS.
+
+- **Informacja o obowiązkowym ubezpieczeniu do Gruzji (D110):** na stronie głównej pod zegarem i pogodą pełnoszeroki, wyróżniony panel z wymaganiami wjazdowymi, datą weryfikacji i linkami do oficjalnych źródeł. W wersjach PL/EN. Linki do samodzielnego zakupu poza Sunrise pozostają otwarte do dostarczenia i zweryfikowania materiałów (D111); szczegóły w [notatce źródłowej](content/TRAVEL-INSURANCE.md).
 
 ## 18. SEO techniczne
 `sitemap.xml`, `robots.txt`, `canonical`, breadcrumbs, Open Graph, poprawne 404 i przekierowania, semantyczny HTML, obrazy WebP/AVIF z responsywnym `srcset`, lazy loading poza hero, cache. **Dane strukturalne (D058)** wyłącznie zgodne z realną zawartością i aktualnymi wytycznymi Google (np. Organization/Person, BreadcrumbList, FAQPage tylko jeśli zasadne); bez fałszywych ocen i bez obietnic rich results. Formularze: walidacja serwerowa, ochrona antyspamowa, rate limiting. Do czasu zgody na publikację środowiska nieprodukcyjne mają `noindex`.

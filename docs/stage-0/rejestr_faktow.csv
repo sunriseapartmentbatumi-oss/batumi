@@ -20,9 +20,9 @@ F018,zasady,Odbiór kluczy i samodzielne zameldowanie,[DO POTWIERDZENIA],wymaga_
 F019,zasady,Transfer z lotniska/dworca,[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
 F020,zasady,Sprzątanie i opłata (D015),[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
 F021,zasady,Zasady anulacji i zwrotów (D013),[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
-F022,zasady,Minimum stay (D014),[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
+F022,zasady,Minimum stay (D014 / D132),2 noclegi,potwierdzone,Rozmowa z właścicielem,2026-12-29,Robert,WAŻNE,Minimum w publicznym formularzu.
 F023,zasady,Język obsługi gości,[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
-F024,cennik,"Ceny bazowe i sezonowe (PLN, D008)",[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
+F024,cennik,Ceny bazowe i sezonowe (D132),50 USD za dobę za cały apartament do 25.04.2027,potwierdzone,Rozmowa z właścicielem,2026-12-29,Robert,BLOKUJE,"Oferta specjalna; wyjazd najpóźniej 25.04.2027 (interpretacja do potwierdzenia). Pozostałe ceny i opłaty do ustalenia do końca marca."
 F025,cennik,"Opłaty dodatkowe, kaucja (D016)",[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
 F026,cennik,"Podatki i opłaty lokalne (D018, D047)",[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
 F027,cennik,Forma płatności i zaliczka (D012),[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
@@ -37,3 +37,5 @@ F035,operacje,Obecne kanały sprzedaży (Airbnb/Booking/inne),[DO POTWIERDZENIA]
 F036,infra,"Domena (posiadana/do zakupu, D050)",[DO POTWIERDZENIA],wymaga_właściciela,,,,BLOKUJE,
 F037,infra,Hosting i konta usług,[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
 F038,obiekt,"Układ, liczba sypialni i łóżek",[DO POTWIERDZENIA],wymaga_właściciela,,,,WAŻNE,
+F039,okolica,Rabat w restauracji SABABA,10% dla gości apartamentu; tuż przy wyjściu z apartamentowca,potwierdzone,rozmowa z właścicielem,2026-12-30,Robert,WAŻNE,Warunki realizacji rabatu do uzgodnienia z restauracją
+F040,partnerstwo,Partner,GruzjadlaCiebie.pl,potwierdzone,rozmowa z właścicielem,2026-12-30,Robert,WAŻNE,
