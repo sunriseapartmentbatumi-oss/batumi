@@ -2,7 +2,8 @@
 
 import { memo, useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { createGlobeRenderer, GLOBE_ROTATION_MS, GLOBE_SIZE } from "@/lib/earth-globe";
-import { getUi, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
+import { visualText } from "@/lib/visual-translations";
 import { RoomTour } from "./room-tour";
 
 const FRAME_INTERVAL = 1000 / 24;
@@ -21,7 +22,6 @@ function useMotionPreference() {
 }
 
 export const EarthGlobe = memo(function EarthGlobe({ locale }: { locale: Locale }) {
-  const ui = getUi(locale).tourGlobe;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<ReturnType<typeof createGlobeRenderer> | null>(null);
   const elapsed = useRef(0);
@@ -89,13 +89,13 @@ export const EarthGlobe = memo(function EarthGlobe({ locale }: { locale: Locale 
         <canvas ref={canvasRef} width={GLOBE_SIZE} height={GLOBE_SIZE} className={hasFrame ? "globe-live" : undefined} />
       </span>
       <div className="clock-earth-controls">
-        <small className="globe-credit">{ui.credit} <a href={EARTH_SOURCE}>NASA</a></small>
+        <small className="globe-credit">{visualText(locale,"earthCredit")} <a href={EARTH_SOURCE}>NASA</a></small>
         {available && reduceMotion !== null && (
           <button
             className="globe-motion"
             type="button"
-            aria-label={playing ? ui.pause : ui.play}
-            title={playing ? ui.pause : ui.play}
+            aria-label={playing ? visualText(locale,"pauseEarth") : visualText(locale,"playEarth")}
+            title={playing ? visualText(locale,"pauseEarth") : visualText(locale,"playEarth")}
             onClick={() => setPlayOverride(!playing)}
           >
             <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />
@@ -166,7 +166,6 @@ function ApartmentCube({ playing }: { playing: boolean }) {
 }
 
 export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: Locale }) {
-  const ui = getUi(locale).tourGlobe;
   const titleId = useId();
   const linkRef = useRef<HTMLAnchorElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -188,7 +187,7 @@ export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: L
     <div className="now-apartment-tour">
       <a ref={linkRef} href="#pokoje" className="globe-tour-link" aria-haspopup="dialog" onClick={openTour}>
         <ApartmentCube playing={playing && !dialogOpen} />
-        <span className="globe-link-label">{ui.open}</span>
+        <span className="globe-link-label">{visualText(locale,"openTour")}</span>
       </a>
       {reduceMotion !== null && (
         <button
@@ -212,8 +211,8 @@ export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: L
         }}
       >
         <header className="globe-dialog-header">
-          <h2 id={titleId}>{ui.title}</h2>
-          <button type="button" className="globe-dialog-close" onClick={() => dialogRef.current?.close()} aria-label={ui.close} autoFocus>×</button>
+          <h2 id={titleId}>{visualText(locale,"tourTitle")}</h2>
+          <button type="button" className="globe-dialog-close" onClick={() => dialogRef.current?.close()} aria-label={visualText(locale,"closeTour")} autoFocus>×</button>
         </header>
         {dialogOpen && <RoomTour locale={locale} />}
       </dialog>

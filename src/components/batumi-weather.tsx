@@ -2,6 +2,8 @@
 
 import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { languageInfo } from "@/lib/languages";
+import { visualText, weatherName, windName } from "@/lib/visual-translations";
 import { getWeatherPresentation, precipitation, weatherAsset, weatherLabels, windMotion, type Condition, type Weather, type WeatherForecastDay } from "@/lib/weather-art";
 import { followingDates } from "@/lib/weather-forecast";
 import "./batumi-weather.css";
@@ -43,60 +45,45 @@ function WeatherArt({ asset, condition, symbol, night, wind, moving }: {
   );
 }
 
-const forecastLabels: Record<Condition, readonly [string, string, string]> = {
-  clear: ["Słonecznie", "Sunny", "Солнечно"],
-  fair: ["Przeważnie pogodnie", "Mostly clear", "Преимущественно ясно"],
-  partly: ["Częściowe chmury", "Partly cloudy", "Переменная облачность"],
-  cloudy: ["Pochmurno", "Cloudy", "Облачно"],
-  fog: ["Mgła", "Fog", "Туман"],
-  drizzle: ["Możliwa mżawka", "Possible drizzle", "Возможна морось"],
-  freezing: ["Możliwe marznące opady", "Possible freezing rain", "Возможны замерзающие осадки"],
-  rain: ["Możliwy deszcz", "Possible rain", "Возможен дождь"],
-  snow: ["Możliwy śnieg", "Possible snow", "Возможен снег"],
-  sleet: ["Możliwy deszcz ze śniegiem", "Possible sleet", "Возможен дождь со снегом"],
-  thunder: ["Możliwa burza", "Possible thunder", "Возможна гроза"],
-  unknown: ["Brak opisu", "No description", "Нет описания"],
-};
-
-function ForecastDays({ daily, today, locale, en, unavailable }: {
-  daily?: WeatherForecastDay[]; today?: string; locale: Locale; en: boolean; unavailable: boolean;
+function ForecastDays({ daily, today, locale, unavailable }: {
+  daily?: WeatherForecastDay[]; today?: string; locale: Locale; unavailable: boolean;
 }) {
   const dates = today ? followingDates(today) : [];
-  const weekday = new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : en ? "en-GB" : "pl-PL", { weekday: "short", timeZone: "UTC" });
-  const calendar = new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : en ? "en-GB" : "pl-PL", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+  const weekday = new Intl.DateTimeFormat(languageInfo[locale].intl, { weekday: "short", timeZone: "UTC" });
+  const calendar = new Intl.DateTimeFormat(languageInfo[locale].intl, { day: "2-digit", month: "2-digit", timeZone: "UTC" });
 
   return (
-    <section className="now-forecast" aria-label={locale === "ru" ? "Прогноз погоды на три дня" : en ? "Three-day weather forecast" : "Prognoza pogody na 3 dni"}>
-      <h3>{locale === "ru" ? "Ближайшие 3 дня" : en ? "Next 3 days" : "Najbliższe 3 dni"}</h3>
-      {dates.length === 0 ? <p>{locale === "ru" ? "Загрузка прогноза…" : en ? "Loading forecast…" : "Wczytywanie prognozy…"}</p> : (
+    <section className="now-forecast" aria-label={visualText(locale,"forecast")}>
+      <h3>{visualText(locale,"nextDays")}</h3>
+      {dates.length === 0 ? <p>{visualText(locale,"forecastLoading")}</p> : (
         <>
           <ul className="now-forecast-days">
             {dates.map((date, index) => {
               const day = Array.isArray(daily) ? daily.find(item => item.date === date) : undefined;
               const valid = day && Number.isFinite(day.temperature_min) && Number.isFinite(day.temperature_max)
                 && day.temperature_min <= day.temperature_max;
-              const condition = valid && day && Object.hasOwn(forecastLabels, day.condition) ? day.condition : "unknown";
+              const condition = valid && day && Object.hasOwn(weatherLabels, day.condition) ? day.condition : "unknown";
               const asset = valid ? weatherAsset(condition, false) : null;
               const style = asset ? { "--forecast-image": `url("/weather/${asset}.webp")` } as CSSProperties : undefined;
               const dayDate = new Date(`${date}T12:00:00Z`);
               return (
                 <li key={date} className="forecast-day" data-art={asset !== null} style={style}>
                   <time dateTime={date} className="forecast-date">
-                    <strong>{index === 0 ? (locale === "ru" ? "Завтра" : en ? "Tomorrow" : "Jutro") : weekday.format(dayDate)}</strong>
+                    <strong>{index === 0 ? (visualText(locale,"tomorrow")) : weekday.format(dayDate)}</strong>
                     <span>{calendar.format(dayDate)}</span>
                   </time>
                   {valid && day ? <>
-                    <span className="forecast-condition">{forecastLabels[condition][locale === "ru" ? 2 : en ? 1 : 0]}</span>
+                    <span className="forecast-condition">{weatherName(locale,condition,true)}</span>
                     <span className="forecast-temperatures">
-                      <span><small>{locale === "ru" ? "Мин." : en ? "Low" : "Min."}</small><strong>{Math.round(day.temperature_min)}°</strong></span>
-                      <span><small>{locale === "ru" ? "Макс." : en ? "High" : "Maks."}</small><strong>{Math.round(day.temperature_max)}°</strong></span>
+                      <span><small>{visualText(locale,"low")}</small><strong>{Math.round(day.temperature_min)}°</strong></span>
+                      <span><small>{visualText(locale,"high")}</small><strong>{Math.round(day.temperature_max)}°</strong></span>
                     </span>
-                  </> : <span className="forecast-no-data">{unavailable ? (locale === "ru" ? "Недоступно" : en ? "Unavailable" : "Niedostępna") : daily ? (locale === "ru" ? "Нет данных" : en ? "No data" : "Brak danych") : (locale === "ru" ? "Загрузка…" : en ? "Loading…" : "Wczytywanie…")}</span>}
+                  </> : <span className="forecast-no-data">{unavailable ? (visualText(locale,"unavailable")) : daily ? (visualText(locale,"noData")) : (visualText(locale,"loading"))}</span>}
                 </li>
               );
             })}
           </ul>
-          {daily && daily.length > 0 && <small className="forecast-note">{locale === "ru" ? "Температура: диапазон значений прогноза (°C)." : en ? "Temperatures: range of forecast samples (°C)." : "Temperatury: zakres z próbek prognozy (°C)."}</small>}
+          {daily && daily.length > 0 && <small className="forecast-note">{visualText(locale,"sampleNote")}</small>}
         </>
       )}
     </section>
@@ -107,7 +94,6 @@ export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable,
   weather: Weather | null; unavailable: boolean; night: boolean; locale: Locale; today?: string;
 }) {
   const card = useRef<HTMLDivElement>(null);
-  const en = (locale !== "pl" && locale !== "ru");
   const [visible, setVisible] = useState(false);
   const [reduceMotion, setReduceMotion] = useState<boolean | null>(null);
   const [motionOverride, setMotionOverride] = useState<boolean | null>(null);
@@ -135,31 +121,31 @@ export const BatumiWeather = memo(function BatumiWeather({ weather, unavailable,
   const { rain, snow } = precipitation(condition, weather?.symbol_code);
   const hasMotion = asset !== null && (rain || snow || (asset !== "clear" && asset !== "night" && wind.direction !== null));
   const motionLabel = playing
-    ? (locale === "ru" ? "Остановить анимацию погоды" : en ? "Pause weather animation" : "Wstrzymaj animację pogody")
-    : (locale === "ru" ? "Включить анимацию погоды" : en ? "Play weather animation" : "Włącz animację pogody");
+    ? (visualText(locale,"pauseWeather"))
+    : (visualText(locale,"playWeather"));
 
   return (
     <div ref={card} className="now-card now-weather-card" data-theme={theme} data-dark={asset !== null}>
       {asset && <WeatherArt key={`${asset}-${night}`} asset={asset} condition={condition} symbol={weather?.symbol_code} night={night} wind={wind} moving={playing && visible} />}
-      <h2>{locale === "ru" ? "Погода в Батуми" : en ? "Weather in Batumi" : "Pogoda w Batumi"}</h2>
+      <h2>{visualText(locale,"weather")}</h2>
       {weather ? <>
         <strong className="now-temperature">{Math.round(weather.temperature_2m)}°C</strong>
-        <p>{weatherLabels[condition][locale === "ru" ? 2 : en ? 1 : 0]}</p>
+        <p>{weatherName(locale,condition)}</p>
         <p className="now-wind">
           {wind.to !== null && <span className="weather-wind-arrow" style={{ rotate: `${wind.to}deg` }} aria-hidden="true">↑</span>}
           <span>
-            <strong>{gale ? (locale === "ru" ? "Штормовой ветер" : en ? "Gale-force wind" : "Wiatr sztormowy") : (locale === "ru" ? "Ветер" : en ? "Wind" : "Wiatr")} {Math.round(weather.wind_speed_10m)} km/h</strong>
+            <strong>{gale ? (visualText(locale,"gale")) : (visualText(locale,"wind"))} {Math.round(weather.wind_speed_10m)} km/h</strong>
             <span className="now-wind-direction">
-              {wind.calm ? (locale === "ru" ? "Штиль" : en ? "Calm" : "Cisza") : wind.cardinal && wind.direction !== null
-                ? (locale === "ru" ? `С направления ${wind.cardinal[0]} (${Math.round(wind.direction) % 360}°)` : en ? `From ${wind.cardinal[2]} (${wind.cardinal[0]} · ${Math.round(wind.direction) % 360}°)` : `Z ${wind.cardinal[1]} (${wind.cardinal[0]} · ${Math.round(wind.direction) % 360}°)`)
-                : (locale === "ru" ? "Направление недоступно" : en ? "Direction unavailable" : "Kierunek niedostępny")}
+              {wind.calm ? (visualText(locale,"calm")) : wind.cardinal && wind.direction !== null
+                ? `${windName(locale,wind.direction)} (${wind.cardinal[0]} · ${Math.round(wind.direction)%360}°)`
+                : (visualText(locale,"directionUnavailable"))}
             </span>
           </span>
         </p>
-        <small>{locale === "ru" ? "Данные на" : en ? "Data for" : "Dane na"} {new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : en ? "en-GB" : "pl-PL", { timeZone: "Asia/Tbilisi", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(weather.time * 1000))}{unavailable && (locale === "ru" ? " · обновление недоступно" : en ? " · refresh unavailable" : " · odświeżenie niedostępne")}</small>
-      </> : <p role="status">{unavailable ? (locale === "ru" ? "Погода временно недоступна." : en ? "Weather temporarily unavailable." : "Pogoda chwilowo niedostępna.") : (locale === "ru" ? "Загрузка погоды…" : en ? "Loading weather…" : "Wczytywanie pogody…")}</p>}
-      <ForecastDays daily={weather ? weather.daily ?? [] : undefined} today={today} locale={locale} en={en} unavailable={unavailable} />
-      <small className="now-source"><a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · {locale === "ru" ? "Модельный прогноз · обновление каждые 15 мин" : en ? "Model forecast · refresh every 15 min" : "Prognoza modelowa · odświeżanie co 15 min"}{(asset || weather?.daily?.length) ? <span className="weather-art-credit">{locale === "ru" ? "Иллюстрации ИИ" : en ? "AI illustrations" : "Tła ilustracyjne AI"}</span> : null}</small>
+        <small>{visualText(locale,"dataFor")} {new Intl.DateTimeFormat(languageInfo[locale].intl, { timeZone: "Asia/Tbilisi", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(weather.time * 1000))}{unavailable && (visualText(locale,"refreshUnavailable"))}</small>
+      </> : <p role="status">{unavailable ? (visualText(locale,"weatherUnavailable")) : (visualText(locale,"weatherLoading"))}</p>}
+      <ForecastDays daily={weather ? weather.daily ?? [] : undefined} today={today} locale={locale} unavailable={unavailable} />
+      <small className="now-source"><a href="https://www.met.no/en" target="_blank" rel="noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · {visualText(locale,"model")}{(asset || weather?.daily?.length) ? <span className="weather-art-credit">{visualText(locale,"artCredit")}</span> : null}</small>
       {hasMotion && reduceMotion !== null && (
         <button className="weather-motion" type="button" title={motionLabel} aria-label={motionLabel} onClick={() => setMotionOverride(!playing)}>
           <span className={playing ? "motion-icon-pause" : "motion-icon-play"} aria-hidden="true" />

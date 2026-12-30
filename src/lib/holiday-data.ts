@@ -1,5 +1,6 @@
 import type { Locale } from "./languages";
-import { languageInfo } from "./languages";
+import { localized } from "./visual-translations";
+import { translatedHolidayName } from "./holiday-l10n";
 
 export const holidayCountries = ["PL","GE","GB","RU","UA","ES","TR","IL","SA","AE","DE"] as const;
 export type HolidayCountry = typeof holidayCountries[number];
@@ -18,9 +19,16 @@ export const holidaySources: Record<HolidayCountry,string> = {
  DE:"https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314"
 };
 export function countryForHoliday(h:Holiday):HolidayCountry {return h.country==="GE-admin"?"GE":h.country;}
+const kinds = {
+ regional:["regionalne","regional","региональный","регіональний","რეგიონული","regional","bölgesel","إقليمي","אזורי","regional"],
+ observed:["dzień zastępczy","substitute day","перенос","перенесений вихідний","სანაცვლო დასვენების დღე","festivo sustitutorio","telafi tatili","يوم بديل","יום חלופי","Ersatzfeiertag"],
+ "half-day":["pół dnia","half day","полдня","пів дня","ნახევარი დღე","medio día","yarım gün","نصف يوم","חצי יום","halber Tag"],
+ indicative:["orientacyjnie","estimated","ориентировочно","орієнтовно","საორიენტაციო","estimado","tahmini","تقديري","משוער","voraussichtlich"],
+ observance:["obchody","observance","памятная дата","пам'ятна дата","აღნიშვნა","conmemoración","anma","إحياء ذكرى","ציון מועד","Gedenktag"],
+} as const;
 export function holidayName(h:Holiday,locale:Locale) {
- const name=locale==="pl"?h.pl:locale==="ru"?h.ru:h.native&&(languageInfo[locale].country===countryForHoliday(h)||(locale==="ar"&&(h.country==="SA"||h.country==="AE")))?h.native:h.en;
- const suffix=h.kind && locale==="de" ? ({regional:"regional",observed:"Ersatzfeiertag","half-day":"halber Tag",indicative:"voraussichtlich",observance:"Gedenktag"}[h.kind]) : h.kind?({regional:["regionalne","regional","региональный"],observed:["dzień zastępczy","substitute day","перенос"],"half-day":["pół dnia","half day","полдня"],indicative:["orientacyjnie","estimated","ориентировочно"],observance:["obchody","observance","памятная дата"]}[h.kind][locale==="pl"?0:locale==="ru"?2:1]):"";
+ const name=locale==="pl"?h.pl:locale==="en"?h.en:translatedHolidayName(h.en,locale);
+ const suffix=h.kind?localized(kinds[h.kind],locale):"";
  return name+(suffix?" ("+suffix+")":"");
 }
 export function holidaysForFilter(holidays: readonly Holiday[],filter:HolidayCountry|"all"|"none") {return holidays.filter(h=>filter==="all"||countryForHoliday(h)===filter);}

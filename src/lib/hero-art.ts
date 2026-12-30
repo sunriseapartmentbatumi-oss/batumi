@@ -10,12 +10,21 @@ const scenes = [
 ] as const;
 
 export function getHeroArt(locale: Locale) {
-  const ru = ["Художественное видение будущего Батуми: остров и марина", "Иллюстрация Старого Батуми", "Художественное видение ночного Батуми", "Иллюстрация ИИ: надпись I ❤️ BATUMI среди пальм на закате", "Иллюстрация аджарской кухни: хачапури и хинкали", "Художественная панорама побережья Батуми"];
+  const alternatives: Record<Exclude<Locale, "pl" | "en">, readonly string[]> = {
+    ru: ["Художественное видение будущего Батуми: остров и марина","Иллюстрация Старого Батуми","Художественное видение ночного Батуми со световыми полосами","Иллюстрация ИИ: надпись I ❤️ BATUMI среди пальм на закате","Иллюстрация аджарской кухни: хачапури и хинкали","Художественная панорама побережья Батуми"],
+    uk: ["Художнє бачення майбутнього Батумі: острів і марина","Ілюстрація, натхненна Старим Батумі","Художнє бачення нічного Батумі зі світловими смугами","Ілюстрація ШІ напису I ❤️ BATUMI серед пальм на заході сонця","Ілюстрація аджарської кухні: хачапурі та хінкалі","Художня панорама узбережжя, натхненна Батумі"],
+    ka: ["მომავალი ბათუმის მხატვრული ხედვა: კუნძული და მარინა","ძველი ბათუმით შთაგონებული ილუსტრაცია","ღამის ბათუმის მხატვრული ხედვა სინათლის ზოლებით","AI ილუსტრაცია წარწერისა I ❤️ BATUMI პალმებს შორის მზის ჩასვლისას","აჭარული სამზარეულოს ილუსტრაცია: ხაჭაპური და ხინკალი","ბათუმით შთაგონებული სანაპიროს მხატვრული პანორამა"],
+    es: ["Visión artística del futuro de Batumi: isla y puerto deportivo","Ilustración inspirada en el casco antiguo de Batumi","Visión artística de Batumi de noche con estelas de luz","Ilustración de IA del letrero I ❤️ BATUMI entre palmeras al atardecer","Ilustración de la cocina de Ayaria: jachapuri y jinkali","Panorama artístico de la costa inspirado en Batumi"],
+    tr: ["Batum'un geleceğinin sanatsal tasviri: ada ve marina","Eski Batum'dan esinlenen görsel","Işık izleriyle gece Batum'un sanatsal tasviri","Gün batımında palmiyeler arasında I ❤️ BATUMI tabelasının yapay zekâ görseli","Acara mutfağı görseli: haçapuri ve hinkali","Batum'dan esinlenen sanatsal kıyı panoraması"],
+    ar: ["تصور فني لمستقبل باتومي: جزيرة ومرسى","رسم مستوحى من باتومي القديمة","تصور فني لباتومي ليلاً مع مسارات الأضواء","رسم بالذكاء الاصطناعي للافتة I ❤️ BATUMI بين أشجار النخيل عند الغروب","رسم لمطبخ أدجارا: خاتشابوري وخينكالي","بانوراما فنية للساحل مستوحاة من باتومي"],
+    he: ["חזון אמנותי של בטומי העתידית: אי ומרינה","איור בהשראת בטומי העתיקה","חזון אמנותי של בטומי בלילה עם שובל אורות","איור בינה מלאכותית של השלט I ❤️ BATUMI בין דקלים בשקיעה","איור המטבח האצ׳רי: חצ׳פורי וחינקלי","פנורמה אמנותית של החוף בהשראת בטומי"],
+    de: ["Künstlerische Zukunftsvision von Batumi: Insel und Marina","Illustration inspiriert von der Altstadt Batumis","Künstlerische Vision von Batumi bei Nacht mit Lichtspuren","KI-Illustration des Schriftzugs I ❤️ BATUMI zwischen Palmen bei Sonnenuntergang","Illustration der adscharischen Küche: Chatschapuri und Chinkali","Künstlerisches Küstenpanorama inspiriert von Batumi"],
+  };
   return scenes.map(([file, pl, en, portrait], index) => ({
     file: `${file}.webp`,
     width: 1672,
     height: 941,
-    alt: locale === "ru" ? ru[index] : locale !== "pl" ? en : pl,
+    alt: locale === "pl" ? pl : locale === "en" ? en : alternatives[locale][index],
     portrait: portrait && `${portrait}.webp`,
   }));
 }

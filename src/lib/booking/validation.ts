@@ -3,7 +3,7 @@ import { guestsAllowed } from "./range";
 import { isIsoDate } from "./availability";
 import { checkStayRules, ruleMessage, DEFAULT_RULES, type BookingRules } from "./rules";
 
-const isoDate = z.string().refine(isIsoDate, "Podaj datę");
+const isoDate = z.string({ error: "Podaj datę" }).refine(isIsoDate, "Podaj datę");
 
 export function bookingSchema(today: string, rules: BookingRules | number = DEFAULT_RULES) {
   const r: BookingRules = typeof rules === "number" ? { ...DEFAULT_RULES, minNights: rules } : rules;
@@ -11,13 +11,13 @@ export function bookingSchema(today: string, rules: BookingRules | number = DEFA
     .object({
       check_in: isoDate,
       check_out: isoDate,
-      adults: z.coerce.number().int().min(1, "Min. 1 osoba dorosła").max(20),
-      children: z.coerce.number().int().min(0).max(20).default(0),
-      first_name: z.string().trim().min(1, "Podaj imię").max(100),
-      last_name: z.string().trim().min(1, "Podaj nazwisko").max(100),
-      email: z.string().trim().email("Niepoprawny e-mail").max(200),
-      phone: z.string().trim().min(5, "Podaj telefon").max(40),
-      message: z.string().trim().max(2000).optional(),
+      adults: z.coerce.number({ error: "Niepoprawna liczba gości" }).int("Niepoprawna liczba gości").min(1, "Min. 1 osoba dorosła").max(20, "Niepoprawna liczba gości"),
+      children: z.coerce.number({ error: "Niepoprawna liczba gości" }).int("Niepoprawna liczba gości").min(0, "Niepoprawna liczba gości").max(20, "Niepoprawna liczba gości").default(0),
+      first_name: z.string({ error: "Podaj imię" }).trim().min(1, "Podaj imię").max(100, "Wartość jest za długa"),
+      last_name: z.string({ error: "Podaj nazwisko" }).trim().min(1, "Podaj nazwisko").max(100, "Wartość jest za długa"),
+      email: z.string({ error: "Niepoprawny e-mail" }).trim().email("Niepoprawny e-mail").max(200, "Wartość jest za długa"),
+      phone: z.string({ error: "Podaj telefon" }).trim().min(5, "Podaj telefon").max(40, "Wartość jest za długa"),
+      message: z.string({ error: "Wartość jest niepoprawna" }).trim().max(2000, "Wartość jest za długa").optional(),
       accept_terms: z.literal("on", "Wymagana zgoda"),
       accept_privacy: z.literal("on", "Wymagana zgoda"),
     })

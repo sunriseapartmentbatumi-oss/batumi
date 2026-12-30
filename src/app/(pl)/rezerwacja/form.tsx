@@ -3,7 +3,7 @@ import { useActionState, useState, type ReactNode } from "react";
 import { submitBooking, type BookingState } from "./actions";
 import Link from "next/link";
 import { getUi, routePath, type Locale } from "@/lib/i18n";
-import { formatHold } from "@/lib/booking/status";
+import { formatHold, formatStayDate } from "@/lib/booking/status";
 import { HONEYPOT_FIELD, STARTED_FIELD } from "@/lib/booking/guard";
 import { stayPriceText } from "@/lib/booking/offer";
 import { canAddGuest, checkRange } from "@/lib/booking/range";
@@ -77,7 +77,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [], rules = DE
         <p>{ui.statusLead} <span className="status-pill">{ui.statusPending}</span></p>
         {sm && (
           <>
-            <p>{ui.dates} <strong>{sm.check_in} – {sm.check_out}</strong>{nights?.ok ? ` (${ui.nights(nights.nights)})` : ""}; {ui.adults}: {sm.adults}, {ui.children}: {sm.children}</p>
+            <p>{ui.dates} <strong>{formatStayDate(sm.check_in, locale)} – {formatStayDate(sm.check_out, locale)}</strong>{nights?.ok ? ` (${ui.nights(nights.nights)})` : ""}; {ui.adults}: {sm.adults}, {ui.children}: {sm.children}</p>
             <p>{ui.holdLead} {formatHold(sm.holdExpiresAt, locale)}{ui.holdTail}</p>
           </>
         )}
@@ -123,6 +123,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [], rules = DE
         </div>
         <small className="field-hint">{ui.guestsLimit}</small>
         {fe("adults") && <small className="field-error" role="alert">{fe("adults")}</small>}
+        {fe("children") && <small className="field-error" role="alert">{fe("children")}</small>}
       </fieldset>
 
       <fieldset className="form-step">
@@ -135,7 +136,7 @@ export function BookingForm({ locale = "pl", today, unavailable = [], rules = DE
           <Field label={ui.email} error={fe("email")}><input type="email" name="email" defaultValue={v("email")} required autoComplete="email" /></Field>
           <Field label={ui.phone} error={fe("phone")}><input type="tel" name="phone" defaultValue={v("phone")} required autoComplete="tel" /></Field>
         </div>
-        <Field label={ui.message}><textarea name="message" rows={3} defaultValue={v("message")} /></Field>
+        <Field label={ui.message} error={fe("message")}><textarea name="message" rows={3} defaultValue={v("message")} /></Field>
       </fieldset>
 
       <label className="check"><input type="checkbox" name="accept_terms" defaultChecked={v("accept_terms") === "on"} /> <span>{ui.termsPre} <LegalDialog kind="terms" locale={locale} label={ui.termsLink} closeLabel={ui.legalClose} /></span></label>

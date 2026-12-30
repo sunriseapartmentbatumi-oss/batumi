@@ -60,6 +60,38 @@ describe("i18n", () => {
     expect(extraLocales).toContain("de");
     expect(languageInfo.ar.dir).toBe("rtl");expect(languageInfo.he.dir).toBe("rtl");
   });
+  it("każda nowa wersja ma komplet treści i UI zamiast angielskiego fallbacku", () => {
+    // Porównujemy strukturę i dłuższe zdania. Nazwy własne, adresy URL, symbole i identyfikatory nie wymagają tłumaczenia.
+    function check(source: unknown, target: unknown, path: string, failures: string[]) {
+      if (typeof source === "string") {
+        if (typeof target !== "string" || !target.trim()) failures.push(`${path}: brak tekstu`);
+        else if (source.length >= 55 && /\s/.test(source) && !/^https?:/.test(source) && target === source)
+          failures.push(`${path}: pozostawiono angielski tekst`);
+        return;
+      }
+      if (typeof source === "function") {
+        if (typeof target !== "function") failures.push(`${path}: brak funkcji`);
+        return;
+      }
+      if (Array.isArray(source)) {
+        if (!Array.isArray(target) || source.length !== target.length) { failures.push(`${path}: różna liczba elementów`); return; }
+        source.forEach((v, i) => check(v, target[i], `${path}[${i}]`, failures));
+      } else if (source && typeof source === "object") {
+        if (!target || typeof target !== "object") { failures.push(`${path}: brak obiektu`); return; }
+        for (const [k, v] of Object.entries(source)) check(v, (target as Record<string, unknown>)[k], `${path}.${k}`, failures);
+      }
+    }
+    for (const locale of extraLocales) {
+      const mistakes: string[] = [];
+      check(getContent("en"), getContent(locale), "content", mistakes);
+      check(getUi("en"), getUi(locale), "ui", mistakes);
+      expect(mistakes, locale).toEqual([]);
+      expect(getUi(locale).intlLocale).toBe(languageInfo[locale].intl);
+      expect(getUi(locale).form.nights(3)).not.toBe(getUi("en").form.nights(3));
+      expect(getContent(locale).guide.items.map(i => i.id)).toEqual(getContent("en").guide.items.map(i => i.id));
+      expect(translateServerMessage("Wybrany termin jest już zajęty.", locale)).not.toBe("Wybrany termin jest już zajęty.");
+    }
+  });
   it("mail dla gościa w EN escapuje dane i linkuje status EN", () => {
     const m = buildGuestConfirmationEmail({
       reference: "R-1", firstName: "<b>Ann</b>", checkIn: "2027-01-01", checkOut: "2027-01-03",

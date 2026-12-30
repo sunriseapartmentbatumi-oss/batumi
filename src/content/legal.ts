@@ -1,4 +1,6 @@
 import { legalRu } from "./legal-ru";
+import { legalExtra } from "./legal-extra";
+import type { Locale } from "@/lib/languages";
 import { apartmentArea, specialOfferSummary, stayHours } from "@/lib/site";
 import { HOLD_HOURS } from "@/lib/booking/policy";
 
@@ -12,7 +14,7 @@ export const LEGAL_VERSION = "draft-2026-12-30";
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDoc = { title: string; draftBanner?: string; sections: LegalSection[] };
 export type LegalKind = "terms" | "privacy";
-export type LegalLocale = "pl" | "en" | "ru";
+export type LegalLocale = Locale;
 
 export const CONTROLLER_PLACEHOLDER = {
   pl: "[UZUPEŁNIĆ: dane administratora]",
@@ -23,6 +25,7 @@ export const CONTROLLER_PLACEHOLDER = {
 const AREA = `${apartmentArea.interiorM2} m² + ${apartmentArea.balconyM2} m²`;
 
 export const LEGAL: Record<LegalLocale, Record<LegalKind, LegalDoc>> = {
+  ...legalExtra,
   ru: legalRu,
   pl: {
     terms: {

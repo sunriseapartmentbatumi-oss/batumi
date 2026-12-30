@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getUi, routePath, type Locale } from "@/lib/i18n";
-import { isExtraLocale } from "@/lib/languages";
-import { extraText } from "@/lib/extra-translations";
 import { SiteNav } from "./site-nav";
 
 const isProd = process.env.VERCEL_ENV === "production";
@@ -14,7 +12,6 @@ export function SiteChrome({ locale, children }: { locale: Locale; children: Rea
     <body>
       {!isProd && <div className="banner">{ui.banner}</div>}
       <SiteNav locale={locale} hasVideo={hasVideo} />
-      {isExtraLocale(locale) && <p className="locale-notice" lang={locale}>{extraText(locale,"notice","")}</p>}
       {children}
       <footer className="site-footer">
         <div className="footer-links">
