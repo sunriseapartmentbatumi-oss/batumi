@@ -159,6 +159,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D145 | **Zastąpić animowany sześcian wizualizacją mieszkania na przycisku „Zobacz apartament od środka”.** | Accepted (zakres staging) | Robert 30.12.2026; wybrano trzeci z dostarczonych rzutów właściciela, przygotowano ilustrację AI w kolorystyce granat–kość słoniowa–złoto; nie jest to zweryfikowany rzut techniczny ani obietnica wyposażenia. Kafel między czasem i pogodą zachowuje działanie istniejącego spaceru i dostępność; D142 w zakresie globu i Księżyca bez zmian. Bez produkcji. |
 
+| D146 | **Płynny obrót wizualizacji apartamentu w granatowym kaflu.** | Accepted (zakres staging) | Robert 30.12.2026; cykl 7 s, delikatny obrót perspektywiczny w obie strony bez zasłaniania wnętrza. Sterowanie pauzą/wznowieniem w 10 językach, respektowanie ograniczenia ruchu i pauza w trakcie spaceru. Ilustracja oraz pozostałe kafle bez zmian. Bez produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

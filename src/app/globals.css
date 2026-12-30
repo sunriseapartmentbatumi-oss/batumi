@@ -360,6 +360,7 @@ h1, h2, h3 { letter-spacing: -.025em; }
   place-items: center;
   aspect-ratio: 1;
   background: radial-gradient(ellipse at 50% 47%, #c6a66f27, #e1cc9520 36%, transparent 72%);
+  perspective: 640px;
 }
 .apartment-plan-image {
   display: block;
@@ -367,15 +368,21 @@ h1, h2, h3 { letter-spacing: -.025em; }
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 9px 10px #0e1d2b88);
-  transition: transform 230ms ease;
+  animation: apartment-plan-turn 7s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.apartment-plan-stage.plan-playing .apartment-plan-image { animation-play-state: running; }
+/* A single illustration can tilt in perspective; never flip it or hide the interior. */
+@keyframes apartment-plan-turn {
+  0%, 50%, 100% { transform: rotateY(0deg) rotateZ(0deg); }
+  25% { transform: translateY(-3px) rotateY(27deg) rotateZ(4deg); }
+  75% { transform: translateY(-3px) rotateY(-27deg) rotateZ(-4deg); }
 }
 .globe-link-label { font-weight: 700; font-size: clamp(.95rem, 1.35vw, 1.15rem); line-height: 1.35; text-align: center; text-wrap: balance; }
 .apartment-tour-note { color: #d9c7a6; font-size: .73rem; line-height: 1.3; }
 .apartment-tour-arrow { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #d5bc8d; border-radius: 50%; color: #f0d7a4; font-size: 1.15rem; line-height: 1; margin-top: .3rem; }
 .globe-tour-link:hover .globe-link-label { text-decoration: underline; text-underline-offset: .2em; }
-.globe-tour-link:hover .apartment-plan-image { transform: scale(1.035); }
 .globe-tour-link:focus-visible { outline: 3px solid #d5bc8d; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .apartment-plan-image { transition: none; } .globe-tour-link:hover .apartment-plan-image { transform: none; } }
 .globe-motion {
   display: grid;
   place-items: center;
@@ -389,12 +396,23 @@ h1, h2, h3 { letter-spacing: -.025em; }
   border: 1px solid var(--line);
 }
 .globe-motion:hover { background: var(--tint-100); }
+.globe-motion.apartment-plan-motion {
+  position: absolute;
+  inset-block-end: clamp(.85rem, 1.8vw, 1.35rem);
+  inset-inline-end: .7rem;
+  color: #f0d7a4;
+  border-color: #ba9a6366;
+  background: #182b3a;
+}
+.globe-motion.apartment-plan-motion:hover { background: #344f63; }
+.globe-motion.apartment-plan-motion:focus-visible { outline: 3px solid #d5bc8d; outline-offset: 3px; }
 .motion-icon-pause { width: .3rem; height: .7rem; border-inline: 2px solid currentColor; }
 .motion-icon-play { border-block: .35rem solid transparent; border-left: .55rem solid currentColor; margin-left: .12rem; }
 @media (max-width: 960px) {
   .now-apartment-tour { width: 100%; }
   .globe-tour-link { padding: .9rem 1rem 1.1rem; }
   .apartment-plan-stage { max-width: 16rem; }
+  .globe-motion.apartment-plan-motion { inset-block-end: 1.1rem; inset-inline-end: 1rem; }
 }
 @container (max-width: 220px) {
   .now-time-content { grid-template-columns: 1fr; }
