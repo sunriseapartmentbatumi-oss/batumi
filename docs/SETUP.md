@@ -1,5 +1,7 @@
 # SETUP – uruchomienie środowiska i CI/CD (runbook)
 
+> **Dotyczy `staging`.** Sekcje §6i (płatności – DB) i §6j (min. noce i sezon) opisują migracje i funkcje obecne na `staging`; na `main` (Production) kodu ani migracji jeszcze nie ma do czasu promocji.
+
 Dla: Konrad (konfiguracja), Robert (wiedza, jak to działa). Zasady: D034 (bez wydatków bez zgody), D057 (żadnych sekretów w repozytorium), D068 (merge do `main` = publikacja, tylko po zatwierdzeniu przez Roberta lub Konrada).
 
 Konta zakłada Konrad samodzielnie. Agent/automatyzacja nie zakłada kont, nie kupuje domen i nie wdraża na produkcję.
