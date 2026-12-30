@@ -23,7 +23,7 @@ export default async function ReviewsAdminPage({ searchParams }: {searchParams: 
   const status = reviewStatuses.find(s => s === sp.status) ?? "pending";
   const page = Math.max(1, Math.min(10000, Math.trunc(Number(sp.page)) || 1));
   const result = await db.from("apartment_reviews").select("id,display_name,rating,body,locale,status,created_at", { count: "exact" })
-    .eq("status", status).order("created_at", { ascending: false }).range((page-1)*pageSize, page*pageSize-1);
+    .eq("status", status).gt("retention_expires_at", new Date().toISOString()).order("created_at", { ascending: false }).range((page-1)*pageSize, page*pageSize-1);
   const items = (result.data ?? []) as Review[];
   const pages = Math.ceil((result.count ?? 0)/pageSize);
   return (
