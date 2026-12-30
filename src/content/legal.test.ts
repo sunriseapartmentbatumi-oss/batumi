@@ -1,14 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { LEGAL, LEGAL_VERSION } from "./legal";
+import { locales } from "@/lib/languages";
 
 describe("legal drafts", () => {
-  for (const locale of ["pl", "en", "ru"] as const) {
+  for (const locale of locales) {
     for (const kind of ["terms", "privacy"] as const) {
       it(`${locale}/${kind}: bez banera „projekt”, z sekcjami, bez numerów i bez [DO POTWIERDZENIA]`, () => {
         const doc = LEGAL[locale][kind];
         expect(doc.draftBanner).toBeUndefined();
-        expect(doc.sections.length).toBeGreaterThanOrEqual(7);
+        expect(doc.sections.map(s=>s.paragraphs.length)).toEqual(LEGAL.en[kind].sections.map(s=>s.paragraphs.length));
+        if (locale !== "en") expect(doc.title).not.toBe(LEGAL.en[kind].title);
         const text = JSON.stringify(doc);
         expect(text).not.toMatch(/\+?\d[\d ]{8,}/);
         expect(text).not.toMatch(/DO POTWIERDZENIA|TO BE CONFIRMED|ПОДТВЕРЖДЕНИЕ/);

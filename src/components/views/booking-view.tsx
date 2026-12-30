@@ -3,6 +3,7 @@ import { extraText } from "@/lib/extra-translations";
 import Link from "next/link";
 import { serverClient } from "@/lib/booking/server";
 import { parseDateRanges, type DateRange } from "@/lib/booking/availability";
+import { formatStayDate } from "@/lib/booking/status";
 import { BookingForm } from "@/app/(pl)/rezerwacja/form";
 import { showUnavailableRanges } from "@/lib/booking/visibility";
 import { loadBookingRules } from "@/lib/booking/rules-server";
@@ -44,7 +45,7 @@ export async function BookingView({ locale, requested }: { locale: Locale; reque
         ) : (
           <ul>
             {upcoming.map((r) => (
-              <li key={r.check_in + r.check_out}>{r.check_in} – {r.check_out}</li>
+              <li key={r.check_in + r.check_out}>{formatStayDate(r.check_in, locale)} – {formatStayDate(r.check_out, locale)}</li>
             ))}
           </ul>
         )}
@@ -53,7 +54,7 @@ export async function BookingView({ locale, requested }: { locale: Locale; reque
       <p className="booking-offer-note">{specialOfferSummary(locale)}</p>
       <p>{ui.notConfirmed}</p>
       {isExtraLocale(locale) && <p className="form-note">{extraText(locale,"mailEN","")}</p>}
-      {locale === "ru" && <p className="form-note">Подтверждение бронирования по электронной почте будет на английском языке.</p>}
+      {locale === "ru" && <p className="form-note">Когда хозяин подтвердит бронирование, письмо с окончательным подтверждением будет на английском языке.</p>}
       {fetched !== null && !rules.seasonStart && !rules.seasonEnd && <p className="form-note">{ui.seasonNotConfigured}</p>}
       <p>{getContent(locale).arrivalNote}</p>
       {fetched === null ? (
