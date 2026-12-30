@@ -47,7 +47,7 @@ describe("i18n", () => {
       expect(getContent(locale).guestBenefits.items[0].title).toContain("10%");
     }
   });
-  it("obsługuje dziewięć języków i zachowuje daty oraz kotwice nowych języków", () => {
+  it("obsługuje dziesięć języków i zachowuje daty oraz kotwice nowych języków", () => {
     for(const l of extraLocales) {
       expect(routePath("home",l)).toBe("/"+l);
       expect(switchLocation("/en/guide",l)).toBe("/"+l+"/guide");
@@ -56,6 +56,8 @@ describe("i18n", () => {
       expect(getUi(l).nav.cta).not.toBe(getUi("en").nav.cta);
       expect(getContent(l).hero.text).not.toBe(getContent("en").hero.text);
     }
+    expect(getUi("de").nav.cta).toBe("Verfügbarkeit anfragen");
+    expect(extraLocales).toContain("de");
     expect(languageInfo.ar.dir).toBe("rtl");expect(languageInfo.he.dir).toBe("rtl");
   });
   it("mail dla gościa w EN escapuje dane i linkuje status EN", () => {

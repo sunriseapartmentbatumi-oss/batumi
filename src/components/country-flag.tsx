@@ -7,6 +7,7 @@ export function CountryFlag({ country }: { country: string | null }) {
   return <svg className="country-flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true" focusable="false">
     {c==="PL" ? <><rect width="24" height="16" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></> :
     c==="GE" ? <><rect width="24" height="16" fill="#fff"/><path stroke="#d40000" strokeWidth="3" d="M12 0v16M0 8h24"/>{crosses.map(([x,y])=><path key={x+":"+y} stroke="#d40000" strokeWidth="1.25" d={`M${x-1.6} ${y}h3.2M${x} ${y-1.6}v3.2`}/>)}</> :
+    c==="DE" ? <><rect width="24" height="16" fill="#ffce00"/><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/></> :
     c==="RU" ? <><rect width="24" height="16" fill="white"/><rect y="5.33" width="24" height="5.34" fill="#0039a6"/><rect y="10.67" width="24" height="5.33" fill="#d52b1e"/></> :
     c==="GB" ? <><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" strokeWidth="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" strokeWidth="1.2"/><path d="M12 0v16M0 8h24" stroke="white" strokeWidth="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" strokeWidth="3"/></> :
     c==="UA" ? <><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></> :
