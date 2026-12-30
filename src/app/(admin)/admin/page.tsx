@@ -19,7 +19,7 @@ export default async function AdminHome() {
   ]);
   const nowDate = new Date();
   const live = <T extends { status: string; hold_expires_at?: string | null }>(rows: T[] | null) => (rows ?? []).filter((r) => effectiveStatus(r.status as ReservationStatus, r.hold_expires_at, nowDate) !== "expired");
-  const counts = countByStatus(live(all.data));
+  const counts = countByStatus(all.data ?? [], nowDate);
   return (
     <main>
       <h1>Panel administracyjny</h1>

@@ -1,3 +1,4 @@
+import { effectiveStatus } from "./logic";
 import type { ReservationStatus } from "@/types/database";
 
 export const STATUS_LABELS: Record<ReservationStatus, string> = {
@@ -41,9 +42,13 @@ export function toCsv(header: string[], rows: unknown[][]): string {
 
 export type Counts = Record<ReservationStatus, number>;
 
-export function countByStatus(rows: { status: string }[]): Counts {
+// Liczy wg statusu efektywnego: pending z minionym holdem trafia do „Wygasła”, nic nie jest pomijane.
+export function countByStatus(rows: { status: string; hold_expires_at?: string | null }[], now: Date = new Date()): Counts {
   const c: Counts = { pending_payment: 0, confirmed: 0, cancelled: 0, expired: 0, completed: 0 };
-  for (const r of rows) if (r.status in c) c[r.status as ReservationStatus]++;
+  for (const r of rows) {
+    const st = effectiveStatus(r.status as ReservationStatus, r.hold_expires_at, now);
+    if (st in c) c[st]++;
+  }
   return c;
 }
 
