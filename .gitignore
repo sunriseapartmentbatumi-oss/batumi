@@ -9,3 +9,5 @@ next-env.d.ts
 .env.*.local
 .vercel/
 .DS_Store
+
+/public/apartment-tour/inside.mp4

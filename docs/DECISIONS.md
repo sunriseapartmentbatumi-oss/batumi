@@ -162,6 +162,7 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D146 | **Płynny obrót wizualizacji apartamentu w granatowym kaflu.** | Accepted (zakres staging) | Robert 30.12.2026; cykl 7 s, delikatny obrót perspektywiczny w obie strony bez zasłaniania wnętrza. Sterowanie pauzą/wznowieniem w 10 językach, respektowanie ograniczenia ruchu i pauza w trakcie spaceru. Ilustracja oraz pozostałe kafle bez zmian. Bez produkcji. |
 
 | D147 | **Administrator prywatności i retencja opinii:** zatwierdzone dane do polityki prywatności w 10 językach; oczekujące i odrzucone do 30 dni od zgłoszenia, opublikowane do 24 miesięcy od publikacji (UTC) lub wcześniejsze wycofanie zgody. | Accepted (zakres staging) | Robert 30.12.2026; osobny mechanizm retencji z codziennym czyszczeniem, wygasłe opinie niewidoczne i niepublikowalne, bez zmian rezerwacji i istniejących harmonogramów. Migracje ręczne (D072), uruchomienie produkcji D033. Dane wynajmującego w regulaminie i pozostałe zasady bez zmian. |
+| D148 | **Spacer wideo w kaflu apartamentu**: film 2:16 z instrumentalnym podkładem „Poranek w Batumi”, odtwarzany na żądanie. Spacer zdjęciowy pozostaje w sekcji pokoi. | Test (staging) | Robert 31.12.2026; bez publikacji na produkcji. |
 
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
