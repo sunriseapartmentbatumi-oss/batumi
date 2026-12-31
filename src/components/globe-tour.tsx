@@ -5,7 +5,7 @@ import { memo, useEffect, useId, useRef, useState, type MouseEvent } from "react
 import { createGlobeRenderer, GLOBE_ROTATION_MS, GLOBE_SIZE } from "@/lib/earth-globe";
 import type { Locale } from "@/lib/i18n";
 import { visualText } from "@/lib/visual-translations";
-import { RoomTour } from "./room-tour";
+import { tileText } from "@/lib/home-tile-copy";
 
 const FRAME_INTERVAL = 1000 / 24;
 const EARTH_SOURCE = "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/";
@@ -117,6 +117,7 @@ const planCaption: Record<Locale, string> = {
 export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: Locale }) {
   const titleId = useId();
   const linkRef = useRef<HTMLAnchorElement>(null);
+  const movie = useRef<HTMLVideoElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const reduceMotion = useMotionPreference();
@@ -129,11 +130,13 @@ export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: L
     event.preventDefault();
     dialog.showModal();
     setDialogOpen(true);
+    // Uruchom w obsłudze kliknięcia, żeby zachować gest użytkownika w Safari.
+    void movie.current?.play().catch(() => { /* Dostępne są natywne kontrolki. */ });
   }
 
   return (
     <div className="now-apartment-tour">
-      <a ref={linkRef} href="#pokoje" className="globe-tour-link" aria-haspopup="dialog" onClick={openTour}>
+      <a ref={linkRef} href="/apartment-tour/inside.mp4" className="globe-tour-link" aria-haspopup="dialog" onClick={openTour}>
         <span className={playing && !dialogOpen ? "apartment-plan-stage plan-playing" : "apartment-plan-stage"} aria-hidden="true">
           <Image className="apartment-plan-image" src="/apartment-tour/architectural-plan.webp" alt="" width={640} height={640} sizes="(max-width: 960px) 260px, 220px" />
         </span>
@@ -158,15 +161,24 @@ export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: L
         className="globe-tour-dialog"
         aria-labelledby={titleId}
         onClose={() => {
+          const video = movie.current;
+          if (video) {
+            video.pause();
+            video.currentTime = 0;
+          }
           setDialogOpen(false);
           linkRef.current?.focus({ preventScroll: true });
         }}
       >
         <header className="globe-dialog-header">
-          <h2 id={titleId}>{visualText(locale,"tourTitle")}</h2>
+          <h2 id={titleId}>{tileText(locale,"videoTitle")} · 2:16</h2>
           <button type="button" className="globe-dialog-close" onClick={() => dialogRef.current?.close()} aria-label={visualText(locale,"closeTour")} autoFocus>×</button>
         </header>
-        {dialogOpen && <RoomTour locale={locale} />}
+        <video ref={movie} controls playsInline preload="none" poster="/apartment-tour/inside.webp"
+          aria-label={tileText(locale,"videoLabel")} src="/apartment-tour/inside.mp4" />
+        <a className="walk-direct" href="/apartment-tour/inside.mp4" target="_blank" rel="noopener noreferrer">
+          {tileText(locale,"separateVideo")}
+        </a>
       </dialog>
     </div>
   );

@@ -6,6 +6,8 @@
     "node": ">=20.9"
   },
   "scripts": {
+    "predev": "node scripts/prepare-tour.mjs",
+    "prebuild": "node scripts/prepare-tour.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
