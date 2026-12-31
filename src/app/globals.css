@@ -420,16 +420,29 @@ h1, h2, h3 { letter-spacing: -.025em; }
 }
 .globe-tour-dialog {
   box-sizing: border-box;
-  width: min(60rem, calc(100% - 1.5rem));
+  width: min(30rem, calc(100% - 1rem));
   max-width: none;
-  max-height: calc(100% - 1.5rem);
-  padding: 0 clamp(.85rem, 3vw, 2rem) 1.5rem;
+  max-height: calc(100% - 1rem);
+  padding: 0 .75rem .75rem;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fffefa;
-  color: var(--text);
+  background: #102a41;
+  color: #fff;
   overscroll-behavior: contain;
 }
+.globe-tour-dialog video {
+  display: block;
+  width: auto;
+  height: min(75vh, 46rem);
+  height: min(100dvh - 8rem, 46rem);
+  aspect-ratio: 478 / 850;
+  max-width: 100%;
+  margin: auto;
+  object-fit: contain;
+  border-radius: .6rem;
+  background: #102a41;
+}
+.walk-direct { display: block; padding: .6rem 0 0; text-align: center; color: #ffe3af; font-size: .9rem; }
 .globe-tour-dialog::backdrop { background: #101f2ad9; }
 body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 .globe-dialog-header {
@@ -440,12 +453,10 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 1rem 0;
-  margin-bottom: .75rem;
-  background: #fffefa;
-  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0;
+  background: #102a41;
 }
-.globe-dialog-header h2 { margin: 0; color: var(--brand-900); }
+.globe-dialog-header h2 { margin: 0; color: #ffe3af; font-size: 1.05rem; }
 .globe-dialog-close { flex: 0 0 2.5rem; height: 2.5rem; padding: 0; font-size: 1.4rem; line-height: 1; border-radius: 50%; }
 
 /* Booking form: card, calendar, counters, confirmation */
