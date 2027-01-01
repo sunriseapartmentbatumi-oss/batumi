@@ -164,6 +164,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 | D147 | **Administrator prywatności i retencja opinii:** zatwierdzone dane do polityki prywatności w 10 językach; oczekujące i odrzucone do 30 dni od zgłoszenia, opublikowane do 24 miesięcy od publikacji (UTC) lub wcześniejsze wycofanie zgody. | Accepted (zakres staging) | Robert 30.12.2026; osobny mechanizm retencji z codziennym czyszczeniem, wygasłe opinie niewidoczne i niepublikowalne, bez zmian rezerwacji i istniejących harmonogramów. Migracje ręczne (D072), uruchomienie produkcji D033. Dane wynajmującego w regulaminie i pozostałe zasady bez zmian. |
 | D148 | **Spacer wideo w kaflu apartamentu**: film 2:16 z instrumentalnym podkładem „Poranek w Batumi”, odtwarzany na żądanie. Spacer zdjęciowy pozostaje w sekcji pokoi. | Test (staging) | Robert 31.12.2026; bez publikacji na produkcji. |
 
+| D149 | **Praktyczny poradnik internetu mobilnego i aplikacji w Gruzji pod sekcją dojazdu.** | Accepted (zakres staging) | Robert 01.01.2027: eSIM Magti na lotnisku w Kutaisi, aktywacja przez Wi-Fi i QR, pakiety, MyMagti, Bolt i opcjonalnie Revolut. 10 języków. Promocje z datą końca 31.12.2026 wyłącznie warunkowo, bez obietnicy ceny/dostępności; brak integracji płatności, zmian rezerwacji i produkcji. [Weryfikacja](content/MOBILE-INTERNET.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
