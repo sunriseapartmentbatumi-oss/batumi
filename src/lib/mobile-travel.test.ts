@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "./languages";
+import { mobileTravelNav, mobileTravelSectionId } from "./mobile-travel-nav";
 import { mobileTravelArt, mobileTravelCopy, mobileTravelReviewedOn, mobileTravelSources, magtiPromotions, magtiDataPackages, magtiESimPrice } from "./mobile-travel";
 
 describe("Internet i aplikacje dla podróżnych", () => {
+  it("lokalizuje odnośnik w menu dla wszystkich języków", () => {
+    expect(Object.keys(mobileTravelNav).sort()).toEqual([...locales].sort());
+    expect(mobileTravelNav.pl).toBe("Internet mobilny");
+    expect(new Set(Object.values(mobileTravelNav)).size).toBe(locales.length);
+    expect(mobileTravelSectionId).toBe("internet-mobilny");
+  });
   it("obejmuje wszystkie języki i pięć kroków aktywacji", () => {
     const keys = Object.keys(mobileTravelCopy.pl).sort();
     for (const locale of locales) {
