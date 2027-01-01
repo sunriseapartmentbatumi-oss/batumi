@@ -19,6 +19,9 @@ export function getHeroArt(locale: Locale) {
     ar: ["تصور فني لمستقبل باتومي: جزيرة ومرسى","رسم مستوحى من باتومي القديمة","تصور فني لباتومي ليلاً مع مسارات الأضواء","رسم بالذكاء الاصطناعي للافتة I ❤️ BATUMI بين أشجار النخيل عند الغروب","رسم لمطبخ أدجارا: خاتشابوري وخينكالي","بانوراما فنية للساحل مستوحاة من باتومي"],
     he: ["חזון אמנותי של בטומי העתידית: אי ומרינה","איור בהשראת בטומי העתיקה","חזון אמנותי של בטומי בלילה עם שובל אורות","איור בינה מלאכותית של השלט I ❤️ BATUMI בין דקלים בשקיעה","איור המטבח האצ׳רי: חצ׳פורי וחינקלי","פנורמה אמנותית של החוף בהשראת בטומי"],
     de: ["Künstlerische Zukunftsvision von Batumi: Insel und Marina","Illustration inspiriert von der Altstadt Batumis","Künstlerische Vision von Batumi bei Nacht mit Lichtspuren","KI-Illustration des Schriftzugs I ❤️ BATUMI zwischen Palmen bei Sonnenuntergang","Illustration der adscharischen Küche: Chatschapuri und Chinkali","Künstlerisches Küstenpanorama inspiriert von Batumi"],
+    fr: ["Vision artistique du futur de Batoumi : île et marina", "Illustration inspirée du vieux Batoumi", "Vision artistique de Batoumi de nuit avec des traînées lumineuses", "Illustration IA du panneau « I ❤️ BATUMI » parmi des palmiers au coucher du soleil", "Illustration de la cuisine adjarienne : khatchapouri et khinkali", "Panorama artistique du littoral inspiré de Batoumi"],
+    ja: ["未来のバトゥミの想像図：島とマリーナ", "バトゥミ旧市街をモチーフにしたイラスト", "光の軌跡を描いたバトゥミの夜景の想像図", "夕暮れのヤシの木の間に「I ❤️ BATUMI」の看板を描いたAIイラスト", "アジャリア料理のイラスト：ハチャプリとヒンカリ", "バトゥミをモチーフにした海岸のアートパノラマ"],
+    zh: ["巴统未来艺术构想：岛屿与游艇港", "以巴统老城区为灵感的插图", "带有光轨的巴统夜景艺术构想", "夕阳下棕榈树间“I ❤️ BATUMI”标志的 AI 插图", "阿扎尔美食插图：哈恰普里和欣卡利", "以巴统为灵感的海岸艺术全景"],
   };
   return scenes.map(([file, pl, en, portrait], index) => ({
     file: `${file}.webp`,
@@ -50,4 +53,7 @@ export const heroControls: Record<Locale, HeroControls> = {
   ar: { role: "عرض شرائح", label: "رسوم باتومي", prev: "الشريحة السابقة", next: "الشريحة التالية", pause: "إيقاف العرض مؤقتًا", play: "استئناف العرض", slide: "الشريحة" },
   he: { role: "קרוסלה", label: "איורים של בטומי", prev: "השקופית הקודמת", next: "השקופית הבאה", pause: "השהיית המצגת", play: "המשך המצגת", slide: "שקופית" },
   de: { role: "Karussell", label: "Illustrationen von Batumi", prev: "Vorheriges Bild", next: "Nächstes Bild", pause: "Bilder anhalten", play: "Bilder fortsetzen", slide: "Bild" },
+  fr: {"role": "carrousel", "label": "Illustrations de Batoumi", "prev": "Diapositive précédente", "next": "Diapositive suivante", "pause": "Mettre le diaporama en pause", "play": "Lancer le diaporama", "slide": "Diapositive"},
+  ja: {"role": "カルーセル", "label": "バトゥミのイラスト", "prev": "前のスライド", "next": "次のスライド", "pause": "スライドを一時停止", "play": "スライドを再生", "slide": "スライド"},
+  zh: {"role": "轮播", "label": "巴统插图", "prev": "上一张幻灯片", "next": "下一张幻灯片", "pause": "暂停轮播", "play": "播放轮播", "slide": "幻灯片"},
 };

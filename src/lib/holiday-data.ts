@@ -20,11 +20,11 @@ export const holidaySources: Record<HolidayCountry,string> = {
 };
 export function countryForHoliday(h:Holiday):HolidayCountry {return h.country==="GE-admin"?"GE":h.country;}
 const kinds = {
- regional:["regionalne","regional","региональный","регіональний","რეგიონული","regional","bölgesel","إقليمي","אזורי","regional"],
- observed:["dzień zastępczy","substitute day","перенос","перенесений вихідний","სანაცვლო დასვენების დღე","festivo sustitutorio","telafi tatili","يوم بديل","יום חלופי","Ersatzfeiertag"],
- "half-day":["pół dnia","half day","полдня","пів дня","ნახევარი დღე","medio día","yarım gün","نصف يوم","חצי יום","halber Tag"],
- indicative:["orientacyjnie","estimated","ориентировочно","орієнтовно","საორიენტაციო","estimado","tahmini","تقديري","משוער","voraussichtlich"],
- observance:["obchody","observance","памятная дата","пам'ятна дата","აღნიშვნა","conmemoración","anma","إحياء ذكرى","ציון מועד","Gedenktag"],
+ regional:["regionalne","regional","региональный","регіональний","რეგიონული","regional","bölgesel","إقليمي","אזורי","regional", "régional", "地域限定", "地区性"],
+ observed:["dzień zastępczy","substitute day","перенос","перенесений вихідний","სანაცვლო დასვენების დღე","festivo sustitutorio","telafi tatili","يوم بديل","יום חלופי","Ersatzfeiertag", "jour de remplacement", "振替休日", "补假"],
+ "half-day":["pół dnia","half day","полдня","пів дня","ნახევარი დღე","medio día","yarım gün","نصف يوم","חצי יום","halber Tag", "demi-journée", "半日", "半天"],
+ indicative:["orientacyjnie","estimated","ориентировочно","орієнтовно","საორიენტაციო","estimado","tahmini","تقديري","משוער","voraussichtlich", "estimé", "推定", "预估"],
+ observance:["obchody","observance","памятная дата","пам'ятна дата","აღნიშვნა","conmemoración","anma","إحياء ذكرى","ציון מועד","Gedenktag", "commémoration", "記念日", "纪念日"],
 } as const;
 export function holidayName(h:Holiday,locale:Locale) {
  const name=locale==="pl"?h.pl:locale==="en"?h.en:translatedHolidayName(h.en,locale);
