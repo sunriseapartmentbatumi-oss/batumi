@@ -1,5 +1,5 @@
 // Rozkład orientacyjny, nie dostępność miejsc. Każda reguła ma ograniczony okres ważności.
-// Daty i godziny odczytane 29.12.2026; godziny lokalne obu lotnisk.
+// Godziny lokalne obu lotnisk. Styczeń 2027 zweryfikowany ponownie 01.01.2027; pozostałe miesiące: 29.12.2026.
 type FlightRule = { route: string; number: string; departure: string; arrival: string; nextDay?: true; from: string; to: string; weekdays: number[]; source: string };
 const flyteam = (number: string) => "https://flyteam.jp/en/flightnumber/" + number;
 const flightInfo = (number: string) => "https://www.flight.info/" + number;
@@ -43,8 +43,17 @@ const RULES: FlightRule[] = [
   ] as [string,string,string,string,string,number[]][]).map(([number, dep, arr, from, to, days]) => rule("WAW-TBS", number, dep, arr, from, to, days, flightInfo(number), true)),
 ];
 export const FLIGHT_CHECKED = "2026-12-29";
+const JANUARY_2027 = "2027-01";
+const JANUARY_SOURCES: Record<string, string> = {
+  "KTW-KUT": "https://flyteam.jp/en/airline_route/ktw_kut/flight_schedule/2027/01",
+  "WAW-KUT": "https://flyteam.jp/en/airline_route/waw_kut/flight_schedule/2027/01",
+  "POZ-KUT": "https://www.flightinformation.com/W67942-POZ-KUT",
+};
+export function flightCheckedForMonth(date: string) {
+  return date.slice(0, 7) === JANUARY_2027 ? "2027-01-01" : FLIGHT_CHECKED;
+}
 export const ESKY_LINK = "https://www.esky.pl/tanie-loty/co/pl/co/ge/polska-gruzja";
 export function flightsForDay(date: string) {
   const day = new Date(date).getUTCDay();
-  return RULES.filter(r => r.from <= date && date <= r.to && r.weekdays.includes(day)).sort((a,b) => a.departure.localeCompare(b.departure));
+  return RULES.filter(r => r.from <= date && date <= r.to && r.weekdays.includes(day)).map(r => date.slice(0, 7) === JANUARY_2027 && JANUARY_SOURCES[r.route] ? { ...r, source: JANUARY_SOURCES[r.route] } : r).sort((a,b) => a.departure.localeCompare(b.departure));
 }
