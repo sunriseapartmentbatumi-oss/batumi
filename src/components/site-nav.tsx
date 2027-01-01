@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { getUi, routePath, sectionPath, switchLocation, locales, type Locale } from "@/lib/i18n";
@@ -192,7 +193,7 @@ export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo
   return (
     <nav ref={rootRef} className={`site-nav${scrolled ? " scrolled" : ""}`} aria-label={ui.nav.aria}>
       <div className="nav-inner">
-        <div className="nav-brand-group"><Link href={routePath("home", locale)} className="nav-brand" onClick={() => selectLink(routePath("home", locale))}><span>{ui.nav.brand}</span></Link>
+        <div className="nav-brand-group"><Link href={routePath("home", locale)} className="nav-brand" onClick={() => selectLink(routePath("home", locale))}><Image src="/brand/sunrise-logo.webp" alt="" width={64} height={64} className="nav-brand-logo" unoptimized priority /><span>{ui.nav.brand}</span></Link>
         <a className="nav-partner" href="https://gruzjadlaciebie.pl" target="_blank" rel="noopener noreferrer">{extraText(locale,"partner",locale === "ru" ? "Партнёр" : "Partner")} GruzjadlaCiebie.pl</a></div>
         <div className="nav-utilities">
           

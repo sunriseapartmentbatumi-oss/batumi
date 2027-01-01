@@ -165,3 +165,7 @@
   .now-forecast-days { gap: .3rem; }
   .forecast-day { padding-inline: .35rem; }
 }
+
+/* Animowana warstwa dotyczy nieba, nie powinna powielać stempla z dołu obrazu. */
+.weather-photo { background-position: right bottom; }
+.weather-cloud-motion { mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 76%); }

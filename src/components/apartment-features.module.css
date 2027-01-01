@@ -106,3 +106,14 @@
 .benefits li strong { color: #f3d9a7; }
 .benefits li p { margin: .2rem 0 0; }
 .benefits .benefitNote { font-size: .86rem; opacity: .9; margin: .85rem 0 0; }
+
+/* D153: nagłówek nie może zasłaniać logo zapisanego w prawym dolnym rogu zdjęcia. */
+.banner.watermarked h3 { right: 16%; background: none; isolation: isolate; padding-inline-end: 1.5rem; }
+.banner.watermarked h3::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(transparent, rgba(24,43,58,.83) 53%, rgba(24,43,58,.96));
+  mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+}
+
+/* Kadry dojazdu są 3:2, a kafle 16:9 — zachowaj prawy dolny róg. */
+.banner.watermarked .image { object-position: right bottom; }

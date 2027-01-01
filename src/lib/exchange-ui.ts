@@ -19,3 +19,17 @@ export function getExchangeUi(locale: Locale): Copy {
  return Object.fromEntries(keys.map((key,i)=>[key,strings[locale][i]])) as Copy;
 }
 export const preferredCurrency: Record<Locale,ConversionCode> = {pl:"PLN",en:"GBP",ru:"RUB",uk:"UAH",ka:"USD",es:"EUR",tr:"TRY",ar:"AED",he:"ILS",de:"EUR"};
+
+// Opis ilustracji, nie zdjęcie konkretnego kantoru ani rzeczywistych kursów.
+export const exchangeImageAlt: Record<Locale, string> = {
+  pl: "Ilustracja banknotów i monet na stoliku z panoramą Batumi w tle",
+  en: "Illustration of banknotes and coins on a table with the Batumi skyline in the background",
+  ru: "Иллюстрация банкнот и монет на столе на фоне панорамы Батуми",
+  uk: "Ілюстрація банкнот і монет на столі на тлі панорами Батумі",
+  ka: "მაგიდაზე განთავსებული ბანკნოტებისა და მონეტების ილუსტრაცია ბათუმის პანორამის ფონზე",
+  es: "Ilustración de billetes y monedas sobre una mesa con la panorámica de Batumi al fondo",
+  tr: "Arka planda Batum manzarasıyla masa üzerindeki banknot ve madeni paraların görseli",
+  ar: "رسم توضيحي لأوراق نقدية وعملات معدنية على طاولة مع إطلالة على باتومي في الخلفية",
+  he: "איור של שטרות ומטבעות על שולחן על רקע קו הרקיע של בטומי",
+  de: "Illustration von Banknoten und Münzen auf einem Tisch vor der Skyline von Batumi",
+};

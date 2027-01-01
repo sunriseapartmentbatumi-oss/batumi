@@ -68,7 +68,7 @@ p { max-width: var(--w-prose); }
 .gallery-main-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .gallery-enlarge, .gallery-count { position: absolute; bottom: .9rem; color: #fff; background: #101f2be8; box-shadow: 0 2px 6px #0004; padding: .38rem .8rem; border: 1px solid #fff6; border-radius: 999px; font-size: .82rem; font-weight: 700; line-height: 1.25; }
 .gallery-enlarge { left: 1rem; display: flex; align-items: center; gap: .35rem; }
-.gallery-count { right: 1rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+.gallery-count { right: 1rem; top: .9rem; bottom: auto; font-variant-numeric: tabular-nums; pointer-events: none; }
 .gallery-arrow { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); display: grid; place-content: center; width: clamp(44px, 4vw, 58px); height: clamp(44px, 4vw, 58px); border-radius: 50%; border: 1px solid #fffc; background: #182b3ad9; color: #fff; font-size: 2.4rem; line-height: .8; padding: 0 0 .11em; box-shadow: 0 3px 14px #0005; }
 .gallery-arrow:hover { background: #f0dfc0; color: #182b3a; border-color: #f0dfc0; }
 .gallery-prev { left: clamp(.55rem, 2vw, 1.5rem); }
@@ -81,7 +81,7 @@ p { max-width: var(--w-prose); }
 .gallery-filmstrip::before { top: 4px; }.gallery-filmstrip::after { bottom: 4px; }
 .gallery-filmstrip li { flex: 0 0 clamp(100px, 11vw, 140px); width: clamp(100px, 11vw, 140px); min-width: 0; }
 .gallery-frame { display: flex; position: relative; flex-direction: column; width: 100%; border: 2px solid #4d5358; border-radius: 4px; padding: 0; overflow: hidden; color: #c9c4b8; background: #232d34; text-align: center; opacity: .83; }
-.gallery-frame img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+.gallery-frame img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; background: #232d34; }
 .gallery-frame span { font-size: .69rem; line-height: 1.35; letter-spacing: .08em; font-weight: 700; }
 .gallery-frame:hover { opacity: 1; border-color: #e8d1a2; background: #263c4b; }
 .gallery-frame[aria-pressed="true"] { opacity: 1; border-color: #e9c782; background: #e9c782; color: #152938; box-shadow: 0 0 0 1px #e9c782; }
@@ -102,7 +102,7 @@ p { max-width: var(--w-prose); }
 @media (max-width: 600px) {
   .gallery-stage { aspect-ratio: 4 / 3; min-height: 240px; }
   .gallery-enlarge, .gallery-count { bottom: .55rem; padding: .28rem .55rem; font-size: .72rem; }
-  .gallery-enlarge { left: .55rem; }.gallery-count { right: .55rem; }
+  .gallery-enlarge { left: .55rem; }.gallery-count { right: .55rem; top: .55rem; bottom: auto; }
   .gallery-caption { padding: .55rem .7rem; font-size: .78rem; }
   .gallery-feature { border-radius: 13px; }
   .lightbox img { max-height: 72vh; }
@@ -791,10 +791,10 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 }
 
 /* Duży kalendarz pobytu – fotograficzne tło sezonu i czytelna siatka. */
-.stay-calendar { --season-photo: url('/calendar/winter.webp'); background: linear-gradient(135deg, rgba(17,35,48,.65), rgba(17,35,48,.24)), var(--season-photo) center / cover; border-radius: 22px; color: #fff; padding: clamp(.85rem, 2.4vw, 2rem); box-shadow: 0 15px 40px #182b3a26; }
-.stay-season-spring { --season-photo: url('/calendar/spring.webp'); }
-.stay-season-summer { --season-photo: url('/calendar/summer.webp'); }
-.stay-season-autumn { --season-photo: url('/calendar/autumn.webp'); }
+.stay-calendar { --season-photo: url('/sunrise-media/calendar/winter.webp'); background: linear-gradient(135deg, rgba(17,35,48,.65), rgba(17,35,48,.24)), var(--season-photo) center / cover; border-radius: 22px; color: #fff; padding: clamp(.85rem, 2.4vw, 2rem); box-shadow: 0 15px 40px #182b3a26; }
+.stay-season-spring { --season-photo: url('/sunrise-media/calendar/spring.webp'); }
+.stay-season-summer { --season-photo: url('/sunrise-media/calendar/summer.webp'); }
+.stay-season-autumn { --season-photo: url('/sunrise-media/calendar/autumn.webp'); }
 .stay-cal-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1.2rem; margin-bottom:1.2rem; }
 .stay-season-label { display:block; font-size:.9rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; text-shadow:0 1px 5px #000; margin-bottom:.25rem; }
 .stay-month-controls { display:flex; align-items:center; gap:clamp(.65rem,2vw,1.4rem); }
@@ -995,3 +995,21 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
 .not-found-actions .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 .not-found-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.5rem; }
 .not-found h1 { border-bottom: 0; }
+
+
+/* Sunrise brand mark: approved color version, with the original text still readable. */
+.nav-brand-group { align-items: center; }
+.nav-brand-group .nav-brand { display: inline-flex; align-items: center; gap: .65rem; min-width: 0; }
+.nav-brand-logo { display: block; flex: none; width: 64px; height: 64px; object-fit: contain; border-radius: 50%; }
+.nav-brand-group .nav-brand span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 759px) {
+  .nav-brand-logo { width: 48px; height: 48px; }
+  .nav-brand-group .nav-partner { padding-inline-start: calc(48px + .65rem); overflow-wrap: anywhere; }
+}
+
+/* D154: znaki na kadrach są częścią pliku obrazu. Nie przycinaj prawego dolnego rogu karuzeli ani posiłków. */
+.hero-slide { object-position: right bottom; }
+@media (min-width: 701px) {
+  .hero-caption { right: 15%; border-top-right-radius: 16px; }
+}
+.now-meal { background-position: right bottom; }

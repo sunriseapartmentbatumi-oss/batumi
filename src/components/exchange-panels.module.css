@@ -39,3 +39,7 @@
 .tips p{font-size:.92rem;margin:.5rem 0;line-height:1.5}
 @media(max-width:850px){.rates{grid-template-columns:repeat(3,minmax(0,1fr))}.fields{grid-template-columns:1fr 1fr auto 1fr}.result{grid-column:1/-1}}
 @media(max-width:580px){.hero{grid-template-columns:1fr}.image{min-height:200px}.rates{grid-template-columns:repeat(2,minmax(0,1fr))}.rate{padding:.75rem}.fields{grid-template-columns:1fr auto 1fr}.fields label:first-child{grid-column:1/-1}.fields label:nth-child(2){grid-column:1}.fields label:nth-child(4){grid-column:3}.result{grid-column:1/-1}.refresh{justify-content:flex-start}.rateNumber{font-size:1.3rem}}
+
+/* Oznaczenie źródła ilustracji nie zakrywa znaku po prawej. */
+.image img { object-position: right bottom; }
+.image figcaption { inset-inline-end: auto; right: auto; left: .5rem; max-width: 76%; }
