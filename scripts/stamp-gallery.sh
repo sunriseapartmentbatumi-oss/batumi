@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tworzy publikacyjne JPEG-i i WebP ze znakiem wodnym, nie zmienia plików źródłowych.
+# Tworzy publikacyjne JPEG, WebP i PNG ze znakiem wodnym, nie zmienia plików źródłowych.
 # Wymaga ImageMagick 7. Uruchom z katalogu głównego repozytorium.
 set -euo pipefail
 
@@ -22,8 +22,8 @@ magick "$logo" -alpha off \
   -compose CopyOpacity -composite -channel A -evaluate multiply 0.90 +channel -define png:color-type=6 "$tmp/logo.png"
 
 shopt -s nullglob
-photos=("$src"/*.jpg "$src"/*.webp)
-(( ${#photos[@]} > 0 )) || { echo "Brak fotografii JPEG lub WebP" >&2; exit 1; }
+photos=("$src"/*.jpg "$src"/*.webp "$src"/*.png)
+(( ${#photos[@]} > 0 )) || { echo "Brak obrazów JPEG, WebP lub PNG" >&2; exit 1; }
 for photo in "${photos[@]}"; do
   read -r w h < <(magick identify -format '%w %h\n' "$photo")
   # Średnica 11% szerokości, tj. ok. 25% mniej od próbki (14,6%).
@@ -31,7 +31,11 @@ for photo in "${photos[@]}"; do
   min=$(( w < h ? w : h ))
   inset=$(( (min * 2 + 50) / 100 ))
   file=$(basename "$photo")
-  if [[ "$file" == *.webp ]]; then encode=(-quality 91); else encode=(-sampling-factor 4:4:4 -quality 94); fi
+  case "$file" in
+    *.webp) encode=(-quality 91) ;;
+    *.png) encode=(-define png:compression-level=9) ;;
+    *) encode=(-sampling-factor 4:4:4 -quality 94) ;;
+  esac
   magick "$photo" \( "$tmp/logo.png" -resize "${size}x${size}" \) \
     -gravity southeast -geometry "+${inset}+${inset}" -compose Over -composite \
     "${encode[@]}" "$out/$file"

@@ -114,3 +114,6 @@
   background: linear-gradient(transparent, rgba(24,43,58,.83) 53%, rgba(24,43,58,.96));
   mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
 }
+
+/* Kadry dojazdu są 3:2, a kafle 16:9 — zachowaj prawy dolny róg. */
+.banner.watermarked .image { object-position: right bottom; }

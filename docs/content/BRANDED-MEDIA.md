@@ -1,0 +1,14 @@
+# Standard oznaczania własnych obrazów Sunrise (D154)
+
+2027-01-01. Robert zaakceptował rozszerzenie D152/D153 na własne grafiki ilustracyjne, w tym generowane wcześniej na jego zamówienie. Naniesiono zatwierdzone logo w pikselach, bez regeneracji obrazu; średnica 11% szerokości, 90% krycia, margines 2% krótszego boku, fizyczny prawy dolny róg we wszystkich językach.
+
+## Zakres
+
+- 7 plików karuzeli (6 scen, w tym dodatkowy pionowy wariant), 6 atrakcji, 4 kafle apartamentu i zasad, 3 ilustracje dojazdu i eSIM, 4 tła sezonowe, 5 posiłków, 8 teł pogodowych, 1 kantor, 1 wizualizacja apartamentu, 1 plakat filmu i 1 grafika udostępniania OG = 41. Wraz z 20 fotografiami/retuszami D152–D153: 61 oznakowanych plików.
+- Materiały Allianz/Generali, zasoby NASA Ziemi/Księżyca, mapy, ikony użytkowe, audio i samo wideo bez zmian. Nie oznaczamy materiałów innych właścicieli jako swoich. Oznaczenia AI pozostają widoczne w treści; logo nie zmienia charakteru ilustracji w fotografię dokumentalną.
+- Archiwum bez stempla: `media/illustrations/` (nie leży w publicznym katalogu witryny, ale repozytorium jest publiczne); w witrynie `public/sunrise-media/`. Dawne adresy obrazów przekierowują do nowych. Odtworzenie: `bash scripts/stamp-illustrations.sh` (ImageMagick 7). Nie nakładać logo na już oznakowany plik.
+- Kafle z nagłówkami mają miejsce na stempel; przy kadrowaniu i zasłanianiu teł przez dane interfejsu nie każde logo musi być widoczne na ekranie, ale pobrany plik zawsze je zawiera. Wideo nie jest znakowane.
+- SEO: istniejące opisowe nazwy plików, zlokalizowane ALT zdjęć i głównych ilustracji, sitemap z obrazami dla strony głównej i przewodnika PL/EN/RU. Bez sztucznych fraz w ALT, bez odblokowania stagingu i języków noindex; brak gwarancji pozycjonowania lub rozpoznawania przez Lens.
+- Stempel jest środkiem identyfikacji i marketingu, nie blokadą techniczną ani dowodem automatycznej wyłączności autorskiej. Z repo publicznego można uzyskać źródła; ich przeniesienie do prywatnego archiwum byłoby osobnym zadaniem (włącznie z historią Git).
+
+Wyłącznie staging; produkcja zgodnie z D033.
