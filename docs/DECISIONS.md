@@ -170,6 +170,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D151 | **Logo Sunrise z adresem strony:** zaakceptowane warianty kolorowy i w skali szarości. | Accepted (zakres staging) | Robert 01.01.2027; oba oryginalne PNG zapisane w `media/brand/`; lekka kolorowa wersja WebP w `public/brand/` w górnym nagłówku obok nazwy, z zachowaniem nawigacji, partnera i wersji mobilnej. Wariant szary pozostaje materiałem do druku i innych zastosowań. Publikacja produkcyjna po odrębnej zgodzie. |
 
+| D152 | **Znak wodny na wszystkich 18 zdjęciach apartamentu i balkonu w galerii oraz spacerze zdjęciowym.** | Accepted (zakres staging) | Robert 01.01.2027; zatwierdzone kolorowe logo z adresem www, prawy dolny róg, średnica 11% szerokości (o ok. 25% mniejsza od próbki), krycie 90%, odstęp 2% krótszego boku. Stempel zapisany w pikselach JPEG, bez generowania/retuszu treści, z zachowaniem rozmiarów i opisów. Oryginały i retusze bez logo w `media/gallery/`, pliki publiczne w `public/galeria-logo/`, poprzednie adresy JPG przekierowują do nowych. Nieznakowane grafiki partnerów, mapy, grafiki informacyjne i wideo poza zakresem. Znak wodny nie jest blokadą kopiowania. Bez publikacji produkcyjnej. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

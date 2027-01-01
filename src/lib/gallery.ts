@@ -4,7 +4,8 @@ import { isExtraLocale, type Locale } from "@/lib/languages";
 import { getExtraPhotoAlt, getExtraRoom } from "@/lib/gallery-extra";
 import { apartmentArea } from "@/lib/site";
 
-// Manifest galerii. Aby dodać/podmienić zdjęcie: wrzuć opracowany plik do public/galeria-retusz/ (oryginały: public/galeria/) i dopisz wpis (kolejność = kolejność na stronie).
+// Manifest galerii. Oryginały: media/gallery/originals/; opracowane pliki bez logo: media/gallery/retouched/.
+// Uruchom bash scripts/stamp-gallery.sh, by utworzyć pliki publikacyjne w public/galeria-logo/, i dopisz wpis (kolejność = kolejność na stronie).
 // width/height to wymiary pliku w pikselach; alt opisuje wyłącznie to, co widać na zdjęciu.
 export type GalleryPhoto = { file: string; width: number; height: number; alt: string };
 
