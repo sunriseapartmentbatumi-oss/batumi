@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { Locale } from "@/lib/languages";
 import { languageInfo } from "@/lib/languages";
-import { mobileTravelCopy, mobileTravelReviewedOn, mobileTravelSources as sources, magtiPromotions, magtiDataPackages, magtiESimPrice, magtiCocktailPrice } from "@/lib/mobile-travel";
+import { mobileTravelArt, mobileTravelCopy, mobileTravelReviewedOn, mobileTravelSources as sources, magtiPromotions, magtiDataPackages, magtiESimPrice, magtiCocktailPrice } from "@/lib/mobile-travel";
 import styles from "./mobile-travel.module.css";
 import type { ReactNode } from "react";
 
@@ -10,6 +11,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 
 export function MobileTravel({ locale }: { locale: Locale }) {
   const t = mobileTravelCopy[locale];
+  const art = mobileTravelArt[locale];
   const checked = new Intl.DateTimeFormat(languageInfo[locale].intl, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(mobileTravelReviewedOn + "T00:00:00Z"));
   const money = (price: number) => <bdi dir="ltr">{price} GEL</bdi>;
   return (
@@ -21,6 +23,11 @@ export function MobileTravel({ locale }: { locale: Locale }) {
       <div className={styles.columns}>
         <article className={styles.card}>
           <div className={styles.setupHeading}><h4>{t.setup}</h4><strong className={styles.esimPrice}>{money(magtiESimPrice)}</strong></div>
+          <figure className={styles.travelArt}>
+            <Image src="/travel/esim-magti.webp" alt={art.alt} width={1279} height={720}
+              sizes="(max-width: 850px) 100vw, (max-width: 1200px) 50vw, 550px" className={styles.travelImage} unoptimized loading="lazy" />
+            <figcaption>{art.caption}</figcaption>
+          </figure>
           <ol className={styles.steps}>{t.steps.map(step => <li key={step}>{step}</li>)}</ol>
           <div className={styles.links}>
             <ExternalLink href={sources.airport}>{t.airport}</ExternalLink>

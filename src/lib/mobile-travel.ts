@@ -514,3 +514,47 @@ export const mobileTravelCopy: Record<Locale, Copy> = {
     "web": "MyMagti-Portal"
   }
 };
+
+// Localized alternative text and disclosure for the AI-generated travel illustration.
+export const mobileTravelArt: Record<Locale, { alt: string; caption: string }> = {
+  "pl": {
+    "alt": "Uśmiechnięta podróżna z telefonem i walizką na tle lotniska i panoramy inspirowanej Batumi oraz górami Kaukazu",
+    "caption": "Ilustracja AI inspirowana Gruzją – nie jest zdjęciem rzeczywistego lotniska."
+  },
+  "en": {
+    "alt": "Smiling traveller with a phone and suitcase at an airport with a view inspired by Batumi and the Caucasus Mountains",
+    "caption": "AI illustration inspired by Georgia – not a photograph of an actual airport."
+  },
+  "ru": {
+    "alt": "Улыбающаяся путешественница с телефоном и чемоданом в аэропорту на фоне пейзажа, вдохновлённого Батуми и Кавказскими горами",
+    "caption": "Иллюстрация ИИ, вдохновлённая Грузией, – не фотография реального аэропорта."
+  },
+  "uk": {
+    "alt": "Усміхнена мандрівниця з телефоном і валізою в аеропорту на тлі краєвиду, натхненого Батумі та Кавказькими горами",
+    "caption": "Ілюстрація ШІ, натхнена Грузією, – не фотографія реального аеропорту."
+  },
+  "ka": {
+    "alt": "მომღიმარი მოგზაური ტელეფონითა და ჩემოდნით აეროპორტში, ბათუმითა და კავკასიონის მთებით შთაგონებული ხედის ფონზე",
+    "caption": "საქართველოთი შთაგონებული AI ილუსტრაცია — არა რეალური აეროპორტის ფოტო."
+  },
+  "es": {
+    "alt": "Viajera sonriente con móvil y maleta en un aeropuerto, ante un paisaje inspirado en Batumi y las montañas del Cáucaso",
+    "caption": "Ilustración de IA inspirada en Georgia; no es una fotografía de un aeropuerto real."
+  },
+  "tr": {
+    "alt": "Havalimanında telefon ve valiz ile Batum ve Kafkas Dağları’ndan esinlenen manzara önünde gülümseyen gezgin",
+    "caption": "Gürcistan’dan esinlenen yapay zekâ görseli; gerçek bir havalimanı fotoğrafı değildir."
+  },
+  "ar": {
+    "alt": "مسافرة مبتسمة تحمل هاتفًا ومعها حقيبة سفر في مطار أمام منظر مستوحى من باتومي وجبال القوقاز",
+    "caption": "رسم بالذكاء الاصطناعي مستوحى من جورجيا، وليس صورة لمطار حقيقي."
+  },
+  "he": {
+    "alt": "מטיילת מחייכת עם טלפון ומזוודה בשדה תעופה על רקע נוף בהשראת בטומי והרי הקווקז",
+    "caption": "איור AI בהשראת גאורגיה – לא צילום של שדה תעופה אמיתי."
+  },
+  "de": {
+    "alt": "Lächelnde Reisende mit Smartphone und Koffer am Flughafen vor einer von Batumi und dem Kaukasus inspirierten Aussicht",
+    "caption": "KI-Illustration, inspiriert von Georgien – kein Foto eines tatsächlichen Flughafens."
+  }
+};
