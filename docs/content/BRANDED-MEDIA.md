@@ -9,7 +9,7 @@
 - Archiwum bez stempla: `media/illustrations/` (nie leży w publicznym katalogu witryny, ale repozytorium jest publiczne); w witrynie `public/sunrise-media/`. Dawne adresy obrazów przekierowują do nowych. Odtworzenie: `bash scripts/stamp-illustrations.sh` (ImageMagick 7). Nie nakładać logo na już oznakowany plik.
 - Kafle z nagłówkami mają miejsce na stempel; przy kadrowaniu i zasłanianiu teł przez dane interfejsu nie każde logo musi być widoczne na ekranie, ale pobrany plik zawsze je zawiera. Wideo nie jest znakowane.
 - SEO: istniejące opisowe nazwy plików, zlokalizowane ALT zdjęć i głównych ilustracji, sitemap z obrazami dla strony głównej i przewodnika PL/EN/RU. Bez sztucznych fraz w ALT, bez odblokowania stagingu i języków noindex; brak gwarancji pozycjonowania lub rozpoznawania przez Lens.
-- Stempel jest środkiem identyfikacji i marketingu, nie blokadą techniczną ani dowodem automatycznej wyłączności autorskiej. Z repo publicznego można uzyskać źródła; ich przeniesienie do prywatnego archiwum byłoby osobnym zadaniem (włącznie z historią Git).
+- Stempel jest środkiem identyfikacji i marketingu, nie blokadą techniczną ani dowodem automatycznej wyłączności autorskiej. Z repo publicznego można uzyskać źródła; źródła przeniesiono do prywatnego archiwum (D155); historia Git i dawne wdrożenia zostają bez zmian (D156: zamknięte, bez realizacji technicznej – realną ochroną są znaki wodne).
 
 Wyłącznie staging; produkcja zgodnie z D033.
 
