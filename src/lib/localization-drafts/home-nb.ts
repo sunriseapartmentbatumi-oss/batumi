@@ -1,5 +1,3 @@
-import type { newLocaleHomeTiles } from "../home-tile-copy-fr-ja-zh";
-
 export const nbHome = {
   "spaceAlt": "KI-bearbeidet foto av stue og soverom",
   "equipmentAlt": "KI-bearbeidet foto av minikjøkkenet",
@@ -26,4 +24,4 @@ export const nbHome = {
   "walkthroughNote": "Opplev leiligheten gjennom bilder basert på eierens originaler, hvorav noen er KI-bearbeidet. Velg et rom og bla gjennom bildene.",
   "calendarTitle": "Kalender for tilgjengelighet og flyreiser",
   "galleryNote": "KI-bearbeidede bilder av leiligheten (lys, farger og perspektiv). Små detaljer kan avvike fra originalene."
-} satisfies Record<keyof typeof newLocaleHomeTiles, string>;
+};

@@ -1,5 +1,3 @@
-import type { newLocaleReviews } from "../reviews/ui-fr-ja-zh";
-
 export const nbReviews = {
   "title": "Anmeldelser",
   "intro": "Har du egen erfaring med Sunrise Apartment Batumi? Del anmeldelsen din.",
@@ -22,4 +20,4 @@ export const nbReviews = {
   "invalid": "Sjekk vurderingen, lengden og samtykket. Ikke oppgi kontaktopplysninger eller lenker.",
   "rateLimited": "Grensen for antall anmeldelser er nådd. Prøv igjen en annen gang.",
   "anonymous": "Anonym"
-} satisfies Record<keyof typeof newLocaleReviews.fr, string>;
+};

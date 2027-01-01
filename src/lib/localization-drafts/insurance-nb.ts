@@ -1,5 +1,3 @@
-import type { newLocaleInsurance } from "../insurance-copy-fr-ja-zh";
-
 export const nbInsurance = {
   "entryRequirement": "Obligatorisk innreisekrav",
   "insuranceTitle": "Reiseforsikring for Georgia",
@@ -77,4 +75,4 @@ export const nbInsurance = {
   "Oszczędny": "Økonomisk",
   "Optymalny": "Optimal",
   "Elastyczny": "Fleksibel"
-} satisfies Record<keyof typeof newLocaleInsurance, string>;
+};

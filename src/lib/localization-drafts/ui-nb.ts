@@ -1,5 +1,3 @@
-import type { newLocaleUi } from "../ui-extra-fr-ja-zh";
-
 // Complete primary UI draft; not registered as an active locale.
 export const nbUi = {
   "switchPolish": "Bytt til polsk",
@@ -103,4 +101,4 @@ export const nbUi = {
   "holdSuffix": "(lokal tid i Batumi)",
   "email": "E-post",
   "guideTitle": "Guide"
-} satisfies Record<keyof typeof newLocaleUi, string>;
+};

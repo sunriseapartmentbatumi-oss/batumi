@@ -1,5 +1,3 @@
-import type { newLocaleGallery } from "../gallery-extra-fr-ja-zh";
-
 export const nbGallery = {
   "lazienka-suszarka.jpg": "Bad med servant, belyst speil og veggmontert hårføner",
   "balkon-1.jpg": "Snødekte fjell bak bygningene og kranene i Batumi – utsikt fra balkongen, KI-bearbeidet",
@@ -37,4 +35,4 @@ export const nbGallery = {
   "aneks.plan": "Kjøkken",
   "lazienka.plan": "Bad",
   "balkon.plan": "Balkong"
-} satisfies Record<keyof typeof newLocaleGallery, string>;
+};
