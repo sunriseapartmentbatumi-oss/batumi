@@ -57,3 +57,8 @@ Job `automerge` w `.github/workflows/ci.yml` (zwykły event `pull_request`, bez 
 
 ## 7. Gdy coś nie działa
 Zaloguj się do `/admin/diagnostyka` na danym środowisku; błędy szczegółowe: Vercel → Logs, szukaj `[db-error]`. Tam jest też przycisk „Wyślij testowy e-mail”, metryki rezerwacji i ostatnie błędy (wymaga opcjonalnej migracji `app_events`, patrz SETUP §6c). Konfiguracja środowisk i admina: `docs/SETUP.md`.
+
+
+## 8. Stan po wydaniach z 1.01.2027
+
+Aktualne podsumowanie wdrożeń, decyzji D149–D156 i dalszych działań: [DAILY-2027-01-01.md](DAILY-2027-01-01.md). Ostatnia zatwierdzona publikacja tego dnia przed dokumentacją: #162. Opis dodawania galerii i slidera w §6a dotyczy pierwotnego układu plików: od D152–D155 należy stosować [BRANDED-MEDIA](content/BRANDED-MEDIA.md), wersje publiczne z trwale zapisanym logo i źródła wyłącznie w prywatnym archiwum. Nie przywracać źródeł do Git. Historyczne wersje wymagają odrębnej konsultacji z Konradem (D156).
