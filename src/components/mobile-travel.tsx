@@ -4,6 +4,7 @@ import { languageInfo } from "@/lib/languages";
 import { mobileTravelArt, mobileTravelCopy, mobileTravelReviewedOn, mobileTravelSources as sources, magtiPromotions, magtiDataPackages, magtiESimPrice, magtiCocktailPrice } from "@/lib/mobile-travel";
 import styles from "./mobile-travel.module.css";
 import type { ReactNode } from "react";
+import { mobileTravelSectionId } from "@/lib/mobile-travel-nav";
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span></a>;
@@ -15,7 +16,7 @@ export function MobileTravel({ locale }: { locale: Locale }) {
   const checked = new Intl.DateTimeFormat(languageInfo[locale].intl, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(mobileTravelReviewedOn + "T00:00:00Z"));
   const money = (price: number) => <bdi dir="ltr">{price} GEL</bdi>;
   return (
-    <section className={styles.panel} id="internet-mobilny" aria-labelledby="mobile-travel-heading">
+    <section className={styles.panel} id={mobileTravelSectionId} aria-labelledby="mobile-travel-heading">
       <header className={styles.header}>
         <div><h3 id="mobile-travel-heading">{t.title}</h3><p>{t.intro}</p></div>
         <p className={styles.verified}>{t.checked}: <time dateTime={mobileTravelReviewedOn}>{checked}</time></p>

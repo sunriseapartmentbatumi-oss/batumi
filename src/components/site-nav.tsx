@@ -11,6 +11,7 @@ import { CountryFlag } from "./country-flag";
 import { getExchangeUi } from "@/lib/exchange-ui";
 import { getInternationalInfo } from "@/lib/international-info";
 import { getReviewUi } from "@/lib/reviews/ui";
+import { mobileTravelNav, mobileTravelSectionId } from "@/lib/mobile-travel-nav";
 
 function LanguageLink({ locale, pathname, hash, onClick, query = "" }: { locale: Locale; pathname: string; hash: string; onClick: () => void; query?: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
@@ -43,6 +44,7 @@ export function SiteNav({ locale, hasVideo = false }: { locale: Locale; hasVideo
     ...(hasVideo ? [{ href: sectionPath("film", locale), label: ui.nav.video }] : []),
     { href: sectionPath("kalendarz", locale), label: ui.nav.calendar },
     { href: sectionPath("dojazd", locale), label: ui.nav.directions },
+    { href: sectionPath(mobileTravelSectionId, locale), label: mobileTravelNav[locale] },
     { href: sectionPath("galeria", locale), label: ui.nav.gallery },
     { href: sectionPath("zasady", locale), label: ui.nav.rules },
     { href: sectionPath("okolica", locale), label: ui.nav.area },

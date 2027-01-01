@@ -14,3 +14,6 @@ Zakres: tylko staging; panel bezpośrednio pod „Jak dotrzeć”, w 10 językac
 
 ## Ilustracja (01.01.2027)
 Robert zlecił pogodną ilustrację do kafla eSIM: uśmiechnięta podróżna używa telefonu w wyobrażonej hali lotniska, w tle panorama zainspirowana Batumi i Kaukazem. Wygenerowano w AI; nie jest to fotografia dokumentalna ani rzeczywisty widok z lotniska w Kutaisi. Zapisano zoptymalizowany plik `public/travel/esim-magti.webp` (1279 × 720, około 103 KiB). Ładowanie leniwe, podpis i alt w 10 językach, pełny kadr, bez zmian instrukcji, cen i rezerwacji. Tylko staging.
+
+## Nawigacja (01.01.2027)
+Po uwadze Roberta dodano po „Jak dotrzeć” odnośnik „Internet mobilny” w górnym menu, wspólną kotwicę `#internet-mobilny`, tłumaczenia dla 10 języków oraz odstęp przewijania zależny od wysokości menu. Bez zmian poradnika, cen, kalendarza i rezerwacji. Wdrożenie przez staging.
