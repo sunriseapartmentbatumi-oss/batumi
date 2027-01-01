@@ -6,7 +6,7 @@
   color: #f5f7fa;
   border: 1px solid #26455a;
   box-shadow: 0 12px 32px #142b401a;
-  scroll-margin-top: 10rem;
+  scroll-margin-top: calc(var(--site-nav-height, 8rem) + 1rem);
 }
 .header {
   display:flex;
