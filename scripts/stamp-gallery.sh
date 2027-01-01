@@ -3,9 +3,10 @@
 # Wymaga ImageMagick 7. Uruchom z katalogu głównego repozytorium.
 set -euo pipefail
 
-src=${1:-media/gallery/retouched}
+src=${1:?Podaj katalog źródłowy z prywatnego archiwum poza repozytorium}
 out=${2:-public/galeria-logo}
 logo=${3:-media/brand/sunrise-logo-color.png}
+[[ -d "$src" ]] || { echo "Nie znaleziono źródeł w podanym katalogu" >&2; exit 1; }
 mkdir -p "$out"
 if [[ "$(realpath "$src")" == "$(realpath "$out")" ]]; then
   echo "Katalog wejścia i wyjścia muszą być różne" >&2

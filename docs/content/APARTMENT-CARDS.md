@@ -21,3 +21,7 @@ Robert zlecił dopasowanie dwóch kafli sekcji Zasady pobytu do wyglądu wcześn
 ## Uzupełnienie 2027-01-01 (D153)
 
 Dwa obrazy faktycznie oparte na oryginalnych zdjęciach właściciela (Przestrzeń i Wyposażenie) otrzymały identyczny znak wodny jak galeria D152. Pliki źródłowe WebP bez stempla zachowano w `media/gallery/features/`, oznakowane w `public/apartment-logo/`; dawne adresy przekierowują do nowych. Rozmiary 1280 × 720, logo 141 px, krycie 90%. Nagłówki tych dwóch kafli nie zakrywają prawego dolnego rogu. Ilustracje tekstyliów, FAQ, zasad, atrakcji i mapy nie są fotografiami apartamentu i pozostają bez zmian. Reprodukcja: `bash scripts/stamp-gallery.sh media/gallery/features public/apartment-logo`. Wyłącznie staging.
+
+## Uzupełnienie 2027-01-01 (D155)
+
+Źródła dwóch fotografii kafli przeniesiono do prywatnego archiwum Dysku Google Sunrise. Odtwarzanie po rozpakowaniu poza repo: `bash scripts/stamp-gallery.sh /ścieżka/do/archiwum/media/gallery/features public/apartment-logo`. Publiczne wersje oznakowane bez zmian.

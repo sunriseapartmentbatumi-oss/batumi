@@ -12,3 +12,9 @@
 - Stempel jest środkiem identyfikacji i marketingu, nie blokadą techniczną ani dowodem automatycznej wyłączności autorskiej. Z repo publicznego można uzyskać źródła; ich przeniesienie do prywatnego archiwum byłoby osobnym zadaniem (włącznie z historią Git).
 
 Wyłącznie staging; produkcja zgodnie z D033.
+
+## Uzupełnienie 2027-01-01 — prywatne archiwum (D155)
+
+Właściciel zatwierdził przeniesienie 74 plików źródłowych (13 oryginałów, 18 retuszów, 2 kafle fotograficzne, 41 ilustracji) do prywatnego archiwum na Dysku Google konta Sunrise. ZIP ma manifest SHA-256, rozmiary i identyfikatory źródłowe; zawartość sprawdzono przed usunięciem z bieżącej gałęzi. Nie publikować linku do archiwum. Od tej pory źródła należy przechowywać wyłącznie poza repozytorium, a w repo umieszczać wersje z logo. Katalogi źródłowe są ignorowane przez Git. Pobieranie i odtwarzanie tylko przez uprawnionego właściciela: rozpakować archiwum poza repozytorium i uruchomić `bash scripts/stamp-illustrations.sh /ścieżka/do/archiwum/media/illustrations` lub `bash scripts/stamp-gallery.sh /ścieżka/do/archiwum/media/gallery/retouched`. Dla kafli drugi argument `public/apartment-logo`. Skrypty nie są potrzebne do kompilacji.
+
+Usunięcie z bieżącej gałęzi nie usuwa plików z wcześniejszych commitów, gałęzi, PR-ów, forków, cache ani historycznych wdrożeń. Nie wykonywać force push ani zmiany widoczności repozytorium bez odrębnej decyzji Roberta i uzgodnienia z Konradem. Na bieżącym serwisie nie zmieniamy ani jednego oznakowanego pliku ani adresu.
