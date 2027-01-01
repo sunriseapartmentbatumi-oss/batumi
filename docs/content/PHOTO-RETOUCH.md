@@ -13,3 +13,9 @@ Wdrożenie wyłącznie w podglądzie gałęzi PR #34. Bez merge'a i bez wdrożen
 ## Uzupełnienie 2026-12-02
 
 Dodano zdjęcie umywalki, lustra i ściennej suszarki do włosów. Retusz ImageGen: wyrównanie światła i kolorów, redukcja prześwietleń, korekta perspektywy oraz usunięcie odbicia fotografującego. Zdjęcie i opis suszarki dodano do łazienki oraz galerii PL/EN. Oryginał zachowany lokalnie u właściciela.
+
+## Uzupełnienie 2027-01-01 — znak wodny Sunrise (D152)
+
+Właściciel zatwierdził kolorowe godło Sunrise z adresem sunriseapartmentbatumi.pl na wszystkich 18 zdjęciach galerii (również 4 ujęcia balkonu wcześniej opracowane AI). Bez ponownego retuszu: istniejący JPEG jest podstawą, a oryginalny plik PNG logo jest dokładnie skalowany i nakładany w prawym dolnym rogu. Średnica 11% szerokości, krycie 90%, margines 2% krótszego boku. Fotografie zachowują kadry, rozmiary i dotychczasowe teksty alternatywne.
+
+Nieznakowane fotografie z dawnych `public/galeria/` i `public/galeria-retusz/` zostały zachowane bez zmiany bajtów w `media/gallery/originals/` i `media/gallery/retouched/`. Publiczna galeria, miniatury, powiększenie i spacer zdjęciowy używają `public/galeria-logo/`. Dawne adresy JPG przekierowują do oznakowanych wersji; film i pozostałe grafiki bez zmian. Nowe zdjęcia dodajemy do katalogu źródłowego i uruchamiamy `bash scripts/stamp-gallery.sh` (ImageMagick 7), następnie aktualizujemy manifest galerii. Ochrona ma charakter brandingowy, nie DRM; wcześniej pobrane kopie, historia repo i pamięci podręczne pozostają poza kontrolą strony.
