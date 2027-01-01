@@ -76,7 +76,7 @@ export function switchLocation(pathname: string, to: Locale, hash = "", query = 
 export function pageMetadata(route: Route, locale: FullLocale, title: string | undefined, description: string): Metadata {
   const url = routePath(route, locale);
   const shownTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
-  const images = [{ url: "/sunrise-media/og-default.png", width: 1200, height: 630, alt: siteConfig.name }];
+  const images = [{ url: "/sunrise-media/og-default.png?v=20270101-40", width: 1200, height: 630, alt: siteConfig.name }];
   return {
     ...(title ? { title } : {}),
     description,

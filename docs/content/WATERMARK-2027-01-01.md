@@ -10,3 +10,5 @@ Zachowano wszystkie 61 publikacyjnych ścieżek i wymiary obrazów. Przegląd pl
 Aktualizacja skryptów ImageMagick: domyślna średnica 10%, opcja 11% dla karuzeli; jednolite krycie 40%. Lokalnie potwierdzono poprawność składni powłoki, kompletność i zgodność wymiarów obrazów. Pełny łańcuch npm w tym środowisku zatrzymał się na braku lokalnego eslint; kontrola CI przed scaleniem obowiązkowa.
 
 D159: docelowo francuski (fr-FR), japoński (ja-JP), chiński uproszczony (zh-CN). Osobna implementacja pełnej lokalizacji i weryfikacja; bez uruchamiania niekompletnych wersji. Produkcji nie scalano.
+
+Kontrola staging po wdrożeniu wykazała, że przeglądarka i optymalizator obrazów mogą wyświetlać poprzednie wersje z pamięci podręcznej mimo nowej zawartości pliku. Dodano parametr wersji `v=20270101-40` do adresów własnych obrazów w UI, CSS i metadanych OG. Ścieżki kanoniczne i sitemap pozostają bez zmian, podobnie jak poprzednie przekierowania i materiały innych właścicieli.
