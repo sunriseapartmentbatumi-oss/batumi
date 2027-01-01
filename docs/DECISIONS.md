@@ -172,6 +172,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D152 | **Znak wodny na wszystkich 18 zdjęciach apartamentu i balkonu w galerii oraz spacerze zdjęciowym.** | Accepted (zakres staging) | Robert 01.01.2027; zatwierdzone kolorowe logo z adresem www, prawy dolny róg, średnica 11% szerokości (o ok. 25% mniejsza od próbki), krycie 90%, odstęp 2% krótszego boku. Stempel zapisany w pikselach JPEG, bez generowania/retuszu treści, z zachowaniem rozmiarów i opisów. Oryginały i retusze bez logo w `media/gallery/`, pliki publiczne w `public/galeria-logo/`, poprzednie adresy JPG przekierowują do nowych. Nieznakowane grafiki partnerów, mapy, grafiki informacyjne i wideo poza zakresem. Znak wodny nie jest blokadą kopiowania. Bez publikacji produkcyjnej. |
 
+| D153 | **Uzupełnienie D152:** znak wodny na dwóch kadrach opartych na zdjęciach właściciela w kaflach Przestrzeń i Wyposażenie. | Accepted (zakres staging) | Robert 01.01.2027, zakres wszystkich własnych zdjęć. W sumie 20 plików fotograficznych i retuszowanych. Identyczna skala/krycie, wystarczająca przestrzeń obok tytułu, źródła poza `public`, pozostałe ilustracje i produkcja bez zmian. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

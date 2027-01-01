@@ -4,17 +4,18 @@ import { getContent, type Locale } from "@/lib/i18n";
 import styles from "./apartment-features.module.css";
 import { tileText } from "@/lib/home-tile-copy";
 
-function FeatureCard({ id, title, image, imageHeight = 720, alt, children }: {
+function FeatureCard({ id, title, image, imageHeight = 720, alt, watermarked = false, children }: {
   id: string;
   title: string;
   image: string;
   imageHeight?: number;
   alt: string;
+  watermarked?: boolean;
   children: ReactNode;
 }) {
   return (
     <article id={id} className={styles.card} aria-labelledby={`${id}-heading`}>
-      <header className={styles.banner}>
+      <header className={watermarked ? `${styles.banner} ${styles.watermarked}` : styles.banner}>
         <Image src={image} alt={alt} width={1280} height={imageHeight} className={styles.image}
           sizes="(max-width: 759px) 100vw, (max-width: 1200px) 50vw, 600px" unoptimized loading="lazy" />
         <h3 id={`${id}-heading`}>{title}</h3>
@@ -29,11 +30,11 @@ export function ApartmentFeatures({ locale }: { locale: Locale }) {
   return (
     <>
       <div className={styles.grid}>
-        <FeatureCard id="przestrzen" title={c.space.title} image="/apartment/przestrzen.webp"
+        <FeatureCard id="przestrzen" title={c.space.title} image="/apartment-logo/przestrzen.webp" watermarked
           alt={tileText(locale, "spaceAlt")}>
           {c.space.paragraphs.map((p) => <p key={p}>{p}</p>)}
         </FeatureCard>
-        <FeatureCard id="wyposazenie" title={c.equipment.title} image="/apartment/wyposazenie.webp"
+        <FeatureCard id="wyposazenie" title={c.equipment.title} image="/apartment-logo/wyposazenie.webp" watermarked
           alt={tileText(locale, "equipmentAlt")}>
           <ul>{c.equipment.items.map((i) => <li key={i}>{i}</li>)}</ul>
           <p>{c.equipment.note}</p>
