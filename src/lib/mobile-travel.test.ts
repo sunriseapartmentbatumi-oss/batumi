@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "./languages";
-import { mobileTravelCopy, mobileTravelReviewedOn, mobileTravelSources, magtiPromotions, magtiDataPackages, magtiESimPrice } from "./mobile-travel";
+import { mobileTravelArt, mobileTravelCopy, mobileTravelReviewedOn, mobileTravelSources, magtiPromotions, magtiDataPackages, magtiESimPrice } from "./mobile-travel";
 
 describe("Internet i aplikacje dla podróżnych", () => {
   it("obejmuje wszystkie języki i pięć kroków aktywacji", () => {
@@ -14,6 +14,13 @@ describe("Internet i aplikacje dla podróżnych", () => {
       expect(t.promoNote).toMatch(/2026/);
       expect(t.promoNote).toMatch(/2027/);
       expect(t.steps.join(" ")).toContain("10 GEL");
+    }
+  });
+  it("lokalizuje opis i podpis ilustracji we wszystkich językach", () => {
+    expect(Object.keys(mobileTravelArt).sort()).toEqual([...locales].sort());
+    for (const locale of locales) {
+      expect(mobileTravelArt[locale].alt.length).toBeGreaterThan(30);
+      expect(mobileTravelArt[locale].caption.length).toBeGreaterThan(15);
     }
   });
   it("podaje ceny, które wymagają potwierdzenia, oraz odsyłacze https", () => {

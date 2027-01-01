@@ -166,6 +166,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D149 | **Praktyczny poradnik internetu mobilnego i aplikacji w Gruzji pod sekcją dojazdu.** | Accepted (zakres staging) | Robert 01.01.2027: eSIM Magti na lotnisku w Kutaisi, aktywacja przez Wi-Fi i QR, pakiety, MyMagti, Bolt i opcjonalnie Revolut. 10 języków. Promocje z datą końca 31.12.2026 wyłącznie warunkowo, bez obietnicy ceny/dostępności; brak integracji płatności, zmian rezerwacji i produkcji. [Weryfikacja](content/MOBILE-INTERNET.md). |
 
+| D150 | **Ilustracja eSIM w poradniku mobilnym:** uśmiechnięta podróżna z telefonem, inspirowane Gruzją lotnisko, Batumi i Kaukaz. | Accepted (zakres staging) | Robert 01.01.2027; spójna z granatowo-złotą estetyką Sunrise, plik WebP ładowany leniwie, opis i oznaczenie AI w 10 językach. Bez zmian cen, instrukcji i produkcji. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
