@@ -995,3 +995,14 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
 .not-found-actions .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 .not-found-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.5rem; }
 .not-found h1 { border-bottom: 0; }
+
+
+/* Sunrise brand mark: approved color version, with the original text still readable. */
+.nav-brand-group { align-items: center; }
+.nav-brand-group .nav-brand { display: inline-flex; align-items: center; gap: .65rem; min-width: 0; }
+.nav-brand-logo { display: block; flex: none; width: 64px; height: 64px; object-fit: contain; border-radius: 50%; }
+.nav-brand-group .nav-brand span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 759px) {
+  .nav-brand-logo { width: 48px; height: 48px; }
+  .nav-brand-group .nav-partner { padding-inline-start: calc(48px + .65rem); overflow-wrap: anywhere; }
+}
