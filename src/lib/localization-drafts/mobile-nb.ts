@@ -1,5 +1,3 @@
-import type { newLocaleMobileTravel } from "../mobile-travel-fr-ja-zh";
-
 export const nbMobile = {
   "copy": {
     "title": "Mobilt internett og apper i Georgia",

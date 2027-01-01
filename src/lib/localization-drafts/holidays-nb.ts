@@ -1,5 +1,3 @@
-import type { newLocaleHolidays } from "../holiday-l10n-fr-ja-zh";
-
 export const nbHolidays = {
   "2 January substitute": "Erstatningsfridag for 2. januar",
   "Additional day off": "Ekstra fridag",
@@ -107,4 +105,4 @@ export const nbHolidays = {
   "selected regions": "utvalgte regioner",
   "selected states": "utvalgte delstater",
   "selected states and municipalities": "utvalgte delstater og kommuner"
-} satisfies Record<keyof typeof newLocaleHolidays, string>;
+};

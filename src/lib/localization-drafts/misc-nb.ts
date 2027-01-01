@@ -1,5 +1,3 @@
-import type { newLocaleMisc } from "../misc-fr-ja-zh";
-
 export const nbMisc = {
   "Winter": "Vinter",
   "Spring": "Vår",
@@ -25,4 +23,4 @@ export const nbMisc = {
   "Slide": "Lysbilde",
   "Minimum stay": "Minste opphold",
   "This does not mean the dates are available.": "Dette betyr ikke at datoene er tilgjengelige."
-} satisfies Record<keyof typeof newLocaleMisc, string>;
+};

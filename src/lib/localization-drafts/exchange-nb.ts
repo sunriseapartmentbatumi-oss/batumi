@@ -1,5 +1,3 @@
-import type { newLocaleExchange } from "../exchange-ui-fr-ja-zh";
-
 export const nbExchange = {
   "title": "Valutaveksling",
   "intro": "Se de offisielle referansekursene for georgisk lari og planlegg utgiftene dine.",

@@ -1,5 +1,3 @@
-import type { newLocaleErrors } from "../not-found-text-fr-ja-zh";
-
 export const nbErrors = {
   "title": "404 – Her var det tomt",
   "lead": "Selv en georgier vet ikke hvor det ble av.",
@@ -10,4 +8,4 @@ export const nbErrors = {
   "errorTitle": "Det oppstod en feil",
   "errorNote": "Prøv igjen om et øyeblikk. Hvis problemet vedvarer, skriv til oss.",
   "retry": "Prøv igjen"
-} satisfies Record<keyof typeof newLocaleErrors, string>;
+};

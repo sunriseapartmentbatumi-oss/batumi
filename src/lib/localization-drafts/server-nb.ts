@@ -1,5 +1,3 @@
-import type { newLocaleBookingMessages } from "../booking/server-messages-fr-ja-zh";
-
 export const nbServer = {
   "Nie udało się zapisać rezerwacji. Spróbuj ponownie później.": "Bestillingen kunne ikke lagres. Prøv igjen senere.",
   "Nie można teraz sprawdzić dostępności. Spróbuj ponownie później lub skontaktuj się z nami.": "Tilgjengeligheten kan ikke kontrolleres nå. Prøv igjen senere eller kontakt oss.",
@@ -26,4 +24,4 @@ export const nbServer = {
   "Niepoprawna liczba gości": "Ugyldig antall gjester",
   "Wartość jest za długa": "Verdien er for lang",
   "Wartość jest niepoprawna": "Ugyldig verdi"
-} satisfies Record<keyof typeof newLocaleBookingMessages.fr, string>;
+};

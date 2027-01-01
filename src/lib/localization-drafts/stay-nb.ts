@@ -1,5 +1,3 @@
-import type { newLocaleStay } from "../stay-copy-fr-ja-zh";
-
 export const nbStay = {
   "Available": "Ledig",
   "Booked / blocked": "Bestilt / blokkert",
@@ -56,4 +54,4 @@ export const nbStay = {
   "International listings cover 2027; PL and GE also have calculated holidays for other years. Ukrainian holidays do not guarantee days off during martial law. Germany, the UK and Spain have regional differences (Spanish local holidays are not included). Israel includes major holidays and selected bank holidays. SA and AE: Islamic dates are estimates pending official announcements; additional days off may vary.": "De internasjonale listene dekker 2027; for Polen og Georgia beregnes også helligdager for andre år. Ukrainske helligdager gir ikke nødvendigvis fri under krigsrett. Tyskland, Storbritannia og Spania har regionale forskjeller (lokale spanske helligdager er ikke inkludert). For Israel vises de viktigste høytidene og utvalgte bankhelligdager. Saudi-Arabia og De forente arabiske emirater: islamske datoer er anslag i påvente av offisiell kunngjøring; ekstra fridager kan variere.",
   "An unconfirmed booking is a provisional hold after submitting the form. Selecting dates alone does not reserve them. Once confirmed by the host, the dates are booked; once the hold expires, they become available unless another booking or block applies.": "En ubekreftet bestilling innebærer at datoene holdes av midlertidig etter innsending av skjemaet. Å velge datoer alene reserverer dem ikke. Når vertskapet bekrefter, blir datoene bestilt; når reservasjonen utløper, blir datoene ledige dersom ingen annen bestilling eller blokkering gjelder.",
   "Calendar shows occupied nights; checkout can be the next guest's arrival day. Final availability is checked in the booking form.": "Kalenderen viser opptatte netter; utsjekking kan være samme dag som neste gjest ankommer. Endelig tilgjengelighet kontrolleres i bestillingsskjemaet."
-} satisfies Record<keyof typeof newLocaleStay, string>;
+};

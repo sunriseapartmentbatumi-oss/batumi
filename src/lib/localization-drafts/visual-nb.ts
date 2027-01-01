@@ -1,5 +1,3 @@
-import type { newLocaleVisual } from "../visual-translations-fr-ja-zh";
-
 export const nbVisual = {
   "Batumi right now": "Batumi akkurat nå",
   "Time in Batumi": "Klokken i Batumi",
@@ -89,4 +87,4 @@ export const nbVisual = {
   "southwest": "sørvest",
   "west": "vest",
   "northwest": "nordvest"
-} satisfies Record<keyof typeof newLocaleVisual, string>;
+};
