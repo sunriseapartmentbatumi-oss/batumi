@@ -1,18 +1,18 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { brandedIllustrations, illustrationUrl } from "./branded-media";
 import sitemap from "../app/sitemap";
 
 describe("grafiki Sunrise ze znakiem wodnym", () => {
-  it("zachowuje wszystkie źródła poza public i publikuje wyłącznie oznakowane pliki", () => {
+  it("nie przechowuje źródeł w repo i publikuje wyłącznie oznakowane pliki", () => {
     expect(new Set(brandedIllustrations).size).toBe(41);
+    expect(existsSync(join(process.cwd(), "media/illustrations"))).toBe(false);
     for (const file of brandedIllustrations) {
       const source = join(process.cwd(), "media/illustrations", file);
       const image = join(process.cwd(), "public", illustrationUrl(file));
-      expect(existsSync(source), file).toBe(true);
+      expect(existsSync(source), file).toBe(false);
       expect(existsSync(image), file).toBe(true);
-      expect(readFileSync(image).equals(readFileSync(source)), file).toBe(false);
       expect(existsSync(join(process.cwd(), "public", file)), file).toBe(false);
     }
   });

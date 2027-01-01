@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { galleryPhotos, getGalleryPhotos, getRooms, rooms, galleryStep } from "@/lib/gallery";
@@ -6,13 +6,13 @@ import { extraLocales } from "@/lib/languages";
 import { getExtraPhotoAlt, getExtraRoom, roomPlanLabel } from "@/lib/gallery-extra";
 
 describe("manifest galerii", () => {
-  it("każdy wpis ma istniejący plik, alt i wymiary", () => {
+  it("każdy wpis ma istniejący plik, alt i wymiary, a źródła nie są w repo", () => {
+    expect(existsSync(join(process.cwd(), "media/gallery"))).toBe(false);
     for (const p of galleryPhotos) {
       const branded = join(process.cwd(), "public/galeria-logo", p.file);
       const source = join(process.cwd(), "media/gallery/retouched", p.file);
       expect(existsSync(branded), p.file).toBe(true);
-      expect(existsSync(source), p.file).toBe(true);
-      expect(readFileSync(branded).equals(readFileSync(source)), p.file).toBe(false);
+      expect(existsSync(source), p.file).toBe(false);
       expect(existsSync(join(process.cwd(), "public/galeria-retusz", p.file)), p.file).toBe(false);
       expect(existsSync(join(process.cwd(), "public/galeria", p.file)), p.file).toBe(false);
       expect(p.alt.length).toBeGreaterThan(10);

@@ -11,3 +11,8 @@ next-env.d.ts
 .DS_Store
 
 /public/apartment-tour/inside.mp4
+
+# D155: prywatne źródła graficzne nie należą do publicznego repo.
+/media/gallery/
+/media/illustrations/
+/Sunrise-prywatne-archiwum-*.zip
