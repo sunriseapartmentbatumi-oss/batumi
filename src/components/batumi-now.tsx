@@ -34,7 +34,7 @@ function MoonPhase({ moon, locale }: { moon: MoonIllumination; locale: Locale })
 }
 
 function MealIllustration({ period, locale }: { period: MealPeriod; locale: Locale }) {
-  const style = { "--meal-image": `url("/sunrise-media/meals/${period}.webp")` } as CSSProperties;
+  const style = { "--meal-image": `url("/sunrise-media/meals/${period}.webp?v=20270101-40")` } as CSSProperties;
   return (
     <div className="now-meal" style={style}>
       <strong>{mealName(locale,period)}</strong>
