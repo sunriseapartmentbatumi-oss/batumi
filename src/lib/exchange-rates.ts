@@ -4,7 +4,7 @@ export const currencies = [
   { code:"PLN", country:"PL" }, { code:"EUR", country:"EU" }, { code:"USD", country:"US" },
   { code:"GBP", country:"GB" }, { code:"CHF", country:"CH" }, { code:"UAH", country:"UA" },
   { code:"TRY", country:"TR" }, { code:"RUB", country:"RU" }, { code:"ILS", country:"IL" },
-  { code:"AED", country:"AE" }, { code:"JPY", country:"JP" }, { code:"CNY", country:"CN" },
+  { code:"AED", country:"AE" }, { code:"JPY", country:"JP" }, { code:"CNY", country:"CN" }, { code:"NOK", country:"NO" },
 ] as const;
 export type CurrencyCode = (typeof currencies)[number]["code"];
 export type ConversionCode = CurrencyCode | "GEL";

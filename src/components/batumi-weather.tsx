@@ -22,7 +22,7 @@ function WeatherArt({ asset, condition, symbol, night, wind, moving }: {
   const { rain, snow, mixed } = precipitation(condition, symbol);
   const drifting = asset !== "clear" && asset !== "night" && wind.direction !== null;
   const style = {
-    "--weather-image": `url("/sunrise-media/weather/${asset}.webp?v=20270101-40")`,
+    "--weather-image": `url("/sunrise-media/weather/${asset}.webp?v=20270102-50")`,
     "--cloud-start-x": `${-wind.dx / 2}px`, "--cloud-start-y": `${-wind.dy / 2}px`,
     "--cloud-end-x": `${wind.dx / 2}px`, "--cloud-end-y": `${wind.dy / 2}px`,
     "--cloud-duration": `${wind.duration}s`,
@@ -64,7 +64,7 @@ function ForecastDays({ daily, today, locale, unavailable }: {
                 && day.temperature_min <= day.temperature_max;
               const condition = valid && day && Object.hasOwn(weatherLabels, day.condition) ? day.condition : "unknown";
               const asset = valid ? weatherAsset(condition, false) : null;
-              const style = asset ? { "--forecast-image": `url("/sunrise-media/weather/${asset}.webp?v=20270101-40")` } as CSSProperties : undefined;
+              const style = asset ? { "--forecast-image": `url("/sunrise-media/weather/${asset}.webp?v=20270102-50")` } as CSSProperties : undefined;
               const dayDate = new Date(`${date}T12:00:00Z`);
               return (
                 <li key={date} className="forecast-day" data-art={asset !== null} style={style}>

@@ -182,6 +182,14 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D157 | **Favicon i ikony urządzeń z identyfikacją Sunrise:** uproszczona kolorowa wersja logo — złote słońce, białe szczyty Kaukazu i turkusowe morze na granatowym tle, bez drobnych napisów. | Accepted (staging; publikacja po weryfikacji) | Robert 01.01.2027 zatwierdził favicon, staging i publikację po pozytywnej weryfikacji. Stabilny favicon ICO (16/32/48/96 px), Next.js icon PNG 96 px i apple-touch-icon 180 px, manifest 192/512 px. Wszystkie z jednego wzoru. Oryginalne logo z adresem www, znaki wodne, grafiki OG i rezerwacje bez zmian. Google może zaktualizować ikonę przy kolejnym indeksowaniu bez gwarancji wyświetlenia; staging noindex bez zmian. [Standard ikon](content/BRAND-ICONS.md). |
 
+| D158 | **Subtelne oznaczenie wszystkich własnych obrazów:** 10% szerokości i 40% krycia; w głównej karuzeli zachować średnicę 11% i ustawić 40% krycia. | Accepted (zakres staging) | Robert 01.01.2027; 61 obrazów z prywatnego archiwum, bez podwójnego stemplowania. Prawy dolny róg, margines 2% krótszego boku. Nagłówek i logo marki, favicon, cudze materiały, film, zdjęcia NASA i mapy bez zmian. Zachować ścieżki, wymiary, oznaczenia AI. D155–D156 i D033/D075 pozostają obowiązujące. [Aktualny standard](content/WATERMARK-2027-01-01.md). |
+
+| D159 | **Rozszerzenie lokalizacji publicznego serwisu o francuski, japoński i chiński uproszczony (FR, JA, ZH).** | Accepted (zakres staging; implementacja osobno) | Robert 01.01.2027; 13 wersji docelowo. Pełne treści i UI, formularze i walidacja, kalendarz, pogoda, poradniki, ALT, regulamin, prywatność. Zachować fakty, kwoty, źródła, funkcje i wygląd paska; rozszerzyć jedynie listę języków. Nie aktywować niepełnych tłumaczeń, zachować noindex nowych języków do przeglądu językowego i prawnego zgodnie z D144. Publikacja po testach i osobnej zgodzie właściciela zgodnie z D033. |
+
+| D160 | **Logo: 50% krycia i zachowane średnice.** | Accepted (zakres staging) | Robert 02.01.2027, doprecyzowanie polecenia D158: wszystkie własne obrazy o kryciu logo 50%, pozostałe parametry bez zmian; header i inne materiały poza zakresem. [Standard](content/WATERMARK-2027-01-01.md). |
+
+| D161 | **Czternasty język: norweski Bokmål, kalendarz Norwegii, korona norweska NOK.** | Accepted (zakres staging; publikacja po weryfikacji) | Robert 01–02.01.2027: nb-NO, pełne treści i UI, 12 świąt 2027 (11 dat), 13. waluta w kantorze wg NBG, zachować noindex nowych języków, fakty, zasady rezerwacji i ceny. [Dokumentacja](content/LOCALIZATION-NB.md). D033/D075/D159 pozostają obowiązujące. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 

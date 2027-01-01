@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { batumiDate, canSelectStay, classifyUnavailableRanges, easter, holidaysForYear, isCheckout, monthCells, seasonFor, stayDayStatus, type AvailabilitySnapshot } from "./stay-calendar";
+import { holidayCountries, holidayName } from "./holiday-data";
 import { DEFAULT_RULES } from "./booking/rules";
 import { flightsForDay, flightCheckedForMonth } from "./flight-calendar";
 describe("kalendarz pobytu", () => {
@@ -104,6 +105,15 @@ describe("kalendarz pobytu", () => {
       expect(h[d]?.some(x=>x.country==="CN")??false).toBe(false);
     }
     expect(Object.values(holidaysForYear(2028)).flat().some(x=>["FR","JP","CN"].includes(x.country))).toBe(false);
+  });
+  it("obejmuje 12 norweskich świąt na 11 datach i oba święta 17 maja", () => {
+    const days=holidaysForYear(2027);
+    const entries=Object.values(days).flat().filter(x=>x.country==="NO");
+    expect(holidayCountries).toContain("NO");
+    expect(entries).toHaveLength(12);
+    expect(Object.keys(days).filter(d=>days[d].some(x=>x.country==="NO"))).toHaveLength(11);
+    expect(days["2027-05-17"].filter(x=>x.country==="NO").map(x=>holidayName(x,"nb"))).toEqual(["Grunnlovsdagen", "Andre pinsedag"]);
+    expect(Object.values(holidaysForYear(2028)).flat().some(x=>x.country==="NO")).toBe(false);
   });
   it("pełny styczniowy rozkład 2027 odpowiada zweryfikowanym datom", () => {
     const expected: Record<string, number[]> = {

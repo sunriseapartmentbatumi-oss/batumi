@@ -9,7 +9,7 @@ const base={date:"2026-12-30T00:00:00.000Z",currencies:[
  {code:"RUB",quantity:100,rate:3,validFromDate:"2026-12-30T00:00:00.000Z"},
 ]};
 describe("kantor: oficjalne kursy referencyjne NBG",()=>{
- it("obejmuje dokładnie 12 walut ISO",()=>expect(new Set(currencies.map(c=>c.code)).size).toBe(12));
+ it("obejmuje dokładnie 13 walut ISO",()=>expect(new Set(currencies.map(c=>c.code)).size).toBe(13));
  it("uwzględnia ilość waluty na którą podano kurs oraz odwrotność",()=>{
    const snapshot=parseNbgRates([base],now)!;
    expect(snapshot.asOf).toBe("2026-12-30");
@@ -24,6 +24,7 @@ describe("kantor: oficjalne kursy referencyjne NBG",()=>{
    const snapshot=parseNbgRates([{date,currencies:[
      {code:"JPY",quantity:100,rate:1.5897,validFromDate:date},
      {code:"CNY",quantity:10,rate:3.8761,validFromDate:date},
+     {code:"NOK",quantity:10,rate:2.5873,validFromDate:date},
    ]}],new Date("2027-01-01T12:00:00Z"))!;
    expect(snapshot.rates.JPY).toBeCloseTo(0.015897,8);
    expect(snapshot.rates.CNY).toBeCloseTo(0.38761,8);
@@ -34,6 +35,10 @@ describe("kantor: oficjalne kursy referencyjne NBG",()=>{
    expect(convertCurrency(1,"JPY","CNY",{})).toBeNull();
    expect(preferredCurrency.ja).toBe("JPY");
    expect(preferredCurrency.zh).toBe("CNY");
+   expect(preferredCurrency.nb).toBe("NOK");
+   expect(snapshot.rates.NOK).toBeCloseTo(0.25873,8);
+   expect(convertCurrency(10,"NOK","GEL",snapshot.rates)).toBeCloseTo(2.5873,6);
+   expect(convertCurrency(100,"GEL","NOK",snapshot.rates)).toBeCloseTo(1000/2.5873,6);
  });
  it("nie używa przyszłych, przeterminowanych i uszkodzonych danych",()=>{
    expect(parseNbgRates([{...base,date:"2026-12-31T00:00:00Z"}],now)).toBeNull();

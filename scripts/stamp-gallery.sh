@@ -22,7 +22,7 @@ read -r lw lh < <(magick identify -format '%w %h\n' "$logo")
 [[ "$lw" == 1254 && "$lh" == 1254 ]] || { echo "Nieoczekiwany rozmiar logo" >&2; exit 1; }
 magick "$logo" -alpha off \
   \( -size 1254x1254 xc:black -fill white -draw 'circle 627,627 627,15' -alpha off \) \
-  -compose CopyOpacity -composite -channel A -evaluate multiply 0.40 +channel -define png:color-type=6 "$tmp/logo.png"
+  -compose CopyOpacity -composite -channel A -evaluate multiply 0.50 +channel -define png:color-type=6 "$tmp/logo.png"
 
 shopt -s nullglob
 photos=("$src"/*.jpg "$src"/*.webp "$src"/*.png)

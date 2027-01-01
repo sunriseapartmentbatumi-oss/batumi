@@ -22,6 +22,7 @@ export function getHeroArt(locale: Locale) {
     fr: ["Vision artistique du futur de Batoumi : île et marina", "Illustration inspirée du vieux Batoumi", "Vision artistique de Batoumi de nuit avec des traînées lumineuses", "Illustration IA du panneau « I ❤️ BATUMI » parmi des palmiers au coucher du soleil", "Illustration de la cuisine adjarienne : khatchapouri et khinkali", "Panorama artistique du littoral inspiré de Batoumi"],
     ja: ["未来のバトゥミの想像図：島とマリーナ", "バトゥミ旧市街をモチーフにしたイラスト", "光の軌跡を描いたバトゥミの夜景の想像図", "夕暮れのヤシの木の間に「I ❤️ BATUMI」の看板を描いたAIイラスト", "アジャリア料理のイラスト：ハチャプリとヒンカリ", "バトゥミをモチーフにした海岸のアートパノラマ"],
     zh: ["巴统未来艺术构想：岛屿与游艇港", "以巴统老城区为灵感的插图", "带有光轨的巴统夜景艺术构想", "夕阳下棕榈树间“I ❤️ BATUMI”标志的 AI 插图", "阿扎尔美食插图：哈恰普里和欣卡利", "以巴统为灵感的海岸艺术全景"],
+    nb: ["Kunstnerisk fremtidsvisjon av Batumi: øy og marina", "Illustrasjon inspirert av gamlebyen i Batumi", "Kunstnerisk visjon av Batumi om natten med lysstriper", "KI-illustrasjon av skiltet «I ❤️ BATUMI» blant palmer ved solnedgang", "Illustrasjon av adsjarisk mat: khatsjapuri og khinkali", "Kunstnerisk kystpanorama inspirert av Batumi"],
   };
   return scenes.map(([file, pl, en, portrait], index) => ({
     file: `${file}.webp`,
@@ -56,4 +57,5 @@ export const heroControls: Record<Locale, HeroControls> = {
   fr: {"role": "carrousel", "label": "Illustrations de Batoumi", "prev": "Diapositive précédente", "next": "Diapositive suivante", "pause": "Mettre le diaporama en pause", "play": "Lancer le diaporama", "slide": "Diapositive"},
   ja: {"role": "カルーセル", "label": "バトゥミのイラスト", "prev": "前のスライド", "next": "次のスライド", "pause": "スライドを一時停止", "play": "スライドを再生", "slide": "スライド"},
   zh: {"role": "轮播", "label": "巴统插图", "prev": "上一张幻灯片", "next": "下一张幻灯片", "pause": "暂停轮播", "play": "播放轮播", "slide": "幻灯片"},
+  nb: {"role": "bildekarusell", "label": "Illustrasjoner av Batumi", "prev": "Forrige lysbilde", "next": "Neste lysbilde", "pause": "Sett lysbildefremvisningen på pause", "play": "Start lysbildefremvisningen", "slide": "Lysbilde"},
 };

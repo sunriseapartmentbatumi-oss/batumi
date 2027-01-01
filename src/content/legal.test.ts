@@ -21,7 +21,7 @@ describe("legal drafts", () => {
     }
   }
 
-  it("retencja i potwierdzony administrator w 13 językach", () => {
+  it("retencja i potwierdzony administrator w 14 językach", () => {
     for (const locale of locales) {
       const privacy = LEGAL[locale].privacy;
       expect(privacy.sections[0].paragraphs[0]).toContain(PRIVACY_CONTROLLER);

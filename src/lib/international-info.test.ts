@@ -3,7 +3,7 @@ import { getInternationalInfo,legalReviewedOn } from "./international-info";
 import { getExchangeUi } from "./exchange-ui";
 import { locales } from "./languages";
 describe("informacje dla podróżnych",()=>{
- it("obejmują 13 języków, komplet opisów i źródeł",()=>{
+ it("obejmują 14 języków, komplet opisów i źródeł",()=>{
   for(const locale of locales){
    const t=getInternationalInfo(locale);
    expect(t.topics).toHaveLength(7);
