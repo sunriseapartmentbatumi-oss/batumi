@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { convertCurrency, currencies, nbgSource, nbgNotice, type ConversionCode, type RateSnapshot } from "@/lib/exchange-rates";
-import { getExchangeUi, preferredCurrency } from "@/lib/exchange-ui";
+import { getExchangeUi, preferredCurrency, exchangeImageAlt } from "@/lib/exchange-ui";
 import { languageInfo, type Locale } from "@/lib/languages";
 import { CountryFlag } from "./country-flag";
 import styles from "./exchange-panels.module.css";
@@ -49,7 +49,7 @@ export function ExchangePanels({locale}:{locale:Locale}) {
   <div className={styles.panel}>
    <div className={styles.hero}>
     <div className={styles.heroCopy}><h2 id="exchange-heading">{t.title}</h2><p>{t.intro}</p><div className={styles.base}><CountryFlag country="GE"/><b dir="ltr">{unit} GEL</b><span>₾</span></div></div>
-    <figure className={styles.image}><Image src="/exchange/batumi-kantor.webp" alt="" width={1200} height={800} sizes="(max-width: 720px) 100vw, 45vw"/><figcaption>{t.illustration}</figcaption></figure>
+    <figure className={styles.image}><Image src="/sunrise-media/exchange/batumi-kantor.webp" alt={exchangeImageAlt[locale]} width={1200} height={800} sizes="(max-width: 720px) 100vw, 45vw"/><figcaption>{t.illustration}</figcaption></figure>
    </div>
    <div className={styles.content}>
     <div className={styles.controls}>

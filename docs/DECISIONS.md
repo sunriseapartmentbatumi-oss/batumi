@@ -174,6 +174,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D153 | **Uzupełnienie D152:** znak wodny na dwóch kadrach opartych na zdjęciach właściciela w kaflach Przestrzeń i Wyposażenie. | Accepted (zakres staging) | Robert 01.01.2027, zakres wszystkich własnych zdjęć. W sumie 20 plików fotograficznych i retuszowanych. Identyczna skala/krycie, wystarczająca przestrzeń obok tytułu, źródła poza `public`, pozostałe ilustracje i produkcja bez zmian. |
 
+| D154 | **Rozszerzenie D152/D153 na własne ilustracje i materiały obrazowe Sunrise oraz SEO obrazów.** | Accepted (zakres staging) | Robert 01.01.2027; 41 dodatkowych grafik (razem 61 plików z logo, bez samego logotypu). Identyczna skala 11%, krycie 90%, odstęp 2% krótszego boku. Stempel w pikselach; archiwum `media/illustrations/`, publiczne `public/sunrise-media/`, przekierowania dawnych adresów. Logo jest oznaczeniem marki, nie gwarancją wyłączności prawnej ani blokadą kopiowania; repo jest publiczne. Materiały partnerów, NASA, mapy, ikony, audio i film bez zmian. Sitemap obrazów tylko dla już indeksowanych PL/EN/RU; zachowane lokalne opisy i noindex testu. Bez produkcji. [Standard](content/BRANDED-MEDIA.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
