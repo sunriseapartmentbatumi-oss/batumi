@@ -168,6 +168,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D150 | **Ilustracja eSIM w poradniku mobilnym:** uśmiechnięta podróżna z telefonem, inspirowane Gruzją lotnisko, Batumi i Kaukaz. | Accepted (zakres staging) | Robert 01.01.2027; spójna z granatowo-złotą estetyką Sunrise, plik WebP ładowany leniwie, opis i oznaczenie AI w 10 językach. Bez zmian cen, instrukcji i produkcji. |
 
+| D151 | **Logo Sunrise z adresem strony:** zaakceptowane warianty kolorowy i w skali szarości. | Accepted (zakres staging) | Robert 01.01.2027; oba oryginalne PNG zapisane w `media/brand/`; lekka kolorowa wersja WebP w `public/brand/` w górnym nagłówku obok nazwy, z zachowaniem nawigacji, partnera i wersji mobilnej. Wariant szary pozostaje materiałem do druku i innych zastosowań. Publikacja produkcyjna po odrębnej zgodzie. |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
