@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { preferredCurrency } from "./exchange-ui";
 import { convertCurrency, currencies, georgiaDay, parseNbgRates } from "./exchange-rates";
 
 const now=new Date("2026-12-30T12:00:00Z");
@@ -8,7 +9,7 @@ const base={date:"2026-12-30T00:00:00.000Z",currencies:[
  {code:"RUB",quantity:100,rate:3,validFromDate:"2026-12-30T00:00:00.000Z"},
 ]};
 describe("kantor: oficjalne kursy referencyjne NBG",()=>{
- it("obejmuje dokładnie 10 walut ISO",()=>expect(new Set(currencies.map(c=>c.code)).size).toBe(10));
+ it("obejmuje dokładnie 12 walut ISO",()=>expect(new Set(currencies.map(c=>c.code)).size).toBe(12));
  it("uwzględnia ilość waluty na którą podano kurs oraz odwrotność",()=>{
    const snapshot=parseNbgRates([base],now)!;
    expect(snapshot.asOf).toBe("2026-12-30");
@@ -17,6 +18,22 @@ describe("kantor: oficjalne kursy referencyjne NBG",()=>{
    expect(convertCurrency(100,"PLN","GEL",snapshot.rates)).toBe(60);
    expect(convertCurrency(100,"GEL","RUB",snapshot.rates)).toBeCloseTo(3333.33333,3);
    expect(convertCurrency(100,"USD","PLN",snapshot.rates)).toBeCloseTo(416.6667,3);
+ });
+ it("prawidłowo normalizuje kurs NBG za 100 JPY i 10 CNY",()=>{
+   const date="2027-01-01T00:00:00.000Z";
+   const snapshot=parseNbgRates([{date,currencies:[
+     {code:"JPY",quantity:100,rate:1.5897,validFromDate:date},
+     {code:"CNY",quantity:10,rate:3.8761,validFromDate:date},
+   ]}],new Date("2027-01-01T12:00:00Z"))!;
+   expect(snapshot.rates.JPY).toBeCloseTo(0.015897,8);
+   expect(snapshot.rates.CNY).toBeCloseTo(0.38761,8);
+   expect(convertCurrency(100,"JPY","GEL",snapshot.rates)).toBeCloseTo(1.5897,6);
+   expect(convertCurrency(10,"CNY","GEL",snapshot.rates)).toBeCloseTo(3.8761,6);
+   expect(convertCurrency(100,"GEL","JPY",snapshot.rates)).toBeCloseTo(10000/1.5897,6);
+   expect(convertCurrency(100,"GEL","CNY",snapshot.rates)).toBeCloseTo(1000/3.8761,6);
+   expect(convertCurrency(1,"JPY","CNY",{})).toBeNull();
+   expect(preferredCurrency.ja).toBe("JPY");
+   expect(preferredCurrency.zh).toBe("CNY");
  });
  it("nie używa przyszłych, przeterminowanych i uszkodzonych danych",()=>{
    expect(parseNbgRates([{...base,date:"2026-12-31T00:00:00Z"}],now)).toBeNull();

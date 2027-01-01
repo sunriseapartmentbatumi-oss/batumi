@@ -21,7 +21,7 @@ const strings: Record<Locale, readonly string[]> = {
 export function getExchangeUi(locale: Locale): Copy {
  return Object.fromEntries(keys.map((key,i)=>[key,strings[locale][i]])) as Copy;
 }
-export const preferredCurrency: Record<Locale,ConversionCode> = {pl:"PLN",en:"GBP",ru:"RUB",uk:"UAH",ka:"USD",es:"EUR",tr:"TRY",ar:"AED",he:"ILS",de:"EUR",fr:"EUR",ja:"USD",zh:"USD"};
+export const preferredCurrency: Record<Locale,ConversionCode> = {pl:"PLN",en:"GBP",ru:"RUB",uk:"UAH",ka:"USD",es:"EUR",tr:"TRY",ar:"AED",he:"ILS",de:"EUR",fr:"EUR",ja:"JPY",zh:"CNY"};
 
 // Opis ilustracji, nie zdjęcie konkretnego kantoru ani rzeczywistych kursów.
 export const exchangeImageAlt: Record<Locale, string> = {

@@ -89,6 +89,22 @@ describe("kalendarz pobytu", () => {
     expect(h["2027-10-03"].find(x=>x.country==="DE")?.native).toBe("Tag der Deutschen Einheit");
     expect(h["2027-11-17"].find(x=>x.country==="DE")?.kind).toBe("regional");
   });
+  it("obejmuje oficjalne święta FR, JP i okresy wolne CN w 2027", () => {
+    const h=holidaysForYear(2027);
+    const entries=Object.values(h).flat();
+    expect(entries.filter(x=>x.country==="FR"&&!x.kind)).toHaveLength(11);
+    expect(entries.filter(x=>x.country==="FR"&&x.kind==="regional")).toHaveLength(8);
+    expect(entries.filter(x=>x.country==="JP")).toHaveLength(17);
+    expect(h["2027-03-22"].find(x=>x.country==="JP")?.kind).toBe("observed");
+    expect(entries.filter(x=>x.country==="CN")).toHaveLength(29);
+    for(const d of ["2027-02-05","2027-02-13","2027-10-01","2027-10-07"]) {
+      expect(h[d].some(x=>x.country==="CN")).toBe(true);
+    }
+    for(const d of ["2027-01-31","2027-02-14","2027-05-08","2027-09-26","2027-10-09"]) {
+      expect(h[d]?.some(x=>x.country==="CN")??false).toBe(false);
+    }
+    expect(Object.values(holidaysForYear(2028)).flat().some(x=>["FR","JP","CN"].includes(x.country))).toBe(false);
+  });
   it("pełny styczniowy rozkład 2027 odpowiada zweryfikowanym datom", () => {
     const expected: Record<string, number[]> = {
       "W61199 06:10": [2,9,16,23,30],

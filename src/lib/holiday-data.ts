@@ -2,7 +2,7 @@ import type { Locale } from "./languages";
 import { localized } from "./visual-translations";
 import { translatedHolidayName } from "./holiday-l10n";
 
-export const holidayCountries = ["PL","GE","GB","RU","UA","ES","TR","IL","SA","AE","DE"] as const;
+export const holidayCountries = ["PL","GE","GB","RU","UA","ES","TR","IL","SA","AE","DE","FR","JP","CN"] as const;
 export type HolidayCountry = typeof holidayCountries[number];
 export type Holiday = {country:HolidayCountry|"GE-admin";pl:string;en:string;ru:string;native?:string;kind?:"regional"|"observed"|"half-day"|"indicative"|"observance"};
 export const holidaySources: Record<HolidayCountry,string> = {
@@ -16,8 +16,14 @@ export const holidaySources: Record<HolidayCountry,string> = {
  IL:"https://www.gov.il/BlobFolder/policy/calendar_2027/he/calendar_2027.pdf",
  SA:"https://www.hrsd.gov.sa/sites/default/files/2025-12/awareness-guide-on-the-rights-and-duties-of-employers-and-workers.pdf",
  AE:"https://u.ae/information-and-services/public-holidays-and-religious-affairs/public-holidays",
- DE:"https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314"
+ DE:"https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314",
+ FR:"https://www.service-public.gouv.fr/particuliers/actualites/A19019",
+ JP:"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+ CN:"https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html"
 };
+export function holidayCountryNote(locale:Locale) {
+ return localized(["Francja: uwzględniono także wskazane święta regionalne i zamorskie. Chiny kontynentalne: zaznaczono pełne oficjalne okresy wolne; 31.01, 14.02, 08.05, 26.09 i 09.10 są dniami odpracowania, nie świętami.", "France: selected regional and overseas holidays are included. Mainland China: full official holiday periods are marked; 31 Jan, 14 Feb, 8 May, 26 Sep and 9 Oct are make-up working days, not holidays.", "Франция: включены также отдельные региональные и заморские праздники. Материковый Китай: отмечены официальные периоды отдыха; 31 января, 14 февраля, 8 мая, 26 сентября и 9 октября — рабочие дни взамен выходных, не праздники.", "Франція: включено також окремі регіональні та заморські свята. Материковий Китай: позначено повні офіційні періоди відпочинку; 31 січня, 14 лютого, 8 травня, 26 вересня та 9 жовтня — відпрацювання, не свята.", "საფრანგეთი: შეტანილია შერჩეული რეგიონული და ზღვისიქითა ტერიტორიების დღესასწაულებიც. კონტინენტური ჩინეთი: მონიშნულია ოფიციალური დასვენების სრული პერიოდები; 31 იანვარი, 14 თებერვალი, 8 მაისი, 26 სექტემბერი და 9 ოქტომბერი სამუშაო დღეებია და არა დღესასწაულები.", "Francia: se incluyen determinados festivos regionales y de ultramar. China continental: se marcan los periodos festivos oficiales completos; el 31 de enero, 14 de febrero, 8 de mayo, 26 de septiembre y 9 de octubre son días laborables compensatorios, no festivos.", "Fransa: belirli bölgesel ve denizaşırı tatiller de dahildir. Çin ana karası: resmî tatil dönemlerinin tamamı işaretlenmiştir; 31 Ocak, 14 Şubat, 8 Mayıs, 26 Eylül ve 9 Ekim telafi çalışma günleridir, tatil değildir.", "فرنسا: تشمل القائمة أيضاً بعض العطلات الإقليمية وفي أقاليم ما وراء البحار. الصين القارية: تم تمييز فترات العطلات الرسمية كاملة؛ 31 يناير و14 فبراير و8 مايو و26 سبتمبر و9 أكتوبر أيام عمل تعويضية وليست عطلات.", "צרפת: נכללים גם חגים אזוריים ומעבר לים שנבחרו. סין היבשתית: מסומנות תקופות החופשה הרשמיות במלואן; 31 בינואר, 14 בפברואר, 8 במאי, 26 בספטמבר ו־9 באוקטובר הם ימי עבודה חלופיים, לא חגים.", "Frankreich: ausgewählte regionale und überseeische Feiertage sind enthalten. Festlandchina: die vollständigen amtlichen Ferienzeiträume sind markiert; 31. Januar, 14. Februar, 8. Mai, 26. September und 9. Oktober sind Nachholarbeitstage, keine Feiertage.", "France : certains jours fériés régionaux et ultramarins sont inclus. Chine continentale : les périodes officielles de congés sont indiquées en totalité ; les 31 janvier, 14 février, 8 mai, 26 septembre et 9 octobre sont des jours travaillés de compensation, non fériés.", "フランス：一部の地域・海外領土の祝日も掲載しています。中国本土：公式の連休期間全体を表示しています。1月31日、2月14日、5月8日、9月26日、10月9日は振替出勤日で、休日ではありません。", "法国：包含部分地区及海外领地的节假日。中国大陆：标出完整的官方放假安排；1月31日、2月14日、5月8日、9月26日和10月9日为调休上班日，不是节假日。"],locale);
+}
 export function countryForHoliday(h:Holiday):HolidayCountry {return h.country==="GE-admin"?"GE":h.country;}
 const kinds = {
  regional:["regionalne","regional","региональный","регіональний","რეგიონული","regional","bölgesel","إقليمي","אזורי","regional", "régional", "地域限定", "地区性"],
@@ -144,6 +150,60 @@ export function additionalHolidays2027():Record<string,Holiday[]> {
  ["05-15","Dzień Arafat","Arafah Day","يوم عرفة","indicative"],["05-16 05-17 05-18","Eid al-Adha","Eid al-Adha","عيد الأضحى","indicative"],
  ["06-06","Islamski Nowy Rok","Islamic New Year","رأس السنة الهجرية","indicative"],["08-14","Urodziny proroka Mahometa","Prophet's Birthday","المولد النبوي","indicative"],
  ["12-02 12-03","Święto Narodowe ZEA","UAE National Day","عيد الاتحاد"]
+ ]);
+ // France: Service Public/DILA – fêtes légales 2027, selected regional and overseas holidays.
+ rows("FR",[
+ ["01-01","Nowy Rok","New Year's Day","Jour de l’an"],
+ ["03-29","Poniedziałek Wielkanocny","Easter Monday","Lundi de Pâques"],
+ ["05-01","Święto Pracy","Labour Day","Fête du travail"],
+ ["05-06","Wniebowstąpienie Pańskie","Ascension Day","Ascension"],
+ ["05-08","Dzień Zwycięstwa 1945","Victory in 1945","Victoire 1945"],
+ ["05-17","Poniedziałek Zielonoświątkowy","Whit Monday","Lundi de Pentecôte"],
+ ["07-14","Święto Narodowe Francji","National Day of France","Fête nationale"],
+ ["08-15","Wniebowzięcie NMP","Assumption Day","Assomption"],
+ ["11-01","Wszystkich Świętych","All Saints' Day","Toussaint"],
+ ["11-11","Rocznica rozejmu 1918","Armistice Day 1918","Armistice 1918"],
+ ["12-25","Boże Narodzenie","Christmas Day","Noël"],
+ ["03-26","Wielki Piątek (wybrane gminy Alzacji i Mozeli)","Good Friday (selected municipalities in Alsace-Moselle)","Vendredi Saint","regional"],
+ ["12-26","Drugi dzień Bożego Narodzenia (Alzacja-Mozela)","Second Day of Christmas (Alsace-Moselle)","Deuxième jour de Noël","regional"],
+ ["04-27","Zniesienie niewolnictwa (Majotta)","Abolition of slavery (Mayotte)","Abolition de l’esclavage","regional"],
+ ["05-22","Zniesienie niewolnictwa (Martynika)","Abolition of slavery (Martinique)","Abolition de l’esclavage","regional"],
+ ["05-27","Zniesienie niewolnictwa (Gwadelupa i Saint-Martin)","Abolition of slavery (Guadeloupe and Saint Martin)","Abolition de l’esclavage","regional"],
+ ["06-10","Zniesienie niewolnictwa (Gujana Francuska)","Abolition of slavery (French Guiana)","Abolition de l’esclavage","regional"],
+ ["10-09","Zniesienie niewolnictwa (Saint-Barthélemy)","Abolition of slavery (Saint Barthélemy)","Abolition de l’esclavage","regional"],
+ ["12-20","Zniesienie niewolnictwa (Reunion)","Abolition of slavery (Réunion)","Abolition de l’esclavage","regional"],
+ ]);
+ // Japan: Cabinet Office's 2027 official holiday table; 22 March is the substitute day.
+ rows("JP",[
+ ["01-01","Nowy Rok","New Year's Day","元日"],
+ ["01-11","Dzień Pełnoletności","Coming of Age Day","成人の日"],
+ ["02-11","Dzień Założenia Państwa","National Foundation Day","建国記念の日"],
+ ["02-23","Urodziny Cesarza","Emperor's Birthday","天皇誕生日"],
+ ["03-21","Równonoc wiosenna","Vernal Equinox Day","春分の日"],
+ ["03-22","Równonoc wiosenna","Vernal Equinox Day","振替休日","observed"],
+ ["04-29","Dzień Shōwa","Shōwa Day","昭和の日"],
+ ["05-03","Dzień Konstytucji","Constitution Day","憲法記念日"],
+ ["05-04","Dzień Zieleni","Greenery Day","みどりの日"],
+ ["05-05","Dzień Dziecka","Children's Day","こどもの日"],
+ ["07-19","Dzień Morza","Marine Day","海の日"],
+ ["08-11","Dzień Gór","Mountain Day","山の日"],
+ ["09-20","Dzień Szacunku dla Osób Starszych","Respect for the Aged Day","敬老の日"],
+ ["09-23","Równonoc jesienna","Autumnal Equinox Day","秋分の日"],
+ ["10-11","Dzień Sportu","Sports Day","スポーツの日"],
+ ["11-03","Dzień Kultury","Culture Day","文化の日"],
+ ["11-23","Dzień Wdzięczności za Pracę","Labour Thanksgiving Day","勤労感謝の日"],
+ ]);
+ // Mainland China: State Council General Office notice 国办发明电〔2026〕10号.
+ // Full official holiday periods including weekends and adjusted days off. Make-up
+ // working days (Jan 31, Feb 14, May 8, Sep 26, Oct 9) are not holidays.
+ rows("CN",[
+ ["01-01 01-02 01-03","Przerwa noworoczna","New Year holidays","元旦"],
+ ["02-05 02-06 02-07 02-08 02-09 02-10 02-11 02-12 02-13","Chiński Nowy Rok – Święto Wiosny","Spring Festival","春节"],
+ ["04-03 04-04 04-05","Święto Qingming","Qingming Festival","清明节"],
+ ["05-01 05-02 05-03 05-04 05-05","Święto Pracy","Labour Day","劳动节"],
+ ["06-09","Święto Smoczych Łodzi","Dragon Boat Festival","端午节"],
+ ["09-15","Święto Środka Jesieni","Mid-Autumn Festival","中秋节"],
+ ["10-01 10-02 10-03 10-04 10-05 10-06 10-07","Święto Narodowe Chin","National Day of China","国庆节"],
  ]);
  return result;
 }
