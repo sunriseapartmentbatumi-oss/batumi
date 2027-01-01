@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { batumiDate, canSelectStay, classifyUnavailableRanges, easter, holidaysForYear, isCheckout, monthCells, seasonFor, stayDayStatus, type AvailabilitySnapshot } from "./stay-calendar";
 import { DEFAULT_RULES } from "./booking/rules";
-import { flightsForDay } from "./flight-calendar";
+import { flightsForDay, flightCheckedForMonth } from "./flight-calendar";
 describe("kalendarz pobytu", () => {
   const snapshot: AvailabilitySnapshot = { today: "2026-12-29", ranges:[{check_in:"2027-01-04",check_out:"2027-01-10"}],rules:DEFAULT_RULES };
   it("odczytuje datę Batumi po północy", () => expect(batumiDate(new Date("2026-12-29T21:15:00Z"))).toBe("2026-12-30"));
@@ -88,6 +88,30 @@ describe("kalendarz pobytu", () => {
     expect(de.filter(x => x.kind === "regional")).toHaveLength(11);
     expect(h["2027-10-03"].find(x=>x.country==="DE")?.native).toBe("Tag der Deutschen Einheit");
     expect(h["2027-11-17"].find(x=>x.country==="DE")?.kind).toBe("regional");
+  });
+  it("pełny styczniowy rozkład 2027 odpowiada zweryfikowanym datom", () => {
+    const expected: Record<string, number[]> = {
+      "W61199 06:10": [2,9,16,23,30],
+      "W61199 05:45": [5,7,12,19,26],
+      "W67942 07:45": [2,5,9,12,16,19,23,26,30],
+      "W61575 12:50": [1,3,4,6,8,10,11,13,15,17,18,20,22,24,25,27,29,31],
+      "W61575 08:30": [7,14,21,28],
+      "LO723 21:35": [1,2,8,9,15,16,22,23,29,30],
+      "LO725 23:00": [3,4,7,10,14,17,18,21,25,31],
+    };
+    const actual: Record<string, number[]> = {};
+    for (let day = 1; day <= 31; day++) {
+      for (const f of flightsForDay(`2027-01-${String(day).padStart(2,"0")}`)) {
+        (actual[f.number + " " + f.departure] ??= []).push(day);
+        expect(Boolean(f.nextDay)).toBe(f.route === "WAW-TBS");
+      }
+    }
+    expect(actual).toEqual(expected);
+    expect(Object.values(actual).flat()).toHaveLength(61);
+    expect(flightCheckedForMonth("2027-01-01")).toBe("2027-01-01");
+    expect(flightCheckedForMonth("2027-02-01")).toBe("2026-12-29");
+    expect(flightsForDay("2027-01-01").find(x=>x.route==="WAW-KUT")?.source).toContain("/2027/01");
+    expect(flightsForDay("2027-02-01").find(x=>x.route==="WAW-KUT")?.source).toContain("/flightnumber/");
   });
   it("rozkłady uwzględniają wyjątki i lokalne godziny", () => {
     expect(flightsForDay("2027-01-05").find(x=>x.route==="KTW-KUT")?.arrival).toBe("12:10");
