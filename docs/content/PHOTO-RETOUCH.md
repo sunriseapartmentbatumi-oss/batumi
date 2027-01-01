@@ -22,4 +22,4 @@ Nieznakowane fotografie z dawnych `public/galeria/` i `public/galeria-retusz/` z
 
 ## Uzupełnienie 2027-01-01 (D155)
 
-Źródła bez logo przeniesiono do prywatnego archiwum Dysku Google Sunrise; 13 oryginałów i 18 retuszów zweryfikowano bajtowo. Nie przechowywać ich w publicznym repo. Nowe oznakowane zdjęcia generować z katalogu poza repo: `bash scripts/stamp-gallery.sh /ścieżka/do/archiwum/media/gallery/retouched`. Dawne adresy publicznych zdjęć nadal przekierowują do wersji z logo. Historia Git pozostaje osobnym zagadnieniem (D155).
+Źródła bez logo przeniesiono do prywatnego archiwum Dysku Google Sunrise; 13 oryginałów i 18 retuszów zweryfikowano bajtowo. Nie przechowywać ich w publicznym repo. Nowe oznakowane zdjęcia generować z katalogu poza repo: `bash scripts/stamp-gallery.sh /ścieżka/do/archiwum/media/gallery/retouched`. Dawne adresy publicznych zdjęć nadal przekierowują do wersji z logo. Historia Git zostaje bez zmian (D156: zamknięte, bez realizacji technicznej).
