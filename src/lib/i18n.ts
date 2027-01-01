@@ -100,7 +100,7 @@ export function translateServerMessage(message: string | undefined, locale: Loca
   if (exact) return exact;
   const stay = /^Minimalny pobyt: (.+)$/.exec(message);
   if (stay) {
-    const lead: Record<Locale, string> = { pl: "Minimalny pobyt", en: "Minimum stay", ru: "Минимальный срок", uk: "Мінімальний термін", ka: "მინიმალური ხანგრძლივობა", es: "Estancia mínima", tr: "Asgari konaklama", ar: "الحد الأدنى للإقامة", de: "Mindestaufenthalt", he: "שהייה מינימלית" };
+    const lead: Record<Locale, string> = { pl: "Minimalny pobyt", en: "Minimum stay", ru: "Минимальный срок", uk: "Мінімальний термін", ka: "მინიმალური ხანგრძლივობა", es: "Estancia mínima", tr: "Asgari konaklama", ar: "الحد الأدنى للإقامة", de: "Mindestaufenthalt", he: "שהייה מינימלית", fr: "Séjour minimum", ja: "最低宿泊日数", zh: "最短住宿" };
     const count = /^([0-9]+)\s*(?:noc|noce|nocy)$/.exec(stay[1]);
     if (count) return ruleMessage({kind:"min_nights",minNights:Number(count[1])}, locale);
     return `${lead[locale]}: ${stay[1]}`;

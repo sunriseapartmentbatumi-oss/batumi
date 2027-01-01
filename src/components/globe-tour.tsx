@@ -112,6 +112,7 @@ const planCaption: Record<Locale, string> = {
   pl: "Wizualizacja AI · poglądowa", en: "AI illustration · not to scale", ru: "Иллюстрация ИИ · не в масштабе",
   uk: "Ілюстрація ШІ · не в масштабі", ka: "AI ილუსტრაცია · არა მასშტაბში", es: "Ilustración IA · sin escala",
   tr: "Yapay zekâ görseli · ölçeksiz", ar: "رسم بالذكاء الاصطناعي · غير مقيّس", he: "המחשת AI · לא בקנה מידה", de: "KI-Illustration · nicht maßstabsgetreu",
+  fr: "Illustration IA · non à l’échelle", ja: "AIイラスト・縮尺なし", zh: "AI 插图 · 非按比例",
 };
 
 export const ApartmentTour = memo(function ApartmentTour({ locale }: { locale: Locale }) {

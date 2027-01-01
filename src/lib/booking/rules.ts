@@ -78,6 +78,9 @@ export function ruleMessage(e: StayRuleError, locale: PublicLocale = "pl"): stri
       tr: `Asgari konaklama süresi ${n} gece`,
       ar: `الحد الأدنى للإقامة: ${n === 1 ? "ليلة واحدة" : n === 2 ? "ليلتان" : `${n} ${n >= 3 && n <= 10 ? "ليالٍ" : "ليلة"}`}`,
       he: `משך השהייה המזערי: ${n === 1 ? "לילה אחד" : `${n} לילות`}`,
+      fr: `Séjour minimum : ${n} ${n === 1 ? "nuit" : "nuits"}`,
+      ja: `最低宿泊日数は${n}泊です`,
+      zh: `最少入住${n}晚`,
       de: `Mindestaufenthalt: ${n} ${n === 1 ? "Nacht" : "Nächte"}`,
     };
     return min[locale];
@@ -93,6 +96,9 @@ export function ruleMessage(e: StayRuleError, locale: PublicLocale = "pl"): stri
     tr: `Rezervasyonları ${a} – ${b} sezonunda kabul ediyoruz`,
     ar: `نقبل الحجوزات في الموسم من ${a} إلى ${b}`,
     he: `אנחנו מקבלים הזמנות בעונה שבין ${a} ל-${b}`,
+    fr: `Nous acceptons les réservations pour la saison du ${a} au ${b}`,
+    ja: `予約受付期間は${a}から${b}までです`,
+    zh: `预订开放季为${a}至${b}`,
     de: `Wir nehmen Buchungen in der Saison vom ${a} bis zum ${b} an`,
   };
   return season[locale];
