@@ -180,6 +180,8 @@ Decyzja D108 rozstrzyga kwestie pozostawione otwarte w D019 i D020.
 
 | D156 | **Konsultacja uporządkowania historycznych grafik w Git i Vercel bez przerwy w działaniu Sunrise.** | Accepted (konsultacja); Open (realizacja techniczna) | Robert 01.01.2027 zaakceptował przekazanie Konradowi prośby o rekomendację, ocenę prywatności repo, zabezpieczenie kopii i rollback oraz zachowanie produkcji, stagingu, automatycznych wdrożeń i Supabase. Nie wykonywać usuwania historii, force push, zmian widoczności, usuwania wdrożeń ani zmian planu usług bez odrębnego uzgodnienia z Konradem i zgody Roberta. D033/D075. [Podsumowanie prac i plan](DAILY-2027-01-01.md). |
 
+| D157 | **Favicon i ikony urządzeń z identyfikacją Sunrise:** uproszczona kolorowa wersja logo — złote słońce, białe szczyty Kaukazu i turkusowe morze na granatowym tle, bez drobnych napisów. | Accepted (staging; publikacja po weryfikacji) | Robert 01.01.2027 zatwierdził favicon, staging i publikację po pozytywnej weryfikacji. Stabilny favicon ICO (16/32/48/96 px), Next.js icon PNG 96 px i apple-touch-icon 180 px, manifest 192/512 px. Wszystkie z jednego wzoru. Oryginalne logo z adresem www, znaki wodne, grafiki OG i rezerwacje bez zmian. Google może zaktualizować ikonę przy kolejnym indeksowaniu bez gwarancji wyświetlenia; staging noindex bez zmian. [Standard ikon](content/BRAND-ICONS.md). |
+
 ## Guardrail
 Pole istniejące w schemacie nie jest równoznaczne z zatwierdzoną funkcją. Treść publiczna nie może prezentować jako obowiązującej reguły oznaczonej `Open`. Dla decyzji `Open` kod nie może wprowadzać reguły biznesowej poza neutralnym defaultem potrzebnym do działania schematu.
 
