@@ -2,7 +2,7 @@ import type { Locale } from "./languages";
 import { localized } from "./visual-translations";
 import { translatedHolidayName } from "./holiday-l10n";
 
-export const holidayCountries = ["PL","GE","GB","RU","UA","ES","TR","IL","SA","AE","DE","FR","JP","CN"] as const;
+export const holidayCountries = ["PL","GE","GB","RU","UA","ES","TR","IL","SA","AE","DE","FR","JP","CN","NO"] as const;
 export type HolidayCountry = typeof holidayCountries[number];
 export type Holiday = {country:HolidayCountry|"GE-admin";pl:string;en:string;ru:string;native?:string;kind?:"regional"|"observed"|"half-day"|"indicative"|"observance"};
 export const holidaySources: Record<HolidayCountry,string> = {
@@ -19,18 +19,19 @@ export const holidaySources: Record<HolidayCountry,string> = {
  DE:"https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314",
  FR:"https://www.service-public.gouv.fr/particuliers/actualites/A19019",
  JP:"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
- CN:"https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html"
+ CN:"https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
+ NO:"https://www.regjeringen.no/no/dokumenter/helligdagsfredloven/id439280/"
 };
 export function holidayCountryNote(locale:Locale) {
- return localized(["Francja: uwzględniono także wskazane święta regionalne i zamorskie. Chiny kontynentalne: zaznaczono pełne oficjalne okresy wolne; 31.01, 14.02, 08.05, 26.09 i 09.10 są dniami odpracowania, nie świętami.", "France: selected regional and overseas holidays are included. Mainland China: full official holiday periods are marked; 31 Jan, 14 Feb, 8 May, 26 Sep and 9 Oct are make-up working days, not holidays.", "Франция: включены также отдельные региональные и заморские праздники. Материковый Китай: отмечены официальные периоды отдыха; 31 января, 14 февраля, 8 мая, 26 сентября и 9 октября — рабочие дни взамен выходных, не праздники.", "Франція: включено також окремі регіональні та заморські свята. Материковий Китай: позначено повні офіційні періоди відпочинку; 31 січня, 14 лютого, 8 травня, 26 вересня та 9 жовтня — відпрацювання, не свята.", "საფრანგეთი: შეტანილია შერჩეული რეგიონული და ზღვისიქითა ტერიტორიების დღესასწაულებიც. კონტინენტური ჩინეთი: მონიშნულია ოფიციალური დასვენების სრული პერიოდები; 31 იანვარი, 14 თებერვალი, 8 მაისი, 26 სექტემბერი და 9 ოქტომბერი სამუშაო დღეებია და არა დღესასწაულები.", "Francia: se incluyen determinados festivos regionales y de ultramar. China continental: se marcan los periodos festivos oficiales completos; el 31 de enero, 14 de febrero, 8 de mayo, 26 de septiembre y 9 de octubre son días laborables compensatorios, no festivos.", "Fransa: belirli bölgesel ve denizaşırı tatiller de dahildir. Çin ana karası: resmî tatil dönemlerinin tamamı işaretlenmiştir; 31 Ocak, 14 Şubat, 8 Mayıs, 26 Eylül ve 9 Ekim telafi çalışma günleridir, tatil değildir.", "فرنسا: تشمل القائمة أيضاً بعض العطلات الإقليمية وفي أقاليم ما وراء البحار. الصين القارية: تم تمييز فترات العطلات الرسمية كاملة؛ 31 يناير و14 فبراير و8 مايو و26 سبتمبر و9 أكتوبر أيام عمل تعويضية وليست عطلات.", "צרפת: נכללים גם חגים אזוריים ומעבר לים שנבחרו. סין היבשתית: מסומנות תקופות החופשה הרשמיות במלואן; 31 בינואר, 14 בפברואר, 8 במאי, 26 בספטמבר ו־9 באוקטובר הם ימי עבודה חלופיים, לא חגים.", "Frankreich: ausgewählte regionale und überseeische Feiertage sind enthalten. Festlandchina: die vollständigen amtlichen Ferienzeiträume sind markiert; 31. Januar, 14. Februar, 8. Mai, 26. September und 9. Oktober sind Nachholarbeitstage, keine Feiertage.", "France : certains jours fériés régionaux et ultramarins sont inclus. Chine continentale : les périodes officielles de congés sont indiquées en totalité ; les 31 janvier, 14 février, 8 mai, 26 septembre et 9 octobre sont des jours travaillés de compensation, non fériés.", "フランス：一部の地域・海外領土の祝日も掲載しています。中国本土：公式の連休期間全体を表示しています。1月31日、2月14日、5月8日、9月26日、10月9日は振替出勤日で、休日ではありません。", "法国：包含部分地区及海外领地的节假日。中国大陆：标出完整的官方放假安排；1月31日、2月14日、5月8日、9月26日和10月9日为调休上班日，不是节假日。"],locale);
+ return localized(["Francja: uwzględniono także wskazane święta regionalne i zamorskie. Chiny kontynentalne: zaznaczono pełne oficjalne okresy wolne; 31.01, 14.02, 08.05, 26.09 i 09.10 są dniami odpracowania, nie świętami.", "France: selected regional and overseas holidays are included. Mainland China: full official holiday periods are marked; 31 Jan, 14 Feb, 8 May, 26 Sep and 9 Oct are make-up working days, not holidays.", "Франция: включены также отдельные региональные и заморские праздники. Материковый Китай: отмечены официальные периоды отдыха; 31 января, 14 февраля, 8 мая, 26 сентября и 9 октября — рабочие дни взамен выходных, не праздники.", "Франція: включено також окремі регіональні та заморські свята. Материковий Китай: позначено повні офіційні періоди відпочинку; 31 січня, 14 лютого, 8 травня, 26 вересня та 9 жовтня — відпрацювання, не свята.", "საფრანგეთი: შეტანილია შერჩეული რეგიონული და ზღვისიქითა ტერიტორიების დღესასწაულებიც. კონტინენტური ჩინეთი: მონიშნულია ოფიციალური დასვენების სრული პერიოდები; 31 იანვარი, 14 თებერვალი, 8 მაისი, 26 სექტემბერი და 9 ოქტომბერი სამუშაო დღეებია და არა დღესასწაულები.", "Francia: se incluyen determinados festivos regionales y de ultramar. China continental: se marcan los periodos festivos oficiales completos; el 31 de enero, 14 de febrero, 8 de mayo, 26 de septiembre y 9 de octubre son días laborables compensatorios, no festivos.", "Fransa: belirli bölgesel ve denizaşırı tatiller de dahildir. Çin ana karası: resmî tatil dönemlerinin tamamı işaretlenmiştir; 31 Ocak, 14 Şubat, 8 Mayıs, 26 Eylül ve 9 Ekim telafi çalışma günleridir, tatil değildir.", "فرنسا: تشمل القائمة أيضاً بعض العطلات الإقليمية وفي أقاليم ما وراء البحار. الصين القارية: تم تمييز فترات العطلات الرسمية كاملة؛ 31 يناير و14 فبراير و8 مايو و26 سبتمبر و9 أكتوبر أيام عمل تعويضية وليست عطلات.", "צרפת: נכללים גם חגים אזוריים ומעבר לים שנבחרו. סין היבשתית: מסומנות תקופות החופשה הרשמיות במלואן; 31 בינואר, 14 בפברואר, 8 במאי, 26 בספטמבר ו־9 באוקטובר הם ימי עבודה חלופיים, לא חגים.", "Frankreich: ausgewählte regionale und überseeische Feiertage sind enthalten. Festlandchina: die vollständigen amtlichen Ferienzeiträume sind markiert; 31. Januar, 14. Februar, 8. Mai, 26. September und 9. Oktober sind Nachholarbeitstage, keine Feiertage.", "France : certains jours fériés régionaux et ultramarins sont inclus. Chine continentale : les périodes officielles de congés sont indiquées en totalité ; les 31 janvier, 14 février, 8 mai, 26 septembre et 9 octobre sont des jours travaillés de compensation, non fériés.", "フランス：一部の地域・海外領土の祝日も掲載しています。中国本土：公式の連休期間全体を表示しています。1月31日、2月14日、5月8日、9月26日、10月9日は振替出勤日で、休日ではありません。", "法国：包含部分地区及海外领地的节假日。中国大陆：标出完整的官方放假安排；1月31日、2月14日、5月8日、9月26日和10月9日为调休上班日，不是节假日。", "Frankrike: utvalgte regionale og oversjøiske helligdager er også inkludert. Fastlands-Kina: de fullstendige offisielle ferieperiodene er markert; 31.01, 14.02, 08.05, 26.09 og 09.10 er erstatningsarbeidsdager og markeres ikke som helligdager."],locale);
 }
 export function countryForHoliday(h:Holiday):HolidayCountry {return h.country==="GE-admin"?"GE":h.country;}
 const kinds = {
- regional:["regionalne","regional","региональный","регіональний","რეგიონული","regional","bölgesel","إقليمي","אזורי","regional", "régional", "地域限定", "地区性"],
- observed:["dzień zastępczy","substitute day","перенос","перенесений вихідний","სანაცვლო დასვენების დღე","festivo sustitutorio","telafi tatili","يوم بديل","יום חלופי","Ersatzfeiertag", "jour de remplacement", "振替休日", "补假"],
- "half-day":["pół dnia","half day","полдня","пів дня","ნახევარი დღე","medio día","yarım gün","نصف يوم","חצי יום","halber Tag", "demi-journée", "半日", "半天"],
- indicative:["orientacyjnie","estimated","ориентировочно","орієнтовно","საორიენტაციო","estimado","tahmini","تقديري","משוער","voraussichtlich", "estimé", "推定", "预估"],
- observance:["obchody","observance","памятная дата","пам'ятна дата","აღნიშვნა","conmemoración","anma","إحياء ذكرى","ציון מועד","Gedenktag", "commémoration", "記念日", "纪念日"],
+ regional:["regionalne","regional","региональный","регіональний","რეგიონული","regional","bölgesel","إقليمي","אזורי","regional", "régional", "地域限定", "地区性", "regional"],
+ observed:["dzień zastępczy","substitute day","перенос","перенесений вихідний","სანაცვლო დასვენების დღე","festivo sustitutorio","telafi tatili","يوم بديل","יום חלופי","Ersatzfeiertag", "jour de remplacement", "振替休日", "补假", "erstatningsfridag"],
+ "half-day":["pół dnia","half day","полдня","пів дня","ნახევარი დღე","medio día","yarım gün","نصف يوم","חצי יום","halber Tag", "demi-journée", "半日", "半天", "halv dag"],
+ indicative:["orientacyjnie","estimated","ориентировочно","орієнтовно","საორიენტაციო","estimado","tahmini","تقديري","משוער","voraussichtlich", "estimé", "推定", "预估", "veiledende"],
+ observance:["obchody","observance","памятная дата","пам'ятна дата","აღნიშვნა","conmemoración","anma","إحياء ذكرى","ציון מועד","Gedenktag", "commémoration", "記念日", "纪念日", "merkedag"],
 } as const;
 export function holidayName(h:Holiday,locale:Locale) {
  const name=locale==="pl"?h.pl:locale==="en"?h.en:translatedHolidayName(h.en,locale);
@@ -204,6 +205,22 @@ export function additionalHolidays2027():Record<string,Holiday[]> {
  ["06-09","Święto Smoczych Łodzi","Dragon Boat Festival","端午节"],
  ["09-15","Święto Środka Jesieni","Mid-Autumn Festival","中秋节"],
  ["10-01 10-02 10-03 10-04 10-05 10-06 10-07","Święto Narodowe Chin","National Day of China","国庆节"],
+ ]);
+ // Norway: Helligdagsfredloven §2 + 1/17 May statutory holidays; ordinary Sundays
+ // already marked as weekends. 17 May 2027 coincides with Whit Monday — show both.
+ rows("NO",[
+ ["01-01","Nowy Rok","New Year's Day","Første nyttårsdag"],
+ ["03-25","Wielki Czwartek","Maundy Thursday","Skjærtorsdag"],
+ ["03-26","Wielki Piątek","Good Friday","Langfredag"],
+ ["03-28","Wielkanoc","Easter Sunday","Første påskedag"],
+ ["03-29","Poniedziałek Wielkanocny","Easter Monday","Andre påskedag"],
+ ["05-01","Święto Pracy","Labour Day","Arbeidernes dag"],
+ ["05-06","Wniebowstąpienie Pańskie","Ascension Day","Kristi himmelfartsdag"],
+ ["05-16","Zielone Świątki","Whit Sunday","Første pinsedag"],
+ ["05-17","Dzień Konstytucji","Constitution Day","Grunnlovsdagen"],
+ ["05-17","Poniedziałek Zielonoświątkowy","Whit Monday","Andre pinsedag"],
+ ["12-25","Boże Narodzenie","Christmas Day","Første juledag"],
+ ["12-26","Drugi dzień Bożego Narodzenia","Second Day of Christmas","Andre juledag"],
  ]);
  return result;
 }

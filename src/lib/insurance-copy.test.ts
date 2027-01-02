@@ -4,7 +4,7 @@ import { locales } from "./languages";
 import { getInternationalInfo } from "./international-info";
 
 describe("ubezpieczenia i odnośniki międzynarodowe", () => {
-  it("ma komplet lokalnych tekstów bez pustych wpisów we wszystkich 13 językach", () => {
+  it("ma komplet lokalnych tekstów bez pustych wpisów we wszystkich 14 językach", () => {
     for (const [key, translations] of Object.entries(insuranceCopy)) {
       expect(translations).toHaveLength(locales.length);
       expect(translations.every(value => value.trim().length > 0), key).toBe(true);

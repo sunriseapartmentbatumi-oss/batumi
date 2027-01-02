@@ -17,11 +17,12 @@ const strings: Record<Locale, readonly string[]> = {
  fr: ["Bureau de change", "Consultez les cours de référence officiels du lari géorgien et planifiez vos dépenses.", "Convertir", "Cours en vigueur le", "Chargement des cours…", "Cours temporairement indisponibles — réessayez.", "Actualiser les cours", "Banque nationale de Géorgie (NBG)", "Cours de référence, non une offre d’achat ou de vente. Les bureaux de change peuvent appliquer d’autres cours et des commissions.", "Convertisseur de devises", "Montant", "De", "Vers", "Inverser les devises", "Valeur estimée", "Changer de l’argent à Batoumi", "Selon l’hôte, de nombreux bureaux de change se trouvent près de l’appartement. Comparez les cours d’achat et de vente ainsi que les commissions.", "Munissez-vous de votre passeport original ou d’une autre pièce d’identité acceptée par le bureau de change ; elle peut être demandée, notamment pour les montants importants.", "Utilisez des bureaux de change enregistrés et demandez un reçu.", "Avertissement de la NBG", "Illustration générée par IA", "Saisissez un montant valide."],
  ja: ["両替", "ジョージア・ラリの公式参考為替レートを確認し、予算を計画しましょう。", "換算", "適用日", "為替レートを読み込み中…", "為替レートは一時的に利用できません。再試行してください。", "為替レートを更新", "ジョージア国立銀行（NBG）", "参考レートであり、売買の提示価格ではありません。両替所のレートや手数料は異なる場合があります。", "通貨換算ツール", "金額", "換算元", "換算先", "通貨を入れ替える", "概算額", "バトゥミでの両替", "ホストによると、アパートメント周辺には両替所が多数あります。売買レートと手数料を比較しましょう。", "パスポート原本または両替所が受け付ける身分証明書を持参してください。特に高額の両替では提示を求められる場合があります。", "登録済みの両替所を利用し、領収書を受け取ってください。", "NBGの注意喚起", "AI生成イラスト", "有効な金額を入力してください。"],
  zh: ["货币兑换", "查询格鲁吉亚拉里的官方参考汇率，规划您的开支。", "换算", "汇率生效日期", "正在加载汇率…", "汇率暂不可用，请重试。", "刷新汇率", "格鲁吉亚国家银行（NBG）", "仅为参考汇率，并非买卖报价。兑换点可能采用不同汇率及手续费。", "货币换算器", "金额", "从", "到", "交换货币", "估算金额", "在巴统兑换货币", "据房东介绍，公寓附近有许多兑换点。请比较多家买卖汇率及手续费。", "请携带护照原件或兑换点接受的其他身份证明；尤其是大额兑换时可能需要出示。", "请选择注册的兑换点，并索取收据。", "NBG 提醒", "AI 生成插图", "请输入有效金额。"],
+  nb: ["Valutaveksling", "Se de offisielle referansekursene for georgisk lari og planlegg utgiftene dine.", "Regn om", "Kurs gjeldende fra", "Laster valutakurser …", "Valutakurser er midlertidig utilgjengelige – prøv igjen.", "Oppdater kursene", "Georgias nasjonalbank (NBG)", "Referansekurser, ikke kjøps- eller salgstilbud. Vekslingskontorer kan bruke andre kurser og gebyrer.", "Valutakalkulator", "Beløp", "Fra", "Til", "Bytt valutaene", "Anslått verdi", "Veksle penger i Batumi", "Ifølge vertskapet finnes det mange vekslingskontorer nær leiligheten. Sammenlign kjøps- og salgskurser samt gebyrer.", "Ta med originalt pass eller annet identitetsbevis som vekslingskontoret godtar; det kan kreves, særlig ved større beløp.", "Bruk registrerte vekslingskontorer og be om kvittering.", "Advarsel fra NBG", "KI-generert illustrasjon", "Oppgi et gyldig beløp."],
 };
 export function getExchangeUi(locale: Locale): Copy {
  return Object.fromEntries(keys.map((key,i)=>[key,strings[locale][i]])) as Copy;
 }
-export const preferredCurrency: Record<Locale,ConversionCode> = {pl:"PLN",en:"GBP",ru:"RUB",uk:"UAH",ka:"USD",es:"EUR",tr:"TRY",ar:"AED",he:"ILS",de:"EUR",fr:"EUR",ja:"JPY",zh:"CNY"};
+export const preferredCurrency: Record<Locale,ConversionCode> = {pl:"PLN",en:"GBP",ru:"RUB",uk:"UAH",ka:"USD",es:"EUR",tr:"TRY",ar:"AED",he:"ILS",de:"EUR",fr:"EUR",ja:"JPY",zh:"CNY",nb:"NOK"};
 
 // Opis ilustracji, nie zdjęcie konkretnego kantoru ani rzeczywistych kursów.
 export const exchangeImageAlt: Record<Locale, string> = {
@@ -38,4 +39,5 @@ export const exchangeImageAlt: Record<Locale, string> = {
   fr: "Illustration de billets et de pièces sur une table avec Batoumi en arrière-plan",
   ja: "テーブル上の紙幣と硬貨、背景にバトゥミの街並みを描いたイラスト",
   zh: "桌面上的纸币和硬币、背景为巴统城市天际线的插图",
+  nb: "Illustrasjon av sedler og mynter på et bord med Batumis bysilhuett i bakgrunnen",
 };

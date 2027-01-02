@@ -33,7 +33,7 @@ function compareLocalized(base: unknown, localized: unknown, path = ""): void {
   }
 }
 
-describe("pełna treść dziesięciu dodatkowych języków", () => {
+describe("pełna treść jedenastu dodatkowych języków", () => {
   for (const locale of extraLocales) {
     it(`${locale}: pełne sekcje, brak angielskiej kopii i zachowane dane źródłowe`, () => {
       const c = getExtraContent(locale);

@@ -13,6 +13,7 @@ import { de } from "./content-extra-de";
 import { fr } from "./content-extra-fr";
 import { ja } from "./content-extra-ja";
 import { zh } from "./content-extra-zh";
+import { nb } from "./content-extra-nb";
 
 type Pair = readonly [string, string];
 type Triple = readonly [string, string, string];
@@ -40,7 +41,7 @@ export type ContentCopy = {
   tour: string;
 };
 
-const copy: Record<ExtraLocale, ContentCopy> = { uk, ka, es, tr, ar, he, de, fr, ja, zh };
+const copy: Record<ExtraLocale, ContentCopy> = { uk, ka, es, tr, ar, he, de, fr, ja, zh, nb };
 
 export function getExtraContent(locale: ExtraLocale): Content {
   const c = copy[locale];

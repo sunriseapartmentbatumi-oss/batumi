@@ -81,6 +81,7 @@ export function ruleMessage(e: StayRuleError, locale: PublicLocale = "pl"): stri
       fr: `Séjour minimum : ${n} ${n === 1 ? "nuit" : "nuits"}`,
       ja: `最低宿泊日数は${n}泊です`,
       zh: `最少入住${n}晚`,
+      nb: `Minste opphold: ${n} ${n === 1 ? "natt" : "netter"}`,
       de: `Mindestaufenthalt: ${n} ${n === 1 ? "Nacht" : "Nächte"}`,
     };
     return min[locale];
@@ -99,6 +100,7 @@ export function ruleMessage(e: StayRuleError, locale: PublicLocale = "pl"): stri
     fr: `Nous acceptons les réservations pour la saison du ${a} au ${b}`,
     ja: `予約受付期間は${a}から${b}までです`,
     zh: `预订开放季为${a}至${b}`,
+    nb: `Vi tar imot bestillinger for sesongen fra ${a} til ${b}`,
     de: `Wir nehmen Buchungen in der Saison vom ${a} bis zum ${b} an`,
   };
   return season[locale];
