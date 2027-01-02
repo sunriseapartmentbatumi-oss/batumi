@@ -1013,3 +1013,8 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
   .hero-caption { right: 15%; border-top-right-radius: 16px; }
 }
 .now-meal { background-position: right bottom; }
+
+/* Long localized attractions titles must wrap on narrow screens. */
+@media (max-width: 560px) {
+  #atrakcje-h { overflow-wrap: anywhere; }
+}
