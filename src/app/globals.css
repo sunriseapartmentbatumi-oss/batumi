@@ -791,10 +791,10 @@ body:has(.globe-tour-dialog[open]) { overflow: hidden; }
 }
 
 /* Duży kalendarz pobytu – fotograficzne tło sezonu i czytelna siatka. */
-.stay-calendar { --season-photo: url('/sunrise-media/calendar/winter.webp'); background: linear-gradient(135deg, rgba(17,35,48,.65), rgba(17,35,48,.24)), var(--season-photo) center / cover; border-radius: 22px; color: #fff; padding: clamp(.85rem, 2.4vw, 2rem); box-shadow: 0 15px 40px #182b3a26; }
-.stay-season-spring { --season-photo: url('/sunrise-media/calendar/spring.webp'); }
-.stay-season-summer { --season-photo: url('/sunrise-media/calendar/summer.webp'); }
-.stay-season-autumn { --season-photo: url('/sunrise-media/calendar/autumn.webp'); }
+.stay-calendar { --season-photo: url('/sunrise-media/calendar/winter.webp?v=20270102-50'); background: linear-gradient(135deg, rgba(17,35,48,.65), rgba(17,35,48,.24)), var(--season-photo) center / cover; border-radius: 22px; color: #fff; padding: clamp(.85rem, 2.4vw, 2rem); box-shadow: 0 15px 40px #182b3a26; }
+.stay-season-spring { --season-photo: url('/sunrise-media/calendar/spring.webp?v=20270102-50'); }
+.stay-season-summer { --season-photo: url('/sunrise-media/calendar/summer.webp?v=20270102-50'); }
+.stay-season-autumn { --season-photo: url('/sunrise-media/calendar/autumn.webp?v=20270102-50'); }
 .stay-cal-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1.2rem; margin-bottom:1.2rem; }
 .stay-season-label { display:block; font-size:.9rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; text-shadow:0 1px 5px #000; margin-bottom:.25rem; }
 .stay-month-controls { display:flex; align-items:center; gap:clamp(.65rem,2vw,1.4rem); }
@@ -1013,3 +1013,8 @@ main section[id], main article[id] { scroll-margin-top: calc(var(--site-nav-heig
   .hero-caption { right: 15%; border-top-right-radius: 16px; }
 }
 .now-meal { background-position: right bottom; }
+
+/* Long localized attractions titles must wrap on narrow screens. */
+@media (max-width: 560px) {
+  #atrakcje-h { overflow-wrap: anywhere; }
+}

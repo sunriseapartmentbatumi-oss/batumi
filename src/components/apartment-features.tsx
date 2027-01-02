@@ -30,16 +30,16 @@ export function ApartmentFeatures({ locale }: { locale: Locale }) {
   return (
     <>
       <div className={styles.grid}>
-        <FeatureCard id="przestrzen" title={c.space.title} image="/apartment-logo/przestrzen.webp" watermarked
+        <FeatureCard id="przestrzen" title={c.space.title} image="/apartment-logo/przestrzen.webp?v=20270102-50" watermarked
           alt={tileText(locale, "spaceAlt")}>
           {c.space.paragraphs.map((p) => <p key={p}>{p}</p>)}
         </FeatureCard>
-        <FeatureCard id="wyposazenie" title={c.equipment.title} image="/apartment-logo/wyposazenie.webp" watermarked
+        <FeatureCard id="wyposazenie" title={c.equipment.title} image="/apartment-logo/wyposazenie.webp?v=20270102-50" watermarked
           alt={tileText(locale, "equipmentAlt")}>
           <ul>{c.equipment.items.map((i) => <li key={i}>{i}</li>)}</ul>
           <p>{c.equipment.note}</p>
         </FeatureCard>
-        <FeatureCard id="w-cenie" title={c.included.title} image="/sunrise-media/apartment/w-cenie.webp" watermarked
+        <FeatureCard id="w-cenie" title={c.included.title} image="/sunrise-media/apartment/w-cenie.webp?v=20270102-50" watermarked
           alt={tileText(locale, "includedAlt")}>
           {c.included.paragraphs.map((p) => <p key={p}>{p}</p>)}
           <section className={styles.benefits} aria-labelledby="guest-benefits-heading">
@@ -48,7 +48,7 @@ export function ApartmentFeatures({ locale }: { locale: Locale }) {
             <p className={styles.benefitNote}>{c.guestBenefits.note}</p>
           </section>
         </FeatureCard>
-        <FeatureCard id="faq" title={c.faq.title} image="/sunrise-media/apartment/faq.webp" watermarked
+        <FeatureCard id="faq" title={c.faq.title} image="/sunrise-media/apartment/faq.webp?v=20270102-50" watermarked
           alt={tileText(locale, "faqAlt")}>
           <div className={styles.faq}>
             {c.faq.items.map(({ question, answer }) => (
@@ -72,11 +72,11 @@ export function StayRules({ locale }: { locale: Locale }) {
   return (
     <>
       <div className={styles.grid}>
-        <FeatureCard id="dzieci-zwierzeta" title={family.title} image="/sunrise-media/apartment/zasady-rodzina.webp" watermarked
+        <FeatureCard id="dzieci-zwierzeta" title={family.title} image="/sunrise-media/apartment/zasady-rodzina.webp?v=20270102-50" watermarked
           alt={tileText(locale, "familyAlt")}>
           {family.paragraphs.map((p) => <p key={p}>{p}</p>)}
         </FeatureCard>
-        <FeatureCard id="przyjazd-wyjazd" title={arrival.title} image="/sunrise-media/apartment/przyjazd-wyjazd.webp" watermarked
+        <FeatureCard id="przyjazd-wyjazd" title={arrival.title} image="/sunrise-media/apartment/przyjazd-wyjazd.webp?v=20270102-50" watermarked
           alt={tileText(locale, "arrivalAlt")}>
           {arrival.paragraphs.map((p) => <p key={p}>{p}</p>)}
         </FeatureCard>
@@ -92,11 +92,11 @@ export function TravelDirections({ locale }: { locale: Locale }) {
   return (
     <>
       <div className={styles.grid}>
-        <FeatureCard id="przez-kutaisi" title={kutaisi.title} image="/sunrise-media/travel/kutaisi.webp" imageHeight={853} watermarked
+        <FeatureCard id="przez-kutaisi" title={kutaisi.title} image="/sunrise-media/travel/kutaisi.webp?v=20270102-50" imageHeight={853} watermarked
           alt={tileText(locale, "kutaisiAlt")}>
           {kutaisi.paragraphs.map((p) => <p key={p}>{p}</p>)}
         </FeatureCard>
-        <FeatureCard id="przez-stambul" title={istanbul.title} image="/sunrise-media/travel/istanbul.webp" imageHeight={853} watermarked
+        <FeatureCard id="przez-stambul" title={istanbul.title} image="/sunrise-media/travel/istanbul.webp?v=20270102-50" imageHeight={853} watermarked
           alt={tileText(locale, "istanbulAlt")}>
           {istanbul.paragraphs.map((p) => <p key={p}>{p}</p>)}
         </FeatureCard>

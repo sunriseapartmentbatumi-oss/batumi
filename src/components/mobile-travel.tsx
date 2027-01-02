@@ -25,7 +25,7 @@ export function MobileTravel({ locale }: { locale: Locale }) {
         <article className={styles.card}>
           <div className={styles.setupHeading}><h4>{t.setup}</h4><strong className={styles.esimPrice}>{money(magtiESimPrice)}</strong></div>
           <figure className={styles.travelArt}>
-            <Image src="/sunrise-media/travel/esim-magti.webp" alt={art.alt} width={1279} height={720}
+            <Image src="/sunrise-media/travel/esim-magti.webp?v=20270102-50" alt={art.alt} width={1279} height={720}
               sizes="(max-width: 850px) 100vw, (max-width: 1200px) 50vw, 550px" className={styles.travelImage} unoptimized loading="lazy" />
             <figcaption>{art.caption}</figcaption>
           </figure>

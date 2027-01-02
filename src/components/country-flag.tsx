@@ -10,6 +10,10 @@ export function CountryFlag({ country }: { country: string | null }) {
     c==="CH" ? <><rect width="24" height="16" fill="#da291c"/><path d="M10.5 3.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="#fff"/></> :
     c==="PL" ? <><rect width="24" height="16" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></> :
     c==="GE" ? <><rect width="24" height="16" fill="#fff"/><path stroke="#d40000" strokeWidth="3" d="M12 0v16M0 8h24"/>{crosses.map(([x,y])=><path key={x+":"+y} stroke="#d40000" strokeWidth="1.25" d={`M${x-1.6} ${y}h3.2M${x} ${y-1.6}v3.2`}/>)}</> :
+    c==="NO" ? <><rect width="24" height="16" fill="#ba0c2f"/><path d="M7.5 0v16M0 8h24" stroke="white" strokeWidth="4"/><path d="M7.5 0v16M0 8h24" stroke="#00205b" strokeWidth="2"/></> :
+    c==="FR" ? <><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="white"/><rect x="16" width="8" height="16" fill="#ef4135"/></> :
+    c==="JP" ? <><rect width="24" height="16" fill="white"/><circle cx="12" cy="8" r="4.8" fill="#bc002d"/></> :
+    c==="CN" ? <><rect width="24" height="16" fill="#de2910"/><text x="2" y="6.8" fontSize="7" fill="#ffde00">★</text>{[[8.2,2],[10,4],[10,6.6],[8.2,8.5]].map(([x,y])=><text key={x+":"+y} x={x} y={y+1} fontSize="2.7" fill="#ffde00">★</text>)}</> :
     c==="DE" ? <><rect width="24" height="16" fill="#ffce00"/><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/></> :
     c==="RU" ? <><rect width="24" height="16" fill="white"/><rect y="5.33" width="24" height="5.34" fill="#0039a6"/><rect y="10.67" width="24" height="5.33" fill="#d52b1e"/></> :
     c==="GB" ? <><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" strokeWidth="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" strokeWidth="1.2"/><path d="M12 0v16M0 8h24" stroke="white" strokeWidth="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" strokeWidth="3"/></> :

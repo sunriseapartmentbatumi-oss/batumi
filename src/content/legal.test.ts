@@ -21,7 +21,7 @@ describe("legal drafts", () => {
     }
   }
 
-  it("retencja i potwierdzony administrator w 10 językach", () => {
+  it("retencja i potwierdzony administrator w 14 językach", () => {
     for (const locale of locales) {
       const privacy = LEGAL[locale].privacy;
       expect(privacy.sections[0].paragraphs[0]).toContain(PRIVACY_CONTROLLER);
@@ -29,7 +29,7 @@ describe("legal drafts", () => {
       expect(reviewPrivacy[locale].retention).toMatch(/30/);
       expect(reviewPrivacy[locale].retention).toMatch(/24/);
     }
-    expect(new Set(locales.map(l => reviewPrivacy[l].retention)).size).toBe(10);
+    expect(new Set(locales.map(l => reviewPrivacy[l].retention)).size).toBe(locales.length);
   });
 
   it("wersja zgód jest jawna i nie jest placeholderem", () => {

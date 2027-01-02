@@ -85,7 +85,7 @@ export function Gallery({ locale }: { locale: Locale }) {
           <button type="button" ref={zoom} className="gallery-main-photo" aria-label={ui.zoom(active + 1, n, current.alt)} onClick={() => {
             if (Date.now() >= swipeUntil.current) setExpanded(true);
           }}>
-            <Image key={current.file} src={`/galeria-logo/${current.file}`} alt={current.alt} width={current.width} height={current.height} sizes="(min-width: 1240px) 1160px, calc(100vw - 40px)" />
+            <Image key={current.file} src={`/galeria-logo/${current.file}?v=20270102-50`} alt={current.alt} width={current.width} height={current.height} sizes="(min-width: 1240px) 1160px, calc(100vw - 40px)" />
             <span className="gallery-enlarge" aria-hidden="true">⤢ <span>{tileText(locale, "enlarge")}</span></span>
           </button>
           {n > 1 && <>
@@ -107,7 +107,7 @@ export function Gallery({ locale }: { locale: Locale }) {
               <button type="button" className="gallery-frame" aria-pressed={index === active}
                 aria-label={galleryPhotoPrompt(locale, index + 1, n, p.alt)}
                 onClick={() => setActive(index)}>
-                <Image src={`/galeria-logo/${p.file}`} alt="" width={p.width} height={p.height} sizes="(max-width: 600px) 100px, 140px" loading="lazy" />
+                <Image src={`/galeria-logo/${p.file}?v=20270102-50`} alt="" width={p.width} height={p.height} sizes="(max-width: 600px) 100px, 140px" loading="lazy" />
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               </button>
             </li>
@@ -122,7 +122,7 @@ export function Gallery({ locale }: { locale: Locale }) {
           <button ref={closeButton} type="button" className="lb-btn lb-close" onClick={close} aria-label={ui.close}>×</button>
           <button type="button" className="lb-btn lb-prev" onClick={() => go(-1)} aria-label={ui.prev}>‹</button>
           <figure>
-            <Image key={current.file} src={`/galeria-logo/${current.file}`} alt={current.alt} width={current.width} height={current.height} sizes="100vw" />
+            <Image key={current.file} src={`/galeria-logo/${current.file}?v=20270102-50`} alt={current.alt} width={current.width} height={current.height} sizes="100vw" />
             <figcaption aria-live="polite">{active + 1} / {n} · {current.alt}</figcaption>
           </figure>
           <button type="button" className="lb-btn lb-next" onClick={() => go(1)} aria-label={ui.next}>›</button>

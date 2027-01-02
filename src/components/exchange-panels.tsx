@@ -49,7 +49,7 @@ export function ExchangePanels({locale}:{locale:Locale}) {
   <div className={styles.panel}>
    <div className={styles.hero}>
     <div className={styles.heroCopy}><h2 id="exchange-heading">{t.title}</h2><p>{t.intro}</p><div className={styles.base}><CountryFlag country="GE"/><b dir="ltr">{unit} GEL</b><span>₾</span></div></div>
-    <figure className={styles.image}><Image src="/sunrise-media/exchange/batumi-kantor.webp" alt={exchangeImageAlt[locale]} width={1200} height={800} sizes="(max-width: 720px) 100vw, 45vw"/><figcaption>{t.illustration}</figcaption></figure>
+    <figure className={styles.image}><Image src="/sunrise-media/exchange/batumi-kantor.webp?v=20270102-50" alt={exchangeImageAlt[locale]} width={1200} height={800} sizes="(max-width: 720px) 100vw, 45vw"/><figcaption>{t.illustration}</figcaption></figure>
    </div>
    <div className={styles.content}>
     <div className={styles.controls}>

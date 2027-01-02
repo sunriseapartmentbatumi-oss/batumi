@@ -11,7 +11,7 @@ export function GuideView({ locale }: { locale: Locale }) {
   return (
     <main className="guide-page">
       <header className="hero hero-photo">
-        <Image className="hero-photo-img" src={`/sunrise-media/batumi-ai/${bg.file}`} alt="" aria-hidden="true" fill sizes="100vw" priority />
+        <Image className="hero-photo-img" src={`/sunrise-media/batumi-ai/${bg.file}?v=20270102-50`} alt="" aria-hidden="true" fill sizes="100vw" priority />
         <div className="wrap">
           <h1>{g.title}</h1>
           <p className="lead">{g.intro}</p>

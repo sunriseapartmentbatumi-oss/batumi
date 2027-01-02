@@ -74,7 +74,7 @@ export function createRateLimiter(max: number, windowMs: number) {
   };
 }
 
-const holdTimeSuffix: Record<PublicLocale,string> = { pl:" (czas Batumi)",en:" (Batumi time)",ru:" (время Батуми)",uk:" (час Батумі)",ka:" (ბათუმის დროით)",es:" (hora de Batumi)",tr:" (Batum saati)",ar:" (بتوقيت باتومي)",he:" (לפי שעון באטומי)",de:" (Ortszeit Batumi)" };
+const holdTimeSuffix: Record<PublicLocale,string> = { pl:" (czas Batumi)",en:" (Batumi time)",ru:" (время Батуми)",uk:" (час Батумі)",ka:" (ბათუმის დროით)",es:" (hora de Batumi)",tr:" (Batum saati)",ar:" (بتوقيت باتومي)",he:" (לפי שעון באטומי)",de:" (Ortszeit Batumi)",fr:" (heure de Batoumi)",ja:"（バトゥミ現地時間）",zh:"（巴统当地时间）",nb:" (lokal tid i Batumi)" };
 
 export function formatHold(iso: string, locale: PublicLocale = "pl"): string {
   return (

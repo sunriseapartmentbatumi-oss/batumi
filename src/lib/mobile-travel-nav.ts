@@ -13,4 +13,8 @@ export const mobileTravelNav: Record<Locale, string> = {
   ar: "إنترنت الهاتف",
   he: "אינטרנט סלולרי",
   de: "Mobiles Internet",
+  fr: "Internet mobile",
+  ja: "モバイルインターネット",
+  zh: "移动网络",
+  nb: "Mobilt internett",
 };

@@ -9,10 +9,14 @@ export const languageInfo = {
   ar: { name: "العربية", country: null, intl: "ar", dir: "rtl" },
   de: { name: "Deutsch", country: "DE", intl: "de-DE", dir: "ltr" },
   he: { name: "עברית", country: "IL", intl: "he-IL", dir: "rtl" },
+  fr: { name: "Français", country: "FR", intl: "fr-FR", dir: "ltr" },
+  ja: { name: "日本語", country: "JP", intl: "ja-JP", dir: "ltr" },
+  zh: { name: "简体中文", country: "CN", intl: "zh-CN", dir: "ltr" },
+  nb: { name: "Norsk (bokmål)", country: "NO", intl: "nb-NO", dir: "ltr" },
 } as const;
 export type Locale = keyof typeof languageInfo;
 export const locales = Object.keys(languageInfo) as Locale[];
-export const extraLocales = ["uk", "ka", "es", "tr", "ar", "he", "de"] as const;
+export const extraLocales = ["uk", "ka", "es", "tr", "ar", "he", "de", "fr", "ja", "zh", "nb"] as const;
 export type ExtraLocale = (typeof extraLocales)[number];
 export type FullLocale = "pl" | "en" | "ru";
 export const isExtraLocale = (v: unknown): v is ExtraLocale => typeof v === "string" && (extraLocales as readonly string[]).includes(v);

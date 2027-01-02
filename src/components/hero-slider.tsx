@@ -70,13 +70,13 @@ export function HeroSlider({ children, locale }: { children: ReactNode; locale: 
             {p.portrait && (
               <source
                 media="(max-width: 560px), (max-aspect-ratio: 9/10)"
-                srcSet={`/sunrise-media/batumi-ai/${p.portrait}`}
+                srcSet={`/sunrise-media/batumi-ai/${p.portrait}?v=20270102-50`}
                 width={941}
                 height={1672}
               />
             )}
             <Image
-              src={`/sunrise-media/batumi-ai/${p.file}`}
+              src={`/sunrise-media/batumi-ai/${p.file}?v=20270102-50`}
               alt={idx === i ? p.alt : ""}
               aria-hidden={idx !== i}
               width={p.width}

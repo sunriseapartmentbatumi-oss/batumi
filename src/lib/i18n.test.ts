@@ -47,7 +47,7 @@ describe("i18n", () => {
       expect(getContent(locale).guestBenefits.items[0].title).toContain("10%");
     }
   });
-  it("obsługuje dziesięć języków i zachowuje daty oraz kotwice nowych języków", () => {
+  it("obsługuje czternaście języków i zachowuje daty oraz kotwice nowych języków", () => {
     for(const l of extraLocales) {
       expect(routePath("home",l)).toBe("/"+l);
       expect(switchLocation("/en/guide",l)).toBe("/"+l+"/guide");
@@ -57,7 +57,9 @@ describe("i18n", () => {
       expect(getContent(l).hero.text).not.toBe(getContent("en").hero.text);
     }
     expect(getUi("de").nav.cta).toBe("Verfügbarkeit anfragen");
-    expect(extraLocales).toContain("de");
+    expect(extraLocales).toHaveLength(11);
+    expect(extraLocales).toEqual(expect.arrayContaining(["fr", "ja", "zh", "nb"]));
+    expect(extraLocales.map(l=>languageInfo[l].intl)).toEqual(expect.arrayContaining(["fr-FR", "ja-JP", "zh-CN", "nb-NO"]));
     expect(languageInfo.ar.dir).toBe("rtl");expect(languageInfo.he.dir).toBe("rtl");
   });
   it("każda nowa wersja ma komplet treści i UI zamiast angielskiego fallbacku", () => {

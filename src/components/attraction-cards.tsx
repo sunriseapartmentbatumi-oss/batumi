@@ -12,7 +12,7 @@ export function AttractionCards({ locale, headingLevel = 3 }: { locale: Locale; 
       <div className={styles.grid}>
         {guide.items.map((item) => (
           <article className={styles.card} key={item.id} id={`atrakcja-${item.id}`} aria-labelledby={`atrakcja-${item.id}-h`}>
-            <Image src={`/sunrise-media/attractions/${item.image}`} alt={item.alt} width={960} height={640} sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 400px" className={styles.image} unoptimized loading="lazy" />
+            <Image src={`/sunrise-media/attractions/${item.image}?v=20270102-50`} alt={item.alt} width={960} height={640} sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 400px" className={styles.image} unoptimized loading="lazy" />
             <div className={styles.body}>
               <Heading id={`atrakcja-${item.id}-h`}>{item.title}</Heading>
               <p>{item.text}</p>
