@@ -57,7 +57,7 @@ export const nb: ContentCopy = {
     ],
   },
   directions: [
-    ["Via Kutaisi",
+    ["Reise via Kutaisi",
       "Sammenlign flyreiser til Kutaisi når du planlegger turen. Vertskapet bruker blant annet eSky; sammenlign også sluttprisen hos flyselskapet, inkludert bagasje og billettvilkår.",
       "Etter bekreftelse og betaling av bestillingen får du direkte kontaktopplysninger til en pålitelig sjåfør. Avtal henting på forhånd med flynummer og ankomsttid. Sjåføren følger med på forsinkelser, henter deg også om natten og kjører deg til resepsjonen. Turen tar ca. 2 timer, avhengig av forholdene.",
       "Veiledende pris med forbehold om bekreftelse: 150 GEL for én tur med opptil 4 passasjerer. Sjekk pris og tilgjengelighet. Sjåføren snakker georgisk, russisk og engelsk; en oversettelsesapp kan hjelpe med andre språk.",
